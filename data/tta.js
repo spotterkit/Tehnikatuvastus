@@ -1,7 +1,7 @@
 // TTA andmestik. Võti = mudeli `cat` väärtus index.html CATEGORIES-is (nt "BMD-2").
 // Kirje kuju ja töövoog: vt DATA_NOTES.txt. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.TTA_DATA = {
-  "version": 32,
+  "version": 33,
   "models": {
     "BMD-2": {
       "status": "unverified",
@@ -11980,6 +11980,200 @@ window.TTA_DATA = {
         {"name": "Kyiv Independent: Russia's smart bombs pose increasingly serious threat to Ukraine", "url": "https://kyivindependent.com/russias-smart-bombs-pose-increasingly-serious-threat-to-ukraine", "retrieved": "2026-11-30"},
         {"name": "Euromaidan Press: Russia employs new 1,500-kg gliding bomb in Ukraine (2023)", "url": "https://euromaidanpress.com/2023/03/05/russia-employs-new-1500-kg-gliding-bomb-in-ukraine-defense-express/", "retrieved": "2026-11-30"},
         {"name": "Army Recognition: Russia uses in Ukraine new UPAB-1500B GPS-guided gliding bomb", "url": "https://www.armyrecognition.com/focus-analysis-conflicts/army/conflicts-in-the-world/russia-ukraine-war-2022/russia-uses-in-ukraine-new-upab-1500b-gps-guided-gliding-bomb-to-destroy-high-protected-targets", "retrieved": "2026-11-30"}
+      ]
+    },
+    "R-73": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Lühimaa õhk-õhk rakett (kasutusel alates 1984. aastast).",
+        "launchPlatform": "MiG-29, MiG-31, Su-25, Su-27, Su-30, Su-34, Su-35, Su-57, Yak-130 jt",
+        "missileLength": 2.93,
+        "missileDiameter": 0.165,
+        "wingspan": 0.51,
+        "launchWeight": 105,
+        "warheadMass": 7.4,
+        "firingRangeMin": 0.3,
+        "firingRange": 30,
+        "missileSpeed": "Mach 2,5",
+        "guidance": "Jahutatud IR-otsija, sihtmärgi tabamine igast suunast; sihtimine ka kiivrisihikuga",
+        "engine": "Tahkekütusemootor"
+      },
+      "notes": {
+        "firingRange": "R-74: 40 km."
+      },
+      "sources": [
+        {"name": "Wikipedia: R-73 (missile)", "url": "https://en.wikipedia.org/wiki/R-73_(missile)", "retrieved": "2026-11-30"}
+      ]
+    },
+    "R-77-1": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Keskmaa õhk-õhk rakett (kasutusel alates 2015. aastast).",
+        "launchPlatform": "Su-35S, Su-30SM jt",
+        "missileLength": 3.71,
+        "missileDiameter": 0.2,
+        "wingspan": 0.7,
+        "launchWeight": 190,
+        "warheadMass": 22.5,
+        "warheadType": "Kildlõhkepea (laienevad vardad), laserlähedussüütur",
+        "firingRange": 110,
+        "missileSpeed": "Kuni Mach 4",
+        "guidance": "Inertsiaalne, keskfaasis korrektsioon kandja radarilt, lõppfaasis aktiivne radar"
+      },
+      "notes": {
+        "missileDiameter": "Andmed kehtivad R-77 kohta.",
+        "wingspan": "Andmed kehtivad R-77 kohta.",
+        "missileSpeed": "Andmed kehtivad R-77 kohta."
+      },
+      "sources": [
+        {"name": "Wikipedia: R-77 (missile)", "url": "https://en.wikipedia.org/wiki/R-77_(missile)", "retrieved": "2026-11-30"}
+      ]
+    },
+    "R-27": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Keskmaa õhk-õhk rakett (kasutusel alates 1983. aastast).",
+        "launchPlatform": "Su-27, Su-30, Su-33, Su-34, Su-35, MiG-29 jt",
+        "missileLength": 4.08,
+        "missileDiameter": 0.23,
+        "wingspan": 0.772,
+        "launchWeight": 253,
+        "warheadMass": 39,
+        "warheadType": "Kildlõhke- või varraslõhkepea",
+        "firingRange": 73,
+        "guidance": "Sõltuvalt variandist poolaktiivne radar (R-27R, R-27ER) või IR-otsija (R-27T, R-27ET)",
+        "engine": "Tahkekütusemootor"
+      },
+      "notes": {
+        "launchWeight": "R-27ET: 348 kg.",
+        "firingRange": "Andmed kehtivad R-27R kohta. R-27T: 63 km; R-27ER: 117 km; R-27ET: 104 km."
+      },
+      "sources": [
+        {"name": "Wikipedia: R-27 (air-to-air missile)", "url": "https://en.wikipedia.org/wiki/R-27_(air-to-air_missile)", "retrieved": "2026-11-30"}
+      ]
+    },
+    "R-37M": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Kaugmaa õhk-õhk rakett (kasutusel alates 2019. aastast).",
+        "launchPlatform": "MiG-31BM, Su-35S, Su-30, Su-57",
+        "missileLength": 4.06,
+        "missileDiameter": 0.38,
+        "wingspan": 0.72,
+        "launchWeight": 510,
+        "warheadMass": 60,
+        "warheadType": "Kildlõhkepea",
+        "firingRange": 300,
+        "missileSpeed": "Mach 6",
+        "guidance": "Inertsiaalne, lõppfaasis aktiivne radar",
+        "engine": "Kaheimpulsiline tahkekütusemootor"
+      },
+      "notes": {
+        "firingRange": "Teistel andmetel kuni 400 km.",
+        "missileSpeed": "Teistel andmetel umbes Mach 5."
+      },
+      "sources": [
+        {"name": "Wikipedia: R-37 (missile)", "url": "https://en.wikipedia.org/wiki/R-37_(missile)", "retrieved": "2026-11-30"}
+      ]
+    },
+    "9M22U": {
+      "status": "unverified",
+      "values": {
+        "purpose": "122 mm juhitamatu rakett mitmikraketiheitjatele.",
+        "launchPlatform": "BM-21 Grad (40 raketti) jt 122 mm mitmikraketiheitjad",
+        "missileLength": 2.87,
+        "missileDiameter": 0.122,
+        "launchWeight": 66.6,
+        "warheadMass": 18.4,
+        "warheadType": "Kildlõhkepea",
+        "firingRange": 20.4
+      },
+      "notes": {},
+      "sources": [
+        {"name": "Wikipedia: BM-21 Grad", "url": "https://en.wikipedia.org/wiki/BM-21_Grad", "retrieved": "2026-11-30"}
+      ]
+    },
+    "9M27F": {
+      "status": "unverified",
+      "values": {
+        "purpose": "220 mm juhitamatu rakett mitmikraketiheitjale Uragan.",
+        "launchPlatform": "BM-27 Uragan laskeseade 9P140 (16 raketti)",
+        "missileLength": 4.832,
+        "missileDiameter": 0.22,
+        "launchWeight": 280,
+        "warheadMass": 100,
+        "warheadType": "Kildlõhkepea (51,7 kg lõhkeainet)",
+        "firingRangeMin": 10,
+        "firingRange": 35
+      },
+      "notes": {},
+      "sources": [
+        {"name": "Wikipedia: BM-27 Uragan", "url": "https://en.wikipedia.org/wiki/BM-27_Uragan", "retrieved": "2026-11-30"}
+      ]
+    },
+    "9M55K": {
+      "status": "unverified",
+      "values": {
+        "purpose": "300 mm juhitamatu kassettrakett mitmikraketiheitjatele Smertš ja Tornado-S.",
+        "launchPlatform": "BM-30 Smertš ja Tornado-S (12 raketti)",
+        "missileLength": 7.6,
+        "missileDiameter": 0.3,
+        "launchWeight": 800,
+        "warheadMass": 243,
+        "warheadType": "Kassettlõhkepea: 72 allmoona (1,75 kg)",
+        "firingRangeMin": 20,
+        "firingRange": 70
+      },
+      "notes": {},
+      "sources": [
+        {"name": "Wikipedia: BM-30 Smerch", "url": "https://en.wikipedia.org/wiki/BM-30_Smerch", "retrieved": "2026-11-30"}
+      ]
+    },
+    "9M542": {
+      "status": "unverified",
+      "values": {
+        "purpose": "300 mm juhitav rakett mitmikraketiheitjale Tornado-S.",
+        "launchPlatform": "Tornado-S (12 raketti)",
+        "missileLength": 7.6,
+        "missileDiameter": 0.3,
+        "launchWeight": 820,
+        "warheadMass": 150,
+        "warheadType": "9M542: kildlõhkepea (70 kg lõhkeainet); 9M544 ja 9M549: kassettlõhkepea",
+        "firingRangeMin": 40,
+        "firingRange": 120,
+        "accuracy": "5–15 m",
+        "guidance": "Inertsiaalne + GLONASS"
+      },
+      "notes": {
+        "launchWeight": "Andmed kehtivad 9M542 kohta. 9M544 ja 9M549: 828 kg.",
+        "warheadMass": "Andmed kehtivad 9M542 kohta.",
+        "firingRange": "9M544: teistel andmetel kuni 200 km."
+      },
+      "sources": [
+        {"name": "Wikipedia: BM-30 Smerch", "url": "https://en.wikipedia.org/wiki/BM-30_Smerch", "retrieved": "2026-11-30"},
+        {"name": "Militarnyi: Tornado-S: Dangerous counterpart to HIMARS and Vilkha MRL", "url": "https://militarnyi.com/en/articles/tornado-s-dangerous-counterpart-to-himars-and-vilkha-mrl/", "retrieved": "2026-11-30"},
+        {"name": "Wikipedia: Tornado (multiple rocket launcher)", "url": "https://en.wikipedia.org/wiki/Tornado_(multiple_rocket_launcher)", "retrieved": "2026-11-30"}
+      ]
+    },
+    "9P138 Grad-1": {
+      "status": "unverified",
+      "values": {
+        "purpose": "122 mm mitmikraketiheitja (kasutusel alates 1976. aastast).",
+        "chassis": "ZIL-131",
+        "driveConfig": "6×6",
+        "engine": "ZIL-131 V8 bensiinimootor",
+        "power": 150,
+        "maxSpeedRoad": 80,
+        "caliber": 122,
+        "mainArmament": "36 × 122 mm rakett (9M28)",
+        "launchTubes": 36,
+        "salvoTime": 18,
+        "firingRange": 15
+      },
+      "notes": {},
+      "sources": [
+        {"name": "Wikipedia: BM-21 Grad", "url": "https://en.wikipedia.org/wiki/BM-21_Grad", "retrieved": "2026-11-30"},
+        {"name": "WeaponSystems.net: 9K55 Grad-1", "url": "https://weaponsystems.net/system/808-9K55%20Grad-1", "retrieved": "2026-11-30"}
       ]
     }
   },
