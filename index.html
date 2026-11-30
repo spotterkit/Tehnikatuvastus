@@ -2445,7 +2445,10 @@ const LOCAL_IMAGE_SOURCES = {
   'images/ground_radars/iroonia.jfif': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
   'images/ground_radars/irooniaM.jpg': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
   'images/ad/valdai.jpg': {name: 'United24 Media', url: 'https://united24media.com/latest-news/ukrainian-intelligence-destroys-russias-cutting-edge-valday-radar-in-crimea-strike-video-12645'},
-  'images/glide_bombs/umpb.jpg': {name: 'CAT-UXO', url: 'https://cat-uxo.com/explosive-hazards/aircraft-bombs/umpb-d-30sn-aircraft-bomb'}
+  'images/glide_bombs/umpb.jpg': {name: 'CAT-UXO', url: 'https://cat-uxo.com/explosive-hazards/aircraft-bombs/umpb-d-30sn-aircraft-bomb'},
+  'images/air_to_surface_missiles/s13.jpg': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
+  'images/drones/molnija13.webp': {name: 'Mezha Oboronka', url: 'https://oboronka.mezha.ua/en/na-fronti-zafiksuvali-novu-versiyu-rosiyskoji-molnii-317585/'},
+  'images/air_to_surface_missiles/s-13_2.webp': {name: 'Army Recognition', url: 'https://www.armyrecognition.com/images/stories/news/2018/september/Russian_combat_helicopters_to_receive_new_S-13DF_unguided_rockets_001.jpg'}
 };
 function localImageSource(info){
   const path = String((info && (info.rawTitle || info.url)) || '').trim().replace(/^\.\//, '');
@@ -7404,7 +7407,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc135'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc136'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');
