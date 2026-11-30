@@ -130,7 +130,7 @@ const CATEGORIES = [
 
   // Laevad
   { label: "Ropucha II/III klass", group: "ships", type: "Suur maabumisalus", cat: "Ropucha II / III klass", files: ["Project_775M_AZOV_2008_G1.jpg", "Kaliningrad2004Cartagena.jpg"] },
-  { label: "Buyan-M klass", group: "ships", type: "Korvett/väike raketilaev", cat: "Buyan-M klass", files: ["«Великий_Устюг».jpg", "Град_Свияжск.jpg"] },
+  { label: "Sviyazhsk/Buyan-M klass", group: "ships", type: "Korvett/väike raketilaev", cat: "Buyan-M klass", files: ["«Великий_Устюг».jpg", "Град_Свияжск.jpg"] },
   { label: "Vishnya klass", group: "ships", type: "Luurelaev", cat: "Vishnya klass", files: ["images/ships/vishnya_01.jpg", "Baltiysk_-_Vasiliy_Tatischev.jpg"] },
   { label: "Parchim II klass", group: "ships", type: "Korvett/väike raketilaev", cat: "Parchim II klass", files: ["Channel_One_Russia_in_Navy_%2827-06-2013%29_35.jpg"] },
   { label: "Neustrashimyy klass", group: "ships", type: "Fregatt", cat: "Neustrashimyy klass", files: ["Neustrashimy-DN-SD-05-02976.jpg", "Frigate_Neustrashimy_%28FF_712%29_188.jpg", "RFS_Neustrashimy_%28FF_712%29.jpg"] },
