@@ -1,7 +1,7 @@
 // TTA andmestik. Võti = mudeli `cat` väärtus index.html CATEGORIES-is (nt "BMD-2").
 // Kirje kuju ja töövoog: vt DATA_NOTES.txt. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.TTA_DATA = {
-  "version": 30,
+  "version": 31,
   "models": {
     "BMD-2": {
       "status": "unverified",
@@ -3257,18 +3257,18 @@ window.TTA_DATA = {
         {"name": "Defense Mirror: Almaz Antey Speeds up Deliveries of Buk M3 Anti Aircraft Systems to Russian Troops (Oct 2023)", "url": "https://www.defensemirror.com/news/35188/Almaz_Antey_Speeds_up_Deliveries_of_Buk_M3_Anti_Aircraft_Systems_to_Russian_Troops", "retrieved": "2026-11-25"}
       ]
     },
-    "S-400/S-300": {
+    "S-400 Triumph": {
       "status": "unverified",
       "values": {
         "productionStatus": {"status": ["new"], "asOf": 2026},
-        "purpose": "Pika- ja keskmaa õhutõrjeraketikompleks õhusõidukite, tiibrakettide ja ballistiliste rakettide tõrjeks (S-300P kasutusel alates 1978. aastast, S-400 alates 2007. aastast).",
+        "purpose": "Pika- ja keskmaa õhutõrjeraketikompleks õhusõidukite, tiibrakettide ja ballistiliste rakettide tõrjeks (kasutusel alates 2007. aastast).",
         "typicalUnit": "VKS õhutõrjeraketipolk",
-        "chassis": "Radarid ja juhtimispunkt: MZKT-7930 8×8; laskeseade 5P85TE2: poolhaagis BAZ-64022 6×6 veokiga (või MAZ-543M)",
-        "samMissiles": "S-400: 40N6E (380–400 km), 48N6DM/E3 (240 km), 48N6E2 (200 km), 9M96E2 (120 km), 9M96E (40 km); S-300P: 5V55K 47 km, 5V55R 75 km, 5V55U 150 km, 48N6 150 km. Ühel laskeseadmel kuni 4 raketti (40N6E puhul 2–3)",
+        "chassis": "Avastusradar 91N6E: MZKT-7930 8×8; laskeseade 5P85TE2: poolhaagis BAZ-64022 6×6 veokiga (või MAZ-543M)",
+        "samMissiles": "40N6E (380–400 km), 48N6DM/E3 (240 km), 48N6E2 (200 km), 9M96E2 (120 km), 9M96E (40 km). Ühel laskeseadmel 4 raketti (40N6E puhul 2)",
         "samRange": {"min": 2000, "max": 380000},
         "samAltitude": {"min": 10, "max": 30000},
-        "sensors": "S-400: avastusradar 91N6E (S-sagedusala, kuni 600 km, 300 sihtmärki), kõrgusradar 96L6E (kuni 300 km), tulejuhtimisradar 92N6E (kuni 340–400 km, jälgib 20 sihtmärki); lisaks Nebo-M, Protivnik-GE, Gamma-S1E. S-300: 30N6 „Flap Lid“, 64N6 „Big Bird“, 96L6, 36D6 „Tin Shield“, 76N6 „Clam Shell“",
-        "specialEquipment": "Üks pataljon: 6–12 laskeseadet, juhtimispunkt 55K6E (Ural-532301), 5T58-2 transpordimasinad, 22T6-2 laadimiskraana ja radarid. Patarei 3 laskeseadet. Kogu süsteem (8 pataljoni) juhib kuni 72 laskeseadet ja 384 raketti; samaaegselt kuni 36 sihtmärki ja 72 raketti (kuni 2 raketti sihtmärgi kohta)",
+        "sensors": "Avastusradar 91N6E (S-sagedusala, kuni 600 km, 300 sihtmärki), kõrgusradar 96L6E (kuni 300 km), tulejuhtimisradar 92N6E (kuni 340–400 km, jälgib 20 sihtmärki); lisaks Nebo-M, Protivnik-GE, Gamma-S1E",
+        "specialEquipment": "Pataljonis 2 patareid ja kokku 16 masinat; patareis 6 laskeseadet, radar ja juhtimispunkt. Juhtimispunkt 55K6E (Ural-5323). Juhtimissüsteem 30K6E juhib kuni 8 pataljoni: kuni 72 laskeseadet ja 384 raketti; korraga kuni 36 sihtmärki ja 72 raketti (kuni 2 raketti sihtmärgi kohta)",
         "emplacementTime": "5 min marsist (35 s ooterežiimist)"
       },
       "notes": {
@@ -3276,10 +3276,32 @@ window.TTA_DATA = {
       },
       "sources": [
         {"name": "Wikipedia: S-400 missile system", "url": "https://en.wikipedia.org/wiki/S-400_missile_system", "retrieved": "2026-10-23"},
-        {"name": "Wikipedia: S-300 missile system", "url": "https://en.wikipedia.org/wiki/S-300_missile_system", "retrieved": "2026-10-23"},
         {"name": "Armada International: To Kill a Pantsir (2024)", "url": "https://www.armadainternational.com/2024/07/to-kill-a-pantsir-electronic-warfare/", "retrieved": "2026-11-25"},
         {"name": "CNA: Russian Forces in the Western Military District (2021)", "url": "https://www.cna.org/reports/2021/06/Russian-Forces-in-the-Western-Military-District.pdf", "retrieved": "2026-11-25"},
         {"name": "RUSI: Disrupting Russian Air Defence Production (Dec 2025)", "url": "https://static.rusi.org/rp-disrupting-russian-air-defence-production.pdf", "retrieved": "2026-11-25"}
+      ]
+    },
+    "S-300PS": {
+      "status": "unverified",
+      "values": {
+        "productionStatus": {"status": ["stocks"], "asOf": 2026},
+        "purpose": "Liikuv pika- ja keskmaa õhutõrjeraketikompleks õhusõidukite ja tiibrakettide tõrjeks (kasutusel alates 1982. aastast).",
+        "typicalUnit": "VKS õhutõrjeraketipolk",
+        "chassis": "MAZ-7910 8×8",
+        "samMissiles": "5V55R (75 km). Ühel laskeseadmel 4 raketti",
+        "samRange": {"max": 75000},
+        "sensors": "Tulejuhtimisradar 5N63S „Flap Lid B“ (6 sihtmärki korraga, kuni 2 raketti sihtmärgi kohta); avastusradar 76N6 „Clam Shell“ või 36D6 „Tin Shield“; radarid jälgivad kuni 100 sihtmärki",
+        "specialEquipment": "Patarei: juhtiv laskeseade 5P85S, kaks juhitavat laskeseadet 5P85D ja tulejuhtimisradar 5N63S",
+        "emplacementTime": "5 min"
+      },
+      "notes": {
+        "purpose": "Teistel andmetel 1985.",
+        "samMissiles": "Teistel andmetel 5V55R laskekaugus 90 km."
+      },
+      "sources": [
+        {"name": "Wikipedia: S-300 missile system", "url": "https://en.wikipedia.org/wiki/S-300_missile_system", "retrieved": "2026-11-30"},
+        {"name": "Army Recognition: S-300PS SA-10B Grumble B", "url": "https://armyrecognition.com/military-products/army/air-defense-systems/air-defense-vehicles/s-300-ps-russia-uk", "retrieved": "2026-11-30"},
+        {"name": "Wikipedia: Air and Missile Defense Forces", "url": "https://en.wikipedia.org/wiki/Air_and_Missile_Defense_Forces", "retrieved": "2026-11-25"}
       ]
     },
     "Tor": {
@@ -11791,7 +11813,7 @@ window.TTA_DATA = {
         {"name": "91N6E", "role": "avastusradar"},
         {"cat": "96L6 Cheese Board", "name": "96L6E", "role": "kõigi kõrguste avastusradar"},
         {"cat": "92N6 Gravestone", "name": "92N6E", "role": "tulejuhtimisradar"},
-        {"cat": "S-400/S-300", "name": "5P85TE2 / 5P85SE2", "role": "laskeseade"},
+        {"cat": "S-400 Triumph", "name": "5P85TE2 / 5P85SE2", "role": "laskeseade"},
         {"cat": "55Zh6M Nebo-M", "name": "Nebo-M", "role": "lisaradar"}
       ],
       "sources": [
@@ -11809,7 +11831,7 @@ window.TTA_DATA = {
         {"cat": "96L6 Cheese Board", "name": "96L6", "role": "avastusradar"},
         {"name": "76N6", "role": "madallennu avastusradar"},
         {"cat": "30N6 Tombstone", "name": "30N6", "role": "tulejuhtimisradar"},
-        {"cat": "S-400/S-300", "name": "5P85", "role": "laskeseade"}
+        {"cat": "S-300PS", "name": "5P85S / 5P85D", "role": "laskeseade"}
       ],
       "sources": [
         {"name": "Wikipedia: S-300 missile system", "url": "https://en.wikipedia.org/wiki/S-300_missile_system", "retrieved": "2026-11-25"},
