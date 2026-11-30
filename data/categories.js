@@ -699,7 +699,7 @@ const CATEGORIES = [
   { label: "FAB-500", group: "bombs", type: "Pomm", cat: "FAB-500", files: ["Disposal_of_an_air-dropped_bomb_FAB-500_in_Donetsk_Oblast%2C_2024-04-02_%2805%29.jpg"] },
   { label: "OFAB-250-270", group: "bombs", type: "Pomm", cat: "OFAB-250-270", files: ["ОФАБ-250-270_-_МАКС-2009_01.jpg"] },
   { label: "FAB-3000 M-54", group: "bombs", type: "Pomm", cat: "FAB-3000", files: ["Museum_of_Long-Range_Aviation_%28340-18%29.jpg"] },
-  { label: "KAB-1500", group: "bombs", type: "Juhiutav pomm", cat: "KAB-1500", files: ["Корректируемая_авиационная_бомба_КАБ–1500ЛГ-Ф-Э_с_фугасной_боевой_частью_-_МАКС-2009_01.jpg"] },
+  { label: "KAB-1500", group: "bombs", type: "Juhitav pomm", cat: "KAB-1500", files: ["Корректируемая_авиационная_бомба_КАБ–1500ЛГ-Ф-Э_с_фугасной_боевой_частью_-_МАКС-2009_01.jpg"] },
   
 
 ];
