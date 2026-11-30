@@ -638,6 +638,8 @@ const CATEGORIES = [
   { label: "R-187-P1 Azart", group: "radios", type: "Raadiojaam", cat: "R-187-P1 Azart", files: ["R-187P1_-_4thTankDivisionOpenDay17p2-43.jpg"] },
   { label: "R-168-5UN Akveduk", group: "radios", type: "Raadiojaam", cat: "R-168-5UN Akveduk", files: ["R-168-5UN-1_-_4thTankDivisionOpenDay17p2-41.jpg"] },
   { label: "BaoFeng UV-5R/BaoFeng BF-F8", group: "radios", type: "Raadiojaam", cat: "BaoFeng UV-5R/BaoFeng BF-F8", files: ["Baofeng_UV-5R_transceiver_5.jpg"] },
+  { label: "TA-57", group: "radios", type: "Välitelefon", cat: "TA-57", files: ["TA-57.JPG"] },
+  { label: "R-438 Barrier-T", group: "radios", type: "Satelliitside kompleks", cat: "R-438", files: ["R-438M_-_4thTankDivisionOpenDay17p2-46.jpg"] },
 
   // Luurejaamad (radarid) ja -seadmed (group: "ground_radars")
   { label: "1L120 Kredo-M1", group: "ground_radars", type: "Kaasaskantav maismaa luurejaam", cat: "PSNR-8M Kredo-M1 1L120", aka: ["PSNR-8M"], files: ["Kredo-M1_-_IDELF-2008-248.jpg"] },
@@ -659,15 +661,16 @@ const CATEGORIES = [
 
   // Maa-õhk raketid (group: "surface_to_air_missiles")
   { label: "48N6/5V55 (S-300/S-400)", group: "surface_to_air_missiles", type: "Õhutõrjekompleksi rakett", cat: "48N6/5V55 (S-300/S-400 raketid)", files: ["S-400_missile_48N6E3.jpg"] },
+  { label: "9M38M1/9M317 (Buk)", group: "surface_to_air_missiles", type: "Õhutõrjekompleksi rakett", cat: "9M38M1-9M317", nato: "SA-11 Gadfly/SA-17 Grizzly", files: ["036_-_BUK_M1_%2838536876252%29.jpg"] },
 
   // Õhk-õhk raketid (group: "air_to_air_missiles") – pildid puudu (files: []), allikad Excelis
-  { label: "R-73", group: "air_to_air_missiles", type: "Õhk-õhk rakett", cat: "R-73", nato: "AA-11 Archer", files: [] },
-  { label: "R-77-1", group: "air_to_air_missiles", type: "Õhk-õhk rakett", cat: "R-77-1", nato: "AA-12 Adder", aka: ["Izdelije 170-1"], files: [] },
-  { label: "R-27", group: "air_to_air_missiles", type: "Õhk-õhk rakett", cat: "R-27", nato: "AA-10 Alamo", aka: ["R-27R", "R-27T", "R-27ER", "R-27ET"], files: [] },
-  { label: "R-37M", group: "air_to_air_missiles", type: "Õhk-õhk rakett", cat: "R-37M", nato: "AA-13 Axehead", aka: ["Izdelije 610M"], files: [] },
+  { label: "R-73", group: "air_to_air_missiles", type: "Õhk-õhk rakett", cat: "R-73", nato: "AA-11 Archer", files: ["R-73.jpg"] },
+  { label: "R-77-1", group: "air_to_air_missiles", type: "Õhk-õhk rakett", cat: "R-77-1", nato: "AA-12 Adder", aka: ["Izdelije 170-1"], files: ["Vympel-R-77-maks2009.jpg"] },
+  { label: "R-27", group: "air_to_air_missiles", type: "Õhk-õhk rakett", cat: "R-27", nato: "AA-10 Alamo", aka: ["R-27R", "R-27T", "R-27ER", "R-27ET"], files: ["R-27_air-to-air_missiles_02.jpg"] },
+  { label: "R-37M", group: "air_to_air_missiles", type: "Õhk-õhk rakett", cat: "R-37M", nato: "AA-13 Axehead", aka: ["Izdelije 610M"], files: ["MAKS_Airshow_2013_%28Ramenskoye_Airport%2C_Russia%29_%28524-21%29.jpg"] },
 
   // Mitmikraketiheitjate raketid (group: "mlrs_rockets") – ainult rakett, heitja on grupis „mlrs“; pildid puudu
-  { label: "9M22U (Grad)", group: "mlrs_rockets", type: "Reaktiivsuurtüki rakett", cat: "9M22U", files: [] },
+  { label: "9M22U (Grad)", group: "mlrs_rockets", type: "Reaktiivsuurtüki rakett", cat: "9M22U", files: ["images/mlrs_rockets/9m22.jpg"] },
   { label: "9M27F (Uragan)", group: "mlrs_rockets", type: "Reaktiivsuurtüki rakett", cat: "9M27F", aka: ["9M27K"], files: [] },
   { label: "9M55K (Smertš)", group: "mlrs_rockets", type: "Reaktiivsuurtüki rakett", cat: "9M55K", files: [] },
   { label: "9M542/9M544/9M549 (Tornado-S)", group: "mlrs_rockets", type: "Reaktiivsuurtüki rakett", cat: "9M542", files: [] },
@@ -677,22 +680,26 @@ const CATEGORIES = [
   { label: "Kh-55/Kh-555", group: "cruise_missiles", type: "Tiibrakett", cat: "Kh-55/Kh-555", nato: "AS-15 Kent", files: ["H-55_AS-15_Kent_2008_G1.jpg"] },
   { label: "3M-14 Kalibr", group: "cruise_missiles", type: "Tiibrakett", cat: "Kalibr", nato: "SS-N-30", files: ["3M-14E_submarine_launched_land_attack_cruise_missile_from_Kalibr-PLE-Club-S_system_01.jpg"] }, 
   { label: "P-800 Oniks", group: "cruise_missiles", type: "Tiibrakett", cat: "P-800", nato: "SS-N-26 Strobile", files: ["3M55_Yakhont_Onyx_SS-N-26_Armia_2018.jpg"] },
+  { label: "Kh-22/Kh-32", group: "cruise_missiles", type: "Tiibrakett", cat: "Kh-22", nato: "AS-4 Kitchen", files: ["Х-22.jpg"] },
+  { label: "Kh-59MK2/Kh-69", group: "cruise_missiles", type: "Tiibrakett", cat: "Kh-59MK2", nato: "AS-22", files: ["Kh-59MK2_missile_at_MAKS-2015_02.jpg"] },
 
   // Õhk-maa raketid (group: "air_to_surface_missiles")
   { label: "Kh-35", group: "air_to_surface_missiles", type: "Õhk-maa rakett", cat: "Kh-35", nato: "AS-20 Kayak", files: ["Kh-35E_fol_maks2009.jpg"] },
   { label: "S-8", group: "air_to_surface_missiles", type: "Juhitamatu rakett", cat: "S-8", files: ["Yellow_Mig-23_rocket_pod_MW.JPG", "Interpolitex2015part1-39.jpg"] },
   { label: "9K121 Vihr-1", group: "air_to_surface_missiles", type: "Laserjuhitav tankitõrjerakett", cat: "Vikhr-1", nato: "AT-16 Scallion", files: ["Vikhr-1_mockup_at_ARMY-2022b.JPG", "9K121_AT12_MAKS2005.jpg"] },
   { label: "S-13", group: "air_to_surface_missiles", type: "Juhitamatu rakett", cat: "S-13", files: ["images/air_to_surface_missiles/s13.jpg", "images/air_to_surface_missiles/s-13_2.webp"] },
+  { label: "Kh-25", group: "air_to_surface_missiles", type: "Õhk-maa rakett", cat: "Kh-25", nato: "AS-10 Karen", files: ["Kh-25ML.jpg"] },
 
   // Liugpommid (group: "glide_bombs")
   { label: "UMPK", group: "glide_bombs", type: "Liugpomm", cat: "UMPK", aka: ["FAB-250", "FAB-500", "FAB-1500", "FAB-3000"], files: ["FAB-3000_with_UMPK_kit.png", "FAB-250_bomb_with_UMPK_kit_-_2024.jpg", "FAB-500T_with_a_UMPK_kit.png"] },
   { label: "UMPB D-30SN", group: "glide_bombs", type: "Liugpomm", cat: "UMPB", files: ["images/glide_bombs/umpb.jpg"] },
+  { label: "UPAB-1500B", group: "glide_bombs", type: "Liugpomm", cat: "UPAB-1500B", files: ["UPAB1500B.jpg"] },
 
   // Pommid (group: "bombs")
   { label: "FAB-500", group: "bombs", type: "Pomm", cat: "FAB-500", files: ["Disposal_of_an_air-dropped_bomb_FAB-500_in_Donetsk_Oblast%2C_2024-04-02_%2805%29.jpg"] },
   { label: "OFAB-250-270", group: "bombs", type: "Pomm", cat: "OFAB-250-270", files: ["ОФАБ-250-270_-_МАКС-2009_01.jpg"] },
   { label: "FAB-3000 M-54", group: "bombs", type: "Pomm", cat: "FAB-3000", files: ["Museum_of_Long-Range_Aviation_%28340-18%29.jpg"] },
-  { label: "KAB-1500", group: "bombs", type: "Pomm", cat: "KAB-1500", files: ["Корректируемая_авиационная_бомба_КАБ–1500ЛГ-Ф-Э_с_фугасной_боевой_частью_-_МАКС-2009_01.jpg"] },
+  { label: "KAB-1500", group: "bombs", type: "Juhiutav pomm", cat: "KAB-1500", files: ["Корректируемая_авиационная_бомба_КАБ–1500ЛГ-Ф-Э_с_фугасной_боевой_частью_-_МАКС-2009_01.jpg"] },
   
 
 ];
