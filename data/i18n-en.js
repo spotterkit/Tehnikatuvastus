@@ -1023,7 +1023,26 @@ window.I18N_DATA = {
     "Prohod-1": "Prokhod-1",
     "1L271 Aistjonok": "1L271 Aistyonok",
     "9K121 Vihr-1": "9K121 Vikhr-1",
-    "Lada 4x4 pikap": "Lada 4x4 pickup"
+    "Lada 4x4 pikap": "Lada 4x4 pickup",
+    "1K148 Jastreb-AV": "1K148 Yastreb-AV",
+    "2S35 Koalitsija-SV": "2S35 Koalitsiya-SV",
+    "TOS-1A Solntsepjok": "TOS-1A Solntsepyok",
+    "Jolka": "Yolka",
+    "Molnja-13": "Molniya-13",
+    "ISDM Zemledelije": "ISDM Zemledeliye",
+    "BREM-L Begljanka": "BREM-L Beglyanka",
+    "S-350 Vitjaz": "S-350 Vityaz",
+    "MKTK-1A Judoist": "MKTK-1A Yudoist",
+    "Ironija/Ironija-M": "Ironiya/Ironiya-M",
+    "48Ja6-K1 Podlet-K1": "48Ya6-K1 Podlyot-K1",
+    "2S34 Hosta": "2S34 Khosta",
+    "9P157-2 Krizantema-S": "9P157-2 Khrizantema-S",
+    "Nerehta": "Nerekhta",
+    "K-4386 Taifun-VDV, 4x4": "K-4386 Typhoon-VDV, 4x4",
+    "KamAZ-63968 Taifun-K, 6x6": "KamAZ-63968 Typhoon-K, 6x6",
+    "Ural-53099 Taifun-U": "Ural-53099 Typhoon-U",
+    "Ural-63095 Taifun-U, 6x6": "Ural-63095 Typhoon-U, 6x6",
+    "K-53949 Taifun-K, 4x4": "K-53949 Typhoon-K, 4x4"
   },
   // Grupid (GROUPS label).
   "groups": {
@@ -3976,7 +3995,24 @@ window.I18N_DATA = {
     "Optoelektrooniline jälgimisseade, drooni juhtimiskanali suunamõõtja ja häirimismoodul (juhtimis- ja navigatsioonisignaalid)": "Electro-optical tracker, drone control link direction finder and jamming module (control and navigation signals)",
     "Lähim avastuskaugus 300 m.": "Minimum detection range 300 m.",
     "Nebo-M radarikompleksi liikuv L-sagedusala radar õhusihtmärkide avastamiseks.": "Mobile L-band radar of the Nebo-M radar complex for detecting air targets.",
-    "L-sagedusala (AESA)": "L-band (AESA)"
+    "L-sagedusala (AESA)": "L-band (AESA)",
+    "122 mm juhitamatu rakett lennukitele ja kopteritele (kasutusel alates 1983. aastast).": "122 mm unguided rocket for aircraft and helicopters (in service since 1983).",
+    "Lennukid ja kopterid, B-13L ja B-13L1 raketiplokid (5 raketti)": "Aircraft and helicopters, B-13L and B-13L1 rocket pods (5 rockets)",
+    "Betoonilõhkuv (S-13, S-13B), tandem-kumulatiiv- (S-13T), kildlõhke- (S-13OF) või termobaariline (S-13D, S-13DF) lõhkepea": "Concrete-piercing (S-13, S-13B), tandem HEAT (S-13T), HE-fragmentation (S-13OF) or thermobaric (S-13D, S-13DF) warhead",
+    "Variandist sõltuvalt 2,54–3,12 m.": "Depending on the variant, 2.54–3.12 m.",
+    "Variandist sõltuvalt 57–75 kg.": "Depending on the variant, 57–75 kg.",
+    "Andmed kehtivad S-13 kohta; S-13OF 33 kg, S-13D ja S-13DF 32 kg.": "Data for the S-13; S-13OF 33 kg, S-13D and S-13DF 32 kg.",
+    "S-13T kuni 4 km, S-13DF 0,5–6 km.": "S-13T up to 4 km, S-13DF 0.5–6 km.",
+    "Juhitamatu lõhkepomm (FAB-3000 M-54 kasutusel alates 1954. aastast); UMPK mooduliga tehakse sellest liugpomm.": "Unguided general-purpose bomb (FAB-3000 M-54 in service since 1954); turned into a glide bomb with the UMPK kit.",
+    "Tu-22M3, Tu-95MS; UMPK mooduliga Su-34": "Tu-22M3, Tu-95MS; with the UMPK kit, Su-34",
+    "Ilma süütiteta.": "Without fuzes.",
+    "Teistel andmetel umbes 1400 kg.": "Other sources: about 1400 kg.",
+    "Juhitav pomm paiksete maa- ja pinnasihtmärkide hävitamiseks.": "Guided bomb for destroying stationary ground and surface targets.",
+    "Lõhkepea 1120 kg; ka betoonilõhkuva (KAB-1500LG-Pr-E) või termobaarilise (KAB-1500LG-OD-E) lõhkepeaga": "Warhead 1120 kg; also with a concrete-piercing (KAB-1500LG-Pr-E) or thermobaric (KAB-1500LG-OD-E) warhead",
+    "Poolaktiivne laserjuhtimine; täpsus 4–7 m": "Semi-active laser guidance; accuracy 4–7 m",
+    "Andmed kehtivad KAB-1500LG-F-E kohta.": "Data for the KAB-1500LG-F-E.",
+    "Teistel andmetel 0,82 m.": "Other sources: 0.82 m.",
+    "KAB-1500Kr: telejuhtimine; KAB-1500S-E: satelliitnavigatsioon (GLONASS).": "KAB-1500Kr: TV guidance; KAB-1500S-E: satellite navigation (GLONASS)."
   },
   // WHAT tekstid (read, märkused, alusplatvormi plokkide pealkirjad): "eestikeelne tekst failis what.js": "English".
   "whatText": {

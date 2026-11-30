@@ -1,7 +1,7 @@
 // TTA andmestik. Võti = mudeli `cat` väärtus index.html CATEGORIES-is (nt "BMD-2").
 // Kirje kuju ja töövoog: vt DATA_NOTES.txt. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.TTA_DATA = {
-  "version": 29,
+  "version": 30,
   "models": {
     "BMD-2": {
       "status": "unverified",
@@ -11648,6 +11648,72 @@ window.TTA_DATA = {
       },
       "sources": [
         {"name": "Wikipedia: Nebo-M", "url": "https://en.wikipedia.org/wiki/Nebo-M", "retrieved": "2026-11-27"}
+      ]
+    },
+    "S-13": {
+      "status": "unverified",
+      "values": {
+        "purpose": "122 mm juhitamatu rakett lennukitele ja kopteritele (kasutusel alates 1983. aastast).",
+        "launchPlatform": "Lennukid ja kopterid, B-13L ja B-13L1 raketiplokid (5 raketti)",
+        "missileLength": 2.54,
+        "missileDiameter": 0.122,
+        "launchWeight": 57,
+        "warheadMass": 21,
+        "warheadType": "Betoonilõhkuv (S-13, S-13B), tandem-kumulatiiv- (S-13T), kildlõhke- (S-13OF) või termobaariline (S-13D, S-13DF) lõhkepea",
+        "firingRangeMin": 1.1,
+        "firingRange": 3,
+        "missileSpeed": "650 m/s"
+      },
+      "notes": {
+        "missileLength": "Variandist sõltuvalt 2,54–3,12 m.",
+        "launchWeight": "Variandist sõltuvalt 57–75 kg.",
+        "warheadMass": "Andmed kehtivad S-13 kohta; S-13OF 33 kg, S-13D ja S-13DF 32 kg.",
+        "firingRange": "S-13T kuni 4 km, S-13DF 0,5–6 km."
+      },
+      "sources": [
+        {"name": "Wikipedia: S-13 rocket", "url": "https://en.wikipedia.org/wiki/S-13_rocket", "retrieved": "2026-11-30"}
+      ]
+    },
+    "FAB-3000": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Juhitamatu lõhkepomm (FAB-3000 M-54 kasutusel alates 1954. aastast); UMPK mooduliga tehakse sellest liugpomm.",
+        "launchPlatform": "Tu-22M3, Tu-95MS; UMPK mooduliga Su-34",
+        "bombMass": 3067,
+        "bombLength": 3.3,
+        "bombDiameter": 0.82,
+        "bombExplosive": 1387
+      },
+      "notes": {
+        "bombMass": "Ilma süütiteta.",
+        "bombExplosive": "Teistel andmetel umbes 1400 kg."
+      },
+      "sources": [
+        {"name": "Wavell Room: FAB-3000 glide bomb (2024)", "url": "https://wavellroom.com/2024/09/13/fab-3000-glide-bomb/", "retrieved": "2026-11-30"},
+        {"name": "FDD's Long War Journal: What we know about Russia's new 3-ton glide bomb (2024)", "url": "https://www.fdd.org/analysis/2024/07/19/what-we-know-about-russias-new-3-ton-glide-bomb/", "retrieved": "2026-11-30"}
+      ]
+    },
+    "KAB-1500": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Juhitav pomm paiksete maa- ja pinnasihtmärkide hävitamiseks.",
+        "launchPlatform": "Su-24M, Su-30, Su-34, Su-35S",
+        "bombMass": 1525,
+        "bombLength": 4.28,
+        "bombDiameter": 0.58,
+        "bombExplosive": 440,
+        "bombWarhead": "Lõhkepea 1120 kg; ka betoonilõhkuva (KAB-1500LG-Pr-E) või termobaarilise (KAB-1500LG-OD-E) lõhkepeaga",
+        "bombGuidance": "Poolaktiivne laserjuhtimine; täpsus 4–7 m"
+      },
+      "notes": {
+        "bombMass": "Andmed kehtivad KAB-1500LG-F-E kohta.",
+        "bombDiameter": "Teistel andmetel 0,82 m.",
+        "bombGuidance": "KAB-1500Kr: telejuhtimine; KAB-1500S-E: satelliitnavigatsioon (GLONASS)."
+      },
+      "sources": [
+        {"name": "GlobalSecurity: KAB-1500LG-(F; Pr; OD)-E", "url": "https://www.globalsecurity.org/military/world/russia/kab-1500lg.htm", "retrieved": "2026-11-30"},
+        {"name": "Wikipedia: KAB-1500L", "url": "https://en.wikipedia.org/wiki/KAB-1500L", "retrieved": "2026-11-30"},
+        {"name": "Wikipedia: KAB-1500", "url": "https://en.wikipedia.org/wiki/KAB-1500", "retrieved": "2026-11-30"}
       ]
     }
   },
