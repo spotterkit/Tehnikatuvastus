@@ -309,7 +309,8 @@ const CATEGORIES = [
   { label: "Strela-10", group: "ad", type: "Õhutõrjesoomuk", cat: "STRELA-10/SA-13 Gopher", nato: "SA-13 Gopher", files: ["9A35_combat_vehicle_9K35_Strela-10_-_TankBiathlon14part2-37.jpg", "9A34_Strela-10_-_4th_Separate_Tank_Brigade_%284%29.jpg", "9A34_Strela-10_-_4th_Separate_Tank_Brigade_%283%29.jpg", "MasteringTheArmament2018-01.jpg", "SummerAirborneExercise2018-36.jpg"] },
   { label: "Pantsir-S1", group: "ad", type: "Õhutõrjekompleks", cat: "Pantsir-S1/SA-22 Greyhound", nato: "SA-22 Greyhound", files: ["Astrakhan_Victory_Day_Parade_%28May_9_2015%29_Pantsir-S1_P5090721_2185.jpg", "Панцирь-С1.JPG", "Расчет_ЗРПК_«Панцирь»_уничтожил_ударный_беспилотник_UJ-22_Airborne_ВСУ_002.png"] },
   { label: "Buk-M1", group: "ad", type: "Õhutõrjesoomuk", cat: "Buk-M1/SA-11 Gadfly", nato: "SA-11 Gadfly", files: ["Buk-M1-2_9A310M1-2.jpg", "084_-_BUK-M1_SA-17_%27Grizzly%27_%2830927707757%29.jpg", "Engineering_Technologies_2010_Part3_0030_copy.jpg", "ParkPatriot2015part8-26.jpg", "ParkPatriot2015part8-25.jpg"] },
-  { label: "S-400/S-300", group: "ad", type: "Õhutõrjekompleks", cat: "S-400/S-300", nato: "SA-21 Growler, SA-10 Grumble, SA-20 Gargoyle", files: ["Парад_2020_Симферополь_5.jpg", "Anniversary100YearsOld2018-07-18.jpg", "S-400_Triumf-34.jpg"] },
+  { label: "S-400 Triumph", group: "ad", type: "Õhutõrjekompleks", cat: "S-400 Triumph", nato: "SA-21 Growler", files: ["S-400_Triumf_%2827102989027%29.jpg", "S-400_Triumf-34.jpg", "С-400_«Триумф».JPG"] },
+  { label: "S-300PS", group: "ad", type: "Õhutõrjekompleks", cat: "S-300PS", nato: "SA-10 Grumble-B", files: ["414th_Guards_Anti-Aircraft_Rocket_Regiment%27s_S-300PS_in_Tiksi_%2803-04-2020%29_01.jpg", "Anti-AircraftExercise2019-38.jpg"] },
   { label: "Tor", group: "ad", type: "Õhutõrjesoomuk", cat: "Tor", nato: "SA-15 Gauntlet", files: ["TOR-2M_%2841072268085%29.jpg", "Tor-M2U_Army-2016.jpg", "Anti-AircraftExercise2019-11.jpg", "Холодноярівці_розбили_техніку_окупанта_на_Харківщині_09.jpg", "Anti-AircraftExercise2019-16.jpg"] },
   { label: "ZSU-23-4 Šilka", group: "ad", type: "Õhutõrjesoomuk", cat: "ZSU-23-4", files: ["Shilka_at_Tula_%282017%29.jpg", "ZSU-23-4M4_Shilka-M4_Armia2018.jpg", "Буча-2022_%2812%29.jpg", "%27Shylka%27_ZSU-23-4_ruso.png"] },
   { label: "2S6 Tunguska", group: "ad", type: "Õhutõrjesoomuk", cat: "2S6 Tunguska", nato: "SA-19 Grison", files: ["2S6M1_Tunguska_M1_at_ARMY-2016.JPG", "Самбекские_высоты%2C_Тунгуска.jpg", "2008_Moscow_Victory_Day_Parade_-_9K22_Tunguska.jpg", "Vostok-2018_military_manoeuvres_%282018-09-13%29_34.jpg"] },
@@ -341,6 +342,7 @@ const CATEGORIES = [
   { label: "RLM-D (Nebo-M)", group: "ad", type: "ÕT radar (55Zh6M Nebo-M)", cat: "RLM-D (Nebo-M)", files: ["RLM-D_component_of_the_Nebo_M_-03.jpg"] },
   { label: "RLM-S (Nebo-M)", group: "ad", type: "ÕT radar (55Zh6M Nebo-M)", cat: "RLM-S (Nebo-M)", files: ["55Zh6M_Nebo-M_-_MAKS-2017part3-072.jpg"] },
   { label: "KU-RLK (Nebo-M)", group: "ad", type: "ÕT juhtimissüsteem (55Zh6M Nebo-M)", cat: "KU-RLK (Nebo-M)", files: ["55Zh6ME_Nebo_M_KU-RLK_Command_Post.jpg"] },
+  { label: "Buk-M2", group: "ad", type: "Õhutõrjesoomuk", cat: "Buk-M2", nato: "SA-17 Grizzly", aka: ["9A317"], files: [] },
 
   // Tankitõrjesoomukid
   { label: "9P149 Šturm-S", group: "antitank", type: "Tankitõrjesoomuk", cat: "9P149 Shturm-S", nato: "AT-6 Spiral", files: ["9P149.jpg", "Штурм-С_-_Контрольная_проверка_курсантов_Учебного_центра_боевого_применения_ракетных_войск_и_артиллерии_02.jpg", "images/antitank/shturms_01.jpg", "Army2016demo-028.jpg", "Battle_of_Konotop_24.jpg"] },
