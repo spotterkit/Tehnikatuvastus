@@ -342,7 +342,11 @@ const CATEGORIES = [
   { label: "RLM-D (Nebo-M)", group: "ad", type: "ÕT radar (55Zh6M Nebo-M)", cat: "RLM-D (Nebo-M)", files: ["RLM-D_component_of_the_Nebo_M_-03.jpg"] },
   { label: "RLM-S (Nebo-M)", group: "ad", type: "ÕT radar (55Zh6M Nebo-M)", cat: "RLM-S (Nebo-M)", files: ["55Zh6M_Nebo-M_-_MAKS-2017part3-072.jpg"] },
   { label: "KU-RLK (Nebo-M)", group: "ad", type: "ÕT juhtimissüsteem (55Zh6M Nebo-M)", cat: "KU-RLK (Nebo-M)", files: ["55Zh6ME_Nebo_M_KU-RLK_Command_Post.jpg"] },
-  { label: "Buk-M2", group: "ad", type: "Õhutõrjesoomuk", cat: "Buk-M2", nato: "SA-17 Grizzly", aka: ["9A317"], files: [] },
+  { label: "Buk-M2", group: "ad", type: "Õhutõrjesoomuk", cat: "Buk-M2", nato: "SA-17 Grizzly", aka: ["9A317"], files: ["13April-Rehersal-Alabino-27.jpg", "Buk_TELAR_Moscow_2015.jpg"] },
+  { label: "S-500 Prometei", group: "ad", type: "Õhutõrjekompleks", cat: "S-500", aka: ["55R6M", "Prometey"], files: ["С-500_российский_зенитный_ракетный_комплекс.jpg"] },
+  { label: "Tor-M2DT", group: "ad", type: "Õhutõrjesoomuk", cat: "Tor-M2DT", nato: "SA-15 Gauntlet", files: ["1920px-Alabino21042017-35.jpg"] },
+  { label: "9T244 (Tor)", group: "ad", type: "Õhutõrjekompleksi laadimismasin", cat: "9T244", files: ["Oboronexpo2014part2-43.jpg"] },
+  { label: "59N6-E Protivnik-GE", group: "ad", type: "ÕT radar", cat: "59N6", files: ["Protivnik-GE_radar_-_MAKS_2011.jpg", ] },
 
   // Tankitõrjesoomukid
   { label: "9P149 Šturm-S", group: "antitank", type: "Tankitõrjesoomuk", cat: "9P149 Shturm-S", nato: "AT-6 Spiral", files: ["9P149.jpg", "Штурм-С_-_Контрольная_проверка_курсантов_Учебного_центра_боевого_применения_ракетных_войск_и_артиллерии_02.jpg", "images/antitank/shturms_01.jpg", "Army2016demo-028.jpg", "Battle_of_Konotop_24.jpg"] },
