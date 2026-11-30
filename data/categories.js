@@ -338,7 +338,9 @@ const CATEGORIES = [
   { label: "9S32M (S-300V)", group: "ad", type: "ÕT radar", cat: "9S32M", nato: "Grill Pan", files: ["9S32_engagement_radar_-2.jpg", "S-300V_-_9S32_engagement_radar.jpg"] },
   { label: "39N6 Kasta-2E2", group: "ad", type: "ÕT radar", cat: "39N6", files: ["39N6E_Kasta-2E2_radar_-_100th_Anniversary_VVS-R_-02.jpg"] },
   { label: "Valdai", group: "ad", type: "Droonitõrje radar", cat: "Valdai", files: ["images/ad/valdai.jpg"] },
-  { label: "RLM-D (Nebo-M)", group: "ad", type: "ÕT radar RLM-M (55Zh6M Nebo-M)", cat: "RLM-D (Nebo-M)", files: ["RLM-D_component_of_the_Nebo_M_-03.jpg"] },
+  { label: "RLM-D (Nebo-M)", group: "ad", type: "ÕT radar (55Zh6M Nebo-M)", cat: "RLM-D (Nebo-M)", files: ["RLM-D_component_of_the_Nebo_M_-03.jpg"] },
+  { label: "RLM-S (Nebo-M)", group: "ad", type: "ÕT radar (55Zh6M Nebo-M)", cat: "RLM-S (Nebo-M)", files: ["55Zh6M_Nebo-M_-_MAKS-2017part3-072.jpg"] },
+  { label: "KU-RLK (Nebo-M)", group: "ad", type: "ÕT juhtimissüsteem (55Zh6M Nebo-M)", cat: "KU-RLK (Nebo-M)", files: ["55Zh6ME_Nebo_M_KU-RLK_Command_Post.jpg"] },
 
   // Tankitõrjesoomukid
   { label: "9P149 Šturm-S", group: "antitank", type: "Tankitõrjesoomuk", cat: "9P149 Shturm-S", nato: "AT-6 Spiral", files: ["9P149.jpg", "Штурм-С_-_Контрольная_проверка_курсантов_Учебного_центра_боевого_применения_ракетных_войск_и_артиллерии_02.jpg", "images/antitank/shturms_01.jpg", "Army2016demo-028.jpg", "Battle_of_Konotop_24.jpg"] },
