@@ -326,7 +326,7 @@ const CATEGORIES = [
   { label: "9M337 Sosna-R", group: "ad", type: "Õhutõrjesoomuk", cat: "9M337 Sosna-R", files: ["Army-2018-56.jpg", "images/ad/sosna_01.jpg", "Army-2018-57.jpg"] },
   { label: "Buk-M3", group: "ad", type: "Õhutõrjesoomuk", cat: "Buk-M3/SA-27 Gollum", nato: "SA-27 Gollum", files: ["9A317M_Armia2018.jpg", "Расчеты_ЗРК_«Бук-М3»_отразили_удар_условного_противника_по_пункту_базирования_кораблей_Каспийской_флотилии_в_Дагестане.jpg"] },
   { label: "9S482 PU-12", group: "ad", type: "ÕT juhtimissoomuk", cat: "PU-12 (9S482)", files: ["BTR_60_-_PU-12.JPG"] },
-  { label: "RLM-M (Nebo-M)", group: "ad", type: "ÕT radar (55Zh6M Nebo-M)", cat: "Nebo-M", files: ["55Zh6M_Nebo-M_mobile_multiband_radar_system_-02.jpg"] },
+  { label: "RLM-M (Nebo-M)", group: "ad", type: "ÕT radar (55Zh6M Nebo-M)", cat: "55Zh6M Nebo-M", files: ["55Zh6M_Nebo-M_mobile_multiband_radar_system_-02.jpg"] },
   { label: "MT-LB + ZU-23-2", group: "ad", type: "Õhutõrjesoomuk", cat: "MT-LB-ZU23", files: ["Десантники_81_окремої_аеромобільної_бригади_ВДВ_успішно_відпрацювали_навчально-бойові_завдання_3.jpg"] },
   { label: "BTR-ZD", group: "ad", type: "Dessandi õhutõrjesoomuk", cat: "BTR-ZD", files: ["SlavicBrotherhood2020-26.jpg", "137_AirborneRegiment_-_BTR-D%2C_MANPADS.jpg"] },
   { label: "BTR-D + ZU-23-2", group: "ad", type: "Dessandi õhutõrjesoomuk", cat: "BTR-D-ZU23", files: ["BTR-ZD.jpg"] },
@@ -628,7 +628,7 @@ const CATEGORIES = [
 
   // ----- SEADMED (ülemine kategooria „Seadmed“) -----
 
-  // Kaasaskantavad raadiojaamad (group: "radios")
+  // Sidevahendid (group: "radios") – raadiojaamad, välitelefonid jm sidevahendid
   { label: "R-187-P1 Azart", group: "radios", type: "Raadiojaam", cat: "R-187-P1 Azart", files: ["R-187P1_-_4thTankDivisionOpenDay17p2-43.jpg"] },
   { label: "R-168-5UN Akveduk", group: "radios", type: "Raadiojaam", cat: "R-168-5UN Akveduk", files: ["R-168-5UN-1_-_4thTankDivisionOpenDay17p2-41.jpg"] },
   { label: "BaoFeng UV-5R/BaoFeng BF-F8", group: "radios", type: "Raadiojaam", cat: "BaoFeng UV-5R/BaoFeng BF-F8", files: ["Baofeng_UV-5R_transceiver_5.jpg"] },
@@ -651,8 +651,20 @@ const CATEGORIES = [
   { label: "9M723 (Iskander-M)", group: "ballistic_missiles", type: "Ballistiline rakett", cat: "9M723", nato: "SS-26 Stone", files: ["CombatLaunching2018-16.jpg", "CombatLaunching2018-19.jpg"] },
   { label: "Kh-47M2 Kinžal", group: "ballistic_missiles", type: "Ballistiline rakett", cat: "Kh-47M2 Kinžal", nato: "AS-24 Killjoy", files: ["Disposal_of_a_missile_in_Kyiv%2C_2024-01-05_%281%29.jpg", "2018_Moscow_Victory_Day_Parade_66.jpg"] },
 
-  // Maa-ühk raketid (group: "surface_to_air_missiles")
+  // Maa-õhk raketid (group: "surface_to_air_missiles")
   { label: "48N6/5V55 (S-300/S-400)", group: "surface_to_air_missiles", type: "Õhutõrjekompleksi rakett", cat: "48N6/5V55 (S-300/S-400 raketid)", files: ["S-400_missile_48N6E3.jpg"] },
+
+  // Õhk-õhk raketid (group: "air_to_air_missiles") – pildid puudu (files: []), allikad Excelis
+  { label: "R-73", group: "air_to_air_missiles", type: "Õhk-õhk rakett", cat: "R-73", nato: "AA-11 Archer", files: [] },
+  { label: "R-77-1", group: "air_to_air_missiles", type: "Õhk-õhk rakett", cat: "R-77-1", nato: "AA-12 Adder", aka: ["Izdelije 170-1"], files: [] },
+  { label: "R-27", group: "air_to_air_missiles", type: "Õhk-õhk rakett", cat: "R-27", nato: "AA-10 Alamo", aka: ["R-27R", "R-27T", "R-27ER", "R-27ET"], files: [] },
+  { label: "R-37M", group: "air_to_air_missiles", type: "Õhk-õhk rakett", cat: "R-37M", nato: "AA-13 Axehead", aka: ["Izdelije 610M"], files: [] },
+
+  // Mitmikraketiheitjate raketid (group: "mlrs_rockets") – ainult rakett, heitja on grupis „mlrs“; pildid puudu
+  { label: "9M22U (Grad)", group: "mlrs_rockets", type: "Reaktiivsuurtüki rakett", cat: "9M22U", files: [] },
+  { label: "9M27F (Uragan)", group: "mlrs_rockets", type: "Reaktiivsuurtüki rakett", cat: "9M27F", aka: ["9M27K"], files: [] },
+  { label: "9M55K (Smertš)", group: "mlrs_rockets", type: "Reaktiivsuurtüki rakett", cat: "9M55K", files: [] },
+  { label: "9M542/9M544/9M549 (Tornado-S)", group: "mlrs_rockets", type: "Reaktiivsuurtüki rakett", cat: "9M542", files: [] },
 
   // Tiibraketid (group: "cruise_missiles")
   { label: "Kh-101", group: "cruise_missiles", type: "Tiibrakett", cat: "Kh-101", nato: "AS-23 Kodiak", files: ["H101_missile.jpg", "Russian_Kh-101_missile_shot_in_Vinnytsia_Oblast%2C_2023-01-26_%2801%29.jpg"] },
