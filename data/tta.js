@@ -1,7 +1,7 @@
 // TTA andmestik. Võti = mudeli `cat` väärtus index.html CATEGORIES-is (nt "BMD-2").
 // Kirje kuju ja töövoog: vt DATA_NOTES.txt. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.TTA_DATA = {
-  "version": 31,
+  "version": 32,
   "models": {
     "BMD-2": {
       "status": "unverified",
@@ -11736,6 +11736,250 @@ window.TTA_DATA = {
         {"name": "GlobalSecurity: KAB-1500LG-(F; Pr; OD)-E", "url": "https://www.globalsecurity.org/military/world/russia/kab-1500lg.htm", "retrieved": "2026-11-30"},
         {"name": "Wikipedia: KAB-1500L", "url": "https://en.wikipedia.org/wiki/KAB-1500L", "retrieved": "2026-11-30"},
         {"name": "Wikipedia: KAB-1500", "url": "https://en.wikipedia.org/wiki/KAB-1500", "retrieved": "2026-11-30"}
+      ]
+    },
+    "Buk-M2": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Keskmaa õhutõrjeraketikompleksi iseliikuv laskeseade, mis avastab, jälgib ja tabab sihtmärke ise (kasutusel alates 2008. aastast).",
+        "crew": "4",
+        "chassis": "GM-569",
+        "length": 8,
+        "width": 3.3,
+        "height": 3.8,
+        "maxSpeedRoad": 65,
+        "range": 500,
+        "samMissiles": "4 × 9M317 (710 kg)",
+        "samRange": {"min": 2500, "max": 50000},
+        "samAltitude": {"min": 10, "max": 24000},
+        "sensors": "Faasvõreradar 9S36; reaktsiooniaeg 5 s; korraga kuni 4 sihtmärki",
+        "specialEquipment": "Pataljonis koos laadimis-laskeseadmega 9A316 (8 raketti), juhtimispunktiga 9S510 ja avastusradariga 9S18M1-3"
+      },
+      "notes": {
+        "samRange": "Teistel andmetel 3–50 km.",
+        "samAltitude": "Teistel andmetel kuni 25 km."
+      },
+      "sources": [
+        {"name": "Wikipedia: Buk missile system", "url": "https://en.wikipedia.org/wiki/Buk_missile_system", "retrieved": "2026-11-30"},
+        {"name": "Army Recognition: Buk-M2 SA-17 Grizzly", "url": "https://armyrecognition.com/military-products/army/air-defense-systems/air-defense-vehicles/buk-m2-sa-17-grizzly-russia-uk", "retrieved": "2026-11-30"},
+        {"name": "Army Technology: Buk-M2E Air Defence Missile System", "url": "https://www.army-technology.com/projects/buk-m2e-air-defence-missile-system/", "retrieved": "2026-11-30"}
+      ]
+    },
+    "S-500": {
+      "status": "unverified",
+      "values": {
+        "productionStatus": {"status": ["new"], "asOf": 2026},
+        "purpose": "Pikamaa õhutõrje- ja raketitõrjekompleks õhusõidukite ning ballistiliste ja hüpersooniliste rakettide tõrjeks (kasutusel alates 2021. aastast).",
+        "typicalUnit": "VKS õhutõrjeraketipolk",
+        "chassis": "Laskeseade 77P6: BAZ-69096 10×10; juhtimispunktid: BAZ-69092-12 6×6; radarid: BAZ-69096 10×10 ja BAZ-6909-022 8×8, radar 91N6A(M) haagisel (veduk BAZ-6403.01 8×8)",
+        "samMissiles": "40N6M (õhusihtmärgid), 77N6 ja 77N6-N1 (ballistilised raketid ja satelliidid)",
+        "samRange": {"max": 600000},
+        "samAltitude": {"max": 200000},
+        "sensors": "Avastus- ja lahingujuhtimisradar 91N6A(M), avastusradar 96L6-TsP, tulejuhtimisradar 76T6, raketitõrje tulejuhtimisradar 77T6; reaktsiooniaeg alla 4 s; korraga kuni 10 ballistilist sihtmärki kiirusega kuni 7 km/s",
+        "specialEquipment": "Juhtimispunktid 55K6MA ja 85Zh6-2"
+      },
+      "notes": {
+        "samRange": "Õhusihtmärkidele 500 km.",
+        "samAltitude": "Teistel andmetel 180 km."
+      },
+      "sources": [
+        {"name": "Wikipedia: S-500 missile system", "url": "https://en.wikipedia.org/wiki/S-500_missile_system", "retrieved": "2026-11-30"},
+        {"name": "The War Zone: S-500 Prometheus Air Defense System Now Protecting Russia's Kerch Bridge (2024)", "url": "https://www.twz.com/news-features/s-500-prometheus-air-defense-system-now-protecting-russias-kerch-bridge-ukraines-spy-boss", "retrieved": "2026-11-30"},
+        {"name": "Kyiv Post: Russia Deploys Prometheus Anti-Missile System to Crimea (2024)", "url": "https://www.kyivpost.com/post/34339", "retrieved": "2026-11-30"}
+      ]
+    },
+    "Tor-M2DT": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Lühimaa õhutõrjeraketikompleks Arktika oludes kasutamiseks; saab tulistada liikvel olles (kasutusel alates 2018. aastast).",
+        "crew": "3",
+        "chassis": "DT-30PM",
+        "length": 16.08,
+        "width": 3.1,
+        "height": 3.33,
+        "amphibious": true,
+        "samMissiles": "16 raketti",
+        "samRange": {"min": 1500, "max": 12000},
+        "samAltitude": {"max": 10000},
+        "sensors": "Avastusradar (360°, 25 km) ja jälgimisradar (60°, 15 km); avastab üle 40 sihtmärgi, korraga kuni 4 sihtmärki",
+        "specialEquipment": "Töötab temperatuuril kuni −50 °C"
+      },
+      "notes": {
+        "samMissiles": "Teistel andmetel 8 × 9M331 või 9M332.",
+        "samAltitude": "Teistel andmetel 6000 m."
+      },
+      "sources": [
+        {"name": "Wikipedia: Tor missile system", "url": "https://en.wikipedia.org/wiki/Tor_missile_system", "retrieved": "2026-11-30"},
+        {"name": "Army Recognition: TOR-M2DT Arctic short-range air defense missile system", "url": "https://armyrecognition.com/military-products/army/air-defense-systems/air-defense-vehicles/tor-m2dt-arctic-short-range-air-defense-missile-system-technical-data-sheet-specifications-pictures-video-12104174", "retrieved": "2026-11-30"},
+        {"name": "CSIS Missile Threat: Tor (SA-15 Gauntlet)", "url": "https://missilethreat.csis.org/defsys/tor/", "retrieved": "2026-11-30"}
+      ]
+    },
+    "9T244": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Tor õhutõrjekompleksi transpordi- ja laadimismasin.",
+        "specialEquipment": "Tor-M2E patareis 2 laadimismasinat 9T244 ja 4 laskeseadet"
+      },
+      "notes": {},
+      "sources": [
+        {"name": "Army Technology: Tor-M2U Air Defence Missile System", "url": "https://www.army-technology.com/projects/tor-m2u-air-defence-missile-system-adms/", "retrieved": "2026-11-30"},
+        {"name": "Army Recognition: Tor-M2E", "url": "https://armyrecognition.com/military-products/army/air-defense-systems/air-defense-vehicles/tor-m2e", "retrieved": "2026-11-30"}
+      ]
+    },
+    "59N6": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Liikuv 3D avastusradar lennukite, rakettide ja väikeste aeglaste õhusõidukite avastamiseks ja jälgimiseks.",
+        "chassis": "Kaks poolhaagist",
+        "sensors": "Faasvõreantenn (20 kiirt, kõrgusnurk kuni 45°); pöörlemisperiood 5 või 10 s; seire kuni 200 km kõrguseni",
+        "radarBand": "D-sagedusala (endine L)",
+        "radarRange": 600,
+        "emplacementTime": "Kuni 15 min"
+      },
+      "notes": {
+        "radarRange": "Teistel andmetel 500 km."
+      },
+      "sources": [
+        {"name": "Radartutorial: Protivnik-GE", "url": "https://www.radartutorial.eu/19.kartei/02.surv/karte013.en.html", "retrieved": "2026-11-30"},
+        {"name": "Shephard: Protivnik-GE radars delivered in Russia", "url": "https://www.shephardmedia.com/news/digital-battlespace/russias-59ne-protivnik-ge-radars-enter-service/", "retrieved": "2026-11-30"},
+        {"name": "Red Star: Protivnik-GE – Mobile 3-D L-band radar", "url": "https://www.redstar.gr/en/other/others-systems/protivnik-ge-mobile-3-d-l-band-radar.html", "retrieved": "2026-11-30"}
+      ]
+    },
+    "TA-57": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Analoogne välitelefon juhtmesideks (kasutusel alates 1957. aastast).",
+        "weightKg": 2.8,
+        "commsRange": "Kaabliga P-275 20 km, P-274 40 km, P-268 40–45 km, P-271 125 km; õhuliinil kuni 170 km",
+        "specialEquipment": "Kohaliku patarei (induktorkutsega) ja keskpatarei režiim",
+        "powerSupply": "Aku 10 V (1,3 Ah) või 9 V patarei",
+        "emplacementTime": "2 min"
+      },
+      "notes": {
+        "commsRange": "Võimendiga 30–50% kaugemale."
+      },
+      "sources": [
+        {"name": "Wikipedia: TA-57", "url": "https://en.wikipedia.org/wiki/TA-57", "retrieved": "2026-11-30"}
+      ]
+    },
+    "9M38M1-9M317": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Buki õhutõrjekompleksi juhitav rakett õhusihtmärkide tõrjeks.",
+        "launchPlatform": "Buk-M1, Buk-M1-2 ja Buk-M2 laskeseadmed",
+        "missileLength": 5.55,
+        "launchWeight": 690,
+        "warheadMass": 70,
+        "firingRange": 35,
+        "missileSpeed": "Mach 3",
+        "guidance": "Poolaktiivne radar"
+      },
+      "notes": {
+        "missileLength": "Andmed kehtivad 9M38M1 kohta. 9M317: 5,5 m.",
+        "launchWeight": "9M317: 710–720 kg.",
+        "warheadMass": "9M317: 50–70 kg.",
+        "firingRange": "Teistel andmetel 42 km. 9M317: kuni 50 km.",
+        "missileSpeed": "9M317: Mach 4.",
+        "guidance": "9M317: inertsiaalne, raadiokorrektsiooniga; lõppfaasis poolaktiivne radar."
+      },
+      "sources": [
+        {"name": "Wikipedia: Buk missile system", "url": "https://en.wikipedia.org/wiki/Buk_missile_system", "retrieved": "2026-11-30"},
+        {"name": "Army Recognition: Buk-M2 SA-17 Grizzly", "url": "https://armyrecognition.com/military-products/army/air-defense-systems/air-defense-vehicles/buk-m2-sa-17-grizzly-russia-uk", "retrieved": "2026-11-30"}
+      ]
+    },
+    "Kh-22": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Ülehelikiirusega laevatõrje-tiibrakett; sõjas Ukraina vastu on seda kasutatud maasihtmärkide ründamiseks (kasutusel alates 1968. aastast).",
+        "launchPlatform": "Tu-22M3",
+        "missileLength": 11.65,
+        "missileDiameter": 0.92,
+        "wingspan": 3.0,
+        "launchWeight": 5820,
+        "warheadMass": 1000,
+        "warheadType": "Tava- või tuumalõhkepea",
+        "firingRange": 600,
+        "missileSpeed": "Kuni Mach 4,6",
+        "guidance": "Inertsiaalne, lõppfaasis aktiivne radar"
+      },
+      "notes": {
+        "purpose": "Kh-32 kasutusel alates 2016. aastast.",
+        "warheadMass": "Kh-32: 500 kg.",
+        "firingRange": "Kh-32: 1000 km."
+      },
+      "sources": [
+        {"name": "Wikipedia: Kh-22", "url": "https://en.wikipedia.org/wiki/Kh-22", "retrieved": "2026-11-30"}
+      ]
+    },
+    "Kh-59MK2": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Allahelikiirusega tiibrakett paiksete maasihtmärkide ründamiseks (Kh-69 kasutusel alates 2023. aastast).",
+        "launchPlatform": "Su-30MK, Su-34, Su-35, Su-57, MiG-29K, MiG-35",
+        "missileLength": 4.2,
+        "wingspan": 2.45,
+        "launchWeight": 770,
+        "warheadMass": 310,
+        "warheadType": "Läbistav või kassettlõhkepea",
+        "firingRange": 290,
+        "missileSpeed": "Kuni 1000 km/h",
+        "guidance": "Inertsiaalne + satelliitnavigatsioon (GLONASS/GPS), lõppfaasis elektrooptiline"
+      },
+      "notes": {
+        "launchWeight": "Kh-69: kuni 800 kg.",
+        "warheadMass": "Teistel andmetel 320 kg (läbistav) või 285 kg (kassett). Kh-69: 300 kg.",
+        "firingRange": "Kh-69: vähemalt 400 km."
+      },
+      "sources": [
+        {"name": "Wikipedia: Kh-59", "url": "https://en.wikipedia.org/wiki/Kh-59", "retrieved": "2026-11-30"},
+        {"name": "Wikipedia: Kh-69", "url": "https://en.wikipedia.org/wiki/Kh-69", "retrieved": "2026-11-30"},
+        {"name": "Army Recognition: Russia increases strikes on Ukraine with upgraded Kh-59 cruise missiles", "url": "https://armyrecognition.com/focus-analysis-conflicts/army/conflicts-in-the-world/russia-ukraine-war-2022/russia-increases-strikes-on-ukraine-with-upgraded-kh-59-cruise-missiles", "retrieved": "2026-11-30"}
+      ]
+    },
+    "Kh-25": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Taktikaline õhk-maa rakett (kasutusel alates 1975. aastast).",
+        "launchPlatform": "MiG-29, Su-24, Su-25, Su-27, Yak-130, Ka-52 jt",
+        "missileLength": 3.705,
+        "missileDiameter": 0.275,
+        "wingspan": 0.755,
+        "launchWeight": 299,
+        "warheadMass": 89.6,
+        "firingRange": 11,
+        "missileSpeed": "1370–2410 km/h",
+        "guidance": "Sõltuvalt variandist poolaktiivne laser (Kh-25ML), raadiokäsk (MR), passiivne radar (MP), aktiivne radar (MA), satelliitnavigatsioon (MS), telejuhtimine (MT) või IR (MTP)"
+      },
+      "notes": {
+        "missileLength": "Andmed kehtivad Kh-25ML kohta. Kh-25MP: 4,26–4,36 m.",
+        "launchWeight": "Kh-25MP: 315 kg.",
+        "warheadMass": "Andmed kehtivad Kh-25MP kohta. Kh-25MR: 140 kg.",
+        "firingRange": "Kh-25MP: kuni 60 km; Kh-25MTP: 20 km.",
+        "missileSpeed": "Kh-25MP: 1080–1620 km/h."
+      },
+      "sources": [
+        {"name": "Wikipedia: Kh-25", "url": "https://en.wikipedia.org/wiki/Kh-25", "retrieved": "2026-11-30"}
+      ]
+    },
+    "UPAB-1500B": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Juhitav liugpomm hästi kaitstud sihtmärkide (punkrid, kindlustused) hävitamiseks (kasutusel alates 2023. aastast).",
+        "launchPlatform": "Su-34",
+        "bombMass": 1500,
+        "bombLength": 5.0,
+        "bombDiameter": 0.4,
+        "bombWarhead": "Läbistav lõhkepea 1010 kg",
+        "glideRange": 40,
+        "bombGuidance": "INS + satelliitnavigatsioon (GLONASS)"
+      },
+      "notes": {
+        "glideRange": "Teistel andmetel 50 km."
+      },
+      "sources": [
+        {"name": "Kyiv Independent: Russia's smart bombs pose increasingly serious threat to Ukraine", "url": "https://kyivindependent.com/russias-smart-bombs-pose-increasingly-serious-threat-to-ukraine", "retrieved": "2026-11-30"},
+        {"name": "Euromaidan Press: Russia employs new 1,500-kg gliding bomb in Ukraine (2023)", "url": "https://euromaidanpress.com/2023/03/05/russia-employs-new-1500-kg-gliding-bomb-in-ukraine-defense-express/", "retrieved": "2026-11-30"},
+        {"name": "Army Recognition: Russia uses in Ukraine new UPAB-1500B GPS-guided gliding bomb", "url": "https://www.armyrecognition.com/focus-analysis-conflicts/army/conflicts-in-the-world/russia-ukraine-war-2022/russia-uses-in-ukraine-new-upab-1500b-gps-guided-gliding-bomb-to-destroy-high-protected-targets", "retrieved": "2026-11-30"}
       ]
     }
   },
