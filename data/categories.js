@@ -662,6 +662,7 @@ const CATEGORIES = [
   { label: "Kh-35", group: "air_to_surface_missiles", type: "Õhk-maa rakett", cat: "Kh-35", nato: "AS-20 Kayak", files: ["Kh-35E_fol_maks2009.jpg"] },
   { label: "S-8", group: "air_to_surface_missiles", type: "Juhitamatu rakett", cat: "S-8", files: ["Yellow_Mig-23_rocket_pod_MW.JPG", "Interpolitex2015part1-39.jpg"] },
   { label: "9K121 Vihr-1", group: "air_to_surface_missiles", type: "Laserjuhitav tankitõrjerakett", cat: "Vikhr-1", nato: "AT-16 Scallion", files: ["Vikhr-1_mockup_at_ARMY-2022b.JPG", "9K121_AT12_MAKS2005.jpg"] },
+  { label: "S-13", group: "air_to_surface_missiles", type: "Juhitamatu rakett", cat: "S-13", files: ["images/air_to_surface_missiles/s13.jpg", "images/air_to_surface_missiles/s-13_2.webp"] },
 
   // Liugpommid (group: "glide_bombs")
   { label: "UMPK", group: "glide_bombs", type: "Liugpomm", cat: "UMPK", aka: ["FAB-250", "FAB-500", "FAB-1500", "FAB-3000"], files: ["FAB-3000_with_UMPK_kit.png", "FAB-250_bomb_with_UMPK_kit_-_2024.jpg", "FAB-500T_with_a_UMPK_kit.png"] },
@@ -670,5 +671,8 @@ const CATEGORIES = [
   // Pommid (group: "bombs")
   { label: "FAB-500", group: "bombs", type: "Pomm", cat: "FAB-500", files: ["Disposal_of_an_air-dropped_bomb_FAB-500_in_Donetsk_Oblast%2C_2024-04-02_%2805%29.jpg"] },
   { label: "OFAB-250-270", group: "bombs", type: "Pomm", cat: "OFAB-250-270", files: ["ОФАБ-250-270_-_МАКС-2009_01.jpg"] },
+  { label: "FAB-3000 M-54", group: "bombs", type: "Pomm", cat: "FAB-3000", files: ["Museum_of_Long-Range_Aviation_%28340-18%29.jpg"] },
+  { label: "KAB-1500", group: "bombs", type: "Pomm", cat: "KAB-1500", files: ["Корректируемая_авиационная_бомба_КАБ–1500ЛГ-Ф-Э_с_фугасной_боевой_частью_-_МАКС-2009_01.jpg"] },
+  
 
 ];
