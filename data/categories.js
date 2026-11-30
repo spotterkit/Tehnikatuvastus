@@ -129,7 +129,7 @@ const CATEGORIES = [
   { label: "2B23 Nona-M1", group: "towed_artillery", type: "Järelveetav miinipilduja", cat: "2B23", files: ["Oboronexpo2014part3-24.jpg", "Oboronexpo2014part3-23.jpg", "2B23_Nona-M1.jpg"] },
 
   // Laevad
-  { label: "Ropucha II / III klass", group: "ships", type: "Suur maabumisalus", cat: "Ropucha II / III klass", files: ["Project_775M_AZOV_2008_G1.jpg", "Kaliningrad2004Cartagena.jpg"] },
+  { label: "Ropucha II/III klass", group: "ships", type: "Suur maabumisalus", cat: "Ropucha II / III klass", files: ["Project_775M_AZOV_2008_G1.jpg", "Kaliningrad2004Cartagena.jpg"] },
   { label: "Buyan-M klass", group: "ships", type: "Korvett/väike raketilaev", cat: "Buyan-M klass", files: ["«Великий_Устюг».jpg", "Град_Свияжск.jpg"] },
   { label: "Vishnya klass", group: "ships", type: "Luurelaev", cat: "Vishnya klass", files: ["images/ships/vishnya_01.jpg", "Baltiysk_-_Vasiliy_Tatischev.jpg"] },
   { label: "Parchim II klass", group: "ships", type: "Korvett/väike raketilaev", cat: "Parchim II klass", files: ["Channel_One_Russia_in_Navy_%2827-06-2013%29_35.jpg"] },
@@ -608,7 +608,7 @@ const CATEGORIES = [
   { label: "Katran", group: "usv", type: "Mehitamata patrull- ja ründepaat", cat: "Katran", files: [] },
   { label: "Murena-300S", group: "usv", type: "Mehitamata luure- ja ründepaat", cat: "Murena-300S", files: ["images/usv/murena.jpg"] },
   { label: "Vizir-700", group: "usv", type: "Mehitamata ründepaat", cat: "Vizir-700", files: [] },
-  { label: "Zefir / Orkan", group: "usv", type: "Mehitamata ründepaat", cat: "Orkan", files: [] },
+  { label: "Zefir/Orkan", group: "usv", type: "Mehitamata ründepaat", cat: "Orkan", files: [] },
   { label: "Oduvantšik", group: "usv", type: "Mehitamata ründepaat", cat: "Oduvantšik", files: [] },
   { label: "BEK-1000", group: "usv", type: "Mehitamata ründepaat", cat: "BEK-1000", files: ["images/usv/BEK1000.jpg"] },
   { label: "Bandit", group: "usv", type: "Mehitamata ründe- ja transpordipaat", cat: "Bandit", files: [] },
