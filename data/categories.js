@@ -326,7 +326,7 @@ const CATEGORIES = [
   { label: "9M337 Sosna-R", group: "ad", type: "Õhutõrjesoomuk", cat: "9M337 Sosna-R", files: ["Army-2018-56.jpg", "images/ad/sosna_01.jpg", "Army-2018-57.jpg"] },
   { label: "Buk-M3", group: "ad", type: "Õhutõrjesoomuk", cat: "Buk-M3/SA-27 Gollum", nato: "SA-27 Gollum", files: ["9A317M_Armia2018.jpg", "Расчеты_ЗРК_«Бук-М3»_отразили_удар_условного_противника_по_пункту_базирования_кораблей_Каспийской_флотилии_в_Дагестане.jpg"] },
   { label: "9S482 PU-12", group: "ad", type: "ÕT juhtimissoomuk", cat: "PU-12 (9S482)", files: ["BTR_60_-_PU-12.JPG"] },
-  { label: "55Zh6M Nebo-M", group: "ad", type: "ÕT radar", cat: "55Zh6M Nebo-M", files: ["55Zh6M_Nebo-M_mobile_multiband_radar_system_-02.jpg"] },
+  { label: "RLM-M (Nebo-M)", group: "ad", type: "ÕT radar (55Zh6M Nebo-M)", cat: "Nebo-M", files: ["55Zh6M_Nebo-M_mobile_multiband_radar_system_-02.jpg"] },
   { label: "MT-LB + ZU-23-2", group: "ad", type: "Õhutõrjesoomuk", cat: "MT-LB-ZU23", files: ["Десантники_81_окремої_аеромобільної_бригади_ВДВ_успішно_відпрацювали_навчально-бойові_завдання_3.jpg"] },
   { label: "BTR-ZD", group: "ad", type: "Dessandi õhutõrjesoomuk", cat: "BTR-ZD", files: ["SlavicBrotherhood2020-26.jpg", "137_AirborneRegiment_-_BTR-D%2C_MANPADS.jpg"] },
   { label: "BTR-D + ZU-23-2", group: "ad", type: "Dessandi õhutõrjesoomuk", cat: "BTR-D-ZU23", files: ["BTR-ZD.jpg"] },
@@ -338,7 +338,7 @@ const CATEGORIES = [
   { label: "9S32M (S-300V)", group: "ad", type: "ÕT radar", cat: "9S32M", nato: "Grill Pan", files: ["9S32_engagement_radar_-2.jpg", "S-300V_-_9S32_engagement_radar.jpg"] },
   { label: "39N6 Kasta-2E2", group: "ad", type: "ÕT radar", cat: "39N6", files: ["39N6E_Kasta-2E2_radar_-_100th_Anniversary_VVS-R_-02.jpg"] },
   { label: "Valdai", group: "ad", type: "Droonitõrje radar", cat: "Valdai", files: ["images/ad/valdai.jpg"] },
-  { label: "RLM-D (Nebo-M)", group: "ad", type: "ÕT radar", cat: "RLM-D (Nebo-M)", files: ["RLM-D_component_of_the_Nebo_M_-03.jpg"] },
+  { label: "RLM-D (Nebo-M)", group: "ad", type: "ÕT radar RLM-M (55Zh6M Nebo-M)", cat: "RLM-D (Nebo-M)", files: ["RLM-D_component_of_the_Nebo_M_-03.jpg"] },
 
   // Tankitõrjesoomukid
   { label: "9P149 Šturm-S", group: "antitank", type: "Tankitõrjesoomuk", cat: "9P149 Shturm-S", nato: "AT-6 Spiral", files: ["9P149.jpg", "Штурм-С_-_Контрольная_проверка_курсантов_Учебного_центра_боевого_применения_ракетных_войск_и_артиллерии_02.jpg", "images/antitank/shturms_01.jpg", "Army2016demo-028.jpg", "Battle_of_Konotop_24.jpg"] },
