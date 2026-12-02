@@ -1,0 +1,436 @@
+// ============================================================================
+// STRUKTUURID: Vene relvajõudude motolaskurpolgu võimalik struktuur (2024)
+// Avalehe nupp „Struktuurid“ avab polgu skeemi. Liikumine samm-sammult: klõps alluval üksusel avab
+// selle skeemi (kui tal on alluvaid) või üksuse info. Üleval on rada (Motolaskurpolk › Tankipataljon).
+// Üksuse infos: isikkoosseis, juhtimine, jaod ja ametikohad, vene nimi, masinad ja relvad.
+// Masinakaart viib kataloogi kirjeni (openModelGallery); kataloogis puuduv masin on hall.
+//
+// Andmed: data/structures.js (genereeritud). Tingmärgid: images/symbols (MIL-STD-2525D osad, nagu
+// symbol-practice.js). Kõik tekstid on eesti keeles; inglise keele tõlge tuleb i18n-en.js jaotisest
+// „structures“ (DOM-tõlkija). Allikaid äpp ei näita (kasutaja otsus 02.12.2026).
+// ============================================================================
+(function(){
+'use strict';
+
+const D = window.STRUCTURE_DATA;
+const screen = document.getElementById('structureScreen');
+if(!D || !D.root || !screen) return;
+
+const BASE = 'images/symbols/';
+// Tingmärgi kihid üksuse liigi järgi (raam ja suurusmärk lisatakse eraldi).
+const SYM = {
+  ml:      ['icon_10121102_3.svg'],
+  inf:     ['icon_10121100_3.svg'],
+  assault: ['icon_10121102_3.svg', 'mod1_10031.svg'],
+  reserve: ['icon_10121100_3.svg'],
+  armor:   ['icon_10120500.svg'],
+  spg:     ['icon_10130301.svg'],
+  mrl:     ['icon_10130300.svg', 'mod1_10411.svg'],
+  mortar:  ['icon_10130800.svg'],
+  recon:   ['icon_10121300_3.svg'],
+  sniper:  ['icon_10121500.svg'],
+  hq:      ['ovr_juhtimine_joon.svg'],
+  fahq:    ['icon_10130300.svg', 'ovr_juhtimine_joon.svg'],
+  at:      ['ovr_10120400_3.svg'],
+  ad:      ['icon_10130102_3.svg'],
+  eng:     ['icon_10140700.svg'],
+  cbrn:    ['icon_10140100.svg'],
+  maint:   ['icon_10161100.svg'],
+  sup:     ['icon_10163400_3.svg'],
+  trans:   ['icon_10163600.svg'],
+  med:     ['icon_10161300_3.svg'],
+  mp:      ['icon_10141200.svg'],
+  uav:     ['ovr_UxS.svg'],
+  sig:     ['icon_10111000_3.svg'],
+  fp:      [],
+  band:    [],
+};
+// Standardiväline tekst raamis (nagu Kaitseväe skeemil): R = reserv, FP = komandandiüksus.
+const SYM_TEXT = {reserve: {t: 'R', y: 300, s: 80}, fp: {t: 'FP', y: 437, s: 110}};
+
+// SVG osade lõuend on 612×792; tingmärk koos suurusmärgiga mahub sellesse aknasse (nagu symbol-practice.js).
+const CROP = {x: 100, y: 135, w: 412, h: 460};
+const IMG_CSS = `position:absolute;width:${(612 / CROP.w * 100).toFixed(4)}%;height:${(792 / CROP.h * 100).toFixed(4)}%;` +
+  `left:${(-CROP.x / CROP.w * 100).toFixed(4)}%;top:${(-CROP.y / CROP.h * 100).toFixed(4)}%;`;
+
+const CSS = `
+#structureScreen .st-panel{padding:18px;}
+#structureScreen .st-head{display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap;}
+#structureScreen .st-title{font-family:var(--font-display);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--bone-dim);}
+.st-crumbs{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:13px;color:var(--bone-dim);margin:6px 0 14px;}
+.st-crumbs button{background:none;border:none;padding:2px 0;color:var(--bone-soft,var(--bone));text-decoration:underline;cursor:pointer;font-size:13px;letter-spacing:0;text-transform:none;font-weight:400;min-height:0;}
+.st-crumbs .sep{opacity:.6;}
+.st-crumbs .cur{color:var(--bone);font-weight:600;}
+.st-sym{position:relative;aspect-ratio:${CROP.w}/${CROP.h};overflow:hidden;flex:0 0 auto;}
+.st-sym img,.st-sym svg{${IMG_CSS}pointer-events:none;user-select:none;}
+.st-top{display:flex;gap:14px;align-items:center;border:1px solid var(--line);background:var(--panel-2);padding:12px;margin:0 auto;max-width:560px;}
+.st-top .st-stage{background:#f4f4ee;padding:6px;}
+.st-top .st-sym{width:92px;}
+.st-top .nm{font-size:18px;font-weight:600;color:var(--bone);line-height:1.25;}
+.st-top .meta{font-size:13px;color:var(--bone-dim);margin-top:3px;}
+.st-top .acts{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;}
+.st-note{max-width:560px;margin:8px auto 0;font-size:12px;color:var(--bone-dim);line-height:1.45;text-align:center;}
+.st-tree{position:relative;margin-top:18px;padding-top:18px;}
+.st-tree:before{content:"";position:absolute;left:50%;top:0;height:18px;border-left:2px solid var(--line);}
+.st-kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;border-top:2px solid var(--line);padding-top:14px;}
+.st-card{white-space:normal;position:relative;min-width:0;width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--panel-2);padding:8px 8px 10px;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;color:inherit;font:inherit;letter-spacing:0;text-transform:none;font-weight:400;min-height:0;}
+.st-card:hover,.st-card:focus-visible{border-color:var(--olive);}
+.st-card .st-stage{background:#f4f4ee;padding:4px;width:100%;box-sizing:border-box;display:flex;justify-content:center;}
+.st-card .st-sym{width:70%;max-width:110px;}
+.st-card .nm{font-size:13px;line-height:1.3;color:var(--bone);overflow-wrap:anywhere;hyphens:auto;font-weight:600;max-width:100%;}
+.st-card .meta{font-size:12px;color:var(--bone-dim);}
+.st-card .chips{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;}
+.st-chip{font-size:11px;padding:1px 6px;border:1px solid var(--line);color:var(--bone-dim);white-space:nowrap;}
+.st-chip.more{border-color:var(--olive);color:var(--olive);}
+.st-mult{position:absolute;right:6px;top:6px;font-size:12px;font-weight:700;color:#222;background:#f4f4ee;border:1px solid #999;padding:0 4px;}
+.st-n:before{content:"(";}.st-n:after{content:")";}
+/* Info (külgpaneel / alt avanev leht) */
+.st-back{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:900;}
+.st-sheet{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:var(--bg-1,var(--panel-2));border-left:1px solid var(--line);z-index:901;overflow:auto;padding:16px 18px 40px;box-sizing:border-box;}
+.st-sheet .hd{display:flex;gap:12px;align-items:center;margin-bottom:10px;}
+.st-sheet .hd .st-stage{background:#f4f4ee;padding:5px;}
+.st-sheet .hd .st-sym{width:76px;}
+.st-sheet .hd .nm{font-size:18px;font-weight:600;color:var(--bone);line-height:1.25;}
+.st-sheet .hd .ru{font-size:13px;color:var(--bone-dim);margin-top:3px;}
+.st-sheet .hd .meta{font-size:13px;color:var(--bone-dim);margin-top:3px;}
+.st-sheet .close{margin-left:auto;align-self:flex-start;}
+.st-sec{margin-top:16px;}
+.st-sec h3{font-family:var(--font-display);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--bone-dim);margin:0 0 8px;font-weight:500;}
+.st-grp{border:1px solid var(--line);margin-bottom:8px;background:var(--panel-2);}
+.st-grp>summary{cursor:pointer;padding:7px 10px;font-size:14px;color:var(--bone);list-style:none;}
+.st-grp>summary::-webkit-details-marker{display:none;}
+.st-grp>summary:before{content:"▸ ";color:var(--bone-dim);}
+.st-grp[open]>summary:before{content:"▾ ";}
+.st-grp .mult{color:var(--bone-dim);font-size:13px;margin-left:4px;}
+.st-staff{list-style:none;margin:0;padding:2px 10px 9px 26px;font-size:13px;line-height:1.55;color:var(--bone-soft,var(--bone));}
+.st-staff .c{color:var(--bone-dim);}
+.st-staff .rk{color:var(--bone-dim);}
+.st-staff .rk:before{content:"(";}.st-staff .rk:after{content:")";}
+.st-jnote{font-size:12px;color:var(--bone-dim);padding:0 10px 9px 26px;line-height:1.45;}
+.st-eq{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;}
+.st-eqc{white-space:normal;min-width:0;border:1px solid var(--line);background:var(--panel-2);padding:6px;display:flex;flex-direction:column;gap:5px;text-align:left;cursor:pointer;color:inherit;font:inherit;letter-spacing:0;text-transform:none;font-weight:400;min-height:0;}
+.st-eqc:hover,.st-eqc:focus-visible{border-color:var(--olive);}
+.st-eqc .th{aspect-ratio:4/3;background:var(--bg-0);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.st-eqc .th img{width:100%;height:100%;object-fit:cover;}
+.st-eqc .nm{font-size:13px;font-weight:600;color:var(--bone);line-height:1.25;}
+.st-eqc .kd{font-size:12px;color:var(--bone-dim);line-height:1.3;}
+.st-eqc .q{font-size:12px;color:var(--olive);}
+.st-eqc.off{cursor:default;opacity:.55;}
+.st-eqc.off:hover{border-color:var(--line);}
+.st-eqc.off .th{display:none;}
+.st-eqnote{font-size:12px;color:var(--bone-dim);margin-top:6px;line-height:1.45;}
+`;
+const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+
+// ---------------------------------------------------------------------------
+// Abifunktsioonid
+// ---------------------------------------------------------------------------
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(text != null) e.textContent = text;
+  return e;
+}
+function symbolEl(u){
+  const box = el('div', 'st-sym');
+  box.setAttribute('role', 'img');
+  box.setAttribute('aria-label', 'Tingmärk');
+  const layers = ['frame_hostile.svg'].concat(SYM[u.sym] || []);
+  if(u.ech) layers.push('ech_' + u.ech + '.svg');
+  for(const src of layers){
+    const i = document.createElement('img');
+    i.src = BASE + src; i.alt = ''; i.draggable = false;
+    box.appendChild(i);
+  }
+  const tx = SYM_TEXT[u.sym];
+  if(tx){
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 612 792');
+    const t = document.createElementNS(ns, 'text');
+    t.setAttribute('x', '306'); t.setAttribute('y', String(tx.y));
+    t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-family', 'sans-serif');
+    t.setAttribute('font-size', String(tx.s));
+    t.textContent = tx.t;
+    svg.appendChild(t);
+    box.appendChild(svg);
+  }
+  const stage = el('div', 'st-stage');
+  stage.appendChild(box);
+  return stage;
+}
+// Isikkoosseis tekstina: „(604)“ või „17 + 14 tsiviilisikut“.
+function peopleEl(u){
+  if(u.nText) return el('span', 'st-nt', u.nText);
+  if(u.n == null) return null;
+  return el('span', 'st-n', String(u.n));
+}
+function walk(u, fn){ fn(u); (u.kids || []).forEach(k => walk(k, fn)); }
+const BY_ID = new Map();
+const PARENT = new Map();
+walk(D.root, u => { BY_ID.set(u.id, u); (u.kids || []).forEach(k => PARENT.set(k.id, u)); });
+
+// Kataloogi kirje `cat` järgi (ainult piltidega kirjed, sest äpp näitab ainult neid).
+let catMap = null;
+function catalogEntry(cat){
+  if(!cat) return null;
+  if(!catMap){
+    catMap = new Map();
+    if(typeof CATEGORIES !== 'undefined') CATEGORIES.forEach(e => { if(e.files && e.files.length) catMap.set(e.cat, e); });
+  }
+  return catMap.get(cat) || null;
+}
+
+// ---------------------------------------------------------------------------
+// Olek ja joonistamine
+// ---------------------------------------------------------------------------
+const S = {cur: D.root.id};
+const panel = el('div', 'panel st-panel');
+const head = el('div', 'st-head');
+const backBtn = el('button', null, '‹ Tagasi');
+backBtn.type = 'button';
+const title = el('span', 'st-title', 'Struktuurid');
+head.append(backBtn, title);
+const crumbs = el('nav', 'st-crumbs');
+crumbs.setAttribute('aria-label', 'Rada');
+const body = el('div');
+panel.append(head, crumbs, body);
+screen.appendChild(panel);
+
+function pathTo(id){
+  const p = [];
+  for(let u = BY_ID.get(id); u; u = PARENT.get(u.id)) p.unshift(u);
+  return p;
+}
+
+function render(){
+  const u = BY_ID.get(S.cur);
+  // Rada
+  crumbs.innerHTML = '';
+  pathTo(u.id).forEach((p, i, arr) => {
+    if(i) crumbs.appendChild(el('span', 'sep', '›'));
+    if(i === arr.length - 1){ crumbs.appendChild(el('span', 'cur', p.name)); return; }
+    const b = el('button', null, p.name);
+    b.type = 'button';
+    b.addEventListener('click', () => go(p.id));
+    crumbs.appendChild(b);
+  });
+  // Praegune üksus
+  body.innerHTML = '';
+  const top = el('div', 'st-top');
+  top.appendChild(symbolEl(u));
+  const info = el('div');
+  info.appendChild(el('div', 'nm', u.name));
+  const meta = el('div', 'meta');
+  const pe = peopleEl(u);
+  if(pe){ meta.append(el('span', null, 'Isikkoosseis'), ' ', pe); }
+  if(u.k > 1){ meta.append(pe ? ' · ' : '', el('span', null, '×' + u.k)); }
+  if(meta.childNodes.length) info.appendChild(meta);
+  const acts = el('div', 'acts');
+  const ib = el('button', 'primary', 'Üksuse info');
+  ib.type = 'button';
+  ib.addEventListener('click', () => openSheet(u));
+  acts.appendChild(ib);
+  info.appendChild(acts);
+  top.appendChild(info);
+  body.appendChild(top);
+  if(u.note) body.appendChild(el('div', 'st-note', u.note));
+  // Alluvad
+  if(u.kids && u.kids.length){
+    const tree = el('div', 'st-tree');
+    const grid = el('div', 'st-kids');
+    u.kids.forEach(k => grid.appendChild(cardEl(k)));
+    tree.appendChild(grid);
+    body.appendChild(tree);
+  }
+}
+
+// Masinate ja relvade arv üksuses koos alluvatega (iga mudel üks kord).
+function countEq(u){
+  const seen = new Set();
+  walk(u, x => (x.eq || []).forEach(e => seen.add(e.cat || e.name)));
+  return seen.size;
+}
+
+function cardEl(k){
+  const c = el('button', 'st-card');
+  c.type = 'button';
+  c.appendChild(symbolEl(k));
+  if(k.k > 1) c.appendChild(el('span', 'st-mult', '×' + k.k));
+  const nm = el('div', 'nm', k.name);
+  c.appendChild(nm);
+  const pe = peopleEl(k);
+  if(pe){ const m = el('div', 'meta'); m.appendChild(pe); c.appendChild(m); }
+  const chips = el('div', 'chips');
+  const ne = countEq(k);
+  if(ne) chips.appendChild(el('span', 'st-chip', ne === 1 ? '1 masin' : ne + ' masinat'));
+  if(k.kids && k.kids.length) chips.appendChild(el('span', 'st-chip more', 'alluvad ›'));
+  if(chips.childNodes.length) c.appendChild(chips);
+  c.addEventListener('click', () => { if(k.kids && k.kids.length) go(k.id); else openSheet(k); });
+  return c;
+}
+
+function go(id){
+  S.cur = id;
+  render();
+  window.scrollTo(0, 0);
+}
+
+// ---------------------------------------------------------------------------
+// Üksuse info
+// ---------------------------------------------------------------------------
+let sheet = null, sheetBack = null;
+function staffList(staff){
+  const ul = el('ul', 'st-staff');
+  (staff || []).forEach(s => {
+    const li = el('li');
+    let cnt = 1, role, rank = '';
+    if(typeof s[0] === 'number'){ cnt = s[0]; role = s[1]; rank = s[2] || ''; } else { role = s[0]; }
+    if(cnt > 1) li.append(el('span', 'c', cnt + '× '));
+    const star = role.match(/^(.*?)(\*+)$/);            // tärn viitab jao märkusele; tõlkevõti on ilma tärnita
+    li.appendChild(el('span', 'r', star ? star[1] : role));
+    if(star) li.appendChild(el('span', 'c', star[2]));
+    if(rank){ li.append(' '); li.appendChild(el('span', 'rk', rank)); }
+    ul.appendChild(li);
+  });
+  return ul;
+}
+function group(name, n, k, staff, note, open){
+  const d = el('details', 'st-grp');
+  if(open) d.open = true;
+  const sm = el('summary');
+  sm.appendChild(el('span', null, name));
+  if(n != null){ sm.append(' '); sm.appendChild(el('span', 'st-n', String(n))); }
+  if(k > 1) sm.appendChild(el('span', 'mult', '×' + k));
+  d.appendChild(sm);
+  d.appendChild(staffList(staff));
+  if(note) d.appendChild(el('div', 'st-jnote', note));
+  return d;
+}
+function section(titleText){
+  const s = el('section', 'st-sec');
+  s.appendChild(el('h3', null, titleText));
+  return s;
+}
+function eqCard(e){
+  const entry = catalogEntry(e.cat);
+  const c = el(entry ? 'button' : 'div', 'st-eqc' + (entry ? '' : ' off'));
+  if(entry) c.type = 'button';
+  const th = el('div', 'th');
+  c.appendChild(th);
+  c.appendChild(el('div', 'nm', e.name));
+  if(e.kind) c.appendChild(el('div', 'kd', e.kind));
+  else if(entry && entry.type) c.appendChild(el('div', 'kd', entry.type));
+  if(e.q) c.appendChild(el('div', 'q', e.q));
+  if(entry){
+    c.title = 'Ava kataloogis';
+    c.addEventListener('click', () => { if(typeof openModelGallery === 'function') openModelGallery(entry, 'photos'); });
+    // Pisipilt: eelistatakse hoidla pilti (kiire, töötab offline), muidu esimene Commonsi pilt.
+    const file = entry.files.find(f => /^(\.\/)?images\//.test(f)) || entry.files[0];
+    if(typeof fetchSpecificFile === 'function' && file){
+      fetchSpecificFile(file).then(info => {
+        if(!info || !info.url || !c.isConnected) return;
+        const img = document.createElement('img');
+        img.alt = ''; img.loading = 'lazy'; img.src = info.url;
+        th.appendChild(img);
+      }).catch(() => {});
+    }
+  }
+  return c;
+}
+function openSheet(u){
+  closeSheet();
+  sheetBack = el('div', 'st-back');
+  sheetBack.addEventListener('click', closeSheet);
+  sheet = el('div', 'st-sheet');
+  sheet.setAttribute('role', 'dialog');
+  sheet.setAttribute('aria-modal', 'true');
+  sheet.setAttribute('aria-label', u.name);
+  const hd = el('div', 'hd');
+  hd.appendChild(symbolEl(u));
+  const t = el('div');
+  t.appendChild(el('div', 'nm', u.name));
+  if(u.ru){ const r = el('div', 'ru', u.ru); r.setAttribute('lang', 'ru'); r.setAttribute('data-i18n-skip', ''); t.appendChild(r); }
+  const pe = peopleEl(u);
+  const meta = el('div', 'meta');
+  if(pe) meta.append(el('span', null, 'Isikkoosseis'), ' ', pe);
+  if(u.k > 1) meta.append(pe ? ' · ' : '', el('span', null, '×' + u.k));
+  if(meta.childNodes.length) t.appendChild(meta);
+  hd.appendChild(t);
+  const cl = el('button', 'close', 'Sulge');
+  cl.type = 'button';
+  cl.addEventListener('click', closeSheet);
+  hd.appendChild(cl);
+  sheet.appendChild(hd);
+  if(u.note) sheet.appendChild(el('div', 'st-eqnote', u.note));
+
+  // Masinad ja relvad
+  if(u.eq && u.eq.length){
+    const s = section('Masinad ja relvad');
+    const g = el('div', 'st-eq');
+    u.eq.forEach(e => g.appendChild(eqCard(e)));
+    s.appendChild(g);
+    if(u.eq.some(e => e.q && e.q.startsWith('~'))) s.appendChild(el('div', 'st-eqnote', '~ = hinnanguline kogus avalike allikate järgi.'));
+    sheet.appendChild(s);
+  }
+  // Juhtimine
+  if((u.lead && u.lead.length) || (u.staff && u.staff.length)){
+    const s = section('Juhtimine');
+    (u.lead || []).forEach((l, i) => s.appendChild(group(l.title, l.n, 1, l.staff, null, (u.lead.length <= 2))));
+    if(u.staff && u.staff.length) s.appendChild(staffList(u.staff));
+    sheet.appendChild(s);
+  }
+  // Jaod
+  if(u.jaod && u.jaod.length){
+    const s = section('Jaod');
+    u.jaod.forEach(j => s.appendChild(group(j.name, j.n, j.k || 1, j.staff, j.note, u.jaod.length <= 3)));
+    sheet.appendChild(s);
+  }
+  // Alluvad (lingid)
+  if(u.kids && u.kids.length && u.id !== S.cur){
+    const s = section('Alluvad');
+    const b = el('button', 'primary', 'Ava skeem');
+    b.type = 'button';
+    b.addEventListener('click', () => { closeSheet(); go(u.id); });
+    s.appendChild(b);
+    sheet.appendChild(s);
+  }
+  document.body.append(sheetBack, sheet);
+  cl.focus();
+}
+function closeSheet(){
+  if(sheet){ sheet.remove(); sheet = null; }
+  if(sheetBack){ sheetBack.remove(); sheetBack = null; }
+}
+
+// ---------------------------------------------------------------------------
+// Ekraani näitamine, navigeerimine
+// ---------------------------------------------------------------------------
+function open(){
+  showAppScreen(null, 'home-active', 'StructureView');   // peidab teised ekraanid ja moodulid (index.html)
+  screen.style.display = 'block';
+  S.cur = D.root.id;
+  render();
+  window.scrollTo(0, 0);
+}
+function hide(){ closeSheet(); screen.style.display = 'none'; }
+function leave(){
+  hide();
+  if(typeof goHome === 'function') goHome();
+}
+backBtn.addEventListener('click', () => {
+  const p = PARENT.get(S.cur);
+  if(p) go(p.id); else leave();
+});
+document.addEventListener('keydown', e => {
+  if(e.key !== 'Escape' || !sheet) return;
+  if(document.getElementById('modelGallery') && document.getElementById('modelGallery').classList.contains('open')) return;
+  e.preventDefault();
+  closeSheet();
+});
+
+const btn = document.getElementById('startStructuresBtn');
+if(btn) btn.addEventListener('click', open);
+
+window.StructureView = {open, hide, _data: D, _byId: BY_ID};
+})();

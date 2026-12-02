@@ -893,6 +893,9 @@ window.addEventListener('error', function(){ window.__bootErrors++; });
         </div>
         <div id="memoryConfig" class="kuld-config" hidden></div>
         <div class="row" style="margin-top:8px;">
+          <button class="primary" id="startStructuresBtn" type="button" style="flex:1;">Struktuurid</button>
+        </div>
+        <div class="row" style="margin-top:8px;">
           <button class="primary" id="startSymbolsBtn" type="button" style="flex:1;">Tingmärgid</button>
         </div>
 
@@ -1015,6 +1018,7 @@ window.addEventListener('error', function(){ window.__bootErrors++; });
 
   <div id="curatedScreen" style="display:none;"></div>
   <div id="symbolScreen" style="display:none;"></div>
+  <div id="structureScreen" style="display:none;"></div>
   <div id="memoryScreen" style="display:none;"></div>
 
   <div id="kuldScreen" style="display:none;">
@@ -1258,7 +1262,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     exact = new Map(); htmlDict = new Map();
     const D = window.I18N_DATA || {};
     const add = obj => { for(const k in (obj || {})){ const n = norm(k); if(/\{\w+\}/.test(n)) addPattern(n, obj[k]); else exact.set(n, obj[k]); } };
-    add(D.ui); add(D.types); add(D.groups); add(D.labels);
+    add(D.ui); add(D.types); add(D.groups); add(D.labels); add(D.structures);
     for(const k in (D.html || {})) htmlDict.set(norm(k), D.html[k]);
   }
   function addPattern(key, out){
@@ -2896,7 +2900,7 @@ function practiceAdvance(){
 // ja kutsu oma ekraani avades showAppScreen(null, 'home-active', '<moodul>').
 // ============================================================================
 const APP_SCREENS = ['homeScreen', 'listScreen', 'runScreen', 'kuldScreen'];
-const MODULE_SCREENS = ['CuratedTest', 'SymbolPractice', 'MemoryGame'];
+const MODULE_SCREENS = ['CuratedTest', 'SymbolPractice', 'MemoryGame', 'StructureView'];
 function showAppScreen(id, bodyClass, keepModule){
   MODULE_SCREENS.forEach(m => { if(m !== keepModule && window[m] && typeof window[m].hide === 'function') window[m].hide(); });
   APP_SCREENS.forEach(s => { const e = document.getElementById(s); if(e) e.style.display = s === id ? 'block' : 'none'; });
@@ -7002,6 +7006,9 @@ window.addEventListener('hashchange', startFromHash);
 <script>loadDataScript('symbols.js');</script>
 <script>I18N.applyData();   // tingmärkide nimed (teise keele korral), enne symbol-practice.js-i</script>
 <script src="./symbol-practice.js"></script>
+<!-- Struktuurid (motolaskurpolgu võimalik struktuur): eraldi moodul, vt structures.js -->
+<script>loadDataScript('structures.js');</script>
+<script src="./structures.js"></script>
 <!-- Memory: paarid = sama mudeli kaks erinevat pilti; eraldi moodul, vt memory-game.js -->
 <script src="./memory-game.js"></script>
 <style id="imageDiagStyles">
@@ -7413,7 +7420,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc141'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc142'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');
