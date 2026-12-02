@@ -1084,7 +1084,7 @@ window.I18N_DATA = {
     "Maamiinid": "Land mines",
     "Sidevahendid": "Communications equipment",
     "Luurejaamad (radarid) ja -seadmed": "Surveillance radars and devices",
-    "Suurtükiväe kaasaskantavad tulejuhtimisseadmed": "Portable artillery fire control equipment",
+    "Sihitamisseadmed, vaatlusvahendid ja mõõteseadmed": "Sighting, observation and measuring devices",
     "Ballistilised raketid": "Ballistic missiles",
     "Tiibraketid": "Cruise missiles",
     "Õhk-maa raketid": "Air-to-surface missiles",
