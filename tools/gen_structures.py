@@ -589,8 +589,7 @@ polk_uav = U('polkuav', 'UAV rühm', 'uav', '14', 24, ru='Взвод беспи�
           J('Kopteri tüüpi UAV jagu', 8, ['Jaoülem', 'Vanemoperaator', '4x Operaator', 'Operaator-pioneer', 'Sõidukijuht']),
           J('FPV jagu', 8, ['Jaoülem', 'Vanemoperaator', '4x Operaator', 'Operaator-pioneer', 'Sõidukijuht'])])
 
-orkester = U('orkester', 'Orkester', 'band', None, 17, nText='17 + 14 tsiviilisikut')
-klubi = U('klubi', 'Klubi', 'band', None, None, nText='3 tsiviilisikut')
+# Orkester (17 + 14 tsiviilisikut) ja klubi (3 tsiviilisikut) jäetakse välja (kasutaja 02.12.2026).
 
 # ---------------------------------------------------------------------------
 # Polk (lk 10–11)
@@ -626,7 +625,7 @@ polk = U('polk', 'Motolaskurpolk', 'ml', '17', 3549, ru='Мотострелко�
     ],
     kids=[mlpat, rundepat, laskurpat, tankipat, suurtukipat, reaktiiv,
           luurerood, snaiprirood, juhtimisrood, sv_juht, ttpatarei, otpatarei,
-          pioneerirood, tbk, remondirood, tagalarood, meditsiinirood, mp, polk_uav, orkester, klubi])
+          pioneerirood, tbk, remondirood, tagalarood, meditsiinirood, mp, polk_uav])
 polk['leadNote'] = 'Polgu juhtkond 10 ja staap 67 ametikohta.'
 
 DATA = {'version': 1, 'asOf': 2024, 'root': polk, 'sources': SOURCES}
