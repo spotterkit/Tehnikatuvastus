@@ -1610,7 +1610,7 @@ const GROUPS = [
   // Ülemine kategooria „Seadmed“ (parent: "equipment") – ei ole masinad
   { id: "radios", label: "Sidevahendid", parent: "equipment" },   // id jääb „radios“ (raadiojaamad, välitelefonid jm)
   { id: "ground_radars", label: "Luurejaamad (radarid) ja -seadmed", parent: "equipment" },
-  { id: "fire_control", label: "Suurtükiväe kaasaskantavad tulejuhtimisseadmed", parent: "equipment" },
+  { id: "fire_control", label: "Sihitamisseadmed, vaatlusvahendid ja mõõteseadmed", parent: "equipment" },
   // Ülemine kategooria „Raketid ja pommid“ (parent: "munitions") – ainult rakett/pomm ise, heitja jääb oma gruppi
   { id: "ballistic_missiles", label: "Ballistilised raketid", parent: "munitions" },
   { id: "cruise_missiles", label: "Tiibraketid", parent: "munitions" },
@@ -7420,7 +7420,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc143'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc144'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');
