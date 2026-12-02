@@ -691,6 +691,7 @@ window.I18N_DATA = {
     "Pomm": "Bomb",
     "Õhutõrjekompleksi rakett": "Surface-to-air missile",
     "Droonitõrje radar": "Counter-drone radar",
+    "Automaatne lähiõhutõrjekompleks": "Automated close-in air defence system",
     "Laserjuhitav tankitõrjerakett": "Laser-guided anti-tank missile",
     "Juhitamatu rakett": "Unguided rocket",
     "Sidesoomuk": "Signals vehicle",
