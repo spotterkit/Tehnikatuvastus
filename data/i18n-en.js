@@ -4131,7 +4131,17 @@ window.I18N_DATA = {
     "9M544: teistel andmetel kuni 200 km.": "9M544: other sources give up to 200 km.",
     "122 mm mitmikraketiheitja (kasutusel alates 1976. aastast).": "122 mm multiple rocket launcher (in service since 1976).",
     "ZIL-131 V8 bensiinimootor": "ZIL-131 V8 petrol engine",
-    "36 × 122 mm rakett (9M28)": "36 × 122 mm rockets (9M28)"
+    "36 × 122 mm rakett (9M28)": "36 × 122 mm rockets (9M28)",
+    "Automaatne lähiõhutõrjekompleks taristu ning sõjaliste ja tööstusobjektide kaitseks väikeste droonide ja tiirlevate moonade eest (kasutusel alates 2026. aastast).": "Automated short-range air defence system protecting infrastructure and military and industrial facilities against small drones and loitering munitions (in service since 2026).",
+    "4 tulemoodulit, igaühes 4 × 7,62 mm kuulipilduja PKT (kokku 16)": "4 fire modules, each with 4 × 7.62 mm PKT machine guns (16 in total)",
+    "Oma radar (avastuskaugus kuni 1,5 km); avastab ja jälgib droone automaatselt, tulekäsu annab operaator": "Own radar (detection range up to 1.5 km); detects and tracks drones automatically, the operator gives the command to fire",
+    "Keskne juhtimispunkt": "Central command post",
+    "Lennukitüüpi luuredroon, Molnja suurema kandevõimega versioon (kasutusel alates 2026. aastast).": "Fixed-wing reconnaissance drone, a higher-payload version of the Molniya (in service since 2026).",
+    "Neli elektrimootorit": "Four electric motors",
+    "Start katapuldilt või kõrgemalt kohalt; juhtimine FPV-kaamera abil": "Launched from a catapult or from an elevated position; controlled via an FPV camera",
+    "Nebo-M radarikompleksi liikuv X-sagedusala radar õhusihtmärkide avastamiseks.": "Mobile X-band radar of the Nebo-M radar complex for detecting air targets.",
+    "X-sagedusala (AESA)": "X-band (AESA)",
+    "Nebo-M radarikompleksi juhtimispunkt, mis koondab eri radarite andmed ühtseks õhuolukorra pildiks.": "Command post of the Nebo-M radar complex that fuses data from the different radars into a single air picture."
   },
   // WHAT tekstid (read, märkused, alusplatvormi plokkide pealkirjad): "eestikeelne tekst failis what.js": "English".
   "whatText": {

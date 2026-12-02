@@ -1,7 +1,7 @@
 // TTA andmestik. Võti = mudeli `cat` väärtus index.html CATEGORIES-is (nt "BMD-2").
 // Kirje kuju ja töövoog: vt DATA_NOTES.txt. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.TTA_DATA = {
-  "version": 33,
+  "version": 34,
   "models": {
     "BMD-2": {
       "status": "unverified",
@@ -12174,6 +12174,62 @@ window.TTA_DATA = {
       "sources": [
         {"name": "Wikipedia: BM-21 Grad", "url": "https://en.wikipedia.org/wiki/BM-21_Grad", "retrieved": "2026-11-30"},
         {"name": "WeaponSystems.net: 9K55 Grad-1", "url": "https://weaponsystems.net/system/808-9K55%20Grad-1", "retrieved": "2026-11-30"}
+      ]
+    },
+    "Zubr": {
+      "status": "unverified",
+      "values": {
+        "productionStatus": {"status": ["new"], "asOf": 2026},
+        "purpose": "Automaatne lähiõhutõrjekompleks taristu ning sõjaliste ja tööstusobjektide kaitseks väikeste droonide ja tiirlevate moonade eest (kasutusel alates 2026. aastast).",
+        "caliber": 7.62,
+        "mainArmament": "4 tulemoodulit, igaühes 4 × 7,62 mm kuulipilduja PKT (kokku 16)",
+        "sensors": "Oma radar (avastuskaugus kuni 1,5 km); avastab ja jälgib droone automaatselt, tulekäsu annab operaator",
+        "specialEquipment": "Keskne juhtimispunkt"
+      },
+      "sources": [
+        {"name": "Militarnyi: Russia Deploys Zubr Air Defense Systems to Counter Drones (2026)", "url": "https://militarnyi.com/en/news/russia-deploys-zubr-air-defense-systems-to-counter-drones/", "retrieved": "2026-12-02"},
+        {"name": "Defence Blog: Russia reveals how its new automated drone defense system works", "url": "https://defence-blog.com/russia-reveals-how-its-new-automated-drone-defense-system-works/", "retrieved": "2026-12-02"},
+        {"name": "The Firearm Blog: Russian Quad PKT Zubr C-UAS System", "url": "https://www.thefirearmblog.com/blog/russian-quad-pkt-zubr-c-uas-system-44830246", "retrieved": "2026-12-02"},
+        {"name": "United24 Media: What we know about Russia's new Zubr air defense system", "url": "https://united24media.com/latest-news/what-we-know-about-russias-new-zubr-air-defense-system-15404", "retrieved": "2026-12-02"}
+      ]
+    },
+    "Molnja-13": {
+      "status": "unverified",
+      "values": {
+        "productionStatus": {"status": ["new"], "asOf": 2026},
+        "purpose": "Lennukitüüpi luuredroon, Molnja suurema kandevõimega versioon (kasutusel alates 2026. aastast).",
+        "engine": "Neli elektrimootorit",
+        "maxSpeed": 120,
+        "ferryRange": 50,
+        "payload": 13,
+        "specialEquipment": "Start katapuldilt või kõrgemalt kohalt; juhtimine FPV-kaamera abil"
+      },
+      "sources": [
+        {"name": "United24 Media: Russia's new Molniya-13 recon drone reaches Ukraine (2026)", "url": "https://united24media.com/war-in-ukraine/russias-new-molniya-13-recon-drone-reaches-ukraine-months-after-its-debut-and-gets-downed-23112", "retrieved": "2026-12-02"},
+        {"name": "Militarnyi: Lightning 13 – new version of the Molniya UAV (2026)", "url": "https://militarnyi.com/en/news/lightning-13-russia-new-version-molniya-uav/", "retrieved": "2026-12-02"},
+        {"name": "sUAS News: Russia unveils heavy-payload Molniya-13 drone in Minsk (2026)", "url": "https://www.suasnews.com/2026/06/russia-unveils-heavy-payload-molniya-13-drone-in-minsk/", "retrieved": "2026-12-02"},
+        {"name": "Mezha Oboronka: new version of the Molniya on the front", "url": "https://oboronka.mezha.ua/en/na-fronti-zafiksuvali-novu-versiyu-rosiyskoji-molnii-317585/", "retrieved": "2026-12-02"}
+      ]
+    },
+    "RLM-S (Nebo-M)": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Nebo-M radarikompleksi liikuv X-sagedusala radar õhusihtmärkide avastamiseks.",
+        "chassis": "BAZ-6909-015",
+        "radarBand": "X-sagedusala (AESA)"
+      },
+      "sources": [
+        {"name": "Wikipedia: Nebo-M", "url": "https://en.wikipedia.org/wiki/Nebo-M", "retrieved": "2026-12-02"}
+      ]
+    },
+    "KU-RLK (Nebo-M)": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Nebo-M radarikompleksi juhtimispunkt, mis koondab eri radarite andmed ühtseks õhuolukorra pildiks.",
+        "chassis": "BAZ-6909-015"
+      },
+      "sources": [
+        {"name": "Wikipedia: Nebo-M", "url": "https://en.wikipedia.org/wiki/Nebo-M", "retrieved": "2026-12-02"}
       ]
     }
   },
