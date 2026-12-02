@@ -2451,7 +2451,10 @@ const LOCAL_IMAGE_SOURCES = {
   'images/air_to_surface_missiles/s13.jpg': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
   'images/drones/molnija13.webp': {name: 'Mezha Oboronka', url: 'https://oboronka.mezha.ua/en/na-fronti-zafiksuvali-novu-versiyu-rosiyskoji-molnii-317585/'},
   'images/air_to_surface_missiles/s-13_2.webp': {name: 'Army Recognition', url: 'https://www.armyrecognition.com/images/stories/news/2018/september/Russian_combat_helicopters_to_receive_new_S-13DF_unguided_rockets_001.jpg'},
-  'images/mlrs_rockets/9m22.jpg': {name: 'OSMP', url: 'https://osmp.ngo/osmp342/'}
+  'images/mlrs_rockets/9m22.jpg': {name: 'OSMP', url: 'https://osmp.ngo/osmp342/'},
+  'images/ad/zubr1.webp': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
+  'images/ad/zubr2.jpg': {name: 'Militarnyi', url: 'https://militarnyi.com/en/news/russia-deploys-zubr-air-defense-systems-to-counter-drones/'},
+  'images/drones/Molniya-P.jpg': {name: 'United24 Media', url: 'https://united24media.com/war-in-ukraine/russia-expands-molniya-drone-family-with-new-lightning-13-variant-20008'}
 };
 function localImageSource(info){
   const path = String((info && (info.rawTitle || info.url)) || '').trim().replace(/^\.\//, '');
@@ -7410,7 +7413,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc140'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc141'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');
