@@ -653,7 +653,7 @@ const CATEGORIES = [
   { label: "1L244-2 Kredo-1E", group: "ground_radars", type: "Kaasaskantav maismaa luurejaam", cat: "Kredo-1E 1L244-2", files: ["images/ground_radars/CREDO1E.jfif"] },
   { label: "Ironija/Ironija-M", group: "ground_radars", type: "Luurekompleks", cat: "Ironija/Ironija-M", files: ["images/ground_radars/iroonia.jfif", "images/ground_radars/irooniaM.jpg"] },
 
-  // Suurtükiväe kaasaskantavad tulejuhtimisseadmed (group: "fire_control")
+  // Sihitamisseadmed, vaatlusvahendid ja mõõteseadmed (group: "fire_control")
   // { label: "", group: "fire_control", type: "Tulejuhtimisseade", cat: "", files: [] },
 
   // ----- RAKETID JA POMMID (ülemine kategooria „Raketid ja pommid“) – ainult rakett/pomm ise, heitja jääb oma gruppi -----
