@@ -197,6 +197,7 @@ const CATEGORIES = [
   { label: "Gerbera-2", group: "drones", type: "Mitmeotstarbeline droon", cat: "Gerbera-2", files: ["images/drones/gerbera-2.jpg", "images/drones/gerbera2_1.png"] },
   { label: "Jolka", group: "drones", type: "Püüdurdroon", cat: "Yolka", files: ["Yolka_drone_interceptor.png", "images/drones/yolka.jpg"] },
   { label: "Molnja-13", group: "drones", type: "Ründedroon", cat: "Molnja-13", aka: ["Molniya-13"], files: ["images/drones/molnija13.webp"] },
+  { label: "Molnja-P", group: "drones", type: "Püüdurdroon", cat: "Molnja-P", aka: ["Molniya-13"], files: ["images/drones/Molniya-P.jpg"] },
 
   // Pioneerisoomukid ja tehnika
   { label: "IMR-2", group: "engineer", type: "Teepuhastussoomuk", cat: "IMR-2", files: ["RIAN_archive_734015_Wildfires_in_Moscow_Region%27s_Lukhovitsky_district.jpg", "EngineerFieldRide2017-07.jpg", "AssaultExercise2017-02.jpg"] },
@@ -347,6 +348,7 @@ const CATEGORIES = [
   { label: "Tor-M2DT", group: "ad", type: "Õhutõrjesoomuk", cat: "Tor-M2DT", nato: "SA-15 Gauntlet", files: ["1920px-Alabino21042017-35.jpg"] },
   { label: "9T244 (Tor)", group: "ad", type: "Õhutõrjekompleksi laadimismasin", cat: "9T244", files: ["Oboronexpo2014part2-43.jpg"] },
   { label: "59N6-E Protivnik-GE", group: "ad", type: "ÕT radar", cat: "59N6", files: ["Protivnik-GE_radar_-_MAKS_2011.jpg", ] },
+  { label: "Zubr", group: "ad", type: "Automaatne lähiõhutõrjekompleks", cat: "Zubr", files: ["images/ad/zubr1.webp", "images/ad/zubr2.jpg"] },
 
   // Tankitõrjesoomukid
   { label: "9P149 Šturm-S", group: "antitank", type: "Tankitõrjesoomuk", cat: "9P149 Shturm-S", nato: "AT-6 Spiral", files: ["9P149.jpg", "Штурм-С_-_Контрольная_проверка_курсантов_Учебного_центра_боевого_применения_ракетных_войск_и_артиллерии_02.jpg", "images/antitank/shturms_01.jpg", "Army2016demo-028.jpg", "Battle_of_Konotop_24.jpg"] },
