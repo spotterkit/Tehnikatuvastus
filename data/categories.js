@@ -645,6 +645,7 @@ const CATEGORIES = [
 
   // Luurejaamad (radarid) ja -seadmed (group: "ground_radars")
   { label: "1L120 Kredo-M1", group: "ground_radars", type: "Kaasaskantav maismaa luurejaam", cat: "PSNR-8M Kredo-M1 1L120", aka: ["PSNR-8M"], files: ["Kredo-M1_-_IDELF-2008-248.jpg"] },
+  { label: "1L277 Soboljatnik", group: "ground_radars", type: "Kaasaskantav maismaa luurejaam", cat: "1L277", files: ["РЛС_Соболятник.jpg"] },
   { label: "1L133-1 Kredo-M", group: "ground_radars", type: "Kaasaskantav maismaa luurejaam", cat: "PSNR-5M Kredo-M 1L133-1", aka: ["PSNR-5M"], files: ["ReconCompany4thOTBr71.jpg"] },
   { label: "1L111 Fara-1", group: "ground_radars", type: "Kaasaskantav maismaa luurejaam", cat: "SBR-5 Fara-1 1L111", aka: ["SBR-5"], files: ["FARA-1_-_IDELF-2008-247_%28cropped%29.jpg"] },
   { label: "1RL136 Fara-U", group: "ground_radars", type: "Kaasaskantav maismaa luurejaam", cat: "SBR-3 Fara-U 1RL136", aka: ["SBR-3"], files: ["ReconCompany4thOTBr68.jpg"] },
