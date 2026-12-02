@@ -6116,19 +6116,6 @@ window.STRUCTURE_DATA = {
       ]
      }
     ]
-   },
-   {
-    "id": "orkester",
-    "name": "Orkester",
-    "sym": "band",
-    "n": 17,
-    "nText": "17 + 14 tsiviilisikut"
-   },
-   {
-    "id": "klubi",
-    "name": "Klubi",
-    "sym": "band",
-    "nText": "3 tsiviilisikut"
    }
   ],
   "note": "Vene relvajõudude motolaskurpolgu võimalik struktuur Ukraina sõja näitel (2024). Struktuur ei pruugi olla täielik.",
