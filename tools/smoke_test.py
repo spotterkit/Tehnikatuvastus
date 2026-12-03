@@ -159,10 +159,15 @@ def main():
         # 2) test + täisekraan + suurendus
         def t_test():
             home()
+            ev("() => localStorage.removeItem('tehnikatuvastus.runFsOff.v1')")
             p.click("#startTest10Btn")
             p.wait_for_function("() => document.getElementById('photo').style.display === 'block'")
-            p.click("#runFsBtn")
-            check("täisekraan sisse", ev("() => document.body.classList.contains('run-fs')"))
+            check("test avaneb täisekraanivaates", ev("() => document.body.classList.contains('run-fs')"))
+            always = ["tank", "ifv", "airborne", "spg", "helicopters", "drones"]
+            ok10 = ev("""(always) => { for(let i = 0; i < 30; i++){ const b = buildCategoryPool(10);
+                const g = b.map(x => x.entry.group);
+                if(b.length !== 10 || new Set(g).size !== 10 || !always.every(a => g.includes(a))) return false; } return true; }""", always)
+            check("10 küsimuse testis on alati tankid, JLM, dessant, liikursuurtükid, kopterid, droonid", ok10)
             check("tulemuse rida nähtav", p.is_visible(".fs-score") and "Küsimus 1 / 10" in p.text_content(".fs-score"))
             p.fill("#guessInput", "T-72"); p.click("#revealBtn"); p.click("#markGood")
             p.wait_for_function("() => document.querySelector('.fs-score').textContent.includes('Küsimus 2 / 10')")
@@ -180,6 +185,14 @@ def main():
             check("uus pilt nullib suurenduse", ev("() => document.getElementById('photo').style.transform") == "")
             p.click("#runFsBtn")
             check("täisekraan välja", not ev("() => document.body.classList.contains('run-fs')"))
+            home(); p.click("#startTest25Btn")
+            check("väljalülitus jääb meelde (uus test tavavaates)", not ev("() => document.body.classList.contains('run-fs')"))
+            p.click("#runFsBtn")
+            check("⛶ sisse → jälle vaikimisi täisekraan", ev("() => localStorage.getItem('tehnikatuvastus.runFsOff.v1') === null"))
+            p.goto("about:blank"); p.goto(base + "/index.html#test10")
+            p.wait_for_function("() => document.getElementById('photo').style.display === 'block'")
+            check("#test10 link avaneb täisekraanivaates", ev("() => document.body.classList.contains('run-fs')") and "/ 10" in p.text_content(".fs-score"))
+            p.click("#runFsBtn")
         step("Genereeri test + täisekraan", t_test)
 
         # 2b) harjutuse valik: kategooriad + mudelid, üks pilt mudeli kohta, meelde jätmine
