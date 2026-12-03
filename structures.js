@@ -285,7 +285,22 @@ function cardEl(k){
   return c;
 }
 
-function go(id){
+// Brauseri/telefoni tagasi-nupp (kasutaja 03.12.2026): struktuuride ekraan ja iga sügavam tase lisavad ühe
+// history kirje (index.html pushLayer). Tagasi-nupp viib taseme võrra üles, polgu vaatest avalehele – nagu „‹ Tagasi“.
+// Äpi nuppudega liikudes hoitakse history kirjete arv sama: üles/rada → popLayers, alla → pushLayer.
+// stDepth = selle mooduli lisatud kirjed (ekraan + tasemed, infopaneel eraldi muutujas sheetLayer).
+let stDepth = 0;
+const depthOf = id => pathTo(id).length;            // polk = 1
+function go(id, opts){
+  opts = opts || {};
+  const from = depthOf(S.cur), to = depthOf(id);
+  if(!opts.fromPop && stDepth > 0){
+    let need = to - from - (opts.reuse || 0);        // reuse: infopaneeli kirje jääb uue taseme kirjeks
+    if(need > 0){ for(let i = 0; i < need; i++) pushLayer(); stDepth += need; }
+    else if(need < 0){ popLayers(-need); stDepth += need; }
+  }else if(opts.fromPop){
+    stDepth = Math.max(1, stDepth - 1);
+  }
   S.cur = id;
   render();
   window.scrollTo(0, 0);
@@ -294,7 +309,7 @@ function go(id){
 // ---------------------------------------------------------------------------
 // Üksuse info
 // ---------------------------------------------------------------------------
-let sheet = null, sheetBack = null;
+let sheet = null, sheetBack = null, sheetLayer = false;
 function staffList(staff){
   const ul = el('ul', 'st-staff');
   (staff || []).forEach(s => {
@@ -388,7 +403,7 @@ function eqSection(u){
 }
 function openSheet(u){
   if(sheet) removeSheetDom();                       // info vahetub: history kirje jääb samaks
-  else if(typeof pushLayer === 'function') pushLayer();
+  else if(typeof pushLayer === 'function'){ pushLayer(); sheetLayer = true; }
   sheetBack = el('div', 'st-back');
   sheetBack.addEventListener('click', () => closeSheet());
   sheet = el('div', 'st-sheet');
@@ -433,7 +448,8 @@ function openSheet(u){
     const s = section('Alluvad');
     const b = el('button', 'primary', 'Ava skeem');
     b.type = 'button';
-    b.addEventListener('click', () => { closeSheet(); go(u.id); });
+    // Infopaneeli history kirje jääb alluva taseme kirjeks (kaks järjestikust history muudatust võivad muidu põrkuda).
+    b.addEventListener('click', () => { const r = sheetLayer ? 1 : 0; removeSheetDom(); sheetLayer = false; go(u.id, {reuse: r}); });
     s.appendChild(b);
     sheet.appendChild(s);
   }
@@ -443,7 +459,8 @@ function openSheet(u){
 function closeSheet(fromPop){
   if(!sheet) return;
   removeSheetDom();
-  if(fromPop !== true && typeof popLayer === 'function') popLayer();
+  if(sheetLayer && fromPop !== true && typeof popLayer === 'function') popLayer();
+  sheetLayer = false;
 }
 
 // ---------------------------------------------------------------------------
@@ -452,15 +469,30 @@ function closeSheet(fromPop){
 function open(){
   showAppScreen(null, 'home-active', 'StructureView');   // peidab teised ekraanid ja moodulid (index.html)
   screen.style.display = 'block';
+  if(stDepth === 0 && typeof pushLayer === 'function'){ pushLayer(); stDepth = 1; }
   S.cur = D.root.id;
   render();
   window.scrollTo(0, 0);
 }
-function hide(){ closeSheet(); screen.style.display = 'none'; }
+// Ekraanilt lahkumisel (‹ Tagasi, avalehe nupp, muu moodul) eemaldatakse kõik selle mooduli history kirjed ühe korraga.
+function hide(){
+  const n = stDepth + (sheet && sheetLayer ? 1 : 0);
+  removeSheetDom(); sheetLayer = false; stDepth = 0;
+  if(n > 0 && typeof popLayers === 'function') popLayers(n);
+  screen.style.display = 'none';
+}
 function leave(){
   hide();
   if(typeof goHome === 'function') goHome();
 }
+// Tagasi-nupp (index.html popstate): kirje on juba eemaldatud, seega ainult liigutakse.
+function backFromPop(){
+  const p = PARENT.get(S.cur);
+  if(p){ go(p.id, {fromPop: true}); return; }
+  stDepth = 0;
+  leave();
+}
+const isOpen = () => screen.style.display !== 'none';
 backBtn.addEventListener('click', () => {
   const p = PARENT.get(S.cur);
   if(p) go(p.id); else leave();
@@ -475,5 +507,5 @@ document.addEventListener('keydown', e => {
 const btn = document.getElementById('startStructuresBtn');
 if(btn) btn.addEventListener('click', open);
 
-window.StructureView = {open, hide, closeSheet, sheetOpen: () => !!sheet, _data: D, _byId: BY_ID};
+window.StructureView = {open, hide, closeSheet, backFromPop, isOpen, sheetOpen: () => !!sheet, _data: D, _byId: BY_ID};
 })();
