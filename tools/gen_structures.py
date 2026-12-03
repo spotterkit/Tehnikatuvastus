@@ -4,7 +4,8 @@
 Kasutus: python3 tools/gen_structures.py data/structures.js
 Allikas: projekti fail 20241230_A_RUS_DIVIIS_POLK_STRUKTUUR_V1.pdf, lk 10–25 (AVALIK).
 Masinad: PDF-is nimetatud (src 'pdf') + avalikest allikatest, kui vähemalt 2 sõltumatut allikat
-(kasutaja otsus 02.12.2026, vt claude/Struktuurid-otsused.md). Allikad on ainult andmefailis, äpp neid ei näita.
+(kasutaja otsus 02.12.2026); alates 03.12.2026 piisab ühest usaldusväärsest allikast (kasutaja). Kataloogis puuduvaid
+masinaid ei lisata (kasutaja 03.12.2026: hallid kirjed eemaldati). Allikad on ainult andmefailis, äpp neid ei näita.
 """
 import json, re, sys
 
@@ -51,11 +52,14 @@ def U(id, name, sym, ech, n, **kw):
     return d
 
 
-def E(name, cat=None, q=None, src=('pdf',), kind=None):
+def E(name, cat=None, q=None, src=('pdf',), kind=None, alt=None):
+    """Varustuse kirje. alt = alternatiivide grupi nimi: sama alt-iga järjestikused kirjed on variandid
+    (üksuses võib olla üks neist või mitu segamini); kogus q kehtib siis kogu grupi kohta."""
     d = {'name': name}
     if cat: d['cat'] = cat
     if q: d['q'] = q
     if kind: d['kind'] = kind
+    if alt: d['alt'] = alt
     d['src'] = list(src)
     return d
 
@@ -100,16 +104,26 @@ SOURCES = {
     'athlon_sniper': {'name': 'Athlon Outdoors: Russian sniper rifles', 'url': 'https://athlonoutdoors.com/article/6-russian-sniper-rifles-wwii/'},
     'fm2032': {'name': 'US Army FM 20-32, appendix C (GlobalSecurity)', 'url': 'https://www.globalsecurity.org/military/library/policy/army/fm/20-32/appc.html'},
     'coldwargamer': {'name': 'Cold War Gamer: Soviet regimental engineer company (viitab Grau „Instant Russian Obstacles“)', 'url': 'https://coldwargamer.blogspot.com/2017/?m=0'},
+    'grau_mto': {'name': 'L. Grau, C. Bartles. The Russian Way of War (FMSO, 2016), lk 334–335, 350 (motolaskurpataljoni tagalarühma masinad)',
+                 'url': 'https://ia800705.us.archive.org/0/items/The_Russian_Way_of_War_Force_Structure_Tactics_and_Moderniza/The_Russian_Way_of_War__Force_Structure_Tactics_and_Modernization_of_the_Russian_Ground_Forces_Dr._Lester_W._Grau_and_Charles_K._Bartles.pdf'},
+    'grau_eng': {'name': 'L. Grau, C. Bartles. The Russian Way of War (FMSO, 2016), lk 303 (pioneeripataljoni BAT-2 ja TMM-3/TMM-6)',
+                 'url': 'https://ia800705.us.archive.org/0/items/The_Russian_Way_of_War_Force_Structure_Tactics_and_Moderniza/The_Russian_Way_of_War__Force_Structure_Tactics_and_Modernization_of_the_Russian_Ground_Forces_Dr._Lester_W._Grau_and_Charles_K._Bartles.pdf'},
+    'grau_recon': {'name': 'L. Grau, C. Bartles. The Russian Way of War (FMSO, 2016), lk 277–278 (luure: BRDM-2, Tigr)',
+                   'url': 'https://ia800705.us.archive.org/0/items/The_Russian_Way_of_War_Force_Structure_Tactics_and_Moderniza/The_Russian_Way_of_War__Force_Structure_Tactics_and_Modernization_of_the_Russian_Ground_Forces_Dr._Lester_W._Grau_and_Charles_K._Bartles.pdf'},
+    'natint_uav': {'name': 'National Interest: Russian Drones Are Playing a Major Role in the War Against Ukraine', 'url': 'https://nationalinterest.org/blog/techland-when-great-power-competition-meets-digital-world/russian-drones-are-playing-major-role'},
+    'eurasiantimes_assault': {'name': 'EurAsian Times: Russia’s STORM assault unit (ründeüksuse 2S9, 82/120 mm miinipildujad)', 'url': 'https://www.eurasiantimes.com/?p=140635'},
+    'armsnet_bmm': {'name': 'ARMSNET (ODIN/WEG andmed): BMM-3 (Bde Aid Stn)', 'url': 'https://armsnet.duckdns.org/equipment/32e88f11-73cd-474e-eacb-08de6e3c1543'},
+    'armyguide_bmm': {'name': 'Army Guide: BMM', 'url': 'https://www.army-guide.com/eng/product1994.html'},
     'ebmil_eng': {'name': 'Doutrina Militar Terrestre (eb.mil.br): Russian engineer units', 'url': 'https://ebrevistas.eb.mil.br/DMT/article/download/10925/8807'},
 }
 
 # ---------------------------------------------------------------------------
 # Masinate plokid (avalikud allikad, igal real ≥ 2 allikat)
 def ifv(q):
-    return [E('BMP-2', 'BMP-2', q, ['battleorder_bmp', 'grau', 'tradoc_ref']),
-            E('BMP-3', 'BMP-3', q, ['battleorder_bmp', 'tradoc_ref']),
-            E('BTR-82A', 'BTR-82A', q, ['battleorder_bmp', 'gs_49']),
-            E('MT-LB', 'MT-LB', q, ['grau', 'battleorder_bmp', 'gs_49'])]
+    return [E('BMP-2', 'BMP-2', q, ['battleorder_bmp', 'grau', 'tradoc_ref'], alt='ifv'),
+            E('BMP-3', 'BMP-3', q, ['battleorder_bmp', 'tradoc_ref'], alt='ifv'),
+            E('BTR-82A', 'BTR-82A', q, ['battleorder_bmp', 'gs_49'], alt='ifv'),
+            E('MT-LB', 'MT-LB', q, ['grau', 'battleorder_bmp', 'gs_49'], alt='ifv')]
 
 ML_WEAPONS = [E('AK-74', 'AK-74M', None, ['battleorder_bmp', 'grau']),
               E('GP-25', 'GP-25', None, ['battleorder_bmp', 'grau']),
@@ -118,25 +132,25 @@ ML_WEAPONS = [E('AK-74', 'AK-74M', None, ['battleorder_bmp', 'grau']),
               E('RPG-7', 'RPG-7', None, ['battleorder_bmp', 'oocities'])]
 
 def tanks(q):
-    return [E('T-72', 'T-72', q, ['grau', 'janes_tank', 'natint_t72']),
-            E('T-80', 'T-80', q, ['janes_tank', 'janes_parade', 'armymil_losses']),
-            E('T-90M', 'T-90M', q, ['janes_tank', 'janes_parade', 'armymil_losses'])]
+    return [E('T-72', 'T-72', q, ['grau', 'janes_tank', 'natint_t72'], alt='tank'),
+            E('T-80', 'T-80', q, ['janes_tank', 'janes_parade', 'armymil_losses'], alt='tank'),
+            E('T-90M', 'T-90M', q, ['janes_tank', 'janes_parade', 'armymil_losses'], alt='tank')]
 
 def howitzers(q):
-    return [E('2S19 Msta-S', '2S19 Msta', q, ['grau', 'armyrec_art', 'tradoc_ref']),
-            E('2S3 Akatsija', '2S3 Akatsiya', q, ['twz_art', 'gs_49'])]
+    return [E('2S19 Msta-S', '2S19 Msta', q, ['grau', 'armyrec_art', 'tradoc_ref'], alt='how'),
+            E('2S3 Akatsija', '2S3 Akatsiya', q, ['twz_art', 'gs_49'], alt='how')]
 
 def mrl(q):
-    return [E('BM-21 Grad', 'BM-21 Grad', q, ['grau', 'tradoc_ref', 'defence24_art']),
-            E('2B17M Tornado-G', '2B17M Tornado-G', q, ['defence24_art', 'gs_58'])]
+    return [E('BM-21 Grad', 'BM-21 Grad', q, ['grau', 'tradoc_ref', 'defence24_art'], alt='mrl'),
+            E('2B17M Tornado-G', '2B17M Tornado-G', q, ['defence24_art', 'gs_58'], alt='mrl')]
 
 MORTAR_120 = lambda q: [E('2B11/2S12', '2B11/2S12', q, ['grau', 'wiki_2s12', 'oocities', 'cmbs'])]
 AGS17 = [E('AGS-17', 'AGS-17', None, ['grau', 'fmso_restr', 'oocities'])]
 AGS17_ASSAULT = [E('AGS-17', 'AGS-17', None, ['euromaidan_assault', 'fmso_restr'])]
 RPO = [E('RPO-A Šmel', 'RPO-A „Shmel“', None, ['fmso_restr', 'isw_assault'])]
 METIS = [E('9K115 Metis-M1', 'AT-13 Saxhorn-2 (Metis-M1 / 9K115)', None, ['grau', 'battleorder_btr', 'oocities'])]
-MANPADS = [E('9K38 Igla', 'Igla (9K38)', None, ['grau', 'tradoc_ref', 'armyrec_ad']),
-           E('9K333 Verba', 'Verba (9K333)', None, ['grau', 'shephard_verba', 'armyrec_ad'])]
+MANPADS = [E('9K38 Igla', 'Igla (9K38)', None, ['grau', 'tradoc_ref', 'armyrec_ad'], alt='manpads'),
+           E('9K333 Verba', 'Verba (9K333)', None, ['grau', 'shephard_verba', 'armyrec_ad'], alt='manpads')]
 RECON_VEH = [E('BRM-1K', 'BRM-1K', None, ['armyrec_brm', 'gs_brm']),
              E('GAZ-233014 Tigr', 'GAZ-233014/TIGR', None, ['defence24_recon', 'gs_recon2015'])]
 RECON_UAV = [E('Orlan-10', 'Orlan-10', None, ['jamestown_uav', 'gs_recon2015']),
@@ -146,6 +160,21 @@ SNIPER = [E('SVD Dragunov', 'SVD „Dragunov“', None, ['jamestown_sniper', 'cm
           E('SV-98', 'SV-98', None, ['defenceblog_sv98', 'athlon_sniper']),
           E('ASVK KORD', 'ASVK KORD', None, ['ie_sniper', 'armyrec_svdm'])]
 KORNET_T = lambda q: [E('9P162 Kornet-T', '9P162 Kornet-T', q, ['grau', 'tradoc_ref'])]
+RECON_VEH2 = [E('BRDM-2', 'BRDM-2 / BRDM-2M', None, ['grau_recon'])]
+TAGALA_BN = [E('BREM-L', 'BREM-L', None, ['grau_mto']),
+             E('REM-KL', 'REM-KL', None, ['grau_mto']),
+             E('MTO-UB1', 'MTO-UB1', None, ['grau_mto']),
+             E('Ural-4320', 'URAL-4320', None, ['grau_mto']),
+             E('KamAZ-4350', 'KAMAZ-4350', None, ['grau_mto']),
+             E('ATs-7,5-4320', 'ATs-7,5-4320', None, ['grau_mto'])]
+ROAD_BRIDGE = [E('BAT-2', 'BAT-2', None, ['grau_eng', 'coldwargamer']),
+               E('TMM-3', 'TMM-3', None, ['grau_eng', 'coldwargamer'])]
+POLK_UAV = [E('Orlan-10', 'Orlan-10', None, ['natint_uav', 'jamestown_uav']),
+            E('Eleron-3', 'Eleron-3', None, ['natint_uav', 'jamestown_uav'])]
+ASSAULT_MORTAR = [E('2B14 Podnos', '2B14/2B24', None, ['eurasiantimes_assault', 'euromaidan_assault'], alt='assault_mortar'),
+                  E('2B11', '2B11/2S12', None, ['eurasiantimes_assault', 'euromaidan_assault'], alt='assault_mortar')]
+ASSAULT_SPG = [E('2S9 Nona-S', '2S9 Nona', None, ['eurasiantimes_assault', 'euromaidan_assault', 'isw_assault'])]
+MED_CO = [E('BMM-3', 'BMM-3', None, ['armsnet_bmm', 'armyguide_bmm'])]
 MINELAYERS = [E('GMZ-3', 'GMZ-3', '~2–3', ['fm2032', 'ebmil_eng']),
               E('UMZ', 'UMZ', '~3', ['fm2032', 'coldwargamer'])]
 
@@ -155,11 +184,7 @@ def bn_signal(tank=False):
     return [first,
             E('R-149MA1', 'R-149MA1', '1' if tank else '2', kind='juhtimis-sidesoomuk'),
             E('R-187P1 Azart', 'R-187-P1 Azart', '4', kind='raadiojaam'),
-            E('R-168-5UN' if tank else 'R-168-5UN1', 'R-168-5UN Akveduk', '3', kind='raadiojaam'),
-            E('R-168-5KN', None, '1', kind='raadiojaam'),
-            E('P-193M1', None, '1', kind='kommutaator'),
-            E('P-274M', None, '20 km', kind='sidetraat'),
-            E('PZU-ZM-1A', None, '2', kind='akulaadija')]
+            E('R-168-5UN' if tank else 'R-168-5UN1', 'R-168-5UN Akveduk', '3', kind='raadiojaam')]
 
 
 # ---------------------------------------------------------------------------
@@ -251,7 +276,8 @@ mlpat = U('mlpat', 'Motolaskurpataljon', 'ml', '16', 604, k=3, ru='Мотост�
                 J('Transpordijagu', 6, ['Jaoülem', 'Sõidukijuht-granaadiheitur', 'Sõidukijuht-pioneer', '2x Sõidukijuht-sidemees', 'Sõidukijuht']),
                 J('Evakuatsioonijagu', 4, ['Jaoülem', 'Vanemmeister', '2x Sõidukijuht-meister']),
                 J('Transpordijagu', 6, ['Jaoülem', '5x Sõidukijuht']),
-                J('Toitlustusjagu', 7, ['Jaoülem', 'Vanemkokk', '3x Kokk', '2x Pagar'])]),
+                J('Toitlustusjagu', 7, ['Jaoülem', 'Vanemkokk', '3x Kokk', '2x Pagar'])],
+          eq=TAGALA_BN),
     ])
 
 # 2. Ründepataljon (lk 14)
@@ -277,10 +303,12 @@ rundepat = U('rundepat', 'Ründepataljon', 'assault', '16', 162, ru='Отряд 
           jaod=[J('Tanki meeskond', 3, ['Tankikomandör/rühmaülem (1. tank)', 'Sihtur-operaator', 'Vanemmehaanik-tankijuht'], k=3)],
           eq=[E('T-72', 'T-72', '~3', ['isw_assault', 'euromaidan_assault'])]),
         U('rundepat-miini', 'Miinipildujarühm', 'mortar', '14', 17, staff=SL(['Rühmaülem (v-ltn)']),
-          jaod=[J('Relvameeskond', 4, ['Relva ülem', 'Vanemsihtur', 'Sõidukijuht', 'Meeskonnaliige'], k=4)]),
+          jaod=[J('Relvameeskond', 4, ['Relva ülem', 'Vanemsihtur', 'Sõidukijuht', 'Meeskonnaliige'], k=4)],
+          eq=ASSAULT_MORTAR),
         U('rundepat-liikur', 'Liikursuurtükirühm', 'spg', '14', 10, staff=SL(['Rühmaülem (v-ltn)', 'Sõidukijuht']),
           jaod=[J('Relvameeskond', 4, ['Relva ülem*', 'Meeskonnaliige**', 'Vanemsihtur', 'Mehaanik-sõidukijuht'], k=2,
-                  note='*1. relva ülem on rühmaülema asetäitja. **2. relvameeskonna meeskonnaliige on granaadiheitur.')]),
+                  note='*1. relva ülem on rühmaülema asetäitja. **2. relvameeskonna meeskonnaliige on granaadiheitur.')],
+          eq=ASSAULT_SPG),
     ])
 
 # 3. Laskurpataljon (reserv) (lk 15)
@@ -391,7 +419,7 @@ reaktiiv = U('reaktiiv', 'Reaktiivsuurtükipatarei', 'mrl', '15', 43, ru='Реа
 luurerood = U('luurerood', 'Luurerood', 'recon', '15', 80, ru='Разведывательная рота (РР)',
     lead=[L('Luureroodu juhtkond', 8, ['Rooduülem (kpt)', 'Vanemtehnik (v-praportšik)', 'Rooduvanem (v-praportšik)', 'Sanitar-instruktor (kpr)',
                                         'Vanemluuraja-operaator (kpr)', 'Vanemsõidukijuht (kpr)', 'Luuraja-sidemees (rms)', 'Sihtur (rms)'])],
-    eq=RECON_VEH,
+    eq=RECON_VEH + RECON_VEH2,
     kids=[
         U('luurerood-ruhm', 'Luurerühm', 'recon', '14', 15, k=3, staff=SL(['Rühmaülem (v-ltn)']),
           jaod=[J('Luurejagu', 7, ['Jaoülem (srs)', 'Vanemluuraja', 'Luuraja-granaadiheitur', 'Luuraja-kuulipildur', 'Luuraja-snaiper', 'Sihtur', 'Sõidukijuht'], k=2)]),
@@ -429,16 +457,10 @@ juhtimisrood = U('juhtimisrood', 'Juhtimisrood', 'hq', '15', 81, ru='Рота у
                 J('Mobiilne automatiseeritud aparaat', 2, ['Aparaadi ülem (srs)', 'Sõidukijuht-elektrik'], k=2)],
           eq=[E('R-441-0 Liven', 'R-441-0 Liven', '1', kind='satelliidisidejaam'),
               E('R-166-0,5', 'R-166-0,5', '1', kind='raadiojaam'),
-              E('R-149AKSh-2', None, '1', kind='juhtimis-staabimasin'),
               E('R-149MA1', 'R-149MA1', '4', kind='juhtimis-staabimasin'),
-              E('P-240I', None, '1', kind='krüpteerimisaparaat, veoautol'),
-              E('R-438M', None, '4', kind='kaasaskantav satelliitsideseade'),
               E('R-168-5UN', 'R-168-5UN Akveduk', '5', kind='raadiojaam'),
-              E('R-168-5KN', None, '5', kind='raadiojaam'),
-              E('T-231-4', None, '4', kind='krüptoseade'),
               E('R-187P1 Azart', 'R-187-P1 Azart', '1', kind='raadiojaam'),
-              E('Ural-43206', 'URAL-43206', '1', kind='veoauto'),
-              E('PZU-ZM-1A', None, '1', kind='akulaadija')]),
+              E('Ural-43206', 'URAL-43206', '1', kind='veoauto')]),
         U('juhtimisrood-ejp', 'Juhtimisrühm (eesmine juhtimispunkt)', 'hq', '14', 20, staff=SL(['Rühmaülem (v-ltn)']),
           jaod=[R166,
                 J('Juhtimis-staabimasin R-149MA1', 3, STAABIMASIN),
@@ -446,8 +468,7 @@ juhtimisrood = U('juhtimisrood', 'Juhtimisrood', 'hq', '15', 81, ru='Рота у
                 J('Kantava sideseadme jagu', 6, ['Jaoülem (srs)', '4x Raadiosidemees', 'Sõidukijuht-raadiosidemees']),
                 J('Aparaat P-391P1M', 2, ['Infovahetuspunkti ülem', 'Sõidukijuht-ekspediitor'])],
           eq=[E('R-166-0,5', 'R-166-0,5', '1', kind='raadiojaam'),
-              E('R-149MA1', 'R-149MA1', '1', kind='juhtimis-staabimasin'),
-              E('P-391P1M', None, '1', kind='infovahetuspunkt')]),
+              E('R-149MA1', 'R-149MA1', '1', kind='juhtimis-staabimasin')]),
         U('juhtimisrood-komandant', 'Komandandirühm', 'fp', '14', 22, staff=SL(['Rühmaülem (v-praportšik)']),
           jaod=[J('Komandandijagu', 8, ['Jaoülem* (srs)', '3x Reguleerija', 'Reguleerija-sihtur', '2x Reguleerija-raadiotelefonist', 'Sõidukijuht-reguleerija'], k=2,
                   note='*1. jao ülem on rühmaülema asetäitja.'),
@@ -491,7 +512,8 @@ pioneerirood = U('pioneerirood', 'Pioneerirood', 'eng', '15', 66, ru='Инжен
           eq=MINELAYERS),
         U('pioneerirood-tee', 'Tee-ehitusrühm', 'eng', '14', 12, staff=SL(['Rühmaülem (v-ltn)']),
           jaod=[J('Tee-ehitusjagu', 4, ['Jaoülem-rühmaülema asetäitja', 'Vanemsõidukijuht', '2x Mehaanik-sõidukijuht']),
-                J('Mehhaniseeritud sillaehitusjagu', 7, ['Jaoülem-sõidukijuht', 'Vanempioneer', '2x Pioneer', 'Vanemsõidukijuht', '2x Mehaanik-sõidukijuht'])]),
+                J('Mehhaniseeritud sillaehitusjagu', 7, ['Jaoülem-sõidukijuht', 'Vanempioneer', '2x Pioneer', 'Vanemsõidukijuht', '2x Mehaanik-sõidukijuht'])],
+          eq=ROAD_BRIDGE),
         U('pioneerirood-tehnika', 'Tehnikarühm', 'eng', '14', 14, staff=SL(['Rühmaülem (v-ltn)']),
           jaod=[J('Pioneeri-positsioonijagu', 6, ['Jaoülem', 'Elektripaigaldise ülem', 'Mehaanik-sõidukijuht', '2x Sõidukijuht', 'Sõidukijuht-elektrik']),
                 J('Filtreerimisjaam', 3, ['Jaama ülem', 'Mehaanik', 'Sõidukijuht-motorist']),
@@ -555,6 +577,7 @@ tagalarood = U('tagalarood', 'Tagalarood', 'sup', '15', 113, ru='Рота мат
 
 meditsiinirood = U('meditsiinirood', 'Meditsiinirood', 'med', '15', 57, ru='Медицинская рота (МР)',
     note='50 voodikohta.',
+    eq=MED_CO,
     staff=SL(['Rooduülem-arst-spetsialist (meditsiiniteenistuse kapten)', 'Rooduvanem (v-praportšik)', 'Vanemtehnik (v-praportšik)',
               'Meditsiinistatistik (spetsialist)']),
     kids=[
@@ -587,7 +610,8 @@ polk_uav = U('polkuav', 'UAV rühm', 'uav', '14', 24, ru='Взвод беспи�
     staff=SL(['Rühmaülem (v-ltn)']),
     jaod=[J('Lühimaa UAV jagu', 7, ['Jaoülem', '2x Vanemoperaator', '3x Operaator', 'Sõidukijuht']),
           J('Kopteri tüüpi UAV jagu', 8, ['Jaoülem', 'Vanemoperaator', '4x Operaator', 'Operaator-pioneer', 'Sõidukijuht']),
-          J('FPV jagu', 8, ['Jaoülem', 'Vanemoperaator', '4x Operaator', 'Operaator-pioneer', 'Sõidukijuht'])])
+          J('FPV jagu', 8, ['Jaoülem', 'Vanemoperaator', '4x Operaator', 'Operaator-pioneer', 'Sõidukijuht'])],
+    eq=POLK_UAV)
 
 # Orkester (17 + 14 tsiviilisikut) ja klubi (3 tsiviilisikut) jäetakse välja (kasutaja 02.12.2026).
 
