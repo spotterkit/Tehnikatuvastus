@@ -4581,9 +4581,9 @@ function practiceEntries(){
   return CATEGORIES.filter(e => selectedGroupIds.has(e.group) && e.files && e.files.length > 0 && !practiceExcluded.has(e.cat));
 }
 
-function practiceModelList(gid, box){
+function practiceModelList(gids, box){
   box.innerHTML = '';
-  const models = practiceModelsOf(gid);
+  const models = gids.flatMap(practiceModelsOf).sort((a, b) => a.label.localeCompare(b.label, I18N.sortLocale));
   const off = models.filter(e => practiceExcluded.has(e.cat)).length;
   const tools = document.createElement('div'); tools.className = 'tr-models-tools';
   const info = document.createElement('span');
@@ -4591,7 +4591,7 @@ function practiceModelList(gid, box){
   const b = document.createElement('b'); b.textContent = (models.length - off) + ' / ' + models.length; info.append(b, ' mudelit');
   const mk = (txt, title, dis, fn) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = txt; x.title = title; x.disabled = dis; x.addEventListener('click', fn); return x; };
   tools.append(info,
-    mk('Vali kõik', 'Pane linnuke kõigile selle kategooria mudelitele', off === 0, () => { models.forEach(e => practiceExcluded.delete(e.cat)); selectedGroupIds.add(gid); practiceChanged(); }),
+    mk('Vali kõik', 'Pane linnuke kõigile selle kategooria mudelitele', off === 0, () => { models.forEach(e => { practiceExcluded.delete(e.cat); selectedGroupIds.add(e.group); }); practiceChanged(); }),
     mk('Eemalda kõik', 'Võta linnuke ära kõigilt selle kategooria mudelitelt', off === models.length, () => { models.forEach(e => practiceExcluded.add(e.cat)); practiceChanged(); }));
   const ul = document.createElement('ul');
   models.forEach(e => {
@@ -4602,7 +4602,7 @@ function practiceModelList(gid, box){
     const meta = document.createElement('span'); meta.textContent = (e.type ? e.type + ' · ' : '') + plural(usableFiles(e).length, 'pilt', 'pilti');
     lab.append(cb, name, meta);
     cb.addEventListener('change', () => {
-      if(cb.checked){ practiceExcluded.delete(e.cat); selectedGroupIds.add(gid); }   // mudeli valimine valib ka kategooria
+      if(cb.checked){ practiceExcluded.delete(e.cat); selectedGroupIds.add(e.group); }   // mudeli valimine valib ka kategooria
       else practiceExcluded.add(e.cat);
       practiceChanged();
     });
@@ -4619,7 +4619,7 @@ function renderPracticeGroups(){
   GROUPS.forEach(g => {
     if(g.parent){
       if(!seenParents.has(g.parent)){ seenParents.add(g.parent); groupGrid.appendChild(practiceParentItem(g.parent)); }
-      if(!practiceOpenGroups.has('parent:' + g.parent) || !practiceModelsOf(g.id).length) return;
+      return;
     }
     const models = practiceModelsOf(g.id);
     const n = models.length;
@@ -4627,7 +4627,7 @@ function renderPracticeGroups(){
     const inModels = models.filter(e => !practiceExcluded.has(e.cat));
     const open = practiceOpenGroups.has(g.id) && n > 0;
     const item = document.createElement('div');
-    item.className = 'tr-item' + (g.parent ? ' tr-sub' : '') + (open ? ' open' : '') + (sel ? '' : ' pg-off') + (n ? '' : ' pg-dis') + (sel && inModels.length < n ? ' changed' : '');
+    item.className = 'tr-item' + (open ? ' open' : '') + (sel ? '' : ' pg-off') + (n ? '' : ' pg-dis') + (sel && inModels.length < n ? ' changed' : '');
     const row = document.createElement('div'); row.className = 'pg-row';
     const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = sel; cb.disabled = n === 0;
     cb.setAttribute('aria-label', g.label + ': harjutusse');
@@ -4648,33 +4648,40 @@ function renderPracticeGroups(){
       : (inModels.length < n ? inModels.length + '/' + n : n) + ' ' + (n === 1 ? 'mudel' : 'mudelit') + ' · ' + plural(pics, 'pilt', 'pilti');
     row.append(cb, name, cnt);
     item.appendChild(row);
-    if(open){ const box = document.createElement('div'); box.className = 'tr-models'; practiceModelList(g.id, box); item.appendChild(box); }
+    if(open){ const box = document.createElement('div'); box.className = 'tr-models'; practiceModelList([g.id], box); item.appendChild(box); }
     groupGrid.appendChild(item);
   });
 }
 
-// Ülemise kategooria (Seadmed, Raketid ja pommid) rida: linnuke valib kõik alamgrupid, nimi avab alamgrupid.
+// Ülemine kategooria (Seadmed, Raketid ja pommid) näeb välja nagu tavaline kategooria: linnuke valib kõik
+// alamgrupid, nimi avab kõigi alamgruppide mudelid ühes nimekirjas.
 function practiceParentItem(p){
   const ids = groupsOfParent(p).filter(id => practiceModelsOf(id).length > 0);
-  const selN = ids.filter(id => selectedGroupIds.has(id)).length;
-  const key = 'parent:' + p, open = practiceOpenGroups.has(key) && ids.length > 0;
+  const models = ids.flatMap(practiceModelsOf);
+  const n = models.length;
+  const selIds = ids.filter(id => selectedGroupIds.has(id));
+  const inModels = models.filter(e => (!selIds.length || selectedGroupIds.has(e.group)) && !practiceExcluded.has(e.cat));
+  const key = 'parent:' + p, open = practiceOpenGroups.has(key) && n > 0;
   const item = document.createElement('div');
-  item.className = 'tr-item tr-parent' + (selN ? '' : ' pg-off') + (ids.length ? '' : ' pg-dis');
+  item.className = 'tr-item' + (open ? ' open' : '') + (selIds.length ? '' : ' pg-off') + (n ? '' : ' pg-dis') + (selIds.length && inModels.length < n ? ' changed' : '');
   const row = document.createElement('div'); row.className = 'pg-row';
-  const cb = document.createElement('input'); cb.type = 'checkbox'; cb.disabled = !ids.length;
-  cb.checked = ids.length > 0 && selN === ids.length; cb.indeterminate = selN > 0 && selN < ids.length;
+  const cb = document.createElement('input'); cb.type = 'checkbox'; cb.disabled = !n;
+  cb.checked = n > 0 && selIds.length === ids.length; cb.indeterminate = selIds.length > 0 && selIds.length < ids.length;
   cb.setAttribute('aria-label', GROUP_PARENTS[p] + ': harjutusse');
   cb.addEventListener('change', () => { ids.forEach(id => cb.checked ? selectedGroupIds.add(id) : selectedGroupIds.delete(id)); practiceChanged(); });
-  const name = document.createElement('button'); name.type = 'button'; name.className = 'tr-name'; name.disabled = !ids.length;
+  const name = document.createElement('button'); name.type = 'button'; name.className = 'tr-name'; name.disabled = !n;
+  name.title = 'Näita mudeleid (saad mudeleid harjutusest välja jätta)';
   name.setAttribute('aria-expanded', String(open));
   const caret = document.createElement('span'); caret.className = 'tr-caret'; caret.textContent = open ? '▾' : '▸';
   const txt = document.createElement('span'); txt.className = 'tr-name-txt'; txt.textContent = GROUP_PARENTS[p];
   name.append(caret, txt);
   name.addEventListener('click', () => { if(practiceOpenGroups.has(key)) practiceOpenGroups.delete(key); else practiceOpenGroups.add(key); renderPracticeGroups(); });
   const cnt = document.createElement('span'); cnt.className = 'pg-cnt';
-  const n = ids.reduce((a, id) => a + practiceModelsOf(id).length, 0);
-  cnt.textContent = groupCountLabel(groupsOfParent(p)[0], n);
+  const pics = inModels.reduce((a, e) => a + practicePicCount(e), 0);
+  cnt.textContent = n === 0 ? groupCountLabel(groupsOfParent(p)[0], 0)
+    : (inModels.length < n ? inModels.length + '/' + n : n) + ' ' + (n === 1 ? 'mudel' : 'mudelit') + ' · ' + plural(pics, 'pilt', 'pilti');
   row.append(cb, name, cnt); item.appendChild(row);
+  if(open){ const box = document.createElement('div'); box.className = 'tr-models'; practiceModelList(ids, box); item.appendChild(box); }
   return item;
 }
 
@@ -7420,7 +7427,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc144'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc145'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');

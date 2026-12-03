@@ -151,7 +151,7 @@ function renderConfig(){
   const grid = cfg.querySelector('#memGroups');
   const groupLabel = (g, n) => {
     const label = document.createElement('label'); label.className = 'kuld-group-check' + (g.parent ? ' mm-sub' : '');
-    if(g.parent){ label.dataset.parent = g.parent; label.hidden = !openParents.has(g.parent); }
+    if(g.parent){ label.dataset.parent = g.parent; label.hidden = true; }
     const cb = document.createElement('input'); cb.type = 'checkbox'; cb.value = g.id; cb.checked = sel.has(g.id);
     cb.addEventListener('change', () => { syncGroupsFromChecks(); syncParentChecks(); updateConfigCount(); });
     const nm = document.createElement('span'); nm.className = 'kg-name'; nm.textContent = g.label;
@@ -159,28 +159,17 @@ function renderConfig(){
     label.append(cb, nm, ct);
     return label;
   };
-  // Ülemine kategooria (Seadmed, Raketid ja pommid) on plokk: linnuke valib kõik alamgrupid, ▸ avab alamgrupid.
+  // Ülemine kategooria (Seadmed, Raketid ja pommid) on üks tavaline lahter: linnuke valib kõik alamgrupid.
+  // Alamgruppide linnukesed on peidus (nende järgi salvestatakse valik).
   const parentRow = p => {
     const subs = rows.filter(x => x.g.parent === p);
-    const row = document.createElement('div'); row.className = 'kuld-group-check mm-parent'; row.dataset.parentRow = p;
-    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.setAttribute('aria-label', GROUP_PARENTS[p]);
+    const row = document.createElement('label'); row.className = 'kuld-group-check'; row.dataset.parentRow = p;
+    const cb = document.createElement('input'); cb.type = 'checkbox';
     cb.addEventListener('change', () => {
       grid.querySelectorAll(`label[data-parent="${p}"] input`).forEach(c => c.checked = cb.checked);
       syncGroupsFromChecks(); syncParentChecks(); updateConfigCount();
     });
-    const nm = document.createElement('button'); nm.type = 'button'; nm.className = 'kg-name mm-parent-name';
-    const open = openParents.has(p);
-    nm.setAttribute('aria-expanded', String(open));
-    const caret = document.createElement('span'); caret.className = 'tr-caret'; caret.textContent = open ? '▾' : '▸';
-    const txt = document.createElement('span'); txt.textContent = GROUP_PARENTS[p];
-    nm.append(caret, ' ', txt);
-    nm.addEventListener('click', () => {
-      const nowOpen = !openParents.has(p);
-      if(nowOpen) openParents.add(p); else openParents.delete(p);
-      nm.setAttribute('aria-expanded', String(nowOpen));
-      caret.textContent = nowOpen ? '▾' : '▸';
-      grid.querySelectorAll(`label[data-parent="${p}"]`).forEach(l => l.hidden = !nowOpen);
-    });
+    const nm = document.createElement('span'); nm.className = 'kg-name'; nm.textContent = GROUP_PARENTS[p];
     const ct = document.createElement('span'); ct.className = 'kg-count';
     ct.textContent = groupCountLabel(subs[0].g.id, subs.reduce((a, x) => a + x.n, 0));
     row.append(cb, nm, ct);
@@ -206,7 +195,6 @@ function renderConfig(){
   cfg.querySelector('#memStart').addEventListener('click', () => startGame());
   updateConfigCount();
 }
-const openParents = new Set();   // avatud ülemised kategooriad (ainult selle seansi jooksul)
 // Ploki linnuke: kõik alamgrupid valitud = linnuke, osa = poolik.
 function syncParentChecks(){
   cfg.querySelectorAll('#memGroups [data-parent-row]').forEach(row => {
