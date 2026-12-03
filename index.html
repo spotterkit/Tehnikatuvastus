@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="et">
 <head>
+<script>
+// #test-link (rc149): peida leht, kuni test on täisekraanivaates avatud (muidu vilksatab avaleht). Varuks 6 s.
+if(/^#test(10|25|50)?$/i.test(location.hash || '')){
+  document.documentElement.classList.add('boot-test');
+  document.write('<style>html.boot-test body{visibility:hidden}html.boot-test{background:#0d0f0a}</style>');
+  setTimeout(function(){ document.documentElement.classList.remove('boot-test'); }, 6000);
+}
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>TEHNIKA TUVASTAMINE</title>
@@ -6241,8 +6249,7 @@ window.addEventListener('hashchange', startFromHash);
 //   Klahvid + − 0 töötavad, kui kirjutamise väli pole aktiivne (mudelinimedes on sidekriipsud).
 //   Uue pildiga suurendus nullitakse.
 // - Esc (päris täisekraanist väljumine), ☰ avalehele või ⛶ uuesti lõpetab režiimi.
-// - rc148: test ja harjutus avanevad vaikimisi täisekraanivaates (ka #test-lingilt). Kui kasutaja lülitab
-//   ⛶ nupuga välja, jääb valik selles brauseris meelde (RUN_FS_KEY) ja edaspidi avaneb tavavaade; ⛶ sisse = jälle vaikimisi.
+// - rc148/rc149: test ja harjutus avanevad alati täisekraanivaates (ka #test-lingilt); ⛶ lülitab selleks korraks välja.
 //   Lingilt avades brauser päris täisekraani ei luba (pole kasutaja vajutust): siis läheb päris täisekraanile esimesel puudutusel/klahvil.
 // ============================================================================
 (function(){
@@ -6337,16 +6344,12 @@ window.addEventListener('hashchange', startFromHash);
       try{ if(document.fullscreenElement === document.documentElement) document.exitFullscreen().catch(() => {}); }catch(e){}
     }
   }
-  const RUN_FS_KEY = 'tehnikatuvastus.runFsOff.v1';
-  const fsAutoOk = () => { try{ return localStorage.getItem(RUN_FS_KEY) !== '1'; }catch(e){ return true; } };
-  btn.addEventListener('click', () => {
-    setFs(!fsOn);
-    try{ if(fsOn) localStorage.removeItem(RUN_FS_KEY); else localStorage.setItem(RUN_FS_KEY, '1'); }catch(e){}
-  });
-  // Test/harjutus algab täisekraanivaates (vt rc148 märkus üleval).
+  btn.addEventListener('click', () => setFs(!fsOn));
+  // Test/harjutus algab alati täisekraanivaates (rc149: väljalülitust enam ei jäeta meelde).
+  try{ localStorage.removeItem('tehnikatuvastus.runFsOff.v1'); }catch(e){}   // rc148 salvestatud valik ära
   function autoFs(){
-    if(fsOn || !fsAutoOk() || runScreen.style.display === 'none') return;
-    setFs(true);
+    if(!fsOn && runScreen.style.display !== 'none') setFs(true);
+    document.documentElement.classList.remove('boot-test');   // #test-link: leht nähtavaks alles täisekraanivaates
   }
   const _showRunScreen = showRunScreen;
   showRunScreen = function(){ _showRunScreen.apply(this, arguments); autoFs(); };
@@ -7459,7 +7462,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc148'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc149'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');
