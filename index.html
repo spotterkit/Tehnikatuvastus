@@ -4239,6 +4239,7 @@ window.addEventListener('popstate', () => {
   else if(lbOpen) closeLightbox(true, true);
   else if(modelGallery.classList.contains('open') && galleryStack.length) galleryGoBack(true);
   else if(modelGallery.classList.contains('open')) closeModelGallery(true);
+  else if(window.StructureView && window.StructureView.sheetOpen()) window.StructureView.closeSheet(true);   // struktuuri üksuse info
 });
 
 const lightbox = document.getElementById('lightbox');
@@ -7427,7 +7428,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc145'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc146'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');

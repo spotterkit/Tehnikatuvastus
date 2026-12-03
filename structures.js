@@ -2,7 +2,7 @@
 // STRUKTUURID: Vene relvajõudude motolaskurpolgu võimalik struktuur (2024)
 // Avalehe nupp „Struktuurid“ avab polgu skeemi. Liikumine samm-sammult: klõps alluval üksusel avab
 // selle skeemi (kui tal on alluvaid) või üksuse info. Üleval on rada (Motolaskurpolk › Tankipataljon).
-// Üksuse infos: isikkoosseis, juhtimine, jaod ja ametikohad, vene nimi, masinad ja relvad.
+// Üksuse infos: isikkoosseis, juhtimine, jaod ja ametikohad, vene nimi, varustus (masinad, relvad, seadmed).
 // Masinakaart viib kataloogi kirjeni (openModelGallery); kataloogis puuduv masin on hall.
 //
 // Andmed: data/structures.js (genereeritud). Tingmärgid: images/symbols (MIL-STD-2525D osad, nagu
@@ -72,7 +72,7 @@ const CSS = `
 .st-note{max-width:560px;margin:8px auto 0;font-size:12px;color:var(--bone-dim);line-height:1.45;text-align:center;}
 .st-tree{position:relative;margin-top:18px;padding-top:18px;}
 .st-tree:before{content:"";position:absolute;left:50%;top:0;height:18px;border-left:2px solid var(--line);}
-.st-kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;border-top:2px solid var(--line);padding-top:14px;}
+.st-kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 20px;border-top:2px solid var(--line);padding-top:14px;}
 .st-card{white-space:normal;position:relative;min-width:0;width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--panel-2);padding:8px 8px 10px;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;color:inherit;font:inherit;letter-spacing:0;text-transform:none;font-weight:400;min-height:0;}
 .st-card:hover,.st-card:focus-visible{border-color:var(--olive);}
 .st-card .st-stage{background:#f4f4ee;padding:4px;width:100%;box-sizing:border-box;display:flex;justify-content:center;}
@@ -82,7 +82,12 @@ const CSS = `
 .st-card .chips{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;}
 .st-chip{font-size:11px;padding:1px 6px;border:1px solid var(--line);color:var(--bone-dim);white-space:nowrap;}
 .st-chip.more{border-color:var(--olive);color:var(--olive);}
-.st-mult{position:absolute;right:6px;top:6px;font-size:12px;font-weight:700;color:#222;background:#f4f4ee;border:1px solid #999;padding:0 4px;}
+/* Mitu ühesugust üksust: kaardi taga 1–2 nihutatud kaardi serva (kaardipakk) ja nime ees suur ×N. */
+.st-card.multi2{box-shadow:5px 5px 0 -1px var(--panel-2),5px 5px 0 0 var(--line);}
+.st-card.multi3{box-shadow:5px 5px 0 -1px var(--panel-2),5px 5px 0 0 var(--line),10px 10px 0 -1px var(--panel-2),10px 10px 0 0 var(--line);}
+.st-card.multi2:hover,.st-card.multi3:hover{box-shadow:5px 5px 0 -1px var(--panel-2),5px 5px 0 0 var(--olive),10px 10px 0 -1px var(--panel-2),10px 10px 0 0 var(--olive);}
+.st-card.multi2:hover{box-shadow:5px 5px 0 -1px var(--panel-2),5px 5px 0 0 var(--olive);}
+.st-k{color:var(--olive);font-size:17px;font-weight:700;margin-right:4px;white-space:nowrap;}
 .st-n:before{content:"(";}.st-n:after{content:")";}
 /* Info (külgpaneel / alt avanev leht) */
 .st-back{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:900;}
@@ -119,6 +124,11 @@ const CSS = `
 .st-eqc.off:hover{border-color:var(--line);}
 .st-eqc.off .th{display:none;}
 .st-eqnote{font-size:12px;color:var(--bone-dim);margin-top:6px;line-height:1.45;}
+.st-disc{font-size:12px;color:var(--bone-dim);line-height:1.45;margin:0 0 10px;padding:6px 9px;border-left:3px solid var(--olive);background:var(--panel-2);}
+/* Alternatiivid (nt BMP-2 / BMP-3 / BTR-82A / MT-LB): üks raam, kogus kehtib kogu grupi kohta */
+.st-alt{grid-column:1/-1;border:1px dashed var(--line);padding:8px;}
+.st-alt .hd2{font-size:12px;color:var(--bone-dim);margin-bottom:7px;line-height:1.4;}
+.st-alt .hd2 .q{color:var(--olive);margin-left:6px;white-space:nowrap;}
 `;
 const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
 
@@ -245,7 +255,7 @@ function render(){
   }
 }
 
-// Masinate ja relvade arv üksuses koos alluvatega (iga mudel üks kord).
+// Varustuse (masinad, relvad, seadmed) mudelite arv üksuses koos alluvatega (iga mudel üks kord).
 function countEq(u){
   const seen = new Set();
   walk(u, x => (x.eq || []).forEach(e => seen.add(e.cat || e.name)));
@@ -256,14 +266,19 @@ function cardEl(k){
   const c = el('button', 'st-card');
   c.type = 'button';
   c.appendChild(symbolEl(k));
-  if(k.k > 1) c.appendChild(el('span', 'st-mult', '×' + k.k));
-  const nm = el('div', 'nm', k.name);
+  const nm = el('div', 'nm');
+  if(k.k > 1){
+    c.classList.add(k.k >= 3 ? 'multi3' : 'multi2');
+    nm.appendChild(el('span', 'st-k', '×' + k.k));
+    c.setAttribute('aria-label', k.k + ' × ' + k.name);
+  }
+  nm.appendChild(el('span', null, k.name));
   c.appendChild(nm);
   const pe = peopleEl(k);
   if(pe){ const m = el('div', 'meta'); m.appendChild(pe); c.appendChild(m); }
   const chips = el('div', 'chips');
   const ne = countEq(k);
-  if(ne) chips.appendChild(el('span', 'st-chip', ne === 1 ? '1 masin' : ne + ' masinat'));
+  if(ne) chips.appendChild(el('span', 'st-chip', 'Varustus: ' + ne));
   if(k.kids && k.kids.length) chips.appendChild(el('span', 'st-chip more', 'alluvad ›'));
   if(chips.childNodes.length) c.appendChild(chips);
   c.addEventListener('click', () => { if(k.kids && k.kids.length) go(k.id); else openSheet(k); });
@@ -312,7 +327,7 @@ function section(titleText){
   s.appendChild(el('h3', null, titleText));
   return s;
 }
-function eqCard(e){
+function eqCard(e, hideQ){
   const entry = catalogEntry(e.cat);
   const c = el(entry ? 'button' : 'div', 'st-eqc' + (entry ? '' : ' off'));
   if(entry) c.type = 'button';
@@ -321,12 +336,12 @@ function eqCard(e){
   c.appendChild(el('div', 'nm', e.name));
   if(e.kind) c.appendChild(el('div', 'kd', e.kind));
   else if(entry && entry.type) c.appendChild(el('div', 'kd', entry.type));
-  if(e.q) c.appendChild(el('div', 'q', e.q));
+  if(e.q && !hideQ) c.appendChild(el('div', 'q', e.q));
   if(entry){
     c.title = 'Ava kataloogis';
     c.addEventListener('click', () => { if(typeof openModelGallery === 'function') openModelGallery(entry, 'photos'); });
-    // Pisipilt: eelistatakse hoidla pilti (kiire, töötab offline), muidu esimene Commonsi pilt.
-    const file = entry.files.find(f => /^(\.\/)?images\//.test(f)) || entry.files[0];
+    // Pisipilt: kataloogi esimene pilt (sama, mis galeriis esimesena; kasutaja 03.12.2026 – esimesed pildid on selged).
+    const file = entry.files[0];
     if(typeof fetchSpecificFile === 'function' && file){
       fetchSpecificFile(file).then(info => {
         if(!info || !info.url || !c.isConnected) return;
@@ -338,10 +353,44 @@ function eqCard(e){
   }
   return c;
 }
+// Brauseri/telefoni tagasi-nupp sulgeb info (nagu „Sulge“): avamisel lisatakse history kirje (index.html pushLayer),
+// UI kaudu sulgemisel eemaldatakse see popLayer-iga; tagasi-nupu korral kutsub index.html popstate closeSheet(true).
+function removeSheetDom(){
+  if(sheet){ sheet.remove(); sheet = null; }
+  if(sheetBack){ sheetBack.remove(); sheetBack = null; }
+}
+function eqSection(u){
+  const s = section('Varustus');
+  s.appendChild(el('div', 'st-disc', 'Varustus on koondatud avalikest allikatest. Loetelu ei pruugi olla täielik ja üksuses ei pruugi olla kõiki nimetatud masinaid korraga.'));
+  const g = el('div', 'st-eq');
+  const list = u.eq;
+  for(let i = 0; i < list.length; ){
+    const e = list[i];
+    if(!e.alt){ g.appendChild(eqCard(e)); i++; continue; }
+    let j = i;
+    while(j < list.length && list[j].alt === e.alt) j++;
+    const grp = list.slice(i, j);
+    if(grp.length === 1){ g.appendChild(eqCard(e)); i = j; continue; }
+    const box = el('div', 'st-alt');
+    const hd = el('div', 'hd2');
+    hd.appendChild(el('span', null, 'Variandid: üksuses võib olla üks neist või mitu segamini.'));
+    if(e.q){ hd.append(' '); hd.appendChild(el('span', 'q', 'Kokku ' + e.q)); }
+    box.appendChild(hd);
+    const g2 = el('div', 'st-eq');
+    grp.forEach(x => g2.appendChild(eqCard(x, true)));
+    box.appendChild(g2);
+    g.appendChild(box);
+    i = j;
+  }
+  s.appendChild(g);
+  if(list.some(e => e.q && e.q.startsWith('~'))) s.appendChild(el('div', 'st-eqnote', '~ = hinnanguline kogus avalike allikate järgi.'));
+  return s;
+}
 function openSheet(u){
-  closeSheet();
+  if(sheet) removeSheetDom();                       // info vahetub: history kirje jääb samaks
+  else if(typeof pushLayer === 'function') pushLayer();
   sheetBack = el('div', 'st-back');
-  sheetBack.addEventListener('click', closeSheet);
+  sheetBack.addEventListener('click', () => closeSheet());
   sheet = el('div', 'st-sheet');
   sheet.setAttribute('role', 'dialog');
   sheet.setAttribute('aria-modal', 'true');
@@ -359,20 +408,13 @@ function openSheet(u){
   hd.appendChild(t);
   const cl = el('button', 'close', 'Sulge');
   cl.type = 'button';
-  cl.addEventListener('click', closeSheet);
+  cl.addEventListener('click', () => closeSheet());
   hd.appendChild(cl);
   sheet.appendChild(hd);
   if(u.note) sheet.appendChild(el('div', 'st-eqnote', u.note));
 
-  // Masinad ja relvad
-  if(u.eq && u.eq.length){
-    const s = section('Masinad ja relvad');
-    const g = el('div', 'st-eq');
-    u.eq.forEach(e => g.appendChild(eqCard(e)));
-    s.appendChild(g);
-    if(u.eq.some(e => e.q && e.q.startsWith('~'))) s.appendChild(el('div', 'st-eqnote', '~ = hinnanguline kogus avalike allikate järgi.'));
-    sheet.appendChild(s);
-  }
+  // Varustus
+  if(u.eq && u.eq.length) sheet.appendChild(eqSection(u));
   // Juhtimine
   if((u.lead && u.lead.length) || (u.staff && u.staff.length)){
     const s = section('Juhtimine');
@@ -398,9 +440,10 @@ function openSheet(u){
   document.body.append(sheetBack, sheet);
   cl.focus();
 }
-function closeSheet(){
-  if(sheet){ sheet.remove(); sheet = null; }
-  if(sheetBack){ sheetBack.remove(); sheetBack = null; }
+function closeSheet(fromPop){
+  if(!sheet) return;
+  removeSheetDom();
+  if(fromPop !== true && typeof popLayer === 'function') popLayer();
 }
 
 // ---------------------------------------------------------------------------
@@ -432,5 +475,5 @@ document.addEventListener('keydown', e => {
 const btn = document.getElementById('startStructuresBtn');
 if(btn) btn.addEventListener('click', open);
 
-window.StructureView = {open, hide, _data: D, _byId: BY_ID};
+window.StructureView = {open, hide, closeSheet, sheetOpen: () => !!sheet, _data: D, _byId: BY_ID};
 })();
