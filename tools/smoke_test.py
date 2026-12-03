@@ -159,7 +159,6 @@ def main():
         # 2) test + täisekraan + suurendus
         def t_test():
             home()
-            ev("() => localStorage.removeItem('tehnikatuvastus.runFsOff.v1')")
             p.click("#startTest10Btn")
             p.wait_for_function("() => document.getElementById('photo').style.display === 'block'")
             check("test avaneb täisekraanivaates", ev("() => document.body.classList.contains('run-fs')"))
@@ -186,12 +185,11 @@ def main():
             p.click("#runFsBtn")
             check("täisekraan välja", not ev("() => document.body.classList.contains('run-fs')"))
             home(); p.click("#startTest25Btn")
-            check("väljalülitus jääb meelde (uus test tavavaates)", not ev("() => document.body.classList.contains('run-fs')"))
-            p.click("#runFsBtn")
-            check("⛶ sisse → jälle vaikimisi täisekraan", ev("() => localStorage.getItem('tehnikatuvastus.runFsOff.v1') === null"))
+            check("pärast väljalülitust algab uus test jälle täisekraanis", ev("() => document.body.classList.contains('run-fs')"))
             p.goto("about:blank"); p.goto(base + "/index.html#test10")
             p.wait_for_function("() => document.getElementById('photo').style.display === 'block'")
             check("#test10 link avaneb täisekraanivaates", ev("() => document.body.classList.contains('run-fs')") and "/ 10" in p.text_content(".fs-score"))
+            check("#test10 link: leht nähtav (boot-test eemaldatud)", not ev("() => document.documentElement.classList.contains('boot-test')"))
             p.click("#runFsBtn")
         step("Genereeri test + täisekraan", t_test)
 
@@ -222,6 +220,7 @@ def main():
             check("valik jääb meelde", ev("() => [selectedGroupIds.size, practiceExcluded.size, practiceOnePerModel]") == [1, 1, True])
             p.click("#startPracticeBtn"); p.wait_for_timeout(300)
             check("voor: iga mudel üks kord", ev("() => TOTAL_IMAGES") == n_models - 1)
+            check("harjutus algab täisekraanis", ev("() => document.body.classList.contains('run-fs')"))
             home(); p.click("#groupToggleBtn"); p.click("#clearAllBtn")
             check("„Tühista kõik“ tühjendab ka mudelid", ev("() => [selectedGroupIds.size, practiceExcluded.size]") == [0, 0])
             p.uncheck("#practiceOnePerModel")
