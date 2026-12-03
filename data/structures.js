@@ -599,6 +599,7 @@ window.STRUCTURE_DATA = {
           "name": "BMP-2",
           "cat": "BMP-2",
           "q": "~3",
+          "alt": "ifv",
           "src": [
            "battleorder_bmp",
            "grau",
@@ -609,6 +610,7 @@ window.STRUCTURE_DATA = {
           "name": "BMP-3",
           "cat": "BMP-3",
           "q": "~3",
+          "alt": "ifv",
           "src": [
            "battleorder_bmp",
            "tradoc_ref"
@@ -618,6 +620,7 @@ window.STRUCTURE_DATA = {
           "name": "BTR-82A",
           "cat": "BTR-82A",
           "q": "~3",
+          "alt": "ifv",
           "src": [
            "battleorder_bmp",
            "gs_49"
@@ -627,6 +630,7 @@ window.STRUCTURE_DATA = {
           "name": "MT-LB",
           "cat": "MT-LB",
           "q": "~3",
+          "alt": "ifv",
           "src": [
            "grau",
            "battleorder_bmp",
@@ -681,6 +685,7 @@ window.STRUCTURE_DATA = {
         "name": "BMP-2",
         "cat": "BMP-2",
         "q": "~10–11",
+        "alt": "ifv",
         "src": [
          "battleorder_bmp",
          "grau",
@@ -691,6 +696,7 @@ window.STRUCTURE_DATA = {
         "name": "BMP-3",
         "cat": "BMP-3",
         "q": "~10–11",
+        "alt": "ifv",
         "src": [
          "battleorder_bmp",
          "tradoc_ref"
@@ -700,6 +706,7 @@ window.STRUCTURE_DATA = {
         "name": "BTR-82A",
         "cat": "BTR-82A",
         "q": "~10–11",
+        "alt": "ifv",
         "src": [
          "battleorder_bmp",
          "gs_49"
@@ -709,6 +716,7 @@ window.STRUCTURE_DATA = {
         "name": "MT-LB",
         "cat": "MT-LB",
         "q": "~10–11",
+        "alt": "ifv",
         "src": [
          "grau",
          "battleorder_bmp",
@@ -1472,38 +1480,6 @@ window.STRUCTURE_DATA = {
         "src": [
          "pdf"
         ]
-       },
-       {
-        "name": "R-168-5KN",
-        "q": "1",
-        "kind": "raadiojaam",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
-        "name": "P-193M1",
-        "q": "1",
-        "kind": "kommutaator",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
-        "name": "P-274M",
-        "q": "20 km",
-        "kind": "sidetraat",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
-        "name": "PZU-ZM-1A",
-        "q": "2",
-        "kind": "akulaadija",
-        "src": [
-         "pdf"
-        ]
        }
       ]
      },
@@ -1662,6 +1638,50 @@ window.STRUCTURE_DATA = {
           2,
           "Pagar"
          ]
+        ]
+       }
+      ],
+      "eq": [
+       {
+        "name": "BREM-L",
+        "cat": "BREM-L",
+        "src": [
+         "grau_mto"
+        ]
+       },
+       {
+        "name": "REM-KL",
+        "cat": "REM-KL",
+        "src": [
+         "grau_mto"
+        ]
+       },
+       {
+        "name": "MTO-UB1",
+        "cat": "MTO-UB1",
+        "src": [
+         "grau_mto"
+        ]
+       },
+       {
+        "name": "Ural-4320",
+        "cat": "URAL-4320",
+        "src": [
+         "grau_mto"
+        ]
+       },
+       {
+        "name": "KamAZ-4350",
+        "cat": "KAMAZ-4350",
+        "src": [
+         "grau_mto"
+        ]
+       },
+       {
+        "name": "ATs-7,5-4320",
+        "cat": "ATs-7,5-4320",
+        "src": [
+         "grau_mto"
         ]
        }
       ]
@@ -1998,6 +2018,26 @@ window.STRUCTURE_DATA = {
         ],
         "k": 4
        }
+      ],
+      "eq": [
+       {
+        "name": "2B14 Podnos",
+        "cat": "2B14/2B24",
+        "alt": "assault_mortar",
+        "src": [
+         "eurasiantimes_assault",
+         "euromaidan_assault"
+        ]
+       },
+       {
+        "name": "2B11",
+        "cat": "2B11/2S12",
+        "alt": "assault_mortar",
+        "src": [
+         "eurasiantimes_assault",
+         "euromaidan_assault"
+        ]
+       }
       ]
      },
      {
@@ -2036,6 +2076,17 @@ window.STRUCTURE_DATA = {
         ],
         "k": 2,
         "note": "*1. relva ülem on rühmaülema asetäitja. **2. relvameeskonna meeskonnaliige on granaadiheitur."
+       }
+      ],
+      "eq": [
+       {
+        "name": "2S9 Nona-S",
+        "cat": "2S9 Nona",
+        "src": [
+         "eurasiantimes_assault",
+         "euromaidan_assault",
+         "isw_assault"
+        ]
        }
       ]
      }
@@ -2349,6 +2400,7 @@ window.STRUCTURE_DATA = {
           "name": "T-72",
           "cat": "T-72",
           "q": "~3",
+          "alt": "tank",
           "src": [
            "grau",
            "janes_tank",
@@ -2359,6 +2411,7 @@ window.STRUCTURE_DATA = {
           "name": "T-80",
           "cat": "T-80",
           "q": "~3",
+          "alt": "tank",
           "src": [
            "janes_tank",
            "janes_parade",
@@ -2369,6 +2422,7 @@ window.STRUCTURE_DATA = {
           "name": "T-90M",
           "cat": "T-90M",
           "q": "~3",
+          "alt": "tank",
           "src": [
            "janes_tank",
            "janes_parade",
@@ -2383,6 +2437,7 @@ window.STRUCTURE_DATA = {
         "name": "T-72",
         "cat": "T-72",
         "q": "~10",
+        "alt": "tank",
         "src": [
          "grau",
          "janes_tank",
@@ -2393,6 +2448,7 @@ window.STRUCTURE_DATA = {
         "name": "T-80",
         "cat": "T-80",
         "q": "~10",
+        "alt": "tank",
         "src": [
          "janes_tank",
          "janes_parade",
@@ -2403,6 +2459,7 @@ window.STRUCTURE_DATA = {
         "name": "T-90M",
         "cat": "T-90M",
         "q": "~10",
+        "alt": "tank",
         "src": [
          "janes_tank",
          "janes_parade",
@@ -2579,38 +2636,6 @@ window.STRUCTURE_DATA = {
         "src": [
          "pdf"
         ]
-       },
-       {
-        "name": "R-168-5KN",
-        "q": "1",
-        "kind": "raadiojaam",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
-        "name": "P-193M1",
-        "q": "1",
-        "kind": "kommutaator",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
-        "name": "P-274M",
-        "q": "20 km",
-        "kind": "sidetraat",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
-        "name": "PZU-ZM-1A",
-        "q": "2",
-        "kind": "akulaadija",
-        "src": [
-         "pdf"
-        ]
        }
       ]
      },
@@ -2748,6 +2773,7 @@ window.STRUCTURE_DATA = {
       "name": "T-72",
       "cat": "T-72",
       "q": "~31",
+      "alt": "tank",
       "src": [
        "grau",
        "janes_tank",
@@ -2758,6 +2784,7 @@ window.STRUCTURE_DATA = {
       "name": "T-80",
       "cat": "T-80",
       "q": "~31",
+      "alt": "tank",
       "src": [
        "janes_tank",
        "janes_parade",
@@ -2768,6 +2795,7 @@ window.STRUCTURE_DATA = {
       "name": "T-90M",
       "cat": "T-90M",
       "q": "~31",
+      "alt": "tank",
       "src": [
        "janes_tank",
        "janes_parade",
@@ -2934,6 +2962,7 @@ window.STRUCTURE_DATA = {
           "name": "2S19 Msta-S",
           "cat": "2S19 Msta",
           "q": "~3",
+          "alt": "how",
           "src": [
            "grau",
            "armyrec_art",
@@ -2944,6 +2973,7 @@ window.STRUCTURE_DATA = {
           "name": "2S3 Akatsija",
           "cat": "2S3 Akatsiya",
           "q": "~3",
+          "alt": "how",
           "src": [
            "twz_art",
            "gs_49"
@@ -3018,6 +3048,7 @@ window.STRUCTURE_DATA = {
           "name": "2S19 Msta-S",
           "cat": "2S19 Msta",
           "q": "~3",
+          "alt": "how",
           "src": [
            "grau",
            "armyrec_art",
@@ -3028,6 +3059,7 @@ window.STRUCTURE_DATA = {
           "name": "2S3 Akatsija",
           "cat": "2S3 Akatsiya",
           "q": "~3",
+          "alt": "how",
           "src": [
            "twz_art",
            "gs_49"
@@ -3096,6 +3128,7 @@ window.STRUCTURE_DATA = {
         "name": "2S19 Msta-S",
         "cat": "2S19 Msta",
         "q": "~6",
+        "alt": "how",
         "src": [
          "grau",
          "armyrec_art",
@@ -3106,6 +3139,7 @@ window.STRUCTURE_DATA = {
         "name": "2S3 Akatsija",
         "cat": "2S3 Akatsiya",
         "q": "~6",
+        "alt": "how",
         "src": [
          "twz_art",
          "gs_49"
@@ -3283,6 +3317,7 @@ window.STRUCTURE_DATA = {
       "name": "2S19 Msta-S",
       "cat": "2S19 Msta",
       "q": "~18",
+      "alt": "how",
       "src": [
        "grau",
        "armyrec_art",
@@ -3293,6 +3328,7 @@ window.STRUCTURE_DATA = {
       "name": "2S3 Akatsija",
       "cat": "2S3 Akatsiya",
       "q": "~18",
+      "alt": "how",
       "src": [
        "twz_art",
        "gs_49"
@@ -3395,6 +3431,7 @@ window.STRUCTURE_DATA = {
         "name": "BM-21 Grad",
         "cat": "BM-21 Grad",
         "q": "~2",
+        "alt": "mrl",
         "src": [
          "grau",
          "tradoc_ref",
@@ -3405,6 +3442,7 @@ window.STRUCTURE_DATA = {
         "name": "2B17M Tornado-G",
         "cat": "2B17M Tornado-G",
         "q": "~2",
+        "alt": "mrl",
         "src": [
          "defence24_art",
          "gs_58"
@@ -3488,6 +3526,7 @@ window.STRUCTURE_DATA = {
         "name": "BM-21 Grad",
         "cat": "BM-21 Grad",
         "q": "~2",
+        "alt": "mrl",
         "src": [
          "grau",
          "tradoc_ref",
@@ -3498,6 +3537,7 @@ window.STRUCTURE_DATA = {
         "name": "2B17M Tornado-G",
         "cat": "2B17M Tornado-G",
         "q": "~2",
+        "alt": "mrl",
         "src": [
          "defence24_art",
          "gs_58"
@@ -3560,6 +3600,7 @@ window.STRUCTURE_DATA = {
       "name": "BM-21 Grad",
       "cat": "BM-21 Grad",
       "q": "~4–6",
+      "alt": "mrl",
       "src": [
        "grau",
        "tradoc_ref",
@@ -3570,6 +3611,7 @@ window.STRUCTURE_DATA = {
       "name": "2B17M Tornado-G",
       "cat": "2B17M Tornado-G",
       "q": "~4–6",
+      "alt": "mrl",
       "src": [
        "defence24_art",
        "gs_58"
@@ -3779,6 +3821,13 @@ window.STRUCTURE_DATA = {
       "src": [
        "defence24_recon",
        "gs_recon2015"
+      ]
+     },
+     {
+      "name": "BRDM-2",
+      "cat": "BRDM-2 / BRDM-2M",
+      "src": [
+       "grau_recon"
       ]
      }
     ]
@@ -4112,14 +4161,6 @@ window.STRUCTURE_DATA = {
         ]
        },
        {
-        "name": "R-149AKSh-2",
-        "q": "1",
-        "kind": "juhtimis-staabimasin",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
         "name": "R-149MA1",
         "cat": "R-149MA1",
         "q": "4",
@@ -4129,42 +4170,10 @@ window.STRUCTURE_DATA = {
         ]
        },
        {
-        "name": "P-240I",
-        "q": "1",
-        "kind": "krüpteerimisaparaat, veoautol",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
-        "name": "R-438M",
-        "q": "4",
-        "kind": "kaasaskantav satelliitsideseade",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
         "name": "R-168-5UN",
         "cat": "R-168-5UN Akveduk",
         "q": "5",
         "kind": "raadiojaam",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
-        "name": "R-168-5KN",
-        "q": "5",
-        "kind": "raadiojaam",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
-        "name": "T-231-4",
-        "q": "4",
-        "kind": "krüptoseade",
         "src": [
          "pdf"
         ]
@@ -4183,14 +4192,6 @@ window.STRUCTURE_DATA = {
         "cat": "URAL-43206",
         "q": "1",
         "kind": "veoauto",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
-        "name": "PZU-ZM-1A",
-        "q": "1",
-        "kind": "akulaadija",
         "src": [
          "pdf"
         ]
@@ -4309,14 +4310,6 @@ window.STRUCTURE_DATA = {
         "cat": "R-149MA1",
         "q": "1",
         "kind": "juhtimis-staabimasin",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
-        "name": "P-391P1M",
-        "q": "1",
-        "kind": "infovahetuspunkt",
         "src": [
          "pdf"
         ]
@@ -4605,6 +4598,7 @@ window.STRUCTURE_DATA = {
        {
         "name": "9K38 Igla",
         "cat": "Igla (9K38)",
+        "alt": "manpads",
         "src": [
          "grau",
          "tradoc_ref",
@@ -4614,6 +4608,7 @@ window.STRUCTURE_DATA = {
        {
         "name": "9K333 Verba",
         "cat": "Verba (9K333)",
+        "alt": "manpads",
         "src": [
          "grau",
          "shephard_verba",
@@ -4627,6 +4622,7 @@ window.STRUCTURE_DATA = {
      {
       "name": "9K38 Igla",
       "cat": "Igla (9K38)",
+      "alt": "manpads",
       "src": [
        "grau",
        "tradoc_ref",
@@ -4636,6 +4632,7 @@ window.STRUCTURE_DATA = {
      {
       "name": "9K333 Verba",
       "cat": "Verba (9K333)",
+      "alt": "manpads",
       "src": [
        "grau",
        "shephard_verba",
@@ -4878,6 +4875,24 @@ window.STRUCTURE_DATA = {
           2,
           "Mehaanik-sõidukijuht"
          ]
+        ]
+       }
+      ],
+      "eq": [
+       {
+        "name": "BAT-2",
+        "cat": "BAT-2",
+        "src": [
+         "grau_eng",
+         "coldwargamer"
+        ]
+       },
+       {
+        "name": "TMM-3",
+        "cat": "TMM-3",
+        "src": [
+         "grau_eng",
+         "coldwargamer"
         ]
        }
       ]
@@ -5985,6 +6000,16 @@ window.STRUCTURE_DATA = {
       ]
      }
     ],
+    "eq": [
+     {
+      "name": "BMM-3",
+      "cat": "BMM-3",
+      "src": [
+       "armsnet_bmm",
+       "armyguide_bmm"
+      ]
+     }
+    ],
     "note": "50 voodikohta."
    },
    {
@@ -6113,6 +6138,24 @@ window.STRUCTURE_DATA = {
        [
         "Sõidukijuht"
        ]
+      ]
+     }
+    ],
+    "eq": [
+     {
+      "name": "Orlan-10",
+      "cat": "Orlan-10",
+      "src": [
+       "natint_uav",
+       "jamestown_uav"
+      ]
+     },
+     {
+      "name": "Eleron-3",
+      "cat": "Eleron-3",
+      "src": [
+       "natint_uav",
+       "jamestown_uav"
       ]
      }
     ]
@@ -6265,6 +6308,34 @@ window.STRUCTURE_DATA = {
   "coldwargamer": {
    "name": "Cold War Gamer: Soviet regimental engineer company (viitab Grau „Instant Russian Obstacles“)",
    "url": "https://coldwargamer.blogspot.com/2017/?m=0"
+  },
+  "grau_mto": {
+   "name": "L. Grau, C. Bartles. The Russian Way of War (FMSO, 2016), lk 334–335, 350 (motolaskurpataljoni tagalarühma masinad)",
+   "url": "https://ia800705.us.archive.org/0/items/The_Russian_Way_of_War_Force_Structure_Tactics_and_Moderniza/The_Russian_Way_of_War__Force_Structure_Tactics_and_Modernization_of_the_Russian_Ground_Forces_Dr._Lester_W._Grau_and_Charles_K._Bartles.pdf"
+  },
+  "grau_eng": {
+   "name": "L. Grau, C. Bartles. The Russian Way of War (FMSO, 2016), lk 303 (pioneeripataljoni BAT-2 ja TMM-3/TMM-6)",
+   "url": "https://ia800705.us.archive.org/0/items/The_Russian_Way_of_War_Force_Structure_Tactics_and_Moderniza/The_Russian_Way_of_War__Force_Structure_Tactics_and_Modernization_of_the_Russian_Ground_Forces_Dr._Lester_W._Grau_and_Charles_K._Bartles.pdf"
+  },
+  "grau_recon": {
+   "name": "L. Grau, C. Bartles. The Russian Way of War (FMSO, 2016), lk 277–278 (luure: BRDM-2, Tigr)",
+   "url": "https://ia800705.us.archive.org/0/items/The_Russian_Way_of_War_Force_Structure_Tactics_and_Moderniza/The_Russian_Way_of_War__Force_Structure_Tactics_and_Modernization_of_the_Russian_Ground_Forces_Dr._Lester_W._Grau_and_Charles_K._Bartles.pdf"
+  },
+  "natint_uav": {
+   "name": "National Interest: Russian Drones Are Playing a Major Role in the War Against Ukraine",
+   "url": "https://nationalinterest.org/blog/techland-when-great-power-competition-meets-digital-world/russian-drones-are-playing-major-role"
+  },
+  "eurasiantimes_assault": {
+   "name": "EurAsian Times: Russia’s STORM assault unit (ründeüksuse 2S9, 82/120 mm miinipildujad)",
+   "url": "https://www.eurasiantimes.com/?p=140635"
+  },
+  "armsnet_bmm": {
+   "name": "ARMSNET (ODIN/WEG andmed): BMM-3 (Bde Aid Stn)",
+   "url": "https://armsnet.duckdns.org/equipment/32e88f11-73cd-474e-eacb-08de6e3c1543"
+  },
+  "armyguide_bmm": {
+   "name": "Army Guide: BMM",
+   "url": "https://www.army-guide.com/eng/product1994.html"
   },
   "ebmil_eng": {
    "name": "Doutrina Militar Terrestre (eb.mil.br): Russian engineer units",
