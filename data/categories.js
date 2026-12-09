@@ -694,6 +694,7 @@ const CATEGORIES = [
   { label: "P-800 Oniks", group: "cruise_missiles", type: "Tiibrakett", cat: "P-800", nato: "SS-N-26 Strobile", files: ["3M55_Yakhont_Onyx_SS-N-26_Armia_2018.jpg"] },
   { label: "Kh-22/Kh-32", group: "cruise_missiles", type: "Tiibrakett", cat: "Kh-22", nato: "AS-4 Kitchen", files: ["Х-22.jpg"] },
   { label: "Kh-59MK2/Kh-69", group: "cruise_missiles", type: "Tiibrakett", cat: "Kh-59MK2", nato: "AS-22", files: ["Kh-59MK2_missile_at_MAKS-2015_02.jpg"] },
+  { label: "Filin", group: "cruise_missiles", type: "Tiibrakett", cat: "Filin", files: ["images/cruise_missile/filin.webp"] },
 
   // Õhk-maa raketid (group: "air_to_surface_missiles")
   { label: "Kh-35", group: "air_to_surface_missiles", type: "Õhk-maa rakett", cat: "Kh-35", nato: "AS-20 Kayak", files: ["Kh-35E_fol_maks2009.jpg"] },
