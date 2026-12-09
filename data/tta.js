@@ -1,7 +1,7 @@
 // TTA andmestik. Võti = mudeli `cat` väärtus index.html CATEGORIES-is (nt "BMD-2").
 // Kirje kuju ja töövoog: vt DATA_NOTES.txt. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.TTA_DATA = {
-  "version": 34,
+  "version": 35,
   "models": {
     "BMD-2": {
       "status": "unverified",
@@ -12230,6 +12230,167 @@ window.TTA_DATA = {
       },
       "sources": [
         {"name": "Wikipedia: Nebo-M", "url": "https://en.wikipedia.org/wiki/Nebo-M", "retrieved": "2026-12-02"}
+      ]
+    },
+    "DJI Mavic 3": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Tsiviilne kokkupandav kvadrokopter, mida kasutatakse sõjas luureks.",
+        "maxTakeoffWeightKg": 0.895,
+        "maxSpeed": 76,
+        "endurance": 0.77,
+        "ferryRange": 30,
+        "controlRange": 15,
+        "sensors": "Hasselbladi 4/3 CMOS kaamera (20 MP) ja telekaamera (12 MP, 7–28× digisuum)"
+      },
+      "notes": {
+        "maxSpeed": "21 m/s; Euroopa Liidus kuni 19 m/s.",
+        "endurance": "46 min (tuuleta, tootja katses).",
+        "controlRange": "CE-normi järgi 8 km."
+      },
+      "sources": [
+        {"name": "DJI: Mavic 3 specs", "url": "https://www.dji.com/support/product/mavic-3", "retrieved": "2026-12-09"},
+        {"name": "Meduza: How drones change everything and nothing (2025)", "url": "https://meduza.io/en/feature/2025/06/13/how-drones-change-everything-and-nothing", "retrieved": "2026-12-09"}
+      ]
+    },
+    "Bumerang": {
+      "status": "unverified",
+      "values": {
+        "productionStatus": {"status": ["new"], "asOf": 2026},
+        "purpose": "FPV-kvadrokopter maasihtmärkide ründamiseks (kasutusel alates 2023. aastast).",
+        "maxTakeoffWeightKg": 3.1,
+        "payload": 2,
+        "maxSpeed": 200,
+        "endurance": 0.25,
+        "ferryRange": 5,
+        "serviceCeiling": 1000
+      },
+      "sources": [
+        {"name": "GUR sanktsioonide andmebaas (Ukraina kaitseluure): Bumerang", "url": "https://war-sanctions.gur.gov.ua/en/uav/435", "retrieved": "2026-12-09"},
+        {"name": "Militarnyi: Russian Boomerang FPV drones shifted to frequencies unavailable to most detectors (2026)", "url": "https://militarnyi.com/?p=486596", "retrieved": "2026-12-09"}
+      ]
+    },
+    "Upyr-PVO": {
+      "status": "unverified",
+      "values": {
+        "productionStatus": {"status": ["new"], "asOf": 2026},
+        "purpose": "Püüdurdroon kaugmaa-droonide hävitamiseks (kasutusel alates 2026. aastast).",
+        "engine": "Kaks elektrimootorit",
+        "maxSpeed": 300,
+        "ferryRange": 30,
+        "specialEquipment": "Operaator juhib drooni sihtmärgini käsitsi"
+      },
+      "sources": [
+        {"name": "Militarnyi: Russians begin using Upyr-PVO drones to intercept Ukrainian long-range UAVs (2026)", "url": "https://militarnyi.com/en/news/russians-begin-using-upyr-pvo-drones-to-intercept-ukrainian-long-range-uavs/", "retrieved": "2026-12-09"}
+      ]
+    },
+    "Upyr": {
+      "status": "unverified",
+      "values": {
+        "productionStatus": {"status": ["new"], "asOf": 2024},
+        "purpose": "FPV-droon (kasutusel alates 2023. aastast); on ka retranslaatoriga versioon, mis pikendab ründedroonide tegevusulatust.",
+        "specialEquipment": "Korpus, antennid ja väikesed osad 3D-prinditud; retranslaatoriga versioonil kaks suurt antenni ja GPS-moodul"
+      },
+      "sources": [
+        {"name": "Militarnyi: Russians increase the range and stability of FPV drones (2024)", "url": "https://militarnyi.com/en/news/russians-increase-the-range-and-stability-of-fpv-drones/", "retrieved": "2026-12-09"},
+        {"name": "Ukrainska Pravda: Ukraine sanctions Russian drone manufacturers (2024)", "url": "https://www.pravda.com.ua/eng/news/2024/12/16/7489373/", "retrieved": "2026-12-09"}
+      ]
+    },
+    "Knyaz Vandal Novgorodsky (KVN)": {
+      "status": "unverified",
+      "values": {
+        "productionStatus": {"status": ["new"], "asOf": 2026},
+        "purpose": "Valguskaabli kaudu juhitav FPV-ründedroon (kasutusel alates 2024. aastast).",
+        "warheadMass": 3,
+        "controlRange": 50,
+        "specialEquipment": "Juhtimine ja videopilt valguskaabli kaudu, raadioside segamine seda ei mõjuta"
+      },
+      "notes": {
+        "controlRange": "Esimestel versioonidel 15–20 km."
+      },
+      "sources": [
+        {"name": "Wikipedia: Ushkuynik KVN", "url": "https://en.wikipedia.org/wiki/Ushkuynik_KVN", "retrieved": "2026-12-09"},
+        {"name": "Euromaidan Press: Russia's ring-wing FPV drones (2026)", "url": "https://euromaidanpress.com/2026/03/29/ring-fpv/", "retrieved": "2026-12-09"}
+      ]
+    },
+    "Ovod": {
+      "status": "unverified",
+      "values": {
+        "productionStatus": {"status": ["new"], "asOf": 2026},
+        "purpose": "FPV-ründedroon.",
+        "maxTakeoffWeightKg": 5.4,
+        "payload": 4.5,
+        "maxSpeed": 180,
+        "endurance": 0.17,
+        "combatRadius": 5,
+        "serviceCeiling": 5000,
+        "specialEquipment": "Sihtmärgile suunamise süsteem; kannab killu- või lõhkelaengut"
+      },
+      "sources": [
+        {"name": "GUR sanktsioonide andmebaas (Ukraina kaitseluure): Ovod", "url": "https://war-sanctions.gur.gov.ua/en/uav/422", "retrieved": "2026-12-09"},
+        {"name": "GUR sanktsioonide andmebaas (Ukraina kaitseluure): Russian Air Transport Laboratory", "url": "https://war-sanctions.gur.gov.ua/en/uav/companies/14059", "retrieved": "2026-12-09"}
+      ]
+    },
+    "VT-40": {
+      "status": "unverified",
+      "values": {
+        "productionStatus": {"status": ["new"], "asOf": 2026},
+        "purpose": "FPV-ründedroon (kasutusel alates 2022. aastast).",
+        "maxTakeoffWeightKg": 4.2,
+        "payload": 3,
+        "maxSpeed": 180,
+        "endurance": 0.25,
+        "combatRadius": 10,
+        "serviceCeiling": 800
+      },
+      "sources": [
+        {"name": "GUR sanktsioonide andmebaas (Ukraina kaitseluure): PVC-1 (VT-40)", "url": "https://war-sanctions.gur.gov.ua/en/uav/421", "retrieved": "2026-12-09"},
+        {"name": "GUR sanktsioonide andmebaas (Ukraina kaitseluure): Sudoplatovi keskus", "url": "https://war-sanctions.gur.gov.ua/en/sanctions/companies/14302", "retrieved": "2026-12-09"}
+      ]
+    },
+    "BM-35": {
+      "status": "unverified",
+      "values": {
+        "productionStatus": {"status": ["new"], "asOf": 2026},
+        "purpose": "Deltatiivaga ründedroon sõidukite, tehnika ja varustusteede ründamiseks (kasutusel alates 2025. aastast).",
+        "engine": "Kahetaktiline bensiinimootor DLE, tõmbav propeller ninas; uuemal versioonil reaktiivmootor",
+        "maxSpeed": 350,
+        "ferryRange": 200,
+        "warheadMass": 10,
+        "specialEquipment": "Kaamera ja analoogvideoside (3,3 GHz) sihtimiseks; osal droonidel Starlinki terminal kaugjuhtimiseks"
+      },
+      "notes": {
+        "maxSpeed": "Andmed kehtivad reaktiivmootoriga versiooni kohta.",
+        "ferryRange": "Andmed kehtivad reaktiivmootoriga versiooni kohta.",
+        "warheadMass": "Andmed kehtivad reaktiivmootoriga versiooni kohta."
+      },
+      "sources": [
+        {"name": "Militarnyi: Russia begins using BM-35 and BM-70 jet-powered UAVs (2026)", "url": "https://militarnyi.com/en/news/russia-begins-using-bm-35-and-bm-70-jet-powered-uavs-ukrainian-military-shows-their-destruction/", "retrieved": "2026-12-09"},
+        {"name": "Militarnyi: Russians install Starlink on BM-35 kamikaze drone for first time (2026)", "url": "https://militarnyi.com/en/news/russians-install-starlink-on-bm-35-kamikaze-drone-for-first-time/", "retrieved": "2026-12-09"},
+        {"name": "Euromaidan Press: The drone hunting Ukraine's Patriots uses Starlink to dodge jamming (2026)", "url": "https://euromaidanpress.com/2026/01/23/russia-weaponizes-starlink-to-hunt-ukraines-most-critical-air-defenses/", "retrieved": "2026-12-09"}
+      ]
+    },
+    "Filin": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Odav maapealse stardiga tiibrakett (kasutusel alates 2026. aastast).",
+        "launchPlatform": "Maapealne heitja, start tahkekütusel kiirendiga",
+        "missileLength": 3.5,
+        "wingspan": 3,
+        "engine": "R500 turboreaktiivmootor",
+        "warheadMass": 100,
+        "firingRange": 1200,
+        "missileSpeed": "kuni 800 km/h",
+        "guidance": "Inertsiaalnavigatsioon (Hiina) ja häirekindel satelliitnavigatsiooni moodul Kometa"
+      },
+      "notes": {
+        "warheadMass": "Ka 50 kg lõhkepeaga versioon.",
+        "firingRange": "Teistel andmetel 600–1200 km."
+      },
+      "sources": [
+        {"name": "Ukrainska Pravda: Defence Intelligence reveals details of new Russian Filin cruise missile (2026)", "url": "https://www.pravda.com.ua/eng/news/2026/10/22/8059200/", "retrieved": "2026-12-09"},
+        {"name": "Euromaidan Press: What's inside Russia's Filin missile (2026)", "url": "https://euromaidanpress.com/?p=429552", "retrieved": "2026-12-09"},
+        {"name": "FDD's Long War Journal: Ukrainian intelligence details new low-cost Russian cruise missile (2026)", "url": "https://www.longwarjournal.org/archives/2026/10/analysis-ukrainian-intelligence-details-new-low-cost-russian-cruise-missile.php", "retrieved": "2026-12-09"}
       ]
     }
   },

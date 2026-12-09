@@ -915,7 +915,9 @@ window.I18N_DATA = {
     "Välitelefon": "Field telephone",
     "Satelliitside kompleks": "Satellite communication system",
     "Õhutõrjekompleksi laadimismasin": "Air defence system transporter-loader",
-    "Juhitav pomm": "Guided bomb"
+    "Juhitav pomm": "Guided bomb",
+    "FPV-Ründedroon": "FPV loitering munition",
+    "FPV-Luuredroon": "FPV reconnaissance UAV"
   },
   // Liigi erand konkreetsele mudelile (võti = cat), kui sama eestikeelne liik vajab eri tõlget.
   "typeByCat": {
@@ -1053,7 +1055,8 @@ window.I18N_DATA = {
     "Ural-53099 Taifun-U": "Ural-53099 Typhoon-U",
     "Ural-63095 Taifun-U, 6x6": "Ural-63095 Typhoon-U, 6x6",
     "K-53949 Taifun-K, 4x4": "K-53949 Typhoon-K, 4x4",
-    "S-500 Prometei": "S-500 Prometey"
+    "S-500 Prometei": "S-500 Prometey",
+    "Bumerang": "Boomerang"
   },
   // Grupid (GROUPS label).
   "groups": {
@@ -4141,7 +4144,34 @@ window.I18N_DATA = {
     "Start katapuldilt või kõrgemalt kohalt; juhtimine FPV-kaamera abil": "Launched from a catapult or from an elevated position; controlled via an FPV camera",
     "Nebo-M radarikompleksi liikuv X-sagedusala radar õhusihtmärkide avastamiseks.": "Mobile X-band radar of the Nebo-M radar complex for detecting air targets.",
     "X-sagedusala (AESA)": "X-band (AESA)",
-    "Nebo-M radarikompleksi juhtimispunkt, mis koondab eri radarite andmed ühtseks õhuolukorra pildiks.": "Command post of the Nebo-M radar complex that fuses data from the different radars into a single air picture."
+    "Nebo-M radarikompleksi juhtimispunkt, mis koondab eri radarite andmed ühtseks õhuolukorra pildiks.": "Command post of the Nebo-M radar complex that fuses data from the different radars into a single air picture.",
+    "Tsiviilne kokkupandav kvadrokopter, mida kasutatakse sõjas luureks.": "Civilian foldable quadcopter used in war for reconnaissance.",
+    "Hasselbladi 4/3 CMOS kaamera (20 MP) ja telekaamera (12 MP, 7–28× digisuum)": "Hasselblad 4/3 CMOS camera (20 MP) and tele camera (12 MP, 7–28× digital zoom)",
+    "21 m/s; Euroopa Liidus kuni 19 m/s.": "21 m/s; up to 19 m/s in the European Union.",
+    "46 min (tuuleta, tootja katses).": "46 min (no wind, manufacturer's test).",
+    "CE-normi järgi 8 km.": "8 km under CE rules.",
+    "FPV-kvadrokopter maasihtmärkide ründamiseks (kasutusel alates 2023. aastast).": "FPV quadcopter for attacking ground targets (in service since 2023).",
+    "Püüdurdroon kaugmaa-droonide hävitamiseks (kasutusel alates 2026. aastast).": "Interceptor UAV for destroying long-range drones (in service since 2026).",
+    "Operaator juhib drooni sihtmärgini käsitsi": "The operator steers the drone to the target manually",
+    "FPV-droon (kasutusel alates 2023. aastast); on ka retranslaatoriga versioon, mis pikendab ründedroonide tegevusulatust.": "FPV drone (in service since 2023); a relay version also exists that extends the reach of strike drones.",
+    "Korpus, antennid ja väikesed osad 3D-prinditud; retranslaatoriga versioonil kaks suurt antenni ja GPS-moodul": "Body, antennas and small parts 3D-printed; the relay version has two large antennas and a GPS module",
+    "Valguskaabli kaudu juhitav FPV-ründedroon (kasutusel alates 2024. aastast).": "Fibre-optic-controlled FPV loitering munition (in service since 2024).",
+    "Juhtimine ja videopilt valguskaabli kaudu, raadioside segamine seda ei mõjuta": "Control and video via fibre-optic cable, unaffected by radio jamming",
+    "Esimestel versioonidel 15–20 km.": "Early versions: 15–20 km.",
+    "FPV-ründedroon.": "FPV loitering munition.",
+    "Sihtmärgile suunamise süsteem; kannab killu- või lõhkelaengut": "Terminal homing system; carries a fragmentation or high-explosive charge",
+    "FPV-ründedroon (kasutusel alates 2022. aastast).": "FPV loitering munition (in service since 2022).",
+    "Deltatiivaga ründedroon sõidukite, tehnika ja varustusteede ründamiseks (kasutusel alates 2025. aastast).": "Delta-wing loitering munition for attacking vehicles, equipment and supply routes (in service since 2025).",
+    "Kahetaktiline bensiinimootor DLE, tõmbav propeller ninas; uuemal versioonil reaktiivmootor": "DLE two-stroke petrol engine, tractor propeller in the nose; newer version jet-powered",
+    "Kaamera ja analoogvideoside (3,3 GHz) sihtimiseks; osal droonidel Starlinki terminal kaugjuhtimiseks": "Camera and analogue video link (3.3 GHz) for targeting; some drones have a Starlink terminal for remote control",
+    "Andmed kehtivad reaktiivmootoriga versiooni kohta.": "Data for the jet-powered version.",
+    "Odav maapealse stardiga tiibrakett (kasutusel alates 2026. aastast).": "Low-cost ground-launched cruise missile (in service since 2026).",
+    "Maapealne heitja, start tahkekütusel kiirendiga": "Ground launcher, solid-fuel booster launch",
+    "R500 turboreaktiivmootor": "R500 turbojet engine",
+    "kuni 800 km/h": "up to 800 km/h",
+    "Inertsiaalnavigatsioon (Hiina) ja häirekindel satelliitnavigatsiooni moodul Kometa": "Inertial navigation (Chinese) and Kometa anti-jam satellite navigation module",
+    "Ka 50 kg lõhkepeaga versioon.": "A 50 kg warhead version also exists.",
+    "Teistel andmetel 600–1200 km.": "Other sources: 600–1,200 km."
   },
   // WHAT tekstid (read, märkused, alusplatvormi plokkide pealkirjad): "eestikeelne tekst failis what.js": "English".
   "whatText": {
