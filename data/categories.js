@@ -199,6 +199,7 @@ const CATEGORIES = [
   { label: "Molnja-13", group: "drones", type: "Ründedroon", cat: "Molnja-13", aka: ["Molniya-13"], files: ["images/drones/molnija13.webp"] },
   { label: "Molnja-P", group: "drones", type: "Püüdurdroon", cat: "Molnja-P", aka: ["Molnja-P"], files: ["images/drones/Molniya-P.jpg"] },
   { label: "DJI Mavic 3", group: "drones", type: "Luuredroon", cat: "DJI Mavic 3", files: ["/DJI_-_Drohne_Mavic_3.JPG", "DJI_L2A_Mavic_3_%2810-5-2024%29.jpg"] },
+  { label: "Bumerang", group: "drones", type: "FPV-Ründedroon", cat: "Bumerang", files: ["FPV-drone_of_the_Southern_Group_of_Russian_troops_on_the_Donetsk_direction.jpg", "FPV-drone_of_the_Southern_Group_of_Russian_troops_on_the_Donetsk_direction_%281%29.jpg"] },
 
   // Pioneerisoomukid ja tehnika
   { label: "IMR-2", group: "engineer", type: "Teepuhastussoomuk", cat: "IMR-2", files: ["RIAN_archive_734015_Wildfires_in_Moscow_Region%27s_Lukhovitsky_district.jpg", "EngineerFieldRide2017-07.jpg", "AssaultExercise2017-02.jpg"] },
