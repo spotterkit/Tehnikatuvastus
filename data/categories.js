@@ -703,6 +703,12 @@ const CATEGORIES = [
   { label: "9K121 Vihr-1", group: "air_to_surface_missiles", type: "Laserjuhitav tankitõrjerakett", cat: "Vikhr-1", nato: "AT-16 Scallion", files: ["Vikhr-1_mockup_at_ARMY-2022b.JPG", "9K121_AT12_MAKS2005.jpg"] },
   { label: "S-13", group: "air_to_surface_missiles", type: "Juhitamatu rakett", cat: "S-13", files: ["images/air_to_surface_missiles/s13.jpg", "images/air_to_surface_missiles/s-13_2.webp"] },
   { label: "Kh-25", group: "air_to_surface_missiles", type: "Õhk-maa rakett", cat: "Kh-25", nato: "AS-10 Karen", files: ["Kh-25ML.jpg"] },
+  { label: "LMUR", group: "air_to_surface_missiles", type: "Õhk-maa rakett", cat: "LMUR", aka: ["Izdelije 305", "Izdeliye 305"], files: ["LMUR_%28Izdeliye_305%29_ASM_at_Army-2023.jpg"] },
+  { label: "9M114 Kokon", group: "air_to_surface_missiles", type: "Õhk-maa rakett", cat: "9M114", nato: "AT-6 Spiral", aka: ["9K114 Šturm"], files: ["9M114_Shturm_ATGM_in_Park_Patriot_02.jpg"] },
+  { label: "9M120 Ataka", group: "air_to_surface_missiles", type: "Õhk-maa rakett", cat: "9M120", nato: "AT-9 Spiral-2", files: ["HeliRussia_2010_%28302-10%29.jpg"] },
+  { label: "Kh-58", group: "air_to_surface_missiles", type: "Õhk-maa rakett", cat: "Kh-58", nato: "AS-11 Kilter", aka: ["Kh-58U", "Kh-58UShKE"], files: ["Kh-58U_anti-radiation_missile_in_Park_Patriot_01.jpg"] },
+  { label: "Kh-58UShK", group: "air_to_surface_missiles", type: "Õhk-maa rakett", cat: "Kh-58UShK", nato: "AS-11 Kilter", aka: ["Kh-58U", "Kh-58UShKE"], files: ["Army-2020-292.JPG/1920px-Army-2020-292.JPG"] },
+  { label: "Kh-29", group: "air_to_surface_missiles", type: "Õhk-maa rakett", cat: "Kh-29", nato: "AS-14 Kedge", files: ["Kh-29T_air-to-surface_missile_in_Park_Patriot_01.jpg"] },
 
   // Liugpommid (group: "glide_bombs")
   { label: "UMPK", group: "glide_bombs", type: "Liugpomm", cat: "UMPK", aka: ["FAB-250", "FAB-500", "FAB-1500", "FAB-3000"], files: ["FAB-3000_with_UMPK_kit.png", "FAB-250_bomb_with_UMPK_kit_-_2024.jpg", "FAB-500T_with_a_UMPK_kit.png"] },
