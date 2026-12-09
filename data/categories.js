@@ -675,6 +675,11 @@ const CATEGORIES = [
   // Maa-õhk raketid (group: "surface_to_air_missiles")
   { label: "48N6/5V55 (S-300/S-400)", group: "surface_to_air_missiles", type: "Õhutõrjekompleksi rakett", cat: "48N6/5V55 (S-300/S-400 raketid)", files: ["S-400_missile_48N6E3.jpg"] },
   { label: "9M38M1/9M317 (Buk)", group: "surface_to_air_missiles", type: "Õhutõrjekompleksi rakett", cat: "9M38M1-9M317", nato: "SA-11 Gadfly/SA-17 Grizzly", files: ["036_-_BUK_M1_%2838536876252%29.jpg"] },
+  { label: "9M96 (S-350/S-400)", group: "surface_to_air_missiles", type: "Õhutõrjekompleksi rakett", cat: "9M96", files: ["MAKS-2017part3-077.jpg"] },
+  { label: "9M330/9M331/9M338 (Tor)", group: "surface_to_air_missiles", type: "Õhutõrjekompleksi rakett", cat: "9M330-9M338", nato: "SA-15 Gauntlet", files: ["Surface-to-air_guided_missile_9M330.jpg"] },
+  { label: "9M33 (Osa)", group: "surface_to_air_missiles", type: "Õhutõrjekompleksi rakett", cat: "9M33", nato: "SA-8 Gecko", files: ["ParkPatriot2015part8-47.jpg"] },
+  { label: "57E6/95Ja6 (Pantsir)", group: "surface_to_air_missiles", type: "Õhutõrjekompleksi rakett", cat: "57E6", nato: "SA-22 Greyhound", files: ["Pantsir-S1_missile.jpg"] },
+  { label: "9M37M/9M333 (Strela-10)", group: "surface_to_air_missiles", type: "Õhutõrjekompleksi rakett", cat: "9M333", nato: "SA-13 Gopher", aka: ["9M37"], files: ["9M333_missile_02.jpg"] },
 
   // Õhk-õhk raketid (group: "air_to_air_missiles") – pildid puudu (files: []), allikad Excelis
   { label: "R-73", group: "air_to_air_missiles", type: "Õhk-õhk rakett", cat: "R-73", nato: "AA-11 Archer", files: ["R-73.jpg"] },
