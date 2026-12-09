@@ -709,6 +709,7 @@ const CATEGORIES = [
   { label: "Kh-58", group: "air_to_surface_missiles", type: "Õhk-maa rakett", cat: "Kh-58", nato: "AS-11 Kilter", aka: ["Kh-58U", "Kh-58UShKE"], files: ["Kh-58U_anti-radiation_missile_in_Park_Patriot_01.jpg"] },
   { label: "Kh-58UShK", group: "air_to_surface_missiles", type: "Õhk-maa rakett", cat: "Kh-58UShK", nato: "AS-11 Kilter", aka: ["Kh-58U", "Kh-58UShKE"], files: ["Army-2020-292.JPG/1920px-Army-2020-292.JPG"] },
   { label: "Kh-29", group: "air_to_surface_missiles", type: "Õhk-maa rakett", cat: "Kh-29", nato: "AS-14 Kedge", files: ["Kh-29T_air-to-surface_missile_in_Park_Patriot_01.jpg"] },
+  { label: "S-24", group: "air_to_surface_missiles", type: "Juhitamatu rakett", cat: "S-24", aka: ["S-24B"], files: ["S-24B_unguided_missile_in_Park_Patriot_01.jpg", "S24B_maks2009.jpg"] },
 
   // Liugpommid (group: "glide_bombs")
   { label: "UMPK", group: "glide_bombs", type: "Liugpomm", cat: "UMPK", aka: ["FAB-250", "FAB-500", "FAB-1500", "FAB-3000"], files: ["FAB-3000_with_UMPK_kit.png", "FAB-250_bomb_with_UMPK_kit_-_2024.jpg", "FAB-500T_with_a_UMPK_kit.png"] },
