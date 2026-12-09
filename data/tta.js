@@ -1,7 +1,7 @@
 // TTA andmestik. Võti = mudeli `cat` väärtus index.html CATEGORIES-is (nt "BMD-2").
 // Kirje kuju ja töövoog: vt DATA_NOTES.txt. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.TTA_DATA = {
-  "version": 35,
+  "version": 36,
   "models": {
     "BMD-2": {
       "status": "unverified",
@@ -12391,6 +12391,282 @@ window.TTA_DATA = {
         {"name": "Ukrainska Pravda: Defence Intelligence reveals details of new Russian Filin cruise missile (2026)", "url": "https://www.pravda.com.ua/eng/news/2026/10/22/8059200/", "retrieved": "2026-12-09"},
         {"name": "Euromaidan Press: What's inside Russia's Filin missile (2026)", "url": "https://euromaidanpress.com/?p=429552", "retrieved": "2026-12-09"},
         {"name": "FDD's Long War Journal: Ukrainian intelligence details new low-cost Russian cruise missile (2026)", "url": "https://www.longwarjournal.org/archives/2026/10/analysis-ukrainian-intelligence-details-new-low-cost-russian-cruise-missile.php", "retrieved": "2026-12-09"}
+      ]
+    },
+    "9M96": {
+      "status": "unverified",
+      "values": {
+        "purpose": "S-350 ja S-400 õhutõrjekompleksi keskmaa juhitav rakett õhusihtmärkide tõrjeks.",
+        "launchPlatform": "S-350 (50P6 laskeseadmel 12 raketti) ja S-400 laskeseadmed",
+        "missileLength": 5.65,
+        "missileDiameter": 0.24,
+        "launchWeight": 420,
+        "warheadMass": 24,
+        "firingRangeMin": 1,
+        "firingRange": 120,
+        "samAltitude": {"max": 30000},
+        "missileSpeed": "1800 m/s",
+        "guidance": "Aktiivne radarsihtija"
+      },
+      "notes": {
+        "missileLength": "Andmed kehtivad 9M96E2 kohta. 9M96E: 4,75 m.",
+        "launchWeight": "9M96E: 333 kg.",
+        "firingRange": "9M96E: 40 km.",
+        "samAltitude": "9M96E: kuni 20 000 m."
+      },
+      "sources": [
+        {"name": "Wikipedia: S-350 missile system", "url": "https://en.wikipedia.org/wiki/S-350_missile_system", "retrieved": "2026-12-09"},
+        {"name": "Wikipedia: S-400 missile system", "url": "https://en.wikipedia.org/wiki/S-400_missile_system", "retrieved": "2026-12-09"},
+        {"name": "Deagel: 9M96", "url": "https://deagel.com/Defensive%20Weapons/9M96/a000991", "retrieved": "2026-12-09"}
+      ]
+    },
+    "9M330-9M338": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Tori õhutõrjekompleksi juhitav rakett õhusihtmärkide tõrjeks (9M330 kasutusel alates 1986. aastast).",
+        "launchPlatform": "Tor, Tor-M1 ja Tor-M2 laskeseadmed; vertikaalne külmstart",
+        "launchWeight": 167,
+        "warheadMass": 15,
+        "warheadType": "Lõhkepea raadiolähedussüüturiga",
+        "firingRangeMin": 1.5,
+        "firingRange": 12,
+        "samAltitude": {"min": 10, "max": 6000},
+        "missileSpeed": "Kuni Mach 2,8",
+        "guidance": "Raadiokäsujuhtimine"
+      },
+      "notes": {
+        "launchWeight": "Andmed kehtivad 9M330 kohta.",
+        "firingRange": "9M331M: 15 km.",
+        "samAltitude": "Andmed kehtivad 9M331 kohta (Tor-M1, kasutusel alates 1991. aastast)."
+      },
+      "sources": [
+        {"name": "Wikipedia: Tor missile system", "url": "https://en.wikipedia.org/wiki/Tor_missile_system", "retrieved": "2026-12-09"}
+      ]
+    },
+    "9M33": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Osa õhutõrjekompleksi juhitav rakett õhusihtmärkide tõrjeks (kasutusel alates 1972. aastast).",
+        "missileLength": 3.158,
+        "launchWeight": 126,
+        "warheadMass": 19,
+        "warheadType": "Lõhkepea kontakt- ja lähedussüüturiga",
+        "firingRangeMin": 2,
+        "firingRange": 9,
+        "samAltitude": {"min": 50, "max": 5000},
+        "missileSpeed": "Umbes Mach 2,4 (tipus ligi Mach 3)",
+        "guidance": "Raadiokäsujuhtimine; varuks optiline jälgimine"
+      },
+      "notes": {
+        "launchWeight": "9M33M3: 170 kg.",
+        "warheadMass": "9M33M3: 40 kg.",
+        "firingRangeMin": "9M33M2: 1,5 km.",
+        "firingRange": "9M33M2: 10 km; 9M33M3: umbes 15 km.",
+        "samAltitude": "9M33M2: 25–5000 m; 9M33M3: 10–12 000 m."
+      },
+      "sources": [
+        {"name": "Wikipedia: 9K33 Osa", "url": "https://en.wikipedia.org/wiki/9K33_Osa", "retrieved": "2026-12-09"}
+      ]
+    },
+    "57E6": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Pantsiri õhutõrjekompleksi kaheastmeline juhitav rakett õhusihtmärkide tõrjeks.",
+        "launchPlatform": "Pantsir-S1 (12 raketti kahes kuue toruga plokis)",
+        "launchWeight": 76,
+        "warheadMass": 20,
+        "warheadType": "Kildlõhke- ja varraslõhkepea",
+        "firingRange": 20,
+        "samAltitude": {"max": 15000},
+        "missileSpeed": "780 m/s (Mach 2,3) 18 km kaugusel",
+        "guidance": "Raadiokäsujuhtimine, varuks optiline; raketil sihtijat ei ole"
+      },
+      "notes": {
+        "warheadMass": "Andmed kehtivad 57E6-E kohta."
+      },
+      "sources": [
+        {"name": "Wikipedia: Pantsir missile system", "url": "https://en.wikipedia.org/wiki/Pantsir_missile_system", "retrieved": "2026-12-09"}
+      ]
+    },
+    "9M333": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Strela-10 õhutõrjekompleksi lähimaa juhitav rakett (9M333 kasutusel alates 1989. aastast).",
+        "launchPlatform": "Strela-10 laskeseade (4 raketti)",
+        "missileLength": 2.23,
+        "missileDiameter": 0.12,
+        "launchWeight": 42,
+        "warheadMass": 5,
+        "warheadType": "Kildlõhkepea (laienevad vardad), laserlähedussüütur ja kontaktsüütur",
+        "firingRangeMin": 0.8,
+        "firingRange": 5,
+        "samAltitude": {"min": 10, "max": 3500},
+        "missileSpeed": "517 m/s",
+        "guidance": "Kolmekanaliline sihtija: fotokontrast, infrapuna ja IR-häirete eristamine"
+      },
+      "notes": {
+        "missileLength": "9M37 ja 9M37M: 2,19 m.",
+        "launchWeight": "9M37 ja 9M37M: 40 kg.",
+        "warheadMass": "9M37 ja 9M37M: 3 kg.",
+        "samAltitude": "9M37 ja 9M37M: 25–3500 m.",
+        "guidance": "9M37 ja 9M37M: kahekanaliline (fotokontrast ja infrapuna)."
+      },
+      "sources": [
+        {"name": "Wikipedia: 9K35 Strela-10", "url": "https://en.wikipedia.org/wiki/9K35_Strela-10", "retrieved": "2026-12-09"}
+      ]
+    },
+    "LMUR": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Kopteritelt lastav juhitav rakett maasihtmärkide ründamiseks (kasutusel alates 2022. aastast).",
+        "launchPlatform": "Mi-28NM, Ka-52M, Mi-8MNP-2",
+        "missileLength": 1.945,
+        "missileDiameter": 0.2,
+        "launchWeight": 105,
+        "warheadMass": 25,
+        "warheadType": "Lõhkelõhkepea",
+        "firingRange": 14.5,
+        "missileSpeed": "230 m/s",
+        "guidance": "Optiline ja termosihtija, inertsiaal- ja satelliitnavigatsioon; kahesuunaline andmeside, operaator saab sihtmärki lennu ajal vahetada"
+      },
+      "sources": [
+        {"name": "Wikipedia: LMUR", "url": "https://en.wikipedia.org/wiki/LMUR", "retrieved": "2026-12-09"}
+      ]
+    },
+    "9M114": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Tankitõrje juhitav rakett kopteritele ja tankitõrjemasinatele (kasutusel alates 1976. aastast).",
+        "launchPlatform": "Mi-24V, 9P149 Šturm-S",
+        "missileLength": 1.625,
+        "missileDiameter": 0.13,
+        "wingspan": 0.36,
+        "launchWeight": 31.4,
+        "warheadMass": 5.3,
+        "warheadType": "Kumulatiivlõhkepea",
+        "firingRangeMin": 0.4,
+        "firingRange": 5,
+        "missileSpeed": "345 m/s",
+        "guidance": "Poolautomaatne raadiokäsujuhtimine"
+      },
+      "sources": [
+        {"name": "Wikipedia: 9K114 Shturm", "url": "https://en.wikipedia.org/wiki/9K114_Shturm", "retrieved": "2026-12-09"}
+      ]
+    },
+    "9M120": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Tankitõrje juhitav rakett kopteritele ja tankitõrjemasinatele (kasutusel alates 1985. aastast).",
+        "launchPlatform": "Mi-28, Mi-35, 9P149, BMPT",
+        "missileLength": 1.83,
+        "missileDiameter": 0.13,
+        "launchWeight": 49.5,
+        "warheadMass": 7.4,
+        "warheadType": "Tandem-kumulatiivlõhkepea",
+        "penetration": "800 mm (RHA, aktiivsoomuse taga)",
+        "firingRangeMin": 0.4,
+        "firingRange": 6,
+        "missileSpeed": "Kuni 550 m/s",
+        "guidance": "Poolautomaatne raadiokäsujuhtimine"
+      },
+      "notes": {
+        "penetration": "9M120M: 950 mm.",
+        "firingRangeMin": "9M120M: 0,8 km.",
+        "firingRange": "9M120M: 8 km; 9M120D: 10 km."
+      },
+      "sources": [
+        {"name": "Wikipedia: 9M120 Ataka", "url": "https://en.wikipedia.org/wiki/9M120_Ataka", "retrieved": "2026-12-09"}
+      ]
+    },
+    "Kh-58": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Radaritõrjerakett õhutõrje- ja muude radarite hävitamiseks (kasutusel alates 1982. aastast).",
+        "launchPlatform": "Su-24M, MiG-25BM, Su-22M4, Su-25TK, Su-30MK",
+        "missileLength": 4.8,
+        "missileDiameter": 0.38,
+        "wingspan": 1.17,
+        "launchWeight": 650,
+        "warheadMass": 149,
+        "warheadType": "Lõhkelõhkepea",
+        "firingRange": 120,
+        "missileSpeed": "Mach 3,6",
+        "guidance": "Inertsiaalne, lõppfaasis passiivne radarsihtija"
+      },
+      "notes": {
+        "firingRange": "Madalalt lastes 36 km, 15 000 m kõrguselt 160 km."
+      },
+      "sources": [
+        {"name": "Wikipedia: Kh-58", "url": "https://en.wikipedia.org/wiki/Kh-58", "retrieved": "2026-12-09"}
+      ]
+    },
+    "Kh-58UShK": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Kh-58 radaritõrjeraketi versioon, mille kokkupandavad tüürid võimaldavad kanda seda Su-57 sisemises relvaruumis.",
+        "launchPlatform": "Su-57",
+        "guidance": "Inertsiaalne, lõppfaasis passiivne radarsihtija"
+      },
+      "notes": {
+        "guidance": "Kh-58UShKE(TP): lisaks termosihtija."
+      },
+      "sources": [
+        {"name": "Wikipedia: Kh-58", "url": "https://en.wikipedia.org/wiki/Kh-58", "retrieved": "2026-12-09"}
+      ]
+    },
+    "Kh-29": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Lähimaa juhitav õhk-maa rakett (kasutusel alates 1980. aastast).",
+        "launchPlatform": "MiG-29, Su-22, Su-25, Su-27UB, Su-30MK, Su-35",
+        "missileLength": 3.9,
+        "missileDiameter": 0.38,
+        "wingspan": 1.1,
+        "launchWeight": 660,
+        "warheadMass": 320,
+        "warheadType": "Läbistav lõhkepea",
+        "firingRange": 10,
+        "guidance": "Kh-29L: poolaktiivne lasersihtija; Kh-29T ja Kh-29TE: passiivne telesihtija"
+      },
+      "notes": {
+        "missileLength": "Kh-29TE: 3,875 m.",
+        "launchWeight": "Andmed kehtivad Kh-29L kohta. Kh-29T: 685 kg; Kh-29TE: 690 kg.",
+        "firingRange": "Kh-29T: 12 km; Kh-29TE: 3–30 km."
+      },
+      "sources": [
+        {"name": "Wikipedia: Kh-29", "url": "https://en.wikipedia.org/wiki/Kh-29", "retrieved": "2026-12-09"}
+      ]
+    },
+    "S-24": {
+      "status": "unverified",
+      "values": {
+        "purpose": "240 mm juhitamatu õhk-maa rakett, mis kinnitatakse eraldi relvapüloonile.",
+        "missileLength": 2.33,
+        "missileDiameter": 0.24,
+        "launchWeight": 235,
+        "warheadMass": 123,
+        "warheadType": "Kildlõhkepea; raadiolähedussüütur RV-24 (plahvatus umbes 3 m kõrgusel)",
+        "firingRangeMin": 2,
+        "firingRange": 3
+      },
+      "sources": [
+        {"name": "Wikipedia: S-24 rocket", "url": "https://en.wikipedia.org/wiki/S-24_rocket", "retrieved": "2026-12-09"}
+      ]
+    },
+    "S-25": {
+      "status": "unverified",
+      "values": {
+        "purpose": "340 mm juhitamatu õhk-maa rakett (kasutusel alates 1975. aastast).",
+        "launchPlatform": "Su-25, Su-27, Su-34, Su-35; ühe raketiga konteiner O-25",
+        "missileLength": 3.56,
+        "missileDiameter": 0.34,
+        "launchWeight": 370,
+        "warheadType": "Kildlõhke- (S-25OF), killu- raadiolähedussüüturiga (S-25O) või läbistav (S-25OFM) lõhkepea",
+        "missileSpeed": "700 m/s",
+        "guidance": "Juhitamatu; S-25L laserjuhtimisega"
+      },
+      "sources": [
+        {"name": "Wikipedia: S-25 (rocket)", "url": "https://en.wikipedia.org/wiki/S-25_(rocket)", "retrieved": "2026-12-09"}
       ]
     }
   },
