@@ -204,6 +204,7 @@ const CATEGORIES = [
   { label: "Upyr", group: "drones", type: "FPV-Luuredroon", cat: "Upyr", files: ["images/drones/upyrfpv.png"] },
   { label: "Knyaz Vandal Novgorodsky (KVN)", group: "drones", type: "FPV-Ründedroon", cat: "Knyaz Vandal Novgorodsky (KVN)", files: ["images/drones/KVN.jfif"] },
   { label: "Ovod", group: "drones", type: "FPV-Ründedroon", cat: "Ovod", files: ["images/drones/ovod.webp"] },
+  { label: "VT-40", group: "drones", type: "FPV-Ründedroon", cat: "VT-40", files: ["images/drones/vt40.png"] },
 
   // Pioneerisoomukid ja tehnika
   { label: "IMR-2", group: "engineer", type: "Teepuhastussoomuk", cat: "IMR-2", files: ["RIAN_archive_734015_Wildfires_in_Moscow_Region%27s_Lukhovitsky_district.jpg", "EngineerFieldRide2017-07.jpg", "AssaultExercise2017-02.jpg"] },
