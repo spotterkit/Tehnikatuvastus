@@ -2471,7 +2471,14 @@ const LOCAL_IMAGE_SOURCES = {
   'images/mlrs_rockets/9m22.jpg': {name: 'OSMP', url: 'https://osmp.ngo/osmp342/'},
   'images/ad/zubr1.webp': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
   'images/ad/zubr2.jpg': {name: 'Militarnyi', url: 'https://militarnyi.com/en/news/russia-deploys-zubr-air-defense-systems-to-counter-drones/'},
-  'images/drones/Molniya-P.jpg': {name: 'United24 Media', url: 'https://united24media.com/war-in-ukraine/russia-expands-molniya-drone-family-with-new-lightning-13-variant-20008'}
+  'images/drones/Molniya-P.jpg': {name: 'United24 Media', url: 'https://united24media.com/war-in-ukraine/russia-expands-molniya-drone-family-with-new-lightning-13-variant-20008'},
+  'images/drones/Upyr-PVO.jpg': {name: 'Militarnyi', url: 'https://militarnyi.com/en/news/russians-begin-using-upyr-pvo-drones-to-intercept-ukrainian-long-range-uavs/'},
+  'images/drones/upyrfpv.png': {name: 'AISAR', url: 'https://www.aisar.tech/catalog/drone/upyr-fpv'},
+  'images/drones/KVN.jfif': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
+  'images/drones/ovod.webp': {name: 'Ukrainska Pravda', url: 'https://www.pravda.com.ua/eng/news/2026/07/29/8046387/'},
+  'images/drones/vt40.png': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
+  'images/drones/BM35.jpg': {name: 'Militarnyi', url: 'https://militarnyi.com/en/news/russia-begins-using-bm-35-and-bm-70-jet-powered-uavs-ukrainian-military-shows-their-destruction/'},
+  'images/cruise_missile/filin.webp': {name: 'Defence Blog', url: 'https://defence-blog.com/russias-new-filin-cruise-missile-caught-on-camera/'}
 };
 function localImageSource(info){
   const path = String((info && (info.rawTitle || info.url)) || '').trim().replace(/^\.\//, '');
@@ -7462,7 +7469,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc149'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc150'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');
