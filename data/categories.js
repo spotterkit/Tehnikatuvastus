@@ -623,17 +623,17 @@ const CATEGORIES = [
   // Mehitamata meresõidukid (USV) — šabloon; lisa pildifailid files[] massiividesse (kaust images/usv/).
   // Pildita read ei kajastu kusagil.
   { label: "Katran", group: "usv", type: "Mehitamata patrull- ja ründepaat", cat: "Katran", files: [] },
-  { label: "Murena-300S", group: "usv", type: "Mehitamata luure- ja ründepaat", cat: "Murena-300S", files: ["images/usv/murena.jpg"] },
+  { label: "Murena-300S", group: "usv", type: "Luure- ja ründe-USV", cat: "Murena-300S", files: ["images/usv/murena.jpg"] },
   { label: "Vizir-700", group: "usv", type: "Mehitamata ründepaat", cat: "Vizir-700", files: [] },
   { label: "Zefir/Orkan", group: "usv", type: "Mehitamata ründepaat", cat: "Orkan", files: [] },
   { label: "Oduvantšik", group: "usv", type: "Mehitamata ründepaat", cat: "Oduvantšik", files: [] },
-  { label: "BEK-1000", group: "usv", type: "Mehitamata ründepaat", cat: "BEK-1000", files: ["images/usv/BEK1000.jpg"] },
+  { label: "BEK-1000", group: "usv", type: "Ründe-USV", cat: "BEK-1000", files: ["images/usv/BEK1000.jpg"] },
   { label: "Bandit", group: "usv", type: "Mehitamata ründe- ja transpordipaat", cat: "Bandit", files: [] },
   { label: "Kama", group: "usv", type: "Mehitamata patrullpaat", cat: "Kama", files: [] },
   { label: "Afalina", group: "usv", type: "Mehitamata patrull- ja ründepaat", cat: "Afalina", files: [] },
   { label: "Trezubets", group: "usv", type: "Mehitamata patrull- ja miinitõrjepaat", cat: "Trezubets", files: [] },
-  { label: "Iskatel", group: "usv", type: "Mehitamata miinitõrjepaat", cat: "Iskatel", files: ["images/usv/iskatel.webp"] },
-  { label: "Skanda", group: "usv", type: "Mehitamata miinitõrjepaat", cat: "Skanda", files: ["images/usv/skanda.jpg"] },
+  { label: "Iskatel", group: "usv", type: "Miinitõrje-USV", cat: "Iskatel", files: ["images/usv/iskatel.webp"] },
+  { label: "Skanda", group: "usv", type: "Miinitõrje-USV", cat: "Skanda", files: ["images/usv/skanda.jpg"] },
   { label: "Farvater", group: "usv", type: "Mehitamata uurimis- ja transpordipaat", cat: "Farvater", files: [] },
   { label: "Strekoza", group: "usv", type: "Mehitamata pääste- ja transpordipaat", cat: "Strekoza", files: [] },
 
