@@ -600,6 +600,7 @@ const CATEGORIES = [
   { label: "DSh-MM/DM-11", group: "mines", type: "Suitsuküünal", cat: "Dsh-MM ja DM-11", files: ["ShD-MM_and_DM-11_-_4thTankDivisionOpenDay17p2-61.jpg"] },
   { label: "ShD-P", group: "mines", type: "Suitsuküünal", cat: "ShD-P", files: ["images/mines/shdp.jpg"] },
   { label: "UDSh", group: "mines", type: "Suitsuküünal", cat: "UDSh", files: ["UDSh_-_4thTankDivisionOpenDay17p2-62.jpg"] },
+  { label: "Prjanik", group: "mines", type: "Jalaväevastane puistmiin", cat: "Prjanik", aka: ["Pljuška", "Pryanik", "Pryanyk", "Prianyk", "Plyushka", "Pliushka", "Plushka"], files: ["images/mines/prjanik.png"] },
 
   // Mehitamata maismaasõidukid (UGV) — šabloon; lisa pildifailid files[] massiividesse (kaust images/ugv/).
   // Pildita read ei kajastu kusagil.
