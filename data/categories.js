@@ -562,9 +562,9 @@ const CATEGORIES = [
   { label: "PMN-2", group: "mines", type: "Jalaväevastane fugassmiin", cat: "PMN-2", files: ["2011._День_защиты_детей_в_Донецке_053.jpg"] },
   { label: "PMN-4", group: "mines", type: "Jalaväevastane fugassmiin", cat: "PMN-4", files: ["27th_Independent_Sevastopol_Guards_Motor_Rifle_Brigade_%28181-27%29.jpg"] },
   { label: "Vkladysh", group: "mines", type: "Jalaväevastane kildmiin-käsigranaat", cat: "Vkladysh", files: ["images/mines/vkladysh.jpg"] },
-  { label: "PFM-1S Lepestok", group: "mines", type: "Jalaväevastane puistmiin", cat: "PFM-1", files: ["images/mines/pfm1s.jpg"] },
-  { label: "POM-2S", group: "mines", type: "Jalaväevastane puistmiin", cat: "POM-2S", files: ["POM-2S.jpg"] },
-  { label: "POM-3 Medaljon", group: "mines", type: "Jalaväevastane puistmiin", cat: "POM-3", files: ["Demining_in_Kharkiv_Oblast_%282022-11-05%29_03.jpg"] },
+  { label: "PFM-1S Lepestok", group: "mines", type: "Jalaväevastane puistemiin", cat: "PFM-1", files: ["images/mines/pfm1s.jpg"] },
+  { label: "POM-2S", group: "mines", type: "Jalaväevastane puistemiin", cat: "POM-2S", files: ["POM-2S.jpg"] },
+  { label: "POM-3 Medaljon", group: "mines", type: "Jalaväevastane puistemiin", cat: "POM-3", files: ["Demining_in_Kharkiv_Oblast_%282022-11-05%29_03.jpg"] },
   { label: "POMZ-2M", group: "mines", type: "Jalaväevastane kildmiin", cat: "POMZ-2M", files: ["POMZ-2_1_(ORDATA).jpg"] },
   { label: "OZM-3", group: "mines", type: "Jalaväevastane hüppav kildmiin", cat: "OZM-3", files: ["images/mines/ozm3.jpg"] },
   { label: "OZM-72", group: "mines", type: "Jalaväevastane hüppav kildmiin", cat: "OZM-72", files: ["ОЗМ-72.jpg"] },
@@ -600,7 +600,8 @@ const CATEGORIES = [
   { label: "DSh-MM/DM-11", group: "mines", type: "Suitsuküünal", cat: "Dsh-MM ja DM-11", files: ["ShD-MM_and_DM-11_-_4thTankDivisionOpenDay17p2-61.jpg"] },
   { label: "ShD-P", group: "mines", type: "Suitsuküünal", cat: "ShD-P", files: ["images/mines/shdp.jpg"] },
   { label: "UDSh", group: "mines", type: "Suitsuküünal", cat: "UDSh", files: ["UDSh_-_4thTankDivisionOpenDay17p2-62.jpg"] },
-  { label: "Prjanik", group: "mines", type: "Jalaväevastane puistmiin", cat: "Prjanik", aka: ["Pljuška", "Pryanik", "Pryanyk", "Prianyk", "Plyushka", "Pliushka", "Plushka"], files: ["images/mines/prjanik.png"] },
+  { label: "Prjanik", group: "mines", type: "Jalaväevastane puistemiin", cat: "Prjanik", aka: ["Pljuška", "Pryanik", "Pryanyk", "Prianyk", "Plyushka", "Pliushka", "Plushka"], files: ["images/mines/prjanik.png"] },
+  { label: "PFM-2", group: "mines", type: "Jalaväevastane puistemiin", cat: "PFM-2", files: ["images/mines/PFM2.png"] },
 
   // Mehitamata maismaasõidukid (UGV) — šabloon; lisa pildifailid files[] massiividesse (kaust images/ugv/).
   // Pildita read ei kajastu kusagil.
