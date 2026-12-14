@@ -2350,6 +2350,9 @@ const LOCAL_IMAGE_SOURCES = {
   'images/ugv/omich.jpg': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
   'images/mines/pfm1s.jpg': {name: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:%21_Explosive_objects_in_War_in_Ukraine%2C_2022_%2801%29.jpg', credit: 'kärbitud'},
   'images/mines/pmp.jpg': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
+  'images/mines/prjanik.png': {name: 'Militarnyi', url: 'https://militarnyi.com/en/news/russians-drop-3d-printed-anti-personnel-mines-on-kherson/', credit: 'Foto: Suspilne'},
+  'images/mines/PFM2.png': {name: 'CAT-UXO', url: 'https://cat-uxo.com/explosive-hazards/landmines/PFM-2-Landmine'},
+  'images/mines/ptm-k2n.png': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
   'images/artillery_recon/prp3_01.jpg': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
   'images/artillery_recon/prp3_02.jpg': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
   'images/drones/privet82.jpg': {name: 'Online.ua', url: 'https://news.online.ua/ru/rossiiane-modernizirovali-udarnyi-dron-privet-82-cto-izmenilos-868924/'},
@@ -7469,7 +7472,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc151'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc152'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');
