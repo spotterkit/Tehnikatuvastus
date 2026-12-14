@@ -1,7 +1,7 @@
 // TTA andmestik. Võti = mudeli `cat` väärtus index.html CATEGORIES-is (nt "BMD-2").
 // Kirje kuju ja töövoog: vt DATA_NOTES.txt. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.TTA_DATA = {
-  "version": 36,
+  "version": 37,
   "models": {
     "BMD-2": {
       "status": "unverified",
@@ -12667,6 +12667,44 @@ window.TTA_DATA = {
       },
       "sources": [
         {"name": "Wikipedia: S-25 (rocket)", "url": "https://en.wikipedia.org/wiki/S-25_(rocket)", "retrieved": "2026-12-09"}
+      ]
+    },
+    "PTM-1": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Hajutatav plastkorpusega tankitõrje fugassmiin, mis purustab ratta või roomiku; isehävitusega.",
+        "mineMass": 1.4,
+        "mineLength": 338,
+        "mineWidth": 65,
+        "mineHeight": 75,
+        "explosiveMass": 1500,
+        "explosiveType": "PVV-12S (vedel lõhkeaine)",
+        "casing": "Plast",
+        "fuze": "Survesüütaja; rakendub ühest survest või mitmest kergest survest korpuse mis tahes osale; viivitus 2,6 s",
+        "delivery": "Kaugmineerimine: kopterid, lennukid (KMGU), mitmikraketiheitjad BM-21 ja BM-27; lahinguvalmis 60–600 s pärast; isehävitus kuni 24 h"
+      },
+      "notes": {
+        "mineLength": "Teistel andmetel 310 mm.",
+        "delivery": "Teistel andmetel isehävitus 3–40 h."
+      },
+      "sources": [
+        {"name": "Wikipedia: PTM-1", "url": "https://en.wikipedia.org/wiki/PTM-1", "retrieved": "2026-12-14"},
+        {"name": "Imperial War Museums: PGMDM anti-tank mine", "url": "https://www.iwm.org.uk/collections/item/object/30022000", "retrieved": "2026-12-14"},
+        {"name": "GlobalSecurity.org: Land Mines", "url": "https://www.globalsecurity.org/military/world/land-mines.htm", "retrieved": "2026-12-14"}
+      ]
+    },
+    "PTM-K2N": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Droonidega hajutatav kumulatiivne tankitõrjemiin, mis tabab sõidukit altpoolt (kasutusel alates 2026. aastast).",
+        "explosiveType": "Kumulatiivlaeng",
+        "casing": "Silindriline korpus",
+        "fuze": "Elektrooniline magnetiline lähedussüütaja Iskra; rakendub üle 2 kg metalli korral umbes 15 cm kauguselt; plahvatab ka miini liigutamisel (üle 20 mm või 20°)",
+        "delivery": "Heidetakse droonidelt; kuus vedrujalga seavad miini püsti"
+      },
+      "sources": [
+        {"name": "Fenix Insight METIS: PTM-K2N", "url": "https://metis.fenixinsight.com/munition/mine/ptm-k2n", "retrieved": "2026-12-14"},
+        {"name": "ITnews: PTM-K2N", "url": "http://itnews.com.ua/news/109497-ptm-k2n-rosijska-protitankova-quotmina-dropquot-dlya-dronovoyi-vijni", "retrieved": "2026-12-14"}
       ]
     }
   },
