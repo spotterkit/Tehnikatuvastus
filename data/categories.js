@@ -534,6 +534,7 @@ const CATEGORIES = [
   { label: "MRO-D", group: "weapons", type: "Suitsulaenguga leegiheitja", cat: "MRO-D", files: ["Tactical_exercises_of_Radiological%2C_Chemical_and_Biological_Protection_Troops_units_at_Shikhani_training_ground_%28410-38%29.jpg"] },
   { label: "MRO-Z", group: "weapons", type: "Süütelaenguga leegiheitja", cat: "MRO-Z", files: [] },
   { label: "TBG-7V", group: "weapons", type: "Termobaariline lask RPG-7-le", cat: "TBG-7V", files: [] },
+  { label: "KPVT", group: "weapons", type: "Raskekuulipilduja", cat: "KPVT", files: ["images/weapons/kpvt.png"] },
 
   // Väeliigid ja üksused — emblemmid ja üldfotod; šabloon, lisa pildifailid files[] massiividesse
   // (nt "images/forces/navy.jpg" või Commonsi failinimi). Pildita read ei kajastu kusagil.
