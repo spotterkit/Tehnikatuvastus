@@ -733,6 +733,8 @@ const CATEGORIES = [
   { label: "OFAB-250-270", group: "bombs", type: "Pomm", cat: "OFAB-250-270", files: ["ОФАБ-250-270_-_МАКС-2009_01.jpg"] },
   { label: "FAB-3000 M-54", group: "bombs", type: "Pomm", cat: "FAB-3000", files: ["Museum_of_Long-Range_Aviation_%28340-18%29.jpg"] },
   { label: "KAB-1500", group: "bombs", type: "Juhitav pomm", cat: "KAB-1500", files: ["Корректируемая_авиационная_бомба_КАБ–1500ЛГ-Ф-Э_с_фугасной_боевой_частью_-_МАКС-2009_01.jpg"] },
+  { label: "ODAB-500", group: "bombs", type: "Pomm", cat: "ODAB-500", files: ["ODAB_500-PMV_waxwork.JPG"] },
+  { label: "KAB-500", group: "bombs", type: "Juhitav pomm", cat: "KAB-500", aka: ["KAB-500L", "KAB-500Kr", "KAB-500OD", "KAB-500S-E", "KAB-500S"], files: ["KAB-500Kr_ARMIA_2018.jpg", "KAB-500L_aerial_bomb_in_Park_Patriot_01.jpg", "KAB-500S-E_Armia_2018_1.jpg"] },
   
 
 ];
