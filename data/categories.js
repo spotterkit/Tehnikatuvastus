@@ -272,7 +272,7 @@ const CATEGORIES = [
   { label: "Il-38", group: "planes", type: "Allveesõja luure- ja patrull-lennuk", cat: "Il-38 May", nato: "May", files: ["День_ВМФ_2020_СПб._Самолёт_Ил-38н.jpg", "RF-75355_IL38%28N%29_Russian_Navy_Air_Force_UUMB_%2832813341433%29.jpg"] },
   { label: "An-72", group: "planes", type: "Transpordilennuk", cat: "An-72 Coaler", nato: "Coaler", files: ["Russian_Air_Force_-_Antonov_An-72.jpg", "An72LANDING.jpg"] },
   { label: "Tu-142", group: "planes", type: "Allveesõja luure- ja patrull-lennuk", cat: "Tu-142", nato: "Bear", files: ["День_ВМФ_2020_СПб._Самолёт_Ту-142м.jpg"] },
-  { label: "Tu-214R", group: "planes", type: "Luurelennuk", cat: "Tu-214R", files: ["Tupolev_Tu-214R_inflight.jpg"] }
+  { label: "Tu-214R", group: "planes", type: "Luurelennuk", cat: "Tu-214R", files: ["Tupolev_Tu-214R_inflight.jpg"] },
 
   // Maasturid ning tagala- ja toetusmasinad
   { label: "BREM-D", group: "trucks", type: "Soomustatud remondi- ja äraveosoomuk", cat: "BREM-D", files: ["Army2016-297.jpg", "Army2016-296.jpg"] },
