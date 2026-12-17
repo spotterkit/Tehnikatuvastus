@@ -1,26 +1,24 @@
 // ============================================================================
-// TAKTIKA: taktikaskeemid (katseversioon)
-// Avalehe nupp „Taktika“ avab skeemide nimekirja; skeemi valik avab kaardi.
-// Praegu on ainult jõeületuse aluskaart (ilma tingmärkideta), et kaarti päris äpis proovida.
-// Kaart on ise joonistatud allika eeskujul (samades koordinaatides), vt tools/tactics/.
-// Tingmärgid, taktikaline graafika ja faasid lisanduvad hiljem (projekti dokument Taktika-otsused.md).
+// TAKTIKA: taktikaskeemid
+// Avalehe nupp „Taktika“ avab skeemide nimekirja; skeemi valik avab kaardi koos tingmärkide ja
+// taktikalise graafikaga. Faasid (A, B, C, D) näitavad tegevuse käiku; „Esita“ mängib need järjest.
+// Kaart on ise joonistatud allika eeskujul (tools/draw_map.py), andmed: data/tactics.js
+// (genereeritud: tools/build_tactics.py). Tingmärgid: images/symbols (MIL-STD-2525D osad).
+// Graafika (nooled, positsioonid, sild, koolmekoht, tule mõju) joonistatakse siin 2525D kujude järgi.
 // Kõik tekstid on eesti keeles; inglise keele tõlge tuleb i18n-en.js jaotisest „ui“ (DOM-tõlkija).
+// Otsused: projekti dokument Taktika-otsused.md.
 // ============================================================================
 (function(){
 'use strict';
 
+const D = window.TACTICS_DATA;
 const screen = document.getElementById('tacticsScreen');
-if(!screen) return;
-
-const SCHEMES = [
-  {
-    id: 'joeuletus',
-    name: 'Veekogu ületamine vastase vastupanu korral',
-    note: 'Katsekaart: tingmärgid ja faasid lisanduvad hiljem.',
-    map: 'images/tactics/joeuletus.svg',
-    w: 820, h: 557,
-  },
-];
+if(!screen || !D || !D.schemes) return;
+const SCHEMES = D.schemes;
+const NS = 'http://www.w3.org/2000/svg';
+const RED = '#D6201A', BLUE = '#1B8FD2', INK = '#1E1E1E';
+const S = 0.088;                       // tingmärgi mõõtkava (SVG osad on 612×792, keskpunkt 306,395)
+const PH = ['A', 'B', 'C', 'D'];
 
 const CSS = `
 #tacticsScreen .tk-panel{padding:18px;}
@@ -33,11 +31,33 @@ const CSS = `
 #tacticsScreen .tk-item .nm{font-size:15px;font-weight:600;color:var(--bone);line-height:1.3;}
 #tacticsScreen .tk-item .meta{font-size:12px;color:var(--bone-dim);margin-top:4px;line-height:1.4;}
 #tacticsScreen .tk-name{font-size:17px;font-weight:600;color:var(--bone);margin:0 0 10px;line-height:1.3;}
-#tacticsScreen .tk-tools{display:flex;gap:8px;align-items:center;margin-bottom:8px;}
-#tacticsScreen .tk-tools button{min-width:44px;}
-#tacticsScreen .tk-map{overflow:auto;border:1px solid var(--line);background:#C5E0B5;-webkit-overflow-scrolling:touch;max-height:78vh;}
-#tacticsScreen .tk-map img{display:block;max-width:none;user-select:none;-webkit-user-drag:none;}
+#tacticsScreen .tk-tools{display:flex;gap:6px;align-items:center;margin-bottom:8px;flex-wrap:wrap;}
+#tacticsScreen .tk-tools button{min-width:40px;padding-left:10px;padding-right:10px;}
+#tacticsScreen .tk-tools .sep{flex:1 1 8px;}
+#tacticsScreen .tk-tools button.on{border-color:var(--olive);color:var(--bone);background:var(--panel-2);box-shadow:inset 0 -2px 0 var(--olive);}
+#tacticsScreen .tk-map{overflow:auto;border:1px solid var(--line);background:#C5E0B5;-webkit-overflow-scrolling:touch;max-height:72vh;}
+#tacticsScreen .tk-map svg{display:block;margin:0 auto;user-select:none;-webkit-user-select:none;}
+#tacticsScreen .tk-cap{font-size:15px;line-height:1.5;color:var(--bone);margin:10px 0 0;min-height:1.5em;}
+#tacticsScreen .tk-cap b{color:var(--olive);margin-right:6px;}
+#tacticsScreen .tk-info{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--bone);margin-top:6px;min-height:36px;}
 #tacticsScreen .tk-note{font-size:12px;color:var(--bone-dim);margin-top:8px;line-height:1.45;}
+#tacticsScreen .tk-u{cursor:pointer;}
+#tacticsScreen .tk-u.sel .hit{stroke:#FFD23F;stroke-width:2.5;}
+#tacticsScreen .dim{opacity:.35;transition:opacity .4s;}
+#tacticsScreen .tk-g,#tacticsScreen .tk-u{transition:opacity .4s;}
+#tacticsScreen .hid{display:none;}
+#tacticsScreen .draw{stroke-dasharray:1;stroke-dashoffset:1;}
+#tacticsScreen .draw.go{transition:stroke-dashoffset 1.4s ease;stroke-dashoffset:0;}
+#tacticsScreen.tk-fs{position:fixed;inset:0;z-index:950;overflow:auto;background:var(--bg,#151a14);display:block !important;}
+#tacticsScreen.tk-fs .tk-panel{max-width:none;margin:0;height:100%;box-sizing:border-box;padding:8px;display:flex;flex-direction:column;}
+#tacticsScreen.tk-fs .tk-panel > div:last-child{flex:1;display:flex;flex-direction:column;min-height:0;}
+#tacticsScreen.tk-fs .tk-head,#tacticsScreen.tk-fs .tk-name,#tacticsScreen.tk-fs .tk-note{display:none;}
+#tacticsScreen.tk-fs .tk-tools{gap:4px;margin-bottom:6px;}
+#tacticsScreen.tk-fs .tk-tools button{min-height:34px;padding:4px 9px;font-size:12px;}
+#tacticsScreen.tk-fs .tk-map{flex:1;max-height:none;min-height:0;}
+#tacticsScreen.tk-fs .tk-cap{font-size:14px;margin-top:6px;}
+#tacticsScreen.tk-fs .tk-info{min-height:0;margin-top:2px;}
+body.tk-fs-on{overflow:hidden;}
 `;
 const style = document.createElement('style');
 style.id = 'tacticsStyles';
@@ -50,11 +70,133 @@ function el(tag, cls, text){
   if(text != null) e.textContent = text;
   return e;
 }
+function sv(tag, attrs, parent){
+  const e = document.createElementNS(NS, tag);
+  for(const k in attrs) e.setAttribute(k, attrs[k]);
+  if(parent) parent.appendChild(e);
+  return e;
+}
+const rad = a => a * Math.PI / 180;
+
+// ---------------------------------------------------------------------------
+// Graafika (2525D kujude järgi)
+// ---------------------------------------------------------------------------
+// Sujuv kõver punktide kaudu (Catmull-Rom) → tihe punktide jada.
+function smooth(pts, step){
+  const out = [];
+  for(let i = 0; i < pts.length - 1; i++){
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    const n = Math.max(2, Math.round(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / (step || 3)));
+    for(let k = 0; k < n; k++){
+      const t = k / n, t2 = t * t, t3 = t2 * t;
+      const f = (a, b, c, d) => 0.5 * ((2 * b) + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
+      out.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
+    }
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+const dstr = (pts, close) => 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + (close ? 'Z' : '');
+function arcPts(cx, cy, r, a0, a1, step){
+  const n = Math.max(4, Math.round(Math.abs(rad(a1 - a0)) * r / (step || 2)));
+  const out = [];
+  for(let k = 0; k <= n; k++){ const a = rad(a0 + (a1 - a0) * k / n); out.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+  return out;
+}
+function arrowHead(g, p, q, color, size){
+  const a = Math.atan2(q[1] - p[1], q[0] - p[0]), s = size || 6;
+  sv('path', {d: dstr([[q[0] - s * Math.cos(a - 0.45), q[1] - s * Math.sin(a - 0.45)], q, [q[0] - s * Math.cos(a + 0.45), q[1] - s * Math.sin(a + 0.45)]]),
+    fill: 'none', stroke: color, 'stroke-width': 1.6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}, g);
+}
+// Telg (põhirünnak / toetusrünnak): kahe joonega keha, nooleots; põhirünnakul teine nooleots sees.
+function axis(g, d){
+  const c = smooth(d.pts, 2), w = d.w / 2, hl = d.w * 1.1, hw = d.w * 0.95;
+  // kaugus lõpust → noolepea algus
+  let acc = 0, cut = c.length - 1;
+  for(let i = c.length - 1; i > 0; i--){ acc += Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]); if(acc >= hl){ cut = i - 1; break; } }
+  const body = c.slice(0, cut + 1), tip = c[c.length - 1], hb = c[cut];
+  const nrm = i => { const a = body[Math.max(0, i - 1)], b = body[Math.min(body.length - 1, i + 1)]; const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / L, (b[0] - a[0]) / L]; };
+  const left = body.map((p, i) => { const n = nrm(i); return [p[0] + n[0] * w, p[1] + n[1] * w]; });
+  const right = body.map((p, i) => { const n = nrm(i); return [p[0] - n[0] * w, p[1] - n[1] * w]; });
+  const n = nrm(body.length - 1);
+  const hL = [hb[0] + n[0] * hw, hb[1] + n[1] * hw], hR = [hb[0] - n[0] * hw, hb[1] - n[1] * hw];
+  const outline = [...left, hL, tip, hR, ...right.reverse()];
+  sv('path', {d: dstr(outline, false), fill: 'rgba(214,32,26,.13)', stroke: 'none'}, g);
+  sv('path', {d: dstr(outline, false), fill: 'none', stroke: RED, 'stroke-width': 1.8, 'stroke-linejoin': 'round', class: 'draw', pathLength: 1}, g);
+  if(d.kind === 'main'){
+    const dir = [tip[0] - hb[0], tip[1] - hb[1]], L = Math.hypot(dir[0], dir[1]) || 1, k = 0.42;
+    const i0 = [hb[0] + dir[0] * k, hb[1] + dir[1] * k];
+    const iL = [i0[0] + n[0] * hw * 0.55 - dir[0] / L * 2, i0[1] + n[1] * hw * 0.55 - dir[1] / L * 2];
+    const iR = [i0[0] - n[0] * hw * 0.55 - dir[0] / L * 2, i0[1] - n[1] * hw * 0.55 - dir[1] / L * 2];
+    const iT = [tip[0] - dir[0] / L * 6, tip[1] - dir[1] / L * 6];
+    sv('path', {d: dstr([iL, iT, iR]), fill: 'none', stroke: RED, 'stroke-width': 1.6, 'stroke-linejoin': 'round', class: 'draw', pathLength: 1}, g);
+  }
+}
+// Kindlustatud positsioon: kaar, mille välisküljel on nelinurksed hambad (2525D Fortified Position).
+function fort(g, d){
+  const color = d.side === 'f' ? BLUE : RED, pts = arcPts(d.cx, d.cy, d.r, d.a0, d.a1, 0.5), out = [];
+  let acc = 0, k = 0, seg = 3.2, up = false;
+  out.push(pts[0]);
+  for(let i = 1; i < pts.length; i++){
+    acc += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    if(acc >= seg){
+      acc = 0; up = !up; k++;
+      const a = Math.atan2(pts[i][1] - d.cy, pts[i][0] - d.cx);
+      const r0 = up ? d.r : d.r + 3.6, r1 = up ? d.r + 3.6 : d.r;
+      out.push([d.cx + r0 * Math.cos(a), d.cy + r0 * Math.sin(a)], [d.cx + r1 * Math.cos(a), d.cy + r1 * Math.sin(a)]);
+    } else {
+      const a = Math.atan2(pts[i][1] - d.cy, pts[i][0] - d.cx), r = up ? d.r + 3.6 : d.r;
+      out.push([d.cx + r * Math.cos(a), d.cy + r * Math.sin(a)]);
+    }
+  }
+  const attrs = {d: dstr(out), fill: 'none', stroke: color, 'stroke-width': 1.3, 'stroke-linejoin': 'miter'};
+  if(d.planned) attrs['stroke-dasharray'] = '3 2.5';
+  sv('path', attrs, g);
+}
+function route(g, d){
+  let pts;
+  if(d.arc){ const [cx, cy, r, a0, a1] = d.arc; pts = arcPts(cx, cy, r, a0, a1, 2); }
+  else pts = smooth(d.pts, 2);
+  sv('path', {d: dstr(pts), fill: 'none', stroke: RED, 'stroke-width': 1.4, 'stroke-linecap': 'round', class: 'draw', pathLength: 1}, g);
+  arrowHead(g, pts[pts.length - 3] || pts[0], pts[pts.length - 1], RED, 6);
+}
+// Hävitama (D) ja maha suruma (S): X ja täht keskel; S korral katkendjoon (kasutaja otsus 17.12).
+function xTask(g, d, letter, dashed){
+  const r = 12, gap = 6;
+  [[45, 225], [135, 315]].forEach(([a, b]) => {
+    [a, b].forEach(ang => {
+      const ca = Math.cos(rad(ang)), sa = Math.sin(rad(ang));
+      const attrs = {x1: d.x + ca * gap, y1: d.y + sa * gap, x2: d.x + ca * r, y2: d.y + sa * r, stroke: RED, 'stroke-width': 1.8, 'stroke-linecap': 'round'};
+      if(dashed) attrs['stroke-dasharray'] = '2.6 2';
+      sv('line', attrs, g);
+    });
+  });
+  const t = sv('text', {x: d.x, y: d.y + 4, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: RED, 'font-family': 'Arial, sans-serif'}, g);
+  t.textContent = letter;
+}
+function bridge(g, d){
+  const gg = sv('g', {transform: `translate(${d.x} ${d.y}) rotate(${d.ang || 0})`}, g);
+  [-1, 1].forEach(s => sv('path', {d: `M${s * 9} -14 L${s * 6} -10 L${s * 6} 10 L${s * 9} 14`, fill: 'none', stroke: INK, 'stroke-width': 1.8}, gg));
+}
+function ford(g, d){
+  const gg = sv('g', {transform: `translate(${d.x} ${d.y}) rotate(${d.ang || 0})`}, g);
+  [-3.5, 3.5].forEach(o => sv('line', {x1: -14, y1: o, x2: 14, y2: o, stroke: INK, 'stroke-width': 2.4, 'stroke-dasharray': '6 3'}, gg));
+}
+// Suurtükiväeluure vaatluspost (2525D Forward Observer Outpost): kolmnurk, täpp keskel, joon nurgast.
+function fo(g, d){
+  const s = 20, h = s * Math.sqrt(3) / 2, top = [d.x, d.y - h * 2 / 3], bl = [d.x - s / 2, d.y + h / 3], br = [d.x + s / 2, d.y + h / 3];
+  sv('path', {d: dstr([top, br, bl], true), fill: '#FF8080', stroke: INK, 'stroke-width': 1.3}, g);
+  sv('circle', {cx: d.x, cy: d.y, r: 2.6, fill: INK}, g);
+  sv('line', {x1: bl[0], y1: bl[1], x2: (top[0] + br[0]) / 2, y2: (top[1] + br[1]) / 2, stroke: INK, 'stroke-width': 1.1}, g);
+}
+function aa(g, d){
+  sv('ellipse', {cx: d.cx, cy: d.cy, rx: d.rx, ry: d.ry, fill: 'none', stroke: INK, 'stroke-width': 2, class: 'draw', pathLength: 1}, g);
+}
 
 // ---------------------------------------------------------------------------
 // Olek ja joonistamine
 // ---------------------------------------------------------------------------
-const S = {cur: null, zoom: 1};      // cur = null → nimekiri, muidu skeemi id
+const St = {cur: null, zoom: 1, phase: 'all', sel: null, timer: null};
 let tkDepth = 0;                     // selle mooduli history kirjete arv (tagasi-nupp)
 
 const panel = el('div', 'panel tk-panel');
@@ -76,7 +218,7 @@ function renderList(){
     const img = el('img');
     img.src = s.map; img.alt = ''; img.loading = 'lazy';
     const txt = el('div');
-    txt.append(el('div', 'nm', s.name), el('div', 'meta', s.note));
+    txt.append(el('div', 'nm', s.name), el('div', 'meta', 'Faasid ' + s.phases.map(p => p.id).join(', ')));
     b.append(img, txt);
     b.addEventListener('click', () => go(s.id));
     list.appendChild(b);
@@ -84,37 +226,161 @@ function renderList(){
   body.appendChild(list);
 }
 
+let scene = null;   // {svg, items:[{el, ph, unit}], cap, info, box, btns}
+function buildSvg(s){
+  const svg = sv('svg', {viewBox: `0 0 ${s.w} ${s.h}`, role: 'img'});
+  sv('image', {href: s.map, x: 0, y: 0, width: s.w, height: s.h}, svg);
+  const items = [];
+  const gl = sv('g', {}, svg);
+  const order = ['aa', 'fort', 'axis', 'route', 'bridge', 'ford', 'destroy', 'suppress', 'fo'];
+  s.graphics.slice().sort((a, b) => order.indexOf(a.t) - order.indexOf(b.t)).forEach(d => {
+    const g = sv('g', {class: 'tk-g'}, gl);
+    ({axis, fort, route, bridge, ford, fo, aa,
+      destroy: (gg, dd) => xTask(gg, dd, 'D', false), suppress: (gg, dd) => xTask(gg, dd, 'S', true)})[d.t](g, d);
+    if(d.t === 'fo') makeHit(g, d.x, d.y, 12, {name: d.name}, items);
+    items.push({el: g, ph: d.ph || null, hl: d.hl || null});
+  });
+  const ul = sv('g', {}, svg);
+  s.units.forEach(u => {
+    const g = sv('g', {class: 'tk-u'}, ul);
+    const w = 612 * S, h = 792 * S, x = u.x - 306 * S, y = u.y - 395 * S;
+    u.layers.forEach(src => sv('image', {href: src, x, y, width: w, height: h}, g));
+    if(u.lbl){ const t = sv('text', {x: u.x + 15, y: u.y + 16, 'font-size': 9.5, 'font-weight': 700, fill: INK, 'font-family': 'Arial, sans-serif'}, g); t.textContent = u.lbl; }
+    makeHit(g, u.x, u.y, 15, u, items);
+    items.push({el: g, ph: u.ph || null, unit: u});
+  });
+  const ll = sv('g', {}, svg);
+  (s.letters || []).forEach(L => {
+    const g = sv('g', {class: 'tk-g'}, ll);
+    sv('rect', {x: L.x - 8, y: L.y - 9, width: 16, height: 18, fill: '#fff', stroke: INK, 'stroke-width': 1.2}, g);
+    const t = sv('text', {x: L.x, y: L.y + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: INK, 'font-family': 'Arial, sans-serif'}, g);
+    t.textContent = L.l;
+    items.push({el: g, ph: L.l, letter: true});
+  });
+  return {svg, items};
+}
+function makeHit(g, x, y, r, info, items){
+  const hit = sv('rect', {class: 'hit', x: x - r, y: y - r - 4, width: 2 * r, height: 2 * r + 4, fill: 'transparent', stroke: 'none'}, g);
+  g.classList.add('tk-u');
+  g.addEventListener('click', ev => { ev.stopPropagation(); select(g, info); });
+  return hit;
+}
+function select(g, info){
+  if(!scene) return;
+  scene.svg.querySelectorAll('.tk-u.sel').forEach(e => e.classList.remove('sel'));
+  scene.info.textContent = '';
+  if(!g){ St.sel = null; return; }
+  g.classList.add('sel'); St.sel = info;
+  scene.info.appendChild(el('span', null, info.name));
+  if(info.cat && typeof openModelGallery === 'function'){
+    const entry = catalogEntry(info.cat);
+    if(entry){
+      const b = el('button', null, 'Ava kataloogis'); b.type = 'button';
+      b.addEventListener('click', () => { exitFs(); openModelGallery(entry, 'photos'); });
+      scene.info.appendChild(b);
+    }
+  }
+}
+let catMap = null;
+function catalogEntry(cat){
+  if(!catMap){ catMap = new Map(); if(typeof CATEGORIES !== 'undefined') CATEGORIES.forEach(e => { if(e.files && e.files.length) catMap.set(e.cat, e); }); }
+  return catMap.get(cat) || null;
+}
+
+function setPhase(p, animate){
+  St.phase = p;
+  const s = SCHEMES.find(x => x.id === St.cur);
+  const idx = PH.indexOf(p);
+  scene.items.forEach(it => {
+    const k = it.ph ? PH.indexOf(it.ph) : -1;
+    const hidden = p !== 'all' && it.ph && k > idx;
+    it.el.classList.toggle('hid', !!hidden);
+    const cur = it.hl ? it.hl.includes(p) : it.ph === p;
+    const dim = p !== 'all' && !hidden && !cur && (it.unit || (it.ph && k < idx));
+    it.el.classList.toggle('dim', !!dim);
+    it.el.querySelectorAll('.draw').forEach(d => {
+      d.classList.remove('go');
+      if(animate && it.ph === p) requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('go')));
+      else d.classList.add('go');
+    });
+  });
+  scene.btns.forEach(b => b.classList.toggle('on', b.dataset.p === p));
+  scene.cap.textContent = '';
+  if(p === 'all') scene.cap.appendChild(el('span', null, 'Kõik faasid. Vali faas või vajuta „Esita“.'));
+  else {
+    const ph = s.phases.find(x => x.id === p);
+    scene.cap.append(el('b', null, p), el('span', null, ph ? ph.text : ''));
+  }
+}
+function stopPlay(){ if(St.timer){ clearInterval(St.timer); St.timer = null; } }
+function play(){
+  stopPlay();
+  let i = 0;
+  setPhase(PH[0], true);
+  St.timer = setInterval(() => { i++; if(i >= PH.length){ stopPlay(); return; } setPhase(PH[i], true); }, 3200);
+}
+
+// Täisekraan: Fullscreen API; kui seda pole (iPhone), kaetakse ekraan paigutusega.
+function isFs(){ return screen.classList.contains('tk-fs'); }
+function enterFs(){
+  screen.classList.add('tk-fs'); document.body.classList.add('tk-fs-on');
+  try{ if(screen.requestFullscreen) screen.requestFullscreen().catch(() => {}); }catch(e){}
+  updFsBtn(); refit();
+}
+function refit(){ if(scene && scene.fit) setTimeout(() => scene.fit(), 120); }
+window.addEventListener('resize', () => { if(isFs()) refit(); });
+function exitFs(){
+  if(!isFs()) return;
+  screen.classList.remove('tk-fs'); document.body.classList.remove('tk-fs-on');
+  try{ if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); }catch(e){}
+  updFsBtn(); refit();
+}
+document.addEventListener('fullscreenchange', () => { if(!document.fullscreenElement && isFs()){ screen.classList.remove('tk-fs'); document.body.classList.remove('tk-fs-on'); updFsBtn(); refit(); } });
+function updFsBtn(){ const b = screen.querySelector('.tk-fsbtn'); if(b){ b.textContent = isFs() ? '✕' : '⛶'; b.setAttribute('aria-label', isFs() ? 'Välju täisekraanist' : 'Täisekraan'); } }
+
 function renderScheme(s){
   body.textContent = '';
   body.appendChild(el('h2', 'tk-name', s.name));
   const tools = el('div', 'tk-tools');
-  const minus = el('button', null, '−'); minus.type = 'button'; minus.setAttribute('aria-label', 'Vähenda');
-  const plus = el('button', null, '+'); plus.type = 'button'; plus.setAttribute('aria-label', 'Suurenda');
-  const fit = el('button', null, 'Mahuta'); fit.type = 'button';
-  tools.append(minus, plus, fit);
+  const btns = [];
+  const mk = (txt, fn, cls) => { const b = el('button', cls || null, txt); b.type = 'button'; b.addEventListener('click', fn); tools.appendChild(b); return b; };
+  const all = mk('Kõik', () => { stopPlay(); setPhase('all'); }); all.dataset.p = 'all'; btns.push(all);
+  s.phases.forEach(p => { const b = mk(p.id, () => { stopPlay(); setPhase(p.id, true); }); b.dataset.p = p.id; btns.push(b); });
+  mk('▶ Esita', play);
+  tools.appendChild(el('span', 'sep'));
+  const minus = mk('−', () => zoomTo(St.zoom / 1.5)); minus.setAttribute('aria-label', 'Vähenda');
+  const plus = mk('+', () => zoomTo(St.zoom * 1.5)); plus.setAttribute('aria-label', 'Suurenda');
+  mk('Mahuta', () => scene.fit());
+  const fsb = mk('⛶', () => { isFs() ? exitFs() : enterFs(); }, 'tk-fsbtn'); fsb.setAttribute('aria-label', 'Täisekraan');
   const box = el('div', 'tk-map');
-  const img = el('img');
-  img.src = s.map; img.alt = s.name; img.draggable = false;
-  box.appendChild(img);
-  const apply = () => { img.style.width = (S.zoom * 100) + '%'; };
-  const zoomTo = z => {
+  const {svg, items} = buildSvg(s);
+  svg.addEventListener('click', () => select(null));
+  box.appendChild(svg);
+  const cap = el('p', 'tk-cap'), info = el('div', 'tk-info');
+  scene = {svg, items, cap, info, box, btns};
+  const apply = () => { svg.style.width = (St.zoom * 100) + '%'; };
+  scene.fit = () => {   // täisekraanil kaart täidab kõrguse (telefon püstiasendis: kerimine külgsuunas)
+    const zh = box.clientHeight / (box.clientWidth * s.h / s.w);
+    zoomTo(isFs() ? zh : 1);   // püsti: täidab kõrguse; rõhtsalt: kogu kaart nähtav
+  };
+  function zoomTo(z){
     const cx = (box.scrollLeft + box.clientWidth / 2) / box.scrollWidth;
     const cy = (box.scrollTop + box.clientHeight / 2) / box.scrollHeight;
-    S.zoom = Math.max(1, Math.min(4, z));
+    St.zoom = Math.max(isFs() ? 0.3 : 1, Math.min(4, z));
     apply();
     box.scrollLeft = cx * box.scrollWidth - box.clientWidth / 2;
     box.scrollTop = cy * box.scrollHeight - box.clientHeight / 2;
-  };
-  minus.addEventListener('click', () => zoomTo(S.zoom / 1.5));
-  plus.addEventListener('click', () => zoomTo(S.zoom * 1.5));
-  fit.addEventListener('click', () => zoomTo(1));
+  }
   apply();
-  body.append(tools, box, el('p', 'tk-note', 'Maastik on illustratiivne. ' + s.note));
+  body.append(tools, box, cap, info, el('p', 'tk-note', 'Maastik on illustratiivne. Allikas: ' + s.source + '.'));
+  setPhase('all');
+  updFsBtn();
 }
 
 function render(){
-  const s = SCHEMES.find(x => x.id === S.cur);
-  if(s) renderScheme(s); else renderList();
+  stopPlay();
+  const s = SCHEMES.find(x => x.id === St.cur);
+  if(s) renderScheme(s); else { scene = null; renderList(); }
 }
 
 // ---------------------------------------------------------------------------
@@ -122,8 +388,8 @@ function render(){
 // ---------------------------------------------------------------------------
 function go(id, opts){
   opts = opts || {};
-  if(id && !S.cur && !opts.fromPop && typeof pushLayer === 'function'){ pushLayer(); tkDepth++; }
-  S.cur = id; S.zoom = 1;
+  if(id && !St.cur && !opts.fromPop && typeof pushLayer === 'function'){ pushLayer(); tkDepth++; }
+  St.cur = id; St.zoom = 1;
   render();
   window.scrollTo(0, 0);
 }
@@ -131,12 +397,13 @@ function open(){
   showAppScreen(null, 'home-active', 'TacticsView');   // peidab teised ekraanid ja moodulid (index.html)
   screen.style.display = 'block';
   if(tkDepth === 0 && typeof pushLayer === 'function'){ pushLayer(); tkDepth = 1; }
-  S.cur = null;
+  St.cur = null;
   render();
   window.scrollTo(0, 0);
 }
 // Ekraanilt lahkumisel eemaldatakse kõik selle mooduli history kirjed ühe korraga.
 function hide(){
+  stopPlay(); exitFs();
   const n = tkDepth;
   tkDepth = 0;
   if(n > 0 && typeof popLayers === 'function') popLayers(n);
@@ -149,20 +416,23 @@ function leave(){
 // Tagasi-nupp (index.html popstate): kirje on juba eemaldatud, seega ainult liigutakse.
 function backFromPop(){
   tkDepth = Math.max(0, tkDepth - 1);
-  if(S.cur){ S.cur = null; render(); return; }
+  exitFs();
+  if(St.cur){ St.cur = null; render(); return; }
   tkDepth = 0;
   leave();
 }
 const isOpen = () => screen.style.display !== 'none';
 backBtn.addEventListener('click', () => {
-  if(S.cur){
+  exitFs();
+  if(St.cur){
     if(tkDepth > 1 && typeof popLayer === 'function'){ popLayer(); tkDepth--; }
-    S.cur = null; render();
+    St.cur = null; render();
   } else leave();
 });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && isFs()) exitFs(); });
 
 const btn = document.getElementById('startTacticsBtn');
 if(btn) btn.addEventListener('click', open);
 
-window.TacticsView = {open, hide, backFromPop, isOpen, _schemes: SCHEMES};
+window.TacticsView = {open, hide, backFromPop, isOpen, _data: D};
 })();

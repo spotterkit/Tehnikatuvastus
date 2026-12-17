@@ -7067,6 +7067,7 @@ window.addEventListener('hashchange', startFromHash);
 <script>loadDataScript('structures.js');</script>
 <script src="./structures.js"></script>
 <!-- Taktika (taktikaskeemid, katseversioon): eraldi moodul, vt tactics.js -->
+<script>loadDataScript('tactics.js');</script>
 <script src="./tactics.js"></script>
 <!-- Memory: paarid = sama mudeli kaks erinevat pilti; eraldi moodul, vt memory-game.js -->
 <script src="./memory-game.js"></script>
@@ -7479,7 +7480,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc153'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc154'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');
