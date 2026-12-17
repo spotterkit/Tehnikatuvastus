@@ -1,17 +1,47 @@
 """Allika joonise kaardiosast juhisjooned omakaardi jaoks (allika pilti hoidlasse ei panda).
-Kasutus: python3 tools/tactics/vectorize.py <allikas.png> <kontroll.svg> <varjatud.png>
-X0, Y0, X1, Y1 = kaardi raam allika pildil (joonisel 7-8: 22, 9, 842, 566). Maantee punktid (MANUAL_ROAD)
-on märgitud käsitsi. Väljund: guides.json + forest/settlements/swamp maskid → nimeta ümber <nimi>_*.
+Kasutus: python3 tools/vectorize.py <allikas.png> <nimi>
+Skeemi seaded CFG-s: frame = kaardi raam allika pildil, road = maantee punktid (käsitsi, allika koordinaadid),
+unblend = rünnakunoolte poolläbipaistva oranži eemaldamine (maastik noole all), hide = kastid (legend), mida ei loeta.
+Väljund jooksvasse kausta: <nimi>_guides.json, <nimi>_forest.png, <nimi>_settlements.png, <nimi>_swamp.png,
+<nimi>_kontroll.svg, <nimi>_varjatud.png. Need tõsta tools/ kausta (kontrollfaile mitte).
 """
 import sys, json
 import numpy as np, cv2
 import lines as LN
 from PIL import Image
 
-src, out_svg, out_dbg = sys.argv[1], sys.argv[2], sys.argv[3]
-X0, Y0, X1, Y1 = 22, 9, 842, 566
+CFG = {
+  'joeuletus': dict(frame=(22, 9, 842, 566), unblend=False, hide=[], road=[(p[0] + 22, p[1] + 9) for p in [
+      (70,0),(110,12),(135,27),(152,42),(165,60),(182,95),(190,110),(205,120),(240,120),(275,121),(300,122),
+      (320,124),(345,130),(365,140),(390,160),(407,177),(415,200),(417,225),(425,250),(435,280),(440,290)]]),
+  'kohtumislahing': dict(frame=(13, 11, 1327, 972), unblend=True, hide=[(706, 28, 1310, 304)],
+      roads_extra=[  # teed rünnakunoolte ja tingmärkide all (allikas peidab), allika koordinaadid
+        [(521,419),(470,418),(420,421),(370,425),(348,418)],
+        [(348,418),(342,470),(337,540),(332,610),(338,665),(360,705),(400,715),(436,716)],
+        [(911,671),(913,686),(915,701)], [(1031,699),(1034,712),(1040,728)],
+        [(704,129),(722,190),(745,250),(775,290),(800,309)], [(1071,27),(1074,9)], [(877,27),(880,19),(884,9)]],  # legendi all
+      swamp_boxes=[(620, 835, 840, 955), (650, 11, 860, 32), (900, 11, 1265, 32)],  # soo märgid on mustad
+      road=[
+      (1331,928),(1290,915),(1250,905),(1219,900),(1173,881),(1145,860),(1120,835),(1100,808),(1083,780),(1060,752),
+      (1040,728),(1010,712),(976,704),(946,702),(903,701),(859,703),(821,702),(783,697),(745,688),(720,675),(705,655),
+      (696,632),(685,605),(670,582),(662,555),(658,525),(648,495),(637,469),(626,443),(620,426)]),
+}
+src, NAME = sys.argv[1], sys.argv[2]
+C = CFG[NAME]
+X0, Y0, X1, Y1 = C['frame']
+out_svg, out_dbg = f'{NAME}_kontroll.svg', f'{NAME}_varjatud.png'
 img = np.array(Image.open(src).convert('RGB'))[Y0:Y1, X0:X1].astype(np.int32)
 H, W = img.shape[:2]
+if C['unblend']:
+    # noole täidis = oranž (238, 89, 41) läbipaistvusega 0.613 maastiku peal → arvuta maastiku värv tagasi
+    O, a = np.array([238, 89, 41.]), 0.613
+    base = (img - a * O) / (1 - a)
+    pal = np.array([(197,224,181),(166,210,141),(215,235,206),(27,169,225),(130,132,134),(192,185,80),(88,89,90)], float)
+    d0 = np.sqrt(((img[..., None, :] - pal) ** 2).sum(-1)).min(-1)
+    db = np.sqrt(((base[..., None, :] - pal) ** 2).sum(-1)).min(-1)
+    ok = (db < 40) & (d0 > 25) & (base.min(-1) > -20) & (base.max(-1) < 275)
+    img = img.copy(); img[ok] = np.clip(base[ok], 0, 255).astype(np.int32)
+    img[np.sqrt(((img - np.array((175, 125, 120))) ** 2).sum(2)) < 22] = (27, 169, 225)   # jõgi noole all
 
 def near(rgb, tol):
     d = np.sqrt(((img - np.array(rgb)) ** 2).sum(2))
@@ -22,11 +52,19 @@ forest = near((166, 210, 141), 14)
 pale = near((215, 235, 206), 9)
 blue = near((34, 169, 225), 4) | near((48, 82, 97), 20)
 river_px = near((27, 169, 225), 5)
+hidebox = np.zeros((H, W), bool)
+for a_, b_, c_, d_ in C['hide']:
+    hidebox[max(0, b_ - Y0):d_ - Y0, max(0, a_ - X0):c_ - X0] = True
 orange = near((210, 140, 78), 30) | near((222, 141, 95), 30)
 olive = near((192, 185, 80), 30)
 gray = near((130, 132, 134), 30) | near((103, 102, 102), 30)
 road_light = near((195, 193, 192), 14) | near((222, 220, 220), 14)
 swamp = near((79, 93, 73), 25) | near((87, 96, 83), 25)
+if C.get('swamp_boxes'):
+    sb = np.zeros((H, W), bool)
+    for a_, b_, c_, d_ in C['swamp_boxes']:
+        sb[max(0, b_ - Y0):d_ - Y0, max(0, a_ - X0):c_ - X0] = True
+    swamp = swamp | (sb & ((img.sum(2) < 200) | near((74, 91, 62), 30)))
 red = (img[..., 0] > 180) & (img[..., 1] < 110) & (img[..., 2] < 110)
 black = img.sum(2) < 120
 white = img.min(2) > 240
@@ -44,8 +82,7 @@ contour_or = orange & ~arrows
 river = river_px
 
 # Main road: marked by hand (tracing step), points snapped to the road's black casing
-MANUAL_ROAD = [(70,0),(110,12),(135,27),(152,42),(165,60),(182,95),(190,110),(205,120),(240,120),(275,121),(300,122),
-               (320,124),(345,130),(365,140),(390,160),(407,177),(415,200),(417,225),(425,250),(435,280),(440,290)]
+MANUAL_ROAD = [(x - X0, y - Y0) for x, y in C['road']]
 def snap(p, r=5):
     x, y = p
     ys, xs = np.nonzero(black[max(0,y-r):y+r+1, max(0,x-r):x+r+1])
@@ -55,7 +92,7 @@ road_line = [snap(p) for p in MANUAL_ROAD]
 road_core = np.zeros_like(white)
 
 # Everything that is not terrain: symbols, text boxes, arrows, explosions, outlines
-occ = red | black | (white & ~road_core) | yellow | arrows | blue
+occ = red | black | (white & ~road_core) | yellow | arrows | blue | hidebox
 occ_raw = occ.copy()
 occ = cv2.dilate(u8(occ), k(5)) > 0
 
@@ -68,6 +105,9 @@ ys, xs = np.nonzero(known)
 lut = np.zeros(idx.max() + 1, np.uint8)
 lut[idx[known]] = area[known]
 area_f = lut[idx]
+if hidebox.any():  # legendi all: mets ümbruse järgi sujuvalt (mitte lähima piksli triibud)
+    fz = cv2.GaussianBlur((area_f == 1).astype(np.float32), (0, 0), 28)
+    area_f[hidebox & (area_f != 2)] = np.where(fz[hidebox & (area_f != 2)] > 0.35, 1, 0)
 
 
 from skimage.morphology import skeletonize
@@ -227,13 +267,20 @@ Image.fromarray(dbg).save(out_dbg)
 print('layers:', {n: len(d) for n, d, *_ in layers}, 'occluded %:', round(occ.mean() * 100, 1))
 
 # guides for the redrawn map
+def dense(l, step=3.0):  # käsitsi tee: punktid iga 3 px järel (draw_map võtab ainult pikad jooned)
+    p = np.array(l, float) - (X0, Y0); out = [p[0]]
+    step = min(step, np.hypot(*np.diff(p, axis=0).T).sum() / 30)  # vähemalt 30 punkti
+    for a_, b_ in zip(p[:-1], p[1:]):
+        n = max(1, int(np.hypot(*(b_ - a_)) / step))
+        out += [a_ + (b_ - a_) * t for t in np.linspace(0, 1, n + 1)[1:]]
+    return np.round(out, 1).tolist()
 import json
 json.dump({
     'contours': [np.asarray(l).round(1).tolist() for l in cont],
-    'roads': [np.asarray(l).round(1).tolist() for l in road],
+    'roads': [np.asarray(l).round(1).tolist() for l in road] + [dense(l) for l in C.get('roads_extra', [])],
     'main_road': [list(map(int, p)) for p in road_line],
     'river': [np.asarray(l).tolist() for l in strokes[3][1]],
-}, open('guides.json', 'w'))
-Image.fromarray(u8(area_f == 1) * 255).save('forest.png')
-Image.fromarray(cv2.morphologyEx(u8(area_f == 2), cv2.MORPH_CLOSE, k(5)) * 255).save('settlements.png')
-Image.fromarray(u8(swamp_clean) * 255).save('swamp.png')
+}, open(f'{NAME}_guides.json', 'w'))
+Image.fromarray(u8(area_f == 1) * 255).save(f'{NAME}_forest.png')
+Image.fromarray(cv2.morphologyEx(u8(area_f == 2), cv2.MORPH_CLOSE, k(5)) * 255).save(f'{NAME}_settlements.png')
+Image.fromarray(u8(swamp_clean) * 255).save(f'{NAME}_swamp.png')

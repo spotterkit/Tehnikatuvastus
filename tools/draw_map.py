@@ -1,8 +1,8 @@
 """Own map in the style of the source: same coordinates, clean geometry.
 Hills are a height model -> contours are always closed or run to the edge and never cross.
 
-Kasutus: python3 tools/tactics/draw_map.py joeuletus images/tactics/joeuletus.svg
-Sisend (tools/tactics/): <nimi>_guides.json (jõgi, teed, maantee keskjooned), <nimi>_forest.png,
+Kasutus: python3 tools/draw_map.py <nimi> images/tactics/<nimi>.svg  (nimi: joeuletus, kohtumislahing)
+Sisend (tools/): <nimi>_guides.json (jõgi, teed, maantee keskjooned), <nimi>_forest.png,
 <nimi>_settlements.png, <nimi>_swamp.png (maskid). Need tehakse allika jooniselt vectorize.py-ga.
 Künkad (hill(...)) paigutatakse käsitsi allika kõrgusjoonte silmuste kohale; iga skeem saab oma HILLS-ploki."""
 import json, sys, os, numpy as np, cv2
@@ -10,13 +10,12 @@ from PIL import Image
 from scipy.interpolate import splprep, splev
 from skimage import measure
 
-W, H = 820, 557
 NAME, OUT = sys.argv[1], sys.argv[2]
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = lambda suf: os.path.join(HERE, f'{NAME}_{suf}')
 g = json.load(open(P('guides.json')))
 mask = lambda suf: np.array(Image.open(P(suf)).convert('L')) > 127
-forest = mask('forest.png'); pale = mask('settlements.png').astype(np.uint8); swamp = mask('swamp.png')
+forest = mask('forest.png'); H, W = forest.shape; pale = mask('settlements.png').astype(np.uint8); swamp = mask('swamp.png')
 k = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
 u8 = lambda m: m.astype(np.uint8)
 
@@ -27,18 +26,41 @@ def hill(cx, cy, sx, sy, a, rot=0):
     dx, dy = xx - cx, yy - cy
     u, v = c * dx + s * dy, -s * dx + c * dy
     return a * np.exp(-(u ** 2 / (2 * sx ** 2) + v ** 2 / (2 * sy ** 2)))
-Z = np.zeros((H, W))
-Z += hill(20, 95, 120, 48, 3.2)            # NW ridge running east
-Z += hill(500, 162, 55, 24, 1.6)           # small hill north of road bend
-Z += hill(515, -25, 55, 75, 2.4)           # hill entering from top edge
-Z += hill(662, 175, 26, 62, 2.6, 0.1)      # east ridge, northern summit
-Z += hill(680, 268, 18, 22, 1.4)           # east ridge, southern knoll
-Z += hill(675, 210, 45, 110, 0.8, 0.15)    # east ridge base
-Z += hill(800, 40, 40, 30, 1.5)            # NE corner
-# southern slope: rises to the south in wavy east-west bands
-y0 = 330 + 22 * np.sin(xx / 95.0) + 18 * np.sin(xx / 41.0 + 1.0) - 0.08 * (xx - 400)
-Z += 2.9 / (1 + np.exp(-(yy - y0) / 45.0))
-Z += hill(780, 520, 120, 80, 1.0)          # SE rise
+def hills_joeuletus():
+    Z = np.zeros((H, W))
+    Z += hill(20, 95, 120, 48, 3.2)            # NW ridge running east
+    Z += hill(500, 162, 55, 24, 1.6)           # small hill north of road bend
+    Z += hill(515, -25, 55, 75, 2.4)           # hill entering from top edge
+    Z += hill(662, 175, 26, 62, 2.6, 0.1)      # east ridge, northern summit
+    Z += hill(680, 268, 18, 22, 1.4)           # east ridge, southern knoll
+    Z += hill(675, 210, 45, 110, 0.8, 0.15)    # east ridge base
+    Z += hill(800, 40, 40, 30, 1.5)            # NE corner
+    # southern slope: rises to the south in wavy east-west bands
+    y0 = 330 + 22 * np.sin(xx / 95.0) + 18 * np.sin(xx / 41.0 + 1.0) - 0.08 * (xx - 400)
+    Z += 2.9 / (1 + np.exp(-(yy - y0) / 45.0))
+    Z += hill(780, 520, 120, 80, 1.0)          # SE rise
+    return Z
+
+def hills_kohtumislahing():
+    # allika kõrgusjoonte silmused (joonis 7-11, kaardi koordinaadid = allikas − (13, 11))
+    Z = np.zeros((H, W))
+    Z += hill(225, 450, 26, 38, 3.6)           # loode, põhja-lõuna kõrgendik: põhjatipp
+    Z += hill(238, 565, 28, 55, 3.6)           # sama kõrgendiku lõunatipp
+    Z += hill(232, 520, 60, 150, 1.4)          # kõrgendiku jalam
+    Z += hill(540, 620, 55, 22, 2.0)           # keskel ovaalne küngas
+    Z += hill(530, 610, 120, 50, 1.0)
+    Z += hill(440, 310, 330, 32, 1.6, -0.05)   # põhjas ida-lääne seljak (sinised üksused)
+    Z += hill(1300, 745, 160, 26, 2.8, 0.05)   # idas seljak paremast servast
+    Z += hill(1250, 800, 200, 70, 1.0)
+    Z += hill(500, 980, 70, 120, 1.9)          # lõunaserv keskel
+    Z += hill(990, 990, 110, 70, 1.9)          # lõunaserv idas
+    Z += hill(30, 870, 28, 70, 2.4)            # edelanurk
+    Z += hill(100, 990, 170, 140, 1.1)
+    Z += hill(160, 0, 260, 60, 1.6, -0.2)      # loodenurk
+    Z += hill(1090, 200, 120, 60, 1.0)         # legendi all (allikas peidab), servajoon y≈300
+    return Z
+
+Z = {'joeuletus': hills_joeuletus, 'kohtumislahing': hills_kohtumislahing}[NAME]()
 
 levels = np.arange(0.9, Z.max(), 0.9)
 
@@ -76,7 +98,7 @@ river[0][1] = -5; river[-1][1] = H + 5
 roads = [np.array(l, float) for l in g['roads'] if len(l) >= 25]
 roads = [smooth_line(l, 3.0) for l in roads]
 main = smooth_line(np.array(g['main_road'], float), 2.0, 80)
-main[0] = [main[0][0] - 30, -5]  # main road leaves the map at the top edge
+if NAME == 'joeuletus': main[0] = [main[0][0] - 30, -5]  # main road leaves the map at the top edge
 def connect_network(roads, main, settle_mask):
     """Every road end must reach the map edge, another road or a settlement."""
     sdist = cv2.distanceTransform(u8(~(settle_mask > 0)), cv2.DIST_L2, 5)
@@ -180,7 +202,7 @@ def area_d(mask, blur=4.0, eps=1.0, min_area=120):
     return ' '.join(out)
 forest_d = area_d(forest)
 roads, dangling = connect_network(roads, main, pale)
-print('lahtisi teeotsi:', len(dangling), dangling)
+print('lahtisi teeotsi:', len(dangling), [tuple(roads[i][-1 if e else 0].round()) for i, e in dangling])
 assert not dangling, 'Mõni tee lõpeb keset maastikku'
 set_d = []
 cs, _ = cv2.findContours(u8(pale), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
