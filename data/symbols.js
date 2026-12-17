@@ -514,6 +514,20 @@ window.SYMBOL_DATA = {
    ]
   },
   {
+   "id": "luurerood",
+   "name": "Luurerood",
+   "cat": "Luure",
+   "ech": "15",
+   "echName": "rood / patarei",
+   "std": "Movement and Maneuver / Reconnaissance/Cavalry/Scout, Company",
+   "nonstandard": false,
+   "layers": [
+    "images/symbols/frame_hostile.svg",
+    "images/symbols/icon_10121300_3.svg",
+    "images/symbols/ech_15.svg"
+   ]
+  },
+  {
    "id": "tankitorjeruhm",
    "name": "Tankitõrjerühm",
    "cat": "Tankitõrje",
@@ -739,6 +753,20 @@ window.SYMBOL_DATA = {
    ]
   },
   {
+   "id": "motolaskurbrigaad",
+   "name": "Motolaskurbrigaad",
+   "cat": "Jalavägi",
+   "ech": "18",
+   "echName": "brigaad",
+   "std": "Movement and Maneuver / Infantry / Armored/Mechanized/Tracked, Brigade",
+   "nonstandard": false,
+   "layers": [
+    "images/symbols/frame_hostile.svg",
+    "images/symbols/icon_10121102_3.svg",
+    "images/symbols/ech_18.svg"
+   ]
+  },
+  {
    "id": "liikursuurtukipataljon",
    "name": "Liikursuurtükipataljon",
    "cat": "Suurtükivägi",
@@ -796,6 +824,62 @@ window.SYMBOL_DATA = {
    ]
   },
   {
+   "id": "ohutorjemeeskond",
+   "name": "Õhutõrjemeeskond",
+   "cat": "Õhutõrje",
+   "ech": "11",
+   "echName": "meeskond",
+   "std": "Fires / Air Defense, Team/Crew",
+   "nonstandard": false,
+   "layers": [
+    "images/symbols/frame_hostile.svg",
+    "images/symbols/icon_10130100_3.svg",
+    "images/symbols/ech_11.svg"
+   ]
+  },
+  {
+   "id": "ohutorjeruhm",
+   "name": "Õhutõrjerühm",
+   "cat": "Õhutõrje",
+   "ech": "14",
+   "echName": "rühm",
+   "std": "Fires / Air Defense, Platoon",
+   "nonstandard": false,
+   "layers": [
+    "images/symbols/frame_hostile.svg",
+    "images/symbols/icon_10130100_3.svg",
+    "images/symbols/ech_14.svg"
+   ]
+  },
+  {
+   "id": "ohutorjepataljon",
+   "name": "Õhutõrjepataljon",
+   "cat": "Õhutõrje",
+   "ech": "16",
+   "echName": "pataljon / divisjon",
+   "std": "Fires / Air Defense, Battalion",
+   "nonstandard": false,
+   "layers": [
+    "images/symbols/frame_hostile.svg",
+    "images/symbols/icon_10130100_3.svg",
+    "images/symbols/ech_16.svg"
+   ]
+  },
+  {
+   "id": "ohutorjeraketiruhm",
+   "name": "Õhutõrjeraketirühm",
+   "cat": "Õhutõrje",
+   "ech": "14",
+   "echName": "rühm",
+   "std": "Fires / Air Defense / Missile, Platoon",
+   "nonstandard": false,
+   "layers": [
+    "images/symbols/frame_hostile.svg",
+    "images/symbols/icon_10130102_3.svg",
+    "images/symbols/ech_14.svg"
+   ]
+  },
+  {
    "id": "tankitorjerood",
    "name": "Tankitõrjerood",
    "cat": "Tankitõrje",
@@ -810,8 +894,22 @@ window.SYMBOL_DATA = {
    ]
   },
   {
+   "id": "tankitorjepoolruhm",
+   "name": "Tankitõrjepoolrühm",
+   "cat": "Tankitõrje",
+   "ech": "13",
+   "echName": "poolrühm",
+   "std": "Movement and Maneuver / Antitank/Antiarmor / Armored, Section",
+   "nonstandard": false,
+   "layers": [
+    "images/symbols/frame_hostile.svg",
+    "images/symbols/icon_10120401_3.svg",
+    "images/symbols/ech_13.svg"
+   ]
+  },
+  {
    "id": "tankitorjeraketikompleks",
-   "name": "Tankitõrjeraketikompleks",
+   "name": "Juhitava tankitõrjeraketi relvasüsteem",
    "cat": "Tankitõrje",
    "ech": "",
    "echName": "",
