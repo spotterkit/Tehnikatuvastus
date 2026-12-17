@@ -1,0 +1,239 @@
+"""Allika joonise kaardiosast juhisjooned omakaardi jaoks (allika pilti hoidlasse ei panda).
+Kasutus: python3 tools/tactics/vectorize.py <allikas.png> <kontroll.svg> <varjatud.png>
+X0, Y0, X1, Y1 = kaardi raam allika pildil (joonisel 7-8: 22, 9, 842, 566). Maantee punktid (MANUAL_ROAD)
+on märgitud käsitsi. Väljund: guides.json + forest/settlements/swamp maskid → nimeta ümber <nimi>_*.
+"""
+import sys, json
+import numpy as np, cv2
+import lines as LN
+from PIL import Image
+
+src, out_svg, out_dbg = sys.argv[1], sys.argv[2], sys.argv[3]
+X0, Y0, X1, Y1 = 22, 9, 842, 566
+img = np.array(Image.open(src).convert('RGB'))[Y0:Y1, X0:X1].astype(np.int32)
+H, W = img.shape[:2]
+
+def near(rgb, tol):
+    d = np.sqrt(((img - np.array(rgb)) ** 2).sum(2))
+    return d < tol
+
+bg = near((197, 224, 181), 14)
+forest = near((166, 210, 141), 14)
+pale = near((215, 235, 206), 9)
+blue = near((34, 169, 225), 4) | near((48, 82, 97), 20)
+river_px = near((27, 169, 225), 5)
+orange = near((210, 140, 78), 30) | near((222, 141, 95), 30)
+olive = near((192, 185, 80), 30)
+gray = near((130, 132, 134), 30) | near((103, 102, 102), 30)
+road_light = near((195, 193, 192), 14) | near((222, 220, 220), 14)
+swamp = near((79, 93, 73), 25) | near((87, 96, 83), 25)
+red = (img[..., 0] > 180) & (img[..., 1] < 110) & (img[..., 2] < 110)
+black = img.sum(2) < 120
+white = img.min(2) > 240
+yellow = (img[..., 0] > 230) & (img[..., 1] > 170) & (img[..., 2] < 90)
+
+k = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
+u8 = lambda m: m.astype(np.uint8)
+
+# Orange: thick blobs are attack arrows, thin lines are contours
+thick = cv2.dilate(u8(orange), k(3)) > 0
+arrows = thick
+contour_or = orange & ~arrows
+
+# Blue: compact filled components are friendly symbols, long thin one is the river
+river = river_px
+
+# Main road: marked by hand (tracing step), points snapped to the road's black casing
+MANUAL_ROAD = [(70,0),(110,12),(135,27),(152,42),(165,60),(182,95),(190,110),(205,120),(240,120),(275,121),(300,122),
+               (320,124),(345,130),(365,140),(390,160),(407,177),(415,200),(417,225),(425,250),(435,280),(440,290)]
+def snap(p, r=5):
+    x, y = p
+    ys, xs = np.nonzero(black[max(0,y-r):y+r+1, max(0,x-r):x+r+1])
+    if len(xs) == 0: return p
+    return (int(xs.mean()) + max(0,x-r), int(ys.mean()) + max(0,y-r))
+road_line = [snap(p) for p in MANUAL_ROAD]
+road_core = np.zeros_like(white)
+
+# Everything that is not terrain: symbols, text boxes, arrows, explosions, outlines
+occ = red | black | (white & ~road_core) | yellow | arrows | blue
+occ_raw = occ.copy()
+occ = cv2.dilate(u8(occ), k(5)) > 0
+
+# Area layers: fill occluded and line pixels with nearest area class
+area = np.full((H, W), 255, np.uint8)
+area[bg] = 0; area[forest] = 1; area[pale] = 2
+known = (area != 255) & ~occ
+dist, idx = cv2.distanceTransformWithLabels(u8(~known), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+ys, xs = np.nonzero(known)
+lut = np.zeros(idx.max() + 1, np.uint8)
+lut[idx[known]] = area[known]
+area_f = lut[idx]
+
+
+from skimage.morphology import skeletonize
+
+NB = [(-1,-1),(-1,0),(-1,1),(0,-1),(0,1),(1,-1),(1,0),(1,1)]
+
+def trace(mask, min_len=12):
+    sk = skeletonize(mask > 0)
+    pts = set(zip(*np.nonzero(sk)))
+    deg = {p: sum((p[0]+dy, p[1]+dx) in pts for dy, dx in NB) for p in pts}
+    seen = set(); lines = []
+    def walk(start):
+        line = [start]; seen.add(start); cur = start
+        while True:
+            nxt = [(cur[0]+dy, cur[1]+dx) for dy, dx in NB if (cur[0]+dy, cur[1]+dx) in pts and (cur[0]+dy, cur[1]+dx) not in seen]
+            if not nxt: break
+            cur = nxt[0]; seen.add(cur); line.append(cur)
+            if deg[cur] > 2: break
+        return line
+    for p in sorted(pts, key=lambda q: deg[q]):
+        if p in seen or deg[p] > 2 and False: continue
+        if deg[p] <= 1 or p not in seen:
+            l = walk(p)
+            if len(l) >= min_len: lines.append([(x, y) for y, x in l])
+    return lines
+
+def bridge(lines, occ_mask, gap):
+    # join line ends only when the join runs through hidden (occluded) pixels
+    changed = True
+    while changed:
+        changed = False
+        best = None
+        for i in range(len(lines)):
+            for j in range(len(lines)):
+                if i >= j: continue
+                for ei, a in ((0, lines[i][0]), (1, lines[i][-1])):
+                    for ej, b in ((0, lines[j][0]), (1, lines[j][-1])):
+                        d = np.hypot(a[0]-b[0], a[1]-b[1])
+                        if d < 3 or d > gap: continue
+                        n = int(d)
+                        xs = np.linspace(a[0], b[0], n).astype(int); ys = np.linspace(a[1], b[1], n).astype(int)
+                        if occ_mask[ys, xs].mean() < 0.6: continue
+                        if best is None or d < best[0]: best = (d, i, ei, j, ej)
+        if best:
+            _, i, ei, j, ej = best
+            li = lines[i] if ei == 1 else lines[i][::-1]
+            lj = lines[j] if ej == 0 else lines[j][::-1]
+            lines[i] = li + lj; del lines[j]; changed = True
+    return lines
+
+def chaikin(p, it=2):
+    p = np.array(p, float)
+    for _ in range(it):
+        if len(p) < 3: break
+        q = 0.75*p[:-1] + 0.25*p[1:]; r = 0.25*p[:-1] + 0.75*p[1:]
+        p = np.vstack([p[:1], np.column_stack([q, r]).reshape(-1, 2), p[-1:]])
+    return p
+
+def lines_path(lines, eps=0.8):
+    d = []
+    for l in lines:
+        c = cv2.approxPolyDP(np.array(l, np.int32).reshape(-1, 1, 2), eps, False)[:, 0, :]
+        c = chaikin(c)
+        d.append('M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in c))
+    return ' '.join(d)
+
+n_, lab_, st_, _ = cv2.connectedComponentsWithStats(u8(swamp))
+touch = cv2.dilate(u8(occ_raw & ~swamp), k(3)) > 0
+swamp_clean = np.zeros_like(swamp)
+for i in range(1, n_):
+    m_ = lab_ == i
+    if not (m_ & touch).any() and st_[i][4] >= 3:
+        swamp_clean |= m_
+# keep only marks that sit in a cluster of marks (real swamp areas), not lone ticks or outlines
+pale_edge = cv2.morphologyEx(cv2.morphologyEx(u8(area_f == 2), cv2.MORPH_CLOSE, k(5)), cv2.MORPH_GRADIENT, k(7)) > 0
+swamp_clean &= ~pale_edge
+n_, lab_, st_, cen_ = cv2.connectedComponentsWithStats(u8(swamp_clean))
+for i in range(1, n_):
+    dists = np.hypot(*(cen_[1:] - cen_[i]).T)
+    if (dists < 35).sum() < 5:
+        swamp_clean[lab_ == i] = False
+
+S = 3  # supersample for smooth outlines
+
+def poly_path(mask, min_area=250, eps=2.5):
+    cs, _ = cv2.findContours(u8(mask), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    d = []
+    for c in cs:
+        if cv2.contourArea(c) < min_area: continue
+        c = cv2.approxPolyDP(c, eps, True)[:, 0, :]
+        d.append('M' + 'L'.join(f'{x} {y}' for x, y in c) + 'Z')
+    return ' '.join(d)
+
+def to_path(mask, smooth=2.0, eps=0.6, min_area=40):
+    m = cv2.resize(u8(mask) * 255, (W * S, H * S), interpolation=cv2.INTER_LINEAR)
+    m = cv2.GaussianBlur(m, (0, 0), smooth * S)
+    _, m = cv2.threshold(m, 127, 255, cv2.THRESH_BINARY)
+    cs, hier = cv2.findContours(m, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
+    d = []
+    for c in cs:
+        if cv2.contourArea(c) < min_area * S * S:
+            continue
+        c = cv2.approxPolyDP(c, eps * S, True)
+        pts = c[:, 0, :] / S
+        d.append('M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in pts) + 'Z')
+    return ' '.join(d)
+
+def line_layer(mask, min_len=25):
+    keep = cv2.morphologyEx(u8(mask), cv2.MORPH_CLOSE, k(3))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(keep)
+    out = np.zeros_like(keep)
+    for i in range(1, n):
+        if max(st[i][2], st[i][3]) >= min_len:
+            out[lab == i] = 1
+    return out
+
+layers = [
+    ('mets', to_path(area_f == 1, 2.0, 0.8, 60), '#A6D28D', None),
+    ('asula', poly_path(cv2.morphologyEx(u8(area_f == 2), cv2.MORPH_CLOSE, k(5))), '#D7EBCE', '#6E6E70'),
+
+    ('soo', to_path(swamp_clean, 0.3, 0.3, 1), '#4F5D49', None),
+]
+
+svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
+       f'<rect id="taust" width="{W}" height="{H}" fill="#C5E0B5"/>']
+for name, d, fill, stroke in layers:
+    if d:
+        s = f' stroke="{stroke}" stroke-width="0.8"' if stroke else ''
+        svg.append(f'<path id="{name}" d="{d}" fill="{fill}" fill-rule="evenodd"{s}/>')
+occ_hidden = cv2.dilate(u8(occ_raw), k(9)) > 0
+occ_line = cv2.dilate(u8(occ_raw), k(3)) > 0
+pal = np.array([(197, 224, 181), (166, 210, 141), (215, 235, 206)], np.uint8)
+bgcol = pal[area_f]
+cont, _ = LN.extract(img, bgcol, (192, 185, 80), occ_line, occ_hidden)
+pale_area = cv2.morphologyEx(u8(area_f == 2), cv2.MORPH_CLOSE, k(5))
+edge = cv2.morphologyEx(pale_area, cv2.MORPH_GRADIENT, k(5)) > 0
+road, _ = LN.extract(img, bgcol, (125, 126, 128), occ_line | edge, occ_hidden, thr=0.3)
+strokes = [
+    ('kõrgusjoon', cont, '#C0B950', 1.0),
+    ('tee', road, '#828486', 1.2),
+    ('maantee', [road_line], None, 0),
+    ('jõgi', bridge(trace(cv2.morphologyEx(u8(river), cv2.MORPH_CLOSE, k(5)), 8), occ_hidden, 70), '#22A9E1', 6.0),
+]
+for name, ls, col, w in strokes:
+    d = LN.to_d(ls) if name in ('kõrgusjoon', 'tee') else lines_path(ls)
+    if name == 'maantee':
+        svg.append(f'<g id="maantee" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="{d}" stroke="#67666A" stroke-width="4.5"/><path d="{d}" stroke="#FFFFFF" stroke-width="2.2"/></g>')
+    else:
+        svg.append(f'<path id="{name}" d="{d}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>')
+    print(name, len(ls), 'joont')
+svg.append('</svg>')
+open(out_svg, 'w').write('\n'.join(svg))
+
+dbg = np.zeros((H, W, 3), np.uint8)
+dbg[occ] = (255, 0, 255)
+Image.fromarray(dbg).save(out_dbg)
+print('layers:', {n: len(d) for n, d, *_ in layers}, 'occluded %:', round(occ.mean() * 100, 1))
+
+# guides for the redrawn map
+import json
+json.dump({
+    'contours': [np.asarray(l).round(1).tolist() for l in cont],
+    'roads': [np.asarray(l).round(1).tolist() for l in road],
+    'main_road': [list(map(int, p)) for p in road_line],
+    'river': [np.asarray(l).tolist() for l in strokes[3][1]],
+}, open('guides.json', 'w'))
+Image.fromarray(u8(area_f == 1) * 255).save('forest.png')
+Image.fromarray(cv2.morphologyEx(u8(area_f == 2), cv2.MORPH_CLOSE, k(5)) * 255).save('settlements.png')
+Image.fromarray(u8(swamp_clean) * 255).save('swamp.png')
