@@ -904,6 +904,9 @@ window.addEventListener('error', function(){ window.__bootErrors++; });
           <button class="primary" id="startStructuresBtn" type="button" style="flex:1;">Struktuurid</button>
         </div>
         <div class="row" style="margin-top:8px;">
+          <button class="primary" id="startTacticsBtn" type="button" style="flex:1;">Taktika</button>
+        </div>
+        <div class="row" style="margin-top:8px;">
           <button class="primary" id="startSymbolsBtn" type="button" style="flex:1;">Tingmärgid</button>
         </div>
 
@@ -1027,6 +1030,7 @@ window.addEventListener('error', function(){ window.__bootErrors++; });
   <div id="curatedScreen" style="display:none;"></div>
   <div id="symbolScreen" style="display:none;"></div>
   <div id="structureScreen" style="display:none;"></div>
+  <div id="tacticsScreen" style="display:none;"></div>
   <div id="memoryScreen" style="display:none;"></div>
 
   <div id="kuldScreen" style="display:none;">
@@ -2923,7 +2927,7 @@ function practiceAdvance(){
 // ja kutsu oma ekraani avades showAppScreen(null, 'home-active', '<moodul>').
 // ============================================================================
 const APP_SCREENS = ['homeScreen', 'listScreen', 'runScreen', 'kuldScreen'];
-const MODULE_SCREENS = ['CuratedTest', 'SymbolPractice', 'MemoryGame', 'StructureView'];
+const MODULE_SCREENS = ['CuratedTest', 'SymbolPractice', 'MemoryGame', 'StructureView', 'TacticsView'];
 function showAppScreen(id, bodyClass, keepModule){
   MODULE_SCREENS.forEach(m => { if(m !== keepModule && window[m] && typeof window[m].hide === 'function') window[m].hide(); });
   APP_SCREENS.forEach(s => { const e = document.getElementById(s); if(e) e.style.display = s === id ? 'block' : 'none'; });
@@ -4264,6 +4268,7 @@ window.addEventListener('popstate', () => {
   else if(modelGallery.classList.contains('open')) closeModelGallery(true);
   else if(window.StructureView && window.StructureView.sheetOpen()) window.StructureView.closeSheet(true);   // struktuuri üksuse info
   else if(window.StructureView && window.StructureView.isOpen()) window.StructureView.backFromPop();    // struktuuris taseme võrra üles / avalehele
+  else if(window.TacticsView && window.TacticsView.isOpen()) window.TacticsView.backFromPop();          // taktikas skeemilt nimekirja / avalehele
 });
 
 const lightbox = document.getElementById('lightbox');
@@ -7061,6 +7066,8 @@ window.addEventListener('hashchange', startFromHash);
 <!-- Struktuurid (motolaskurpolgu võimalik struktuur): eraldi moodul, vt structures.js -->
 <script>loadDataScript('structures.js');</script>
 <script src="./structures.js"></script>
+<!-- Taktika (taktikaskeemid, katseversioon): eraldi moodul, vt tactics.js -->
+<script src="./tactics.js"></script>
 <!-- Memory: paarid = sama mudeli kaks erinevat pilti; eraldi moodul, vt memory-game.js -->
 <script src="./memory-game.js"></script>
 <style id="imageDiagStyles">
@@ -7472,7 +7479,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc152'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc153'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');
