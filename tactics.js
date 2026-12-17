@@ -39,7 +39,11 @@ const CSS = `
 #tacticsScreen .tk-map svg{display:block;margin:0 auto;user-select:none;-webkit-user-select:none;}
 #tacticsScreen .tk-cap{font-size:15px;line-height:1.5;color:var(--bone);margin:10px 0 0;min-height:1.5em;}
 #tacticsScreen .tk-cap b{color:var(--olive);margin-right:6px;}
-#tacticsScreen .tk-info{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--bone);margin-top:6px;min-height:36px;}
+#tacticsScreen .tk-info{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--bone);margin-top:6px;min-height:36px;}
+#tacticsScreen .tk-info .nm{font-weight:600;}
+#tacticsScreen .tk-eq{display:flex;gap:6px;align-items:center;flex-wrap:wrap;flex-basis:100%;}
+#tacticsScreen .tk-eq .lab{font-size:12px;color:var(--bone-dim);}
+#tacticsScreen .tk-eq button,#tacticsScreen .tk-info > button{min-height:32px;padding:4px 10px;font-size:12px;letter-spacing:.04em;}
 #tacticsScreen .tk-note{font-size:12px;color:var(--bone-dim);margin-top:8px;line-height:1.45;}
 #tacticsScreen .tk-u{cursor:pointer;}
 #tacticsScreen .tk-u.sel .hit{stroke:#FFD23F;stroke-width:2.5;}
@@ -271,15 +275,38 @@ function select(g, info){
   scene.info.textContent = '';
   if(!g){ St.sel = null; return; }
   g.classList.add('sel'); St.sel = info;
-  scene.info.appendChild(el('span', null, info.name));
-  if(info.cat && typeof openModelGallery === 'function'){
-    const entry = catalogEntry(info.cat);
-    if(entry){
-      const b = el('button', null, 'Ava kataloogis'); b.type = 'button';
-      b.addEventListener('click', () => { exitFs(); openModelGallery(entry, 'photos'); });
-      scene.info.appendChild(b);
-    }
+  scene.info.appendChild(el('span', 'nm', info.name));
+  const SV = window.StructureView, byId = SV && SV._byId;
+  // Struktuur: sama nimega üksus motolaskurpolgu struktuuris (data/structures.js).
+  if(info.st && byId && byId.get(info.st)){
+    const b = el('button', null, 'Ava struktuuris'); b.type = 'button';
+    b.addEventListener('click', () => openStructure(info.st));
+    scene.info.appendChild(b);
   }
+  // Varustus: masinad struktuuri üksusest (st ja eq) või otse kataloogi kirje (cat).
+  const cats = [];
+  if(info.cat) cats.push(info.cat);
+  [info.st, ...(info.eq || [])].filter(Boolean).forEach(id => {
+    const u = byId && byId.get(id);
+    (u && u.eq || []).forEach(e => { if(e.cat && !cats.includes(e.cat)) cats.push(e.cat); });
+  });
+  const entries = cats.map(catalogEntry).filter(Boolean);
+  if(entries.length){
+    const row = el('div', 'tk-eq');
+    row.appendChild(el('span', 'lab', entries.length === 1 && info.cat ? 'Kataloogis:' : 'Varustus:'));
+    entries.forEach(entry => {
+      const b = el('button', null, entry.label); b.type = 'button';
+      b.addEventListener('click', () => { exitFs(); openModelGallery(entry, 'photos'); });
+      row.appendChild(b);
+    });
+    scene.info.appendChild(row);
+  }
+}
+// Struktuuri avamine: Taktika ekraan suletakse (tema history kirjed eemaldatakse), siis avatakse struktuur.
+function openStructure(id){
+  stopPlay(); exitFs();
+  hide();
+  setTimeout(() => { if(window.StructureView) window.StructureView.openAt(id); }, 160);
 }
 let catMap = null;
 function catalogEntry(cat){

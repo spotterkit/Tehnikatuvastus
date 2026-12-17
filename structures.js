@@ -507,5 +507,10 @@ document.addEventListener('keydown', e => {
 const btn = document.getElementById('startStructuresBtn');
 if(btn) btn.addEventListener('click', open);
 
-window.StructureView = {open, hide, closeSheet, backFromPop, isOpen, sheetOpen: () => !!sheet, _data: D, _byId: BY_ID};
+// Ava kindla üksuse skeem (nt Taktika vaatest): avaleht → polk → … → üksus, iga tase oma history kirjega.
+function openAt(id){
+  open();
+  if(id && BY_ID.has(id) && id !== D.root.id) go(id);
+}
+window.StructureView = {open, openAt, hide, closeSheet, backFromPop, isOpen, sheetOpen: () => !!sheet, _data: D, _byId: BY_ID};
 })();
