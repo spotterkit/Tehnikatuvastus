@@ -225,7 +225,7 @@ def scheme_kohtumislahing():
       {'id': 'A', 'text': 'Rekkepatrull avastab edasi liikuvad vastase üksused ja seob need.'},
       {'id': 'B', 'text': 'Eeljulgestus möödub vastasest ja ründab tema järgnevaid üksusi.'},
       {'id': 'C', 'text': 'Eeljulgestus ründab vastase järgnevaid üksusi kaudse ja otsese tulega.'},
-      {'id': 'D', 'text': 'Brigaadi põhivägi jätkab liikumist peamisel lähenemissuunal.'},
+      {'id': 'D', 'text': 'Brigaadi põhivägi jätkab liikumist peamisel liikumissuunal.'},
     ]
     LETTERS = [('A', 580, 314), ('B', 764, 505), ('C', 424, 606), ('D', 940, 587)]
     return {
