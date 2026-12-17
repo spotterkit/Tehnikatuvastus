@@ -68,7 +68,7 @@ window.I18N_DATA = {
     "Rekkepatrull avastab edasi liikuvad vastase üksused ja seob need.": "The combat reconnaissance patrol locates and fixes the advancing enemy units.",
     "Eeljulgestus möödub vastasest ja ründab tema järgnevaid üksusi.": "The forward detachment manoeuvres to bypass the enemy and attacks the following enemy units.",
     "Eeljulgestus ründab vastase järgnevaid üksusi kaudse ja otsese tulega.": "The forward detachment attacks the following enemy units with indirect and direct fires.",
-    "Brigaadi põhivägi jätkab liikumist peamisel lähenemissuunal.": "The brigade main body continues to advance on the main avenue of attack.",
+    "Brigaadi põhivägi jätkab liikumist peamisel liikumissuunal.": "The brigade main body continues to advance on the main avenue of attack.",
     "Rekkepatrull": "Combat reconnaissance patrol",
     "Tagalaüksus": "Support unit",
     "Liikursuurtükiüksus": "Self-propelled artillery unit",
