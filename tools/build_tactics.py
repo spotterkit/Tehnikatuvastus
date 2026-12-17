@@ -37,6 +37,17 @@ NAMES = {  # (tüüp, suurus) → täisnimi
   ('f_mech', None): 'Mehhaniseeritud jalaväeüksus', ('f_tank', None): 'Tankiüksus', ('f_recon', None): 'Soomusluureüksus',
 }
 
+# Seos Struktuuridega (data/structures.js id) ja varustusega: st = ava struktuuris, eq = varustus nendest üksustest.
+LINKS = {
+  'Motolaskurrühm': {'st': 'mlpat-mlrood-mlruhm'}, 'Motolaskurrood': {'st': 'mlpat-mlrood'},
+  'Motolaskurpataljon': {'st': 'mlpat'}, 'Motolaskurpolk': {'st': 'polk'},
+  'Liikursuurtükipatarei': {'st': 'suurtukipat-patarei'}, 'Liikursuurtükipataljon': {'st': 'suurtukipat'},
+  'Tankirood': {'st': 'tankipat-rood'}, 'Tankipataljon': {'st': 'tankipat'},
+  'Mitmikraketiheitjapatarei': {'st': 'reaktiiv'}, 'Mitmikraketiheitjapataljon': {'eq': ['reaktiiv']},
+  'Õhutõrjepatarei': {'st': 'otpatarei'}, 'Tankitõrjerood': {'st': 'ttpatarei'}, 'Pioneerirood': {'st': 'pioneerirood'},
+  'Tankitõrjeraketikompleks': {'eq': ['ttpatarei', 'mlpat-tt']}, 'Luure-UAS': {'eq': ['luurerood-uav']},
+}
+
 U = []  # üksused: (tüüp, suurus, x, y, faas, kaar, lisa)
 def u(t, e, x, y, ph=None, arc=False, **kw): U.append(dict(t=t, e=e, x=x, y=y, ph=ph, arc=arc, **kw))
 
@@ -77,6 +88,7 @@ for i, d in enumerate(U):
          'layers': layers, 'x': d['x'], 'y': d['y']}
     for kk in ('ph', 'lbl', 'cat'):
         if d.get(kk): o[kk] = d[kk]
+    o.update(LINKS.get(o['name'], {}))
     units.append(o)
 
 G = []  # graafika
