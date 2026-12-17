@@ -723,6 +723,118 @@ window.SYMBOL_DATA = {
     "images/symbols/icon_10140700.svg",
     "images/symbols/ech_12.svg"
    ]
+  },
+  {
+   "id": "motolaskurpataljon",
+   "name": "Motolaskurpataljon",
+   "cat": "Jalavägi",
+   "ech": "16",
+   "echName": "pataljon / divisjon",
+   "std": "Movement and Maneuver / Infantry / Armored/Mechanized/Tracked, Battalion",
+   "nonstandard": false,
+   "layers": [
+    "images/symbols/frame_hostile.svg",
+    "images/symbols/icon_10121102_3.svg",
+    "images/symbols/ech_16.svg"
+   ]
+  },
+  {
+   "id": "liikursuurtukipataljon",
+   "name": "Liikursuurtükipataljon",
+   "cat": "Suurtükivägi",
+   "ech": "16",
+   "echName": "pataljon / divisjon",
+   "std": "Fires / Field Artillery / Self-propelled, Battalion",
+   "nonstandard": false,
+   "layers": [
+    "images/symbols/frame_hostile.svg",
+    "images/symbols/icon_10130301.svg",
+    "images/symbols/ech_16.svg"
+   ]
+  },
+  {
+   "id": "mitmikraketiheitjapataljon",
+   "name": "Mitmikraketiheitjapataljon",
+   "cat": "Suurtükivägi",
+   "ech": "16",
+   "echName": "pataljon / divisjon",
+   "std": "Fires / Field Artillery + Multiple Rocket Launcher, Battalion",
+   "nonstandard": false,
+   "layers": [
+    "images/symbols/frame_hostile.svg",
+    "images/symbols/icon_10130300.svg",
+    "images/symbols/mod1_10411.svg",
+    "images/symbols/ech_16.svg"
+   ]
+  },
+  {
+   "id": "elektroonilise-voitluse-ruhm",
+   "name": "Elektroonilise võitluse rühm",
+   "cat": "Elektrooniline võitlus",
+   "ech": "14",
+   "echName": "rühm",
+   "std": "Intelligence / Electronic Warfare / Jamming, Platoon",
+   "nonstandard": false,
+   "layers": [
+    "images/symbols/frame_hostile.svg",
+    "images/symbols/icon_10150504_3.svg",
+    "images/symbols/ech_14.svg"
+   ]
+  },
+  {
+   "id": "ohutorjepatarei",
+   "name": "Õhutõrjepatarei",
+   "cat": "Õhutõrje",
+   "ech": "15",
+   "echName": "rood / patarei",
+   "std": "Fires / Air Defense, Company/Battery",
+   "nonstandard": false,
+   "layers": [
+    "images/symbols/frame_hostile.svg",
+    "images/symbols/icon_10130100_3.svg",
+    "images/symbols/ech_15.svg"
+   ]
+  },
+  {
+   "id": "tankitorjerood",
+   "name": "Tankitõrjerood",
+   "cat": "Tankitõrje",
+   "ech": "15",
+   "echName": "rood / patarei",
+   "std": "Movement and Maneuver / Antitank/Antiarmor / Armored, Company",
+   "nonstandard": false,
+   "layers": [
+    "images/symbols/frame_hostile.svg",
+    "images/symbols/icon_10120401_3.svg",
+    "images/symbols/ech_15.svg"
+   ]
+  },
+  {
+   "id": "tankitorjeraketikompleks",
+   "name": "Tankitõrjeraketikompleks",
+   "cat": "Tankitõrje",
+   "ech": "",
+   "echName": "",
+   "std": "Land Equipment / Antitank Missile Launcher",
+   "nonstandard": false,
+   "layers": [
+    "images/symbols/frame_equip_hostile.svg",
+    "images/symbols/icon_15111200.svg"
+   ]
+  },
+  {
+   "id": "luure-uas",
+   "name": "Luure-UAS",
+   "cat": "Mehitamata süsteemid",
+   "ech": "",
+   "echName": "",
+   "std": "Air / Military / Unmanned Aircraft (UAV) + Reconnaissance",
+   "nonstandard": false,
+   "layers": [
+    "images/symbols/frame_air_hostile.svg",
+    "images/symbols/icon_01110300.svg",
+    "images/symbols/mod1_01181.svg"
+   ]
   }
  ]
 };
