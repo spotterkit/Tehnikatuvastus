@@ -466,7 +466,11 @@ function closeSheet(fromPop){
 // ---------------------------------------------------------------------------
 // Ekraani näitamine, navigeerimine
 // ---------------------------------------------------------------------------
+// Taktikast avatud struktuur (openAt koos onReturn-iga): tagasi samalt üksuselt viib Taktikasse, mitte avalehele.
+// Tavaline avamine (avalehe nupp) kustutab selle, seega mujalt avatud struktuur töötab nagu varem.
+let ret = null;                                     // {fn, at}: tagasipöördumise funktsioon ja üksus, millelt avati
 function open(){
+  ret = null;
   showAppScreen(null, 'home-active', 'StructureView');   // peidab teised ekraanid ja moodulid (index.html)
   screen.style.display = 'block';
   if(stDepth === 0 && typeof pushLayer === 'function'){ pushLayer(); stDepth = 1; }
@@ -476,17 +480,21 @@ function open(){
 }
 // Ekraanilt lahkumisel (‹ Tagasi, avalehe nupp, muu moodul) eemaldatakse kõik selle mooduli history kirjed ühe korraga.
 function hide(){
+  ret = null;
   const n = stDepth + (sheet && sheetLayer ? 1 : 0);
   removeSheetDom(); sheetLayer = false; stDepth = 0;
   if(n > 0 && typeof popLayers === 'function') popLayers(n);
   screen.style.display = 'none';
 }
 function leave(){
+  const r = ret;
   hide();
-  if(typeof goHome === 'function') goHome();
+  if(r) setTimeout(r.fn, 160);                      // pärast history kirjete eemaldamist (popLayers on asünkroonne)
+  else if(typeof goHome === 'function') goHome();
 }
 // Tagasi-nupp (index.html popstate): kirje on juba eemaldatud, seega ainult liigutakse.
 function backFromPop(){
+  if(ret && S.cur === ret.at){ stDepth = Math.max(0, stDepth - 1); leave(); return; }   // kirje on juba eemaldatud
   const p = PARENT.get(S.cur);
   if(p){ go(p.id, {fromPop: true}); return; }
   stDepth = 0;
@@ -494,6 +502,7 @@ function backFromPop(){
 }
 const isOpen = () => screen.style.display !== 'none';
 backBtn.addEventListener('click', () => {
+  if(ret && S.cur === ret.at){ leave(); return; }
   const p = PARENT.get(S.cur);
   if(p) go(p.id); else leave();
 });
@@ -508,9 +517,11 @@ const btn = document.getElementById('startStructuresBtn');
 if(btn) btn.addEventListener('click', open);
 
 // Ava kindla üksuse skeem (nt Taktika vaatest): avaleht → polk → … → üksus, iga tase oma history kirjega.
-function openAt(id){
+// opts.onReturn: tagasi (nupp või telefoni tagasi) sellelt üksuselt kutsub selle välja avalehe asemel.
+function openAt(id, opts){
   open();
   if(id && BY_ID.has(id) && id !== D.root.id) go(id);
+  if(opts && typeof opts.onReturn === 'function') ret = {fn: opts.onReturn, at: S.cur};
 }
 window.StructureView = {open, openAt, hide, closeSheet, backFromPop, isOpen, sheetOpen: () => !!sheet, _data: D, _byId: BY_ID};
 })();

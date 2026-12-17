@@ -334,10 +334,16 @@ function select(g, info){
   }
 }
 // Struktuuri avamine: Taktika ekraan suletakse (tema history kirjed eemaldatakse), siis avatakse struktuur.
+// Tagasi struktuurist (sellelt üksuselt) avab uuesti sama skeemi samas faasis (kasutaja 17.12).
 function openStructure(id){
+  const back = {cur: St.cur, phase: St.phase};
   stopPlay(); exitFs();
   hide();
-  setTimeout(() => { if(window.StructureView) window.StructureView.openAt(id); }, 160);
+  setTimeout(() => { if(window.StructureView) window.StructureView.openAt(id, {onReturn: () => reopen(back)}); }, 160);
+}
+function reopen(back){
+  open();
+  if(back.cur && SCHEMES.some(x => x.id === back.cur)){ go(back.cur); if(scene && back.phase) setPhase(back.phase); }
 }
 let catMap = null;
 function catalogEntry(cat){
