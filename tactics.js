@@ -4,7 +4,8 @@
 // taktikalise graafikaga. Faasid (A, B, C, D) näitavad tegevuse käiku; „Esita“ mängib need järjest.
 // Kaart on ise joonistatud allika eeskujul (tools/draw_map.py), andmed: data/tactics.js
 // (genereeritud: tools/build_tactics.py). Tingmärgid: images/symbols (MIL-STD-2525D osad).
-// Graafika (nooled, positsioonid, sild, koolmekoht, tule mõju) joonistatakse siin 2525D kujude järgi.
+// Graafika (nooled, positsioonid, sild, koolmekoht, tule mõju, siduma, rünnak tulepositsioonilt) joonistatakse siin
+// 2525D kujude järgi.
 // Kõik tekstid on eesti keeles; inglise keele tõlge tuleb i18n-en.js jaotisest „ui“ (DOM-tõlkija).
 // Otsused: projekti dokument Taktika-otsused.md.
 // ============================================================================
@@ -17,7 +18,8 @@ if(!screen || !D || !D.schemes) return;
 const SCHEMES = D.schemes;
 const NS = 'http://www.w3.org/2000/svg';
 const RED = '#D6201A', BLUE = '#1B8FD2', INK = '#1E1E1E';
-const S = 0.088;                       // tingmärgi mõõtkava (SVG osad on 612×792, keskpunkt 306,395)
+const S = 0.088;                       // tingmärgi mõõtkava (SVG osad on 612×792, keskpunkt 306,395); skeemil võib olla oma (sym)
+let K = 1;                             // graafika ja tähtede mõõtkava (skeemi k; suurem kaart → suurem graafika)
 const PH = ['A', 'B', 'C', 'D'];
 
 const CSS = `
@@ -108,9 +110,9 @@ function arcPts(cx, cy, r, a0, a1, step){
   return out;
 }
 function arrowHead(g, p, q, color, size){
-  const a = Math.atan2(q[1] - p[1], q[0] - p[0]), s = size || 6;
+  const a = Math.atan2(q[1] - p[1], q[0] - p[0]), s = (size || 6) * K;
   sv('path', {d: dstr([[q[0] - s * Math.cos(a - 0.45), q[1] - s * Math.sin(a - 0.45)], q, [q[0] - s * Math.cos(a + 0.45), q[1] - s * Math.sin(a + 0.45)]]),
-    fill: 'none', stroke: color, 'stroke-width': 1.6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}, g);
+    fill: 'none', stroke: color, 'stroke-width': 1.6 * K, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}, g);
 }
 // Telg (põhirünnak / toetusrünnak): kahe joonega keha, nooleots; põhirünnakul teine nooleots sees.
 function axis(g, d){
@@ -161,25 +163,50 @@ function route(g, d){
   let pts;
   if(d.arc){ const [cx, cy, r, a0, a1] = d.arc; pts = arcPts(cx, cy, r, a0, a1, 2); }
   else pts = smooth(d.pts, 2);
-  sv('path', {d: dstr(pts), fill: 'none', stroke: RED, 'stroke-width': 1.4, 'stroke-linecap': 'round', class: 'draw', pathLength: 1}, g);
-  arrowHead(g, pts[pts.length - 3] || pts[0], pts[pts.length - 1], RED, 6);
+  const col = d.side === 'f' ? INK : RED;   // vastase (sinise) UAS-i trajektoor on allikas must
+  sv('path', {d: dstr(pts), fill: 'none', stroke: col, 'stroke-width': 1.4 * K, 'stroke-linecap': 'round', class: 'draw', pathLength: 1}, g);
+  arrowHead(g, pts[pts.length - 3] || pts[0], pts[pts.length - 1], col, 6);
 }
-// Hävitama (D) ja maha suruma (S): X ja täht keskel; S korral katkendjoon (kasutaja otsus 17.12).
+// Hävitama (D), maha suruma (S) ja neutraliseerima (N): X ja täht keskel. S: mõlemad jooned katkendlikud
+// (kasutaja otsus 17.12); N: üks joon katkendlik (2525D Neutralize).
 function xTask(g, d, letter, dashed){
-  const r = 12, gap = 6;
-  [[45, 225], [135, 315]].forEach(([a, b]) => {
+  const r = 12 * K, gap = 6 * K;
+  [[45, 225], [135, 315]].forEach(([a, b], i) => {
     [a, b].forEach(ang => {
       const ca = Math.cos(rad(ang)), sa = Math.sin(rad(ang));
-      const attrs = {x1: d.x + ca * gap, y1: d.y + sa * gap, x2: d.x + ca * r, y2: d.y + sa * r, stroke: RED, 'stroke-width': 1.8, 'stroke-linecap': 'round'};
-      if(dashed) attrs['stroke-dasharray'] = '2.6 2';
+      const attrs = {x1: d.x + ca * gap, y1: d.y + sa * gap, x2: d.x + ca * r, y2: d.y + sa * r, stroke: RED, 'stroke-width': 1.8 * K, 'stroke-linecap': 'round'};
+      if(dashed === true || (dashed === 'half' && i === 1)) attrs['stroke-dasharray'] = (2.6 * K) + ' ' + (2 * K);
       sv('line', attrs, g);
     });
   });
-  const t = sv('text', {x: d.x, y: d.y + 4, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: RED, 'font-family': 'Arial, sans-serif'}, g);
+  const t = sv('text', {x: d.x, y: d.y + 4 * K, 'text-anchor': 'middle', 'font-size': 11 * K, 'font-weight': 700, fill: RED, 'font-family': 'Arial, sans-serif'}, g);
   t.textContent = letter;
 }
+// Siduma (2525D Fix): sirge joon, keskel siksak, nooleots; täht F alguse juures.
+function fix(g, d){
+  const dx = d.x1 - d.x0, dy = d.y1 - d.y0, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+  const at = (t, o) => [d.x0 + dx * t + nx * o, d.y0 + dy * t + ny * o];
+  const amp = 7 * K, pts = [at(0, 0), at(0.25, 0)];
+  [[0.35, 1], [0.45, -1], [0.55, 1], [0.65, -1]].forEach(([t, s]) => pts.push(at(t, s * amp)));
+  pts.push(at(0.72, 0), at(1, 0));
+  sv('path', {d: dstr(pts), fill: 'none', stroke: RED, 'stroke-width': 1.6 * K, 'stroke-linejoin': 'round', class: 'draw', pathLength: 1}, g);
+  arrowHead(g, at(0.9, 0), at(1, 0), RED, 6);
+  const t = sv('text', {x: d.x0 - ux * 9 * K, y: d.y0 - uy * 9 * K + 4 * K, 'text-anchor': 'middle', 'font-size': 11 * K, 'font-weight': 700, fill: RED, 'font-family': 'Arial, sans-serif'}, g);
+  t.textContent = 'F';
+}
+// Rünnak tulepositsioonilt (2525D Attack by Fire Position): alusjoon tahapoole painutatud otstega, keskelt nool sihtmärgini.
+function abf(g, d){
+  const dx = d.tx - d.x, dy = d.ty - d.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+  const h = 16 * K, e = 9 * K;
+  const pL = [d.x + nx * h, d.y + ny * h], pR = [d.x - nx * h, d.y - ny * h];
+  const base = [[pL[0] - (ux - nx) * e * 0.7, pL[1] - (uy - ny) * e * 0.7], pL, pR, [pR[0] - (ux + nx) * e * 0.7, pR[1] - (uy + ny) * e * 0.7]];
+  const st = {fill: 'none', stroke: RED, 'stroke-width': 1.6 * K, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', class: 'draw', pathLength: 1};
+  sv('path', Object.assign({d: dstr(base)}, st), g);
+  sv('path', Object.assign({d: dstr([[d.x, d.y], [d.tx, d.ty]])}, st), g);
+  arrowHead(g, [d.x, d.y], [d.tx, d.ty], RED, 6);
+}
 function bridge(g, d){
-  const gg = sv('g', {transform: `translate(${d.x} ${d.y}) rotate(${d.ang || 0})`}, g);
+  const gg = sv('g', {transform: `translate(${d.x} ${d.y}) rotate(${d.ang || 0}) scale(${K})`}, g);
   [-1, 1].forEach(s => sv('path', {d: `M${s * 9} -14 L${s * 6} -10 L${s * 6} 10 L${s * 9} 14`, fill: 'none', stroke: INK, 'stroke-width': 1.8}, gg));
 }
 function ford(g, d){
@@ -232,32 +259,36 @@ function renderList(){
 
 let scene = null;   // {svg, items:[{el, ph, unit}], cap, info, box, btns}
 function buildSvg(s){
+  K = s.k || 1;
+  const sc = s.sym || S;
   const svg = sv('svg', {viewBox: `0 0 ${s.w} ${s.h}`, role: 'img'});
   sv('image', {href: s.map, x: 0, y: 0, width: s.w, height: s.h}, svg);
   const items = [];
   const gl = sv('g', {}, svg);
-  const order = ['aa', 'fort', 'axis', 'route', 'bridge', 'ford', 'destroy', 'suppress', 'fo'];
+  const order = ['aa', 'fort', 'axis', 'route', 'abf', 'fix', 'bridge', 'ford', 'destroy', 'suppress', 'neutralize', 'fo'];
   s.graphics.slice().sort((a, b) => order.indexOf(a.t) - order.indexOf(b.t)).forEach(d => {
     const g = sv('g', {class: 'tk-g'}, gl);
-    ({axis, fort, route, bridge, ford, fo, aa,
-      destroy: (gg, dd) => xTask(gg, dd, 'D', false), suppress: (gg, dd) => xTask(gg, dd, 'S', true)})[d.t](g, d);
+    ({axis, fort, route, bridge, ford, fo, aa, fix, abf,
+      destroy: (gg, dd) => xTask(gg, dd, 'D', false), suppress: (gg, dd) => xTask(gg, dd, 'S', true),
+      neutralize: (gg, dd) => xTask(gg, dd, 'N', 'half')})[d.t](g, d);
     if(d.t === 'fo') makeHit(g, d.x, d.y, 12, {name: d.name}, items);
     items.push({el: g, ph: d.ph || null, hl: d.hl || null});
   });
   const ul = sv('g', {}, svg);
   s.units.forEach(u => {
     const g = sv('g', {class: 'tk-u'}, ul);
-    const w = 612 * S, h = 792 * S, x = u.x - 306 * S, y = u.y - 395 * S;
+    const w = 612 * sc, h = 792 * sc, x = u.x - 306 * sc, y = u.y - 395 * sc, f = sc / S;
     u.layers.forEach(src => sv('image', {href: src, x, y, width: w, height: h}, g));
-    if(u.lbl){ const t = sv('text', {x: u.x + 15, y: u.y + 16, 'font-size': 9.5, 'font-weight': 700, fill: INK, 'font-family': 'Arial, sans-serif'}, g); t.textContent = u.lbl; }
-    makeHit(g, u.x, u.y, 15, u, items);
+    if(u.lbl){ const t = sv('text', {x: u.x + 15 * f, y: u.y + 16 * f, 'font-size': 9.5 * f, 'font-weight': 700, fill: INK, 'font-family': 'Arial, sans-serif'}, g); t.textContent = u.lbl; }
+    if(u.mod){ const t = sv('text', {x: u.x + 11 * f, y: u.y - 15 * f, 'font-size': 8.5 * f, 'font-weight': 700, fill: INK, 'font-family': 'Arial, sans-serif'}, g); t.textContent = u.mod; }
+    if(u.name) makeHit(g, u.x, u.y, 15 * f, u, items);   // nimeta märk (allika tähendus jäeti välja) ei ole klikitav
     items.push({el: g, ph: u.ph || null, unit: u});
   });
   const ll = sv('g', {}, svg);
   (s.letters || []).forEach(L => {
     const g = sv('g', {class: 'tk-g'}, ll);
-    sv('rect', {x: L.x - 8, y: L.y - 9, width: 16, height: 18, fill: '#fff', stroke: INK, 'stroke-width': 1.2}, g);
-    const t = sv('text', {x: L.x, y: L.y + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: INK, 'font-family': 'Arial, sans-serif'}, g);
+    sv('rect', {x: L.x - 8 * K, y: L.y - 9 * K, width: 16 * K, height: 18 * K, fill: '#fff', stroke: INK, 'stroke-width': 1.2 * K}, g);
+    const t = sv('text', {x: L.x, y: L.y + 5 * K, 'text-anchor': 'middle', 'font-size': 13 * K, 'font-weight': 700, fill: INK, 'font-family': 'Arial, sans-serif'}, g);
     t.textContent = L.l;
     items.push({el: g, ph: L.l, letter: true});
   });

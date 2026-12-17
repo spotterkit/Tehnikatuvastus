@@ -1,5 +1,5 @@
 // Service Worker lifecycle release. SW_VERSION on ainult versioonimärk (peab klappima APP_BUILD-iga; tõsta: python tools/bump_version.py --apply).
-const SW_VERSION = 'offline-rc155';
+const SW_VERSION = 'offline-rc156';
 const APP_CACHE = 'tehnikatuvastus-app-' + SW_VERSION;
 // MEDIA nime EI TOHI muuta: olemasolevad Commonsi offline-pildid peavad release'ide vahel säilima.
 const MEDIA_CACHE = 'tehnikatuvastus-offline-final-v13';
@@ -29,6 +29,12 @@ const SYMBOL_ASSETS = [
   './images/symbols/icon_01110300.svg',
   './images/symbols/mod1_01181.svg',
   './images/tactics/joeuletus.svg',
+  './images/symbols/ech_11.svg',
+  './images/symbols/ech_13.svg',
+  './images/symbols/ech_f_14.svg',
+  './images/symbols/ech_f_15.svg',
+  './images/symbols/frame_air_friend.svg',
+  './images/tactics/kohtumislahing.svg',
   './images/symbols/ech_12.svg',
   './images/symbols/ech_14.svg',
   './images/symbols/ech_15.svg',
