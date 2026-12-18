@@ -141,23 +141,30 @@ function axis(g, d){
 // Kindlustatud positsioon: kaar, mille välisküljel on nelinurksed hambad (2525D Fortified Position).
 function fort(g, d){
   const color = d.side === 'f' ? BLUE : RED, pts = arcPts(d.cx, d.cy, d.r, d.a0, d.a1, 0.5), out = [];
-  let acc = 0, k = 0, seg = 3.2, up = false;
+  const tk = d.tk || 1, th = 3.6 * tk;   // hamba suurus (suurem kaart → suuremad hambad)
+  let acc = 0, k = 0, seg = 3.2 * tk, up = false;
   out.push(pts[0]);
   for(let i = 1; i < pts.length; i++){
     acc += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
     if(acc >= seg){
       acc = 0; up = !up; k++;
       const a = Math.atan2(pts[i][1] - d.cy, pts[i][0] - d.cx);
-      const r0 = up ? d.r : d.r + 3.6, r1 = up ? d.r + 3.6 : d.r;
+      const r0 = up ? d.r : d.r + th, r1 = up ? d.r + th : d.r;
       out.push([d.cx + r0 * Math.cos(a), d.cy + r0 * Math.sin(a)], [d.cx + r1 * Math.cos(a), d.cy + r1 * Math.sin(a)]);
     } else {
-      const a = Math.atan2(pts[i][1] - d.cy, pts[i][0] - d.cx), r = up ? d.r + 3.6 : d.r;
+      const a = Math.atan2(pts[i][1] - d.cy, pts[i][0] - d.cx), r = up ? d.r + th : d.r;
       out.push([d.cx + r * Math.cos(a), d.cy + r * Math.sin(a)]);
     }
   }
-  const attrs = {d: dstr(out), fill: 'none', stroke: color, 'stroke-width': 1.3, 'stroke-linejoin': 'miter'};
+  const attrs = {d: dstr(out), fill: 'none', stroke: color, 'stroke-width': 1.3 * Math.sqrt(tk), 'stroke-linejoin': 'miter'};
   if(d.planned) attrs['stroke-dasharray'] = '3 2.5';
   sv('path', attrs, g);
+}
+// Miiniväli (2525D Minefield, completed): ristkülik, sees tankitõrjemiinid (täidetud ringid).
+function minefield(g, d){
+  const w = d.w, h = d.h, x = d.x - w / 2, y = d.y - h / 2, n = Math.max(2, Math.round(h / w));
+  sv('rect', {x, y, width: w, height: h, fill: 'rgba(255,255,255,.55)', stroke: RED, 'stroke-width': 1.5 * K}, g);
+  for(let i = 0; i < n; i++) sv('circle', {cx: d.x, cy: y + h * (i + 0.5) / n, r: w * 0.26, fill: RED}, g);
 }
 function route(g, d){
   let pts;
@@ -265,14 +272,14 @@ function buildSvg(s){
   sv('image', {href: s.map, x: 0, y: 0, width: s.w, height: s.h}, svg);
   const items = [];
   const gl = sv('g', {}, svg);
-  const order = ['aa', 'fort', 'axis', 'route', 'abf', 'fix', 'bridge', 'ford', 'destroy', 'suppress', 'neutralize', 'fo'];
+  const order = ['aa', 'minefield', 'fort', 'axis', 'route', 'abf', 'fix', 'bridge', 'ford', 'destroy', 'suppress', 'neutralize', 'fo'];
   s.graphics.slice().sort((a, b) => order.indexOf(a.t) - order.indexOf(b.t)).forEach(d => {
     const g = sv('g', {class: 'tk-g'}, gl);
-    ({axis, fort, route, bridge, ford, fo, aa, fix, abf,
+    ({axis, fort, route, minefield, bridge, ford, fo, aa, fix, abf,
       destroy: (gg, dd) => xTask(gg, dd, 'D', false), suppress: (gg, dd) => xTask(gg, dd, 'S', true),
       neutralize: (gg, dd) => xTask(gg, dd, 'N', 'half')})[d.t](g, d);
     if(d.t === 'fo') makeHit(g, d.x, d.y, 12, {name: d.name}, items);
-    items.push({el: g, ph: d.ph || null, hl: d.hl || null});
+    items.push({el: g, ph: d.ph || null, hl: d.hl || null, grp: d.grp || null});
   });
   const ul = sv('g', {}, svg);
   s.units.forEach(u => {
@@ -282,7 +289,7 @@ function buildSvg(s){
     if(u.lbl){ const t = sv('text', {x: u.x + 15 * f, y: u.y + 16 * f, 'font-size': 9.5 * f, 'font-weight': 700, fill: INK, 'font-family': 'Arial, sans-serif'}, g); t.textContent = u.lbl; }
     if(u.mod){ const t = sv('text', {x: u.x + 11 * f, y: u.y - 15 * f, 'font-size': 8.5 * f, 'font-weight': 700, fill: INK, 'font-family': 'Arial, sans-serif'}, g); t.textContent = u.mod; }
     if(u.name) makeHit(g, u.x, u.y, 15 * f, u, items);   // nimeta märk (allika tähendus jäeti välja) ei ole klikitav
-    items.push({el: g, ph: u.ph || null, unit: u});
+    items.push({el: g, ph: u.ph || null, unit: u, grp: u.grp || null});
   });
   const ll = sv('g', {}, svg);
   (s.letters || []).forEach(L => {
@@ -363,9 +370,25 @@ function catalogEntry(cat){
   return catMap.get(cat) || null;
 }
 
-function setPhase(p, animate){
+// Kihid (faasideta skeem): valitud kihi üksused ja graafika esile, ülejäänud tuhmid; „Kõik“ näitab kõike.
+function setLayer(p){
   St.phase = p;
   const s = SCHEMES.find(x => x.id === St.cur);
+  scene.items.forEach(it => {
+    it.el.classList.remove('hid');
+    it.el.classList.toggle('dim', p !== 'all' && !(it.grp && it.grp.includes(p)));
+    it.el.querySelectorAll('.draw').forEach(d => d.classList.add('go'));
+  });
+  scene.btns.forEach(b => b.classList.toggle('on', b.dataset.p === p));
+  scene.cap.textContent = '';
+  const L = s.layers.find(x => x.id === p);
+  if(L) scene.cap.append(el('b', null, L.label), el('span', null, L.text));
+  else if(s.desc) scene.cap.appendChild(el('span', null, s.desc));
+}
+function setPhase(p, animate){
+  const s = SCHEMES.find(x => x.id === St.cur);
+  if(s.layers) return setLayer(p);
+  St.phase = p;
   const idx = PH.indexOf(p);
   scene.items.forEach(it => {
     const k = it.ph ? PH.indexOf(it.ph) : -1;
@@ -382,7 +405,8 @@ function setPhase(p, animate){
   });
   scene.btns.forEach(b => b.classList.toggle('on', b.dataset.p === p));
   scene.cap.textContent = '';
-  if(p === 'all') scene.cap.appendChild(el('span', null, 'Kõik faasid. Vali faas või vajuta „Esita“.'));
+  if(!s.phases.length){ if(s.desc) scene.cap.appendChild(el('span', null, s.desc)); }
+  else if(p === 'all') scene.cap.appendChild(el('span', null, 'Kõik faasid. Vali faas või vajuta „Esita“.'));
   else {
     const ph = s.phases.find(x => x.id === p);
     scene.cap.append(el('b', null, p), el('span', null, ph ? ph.text : ''));
@@ -420,10 +444,16 @@ function renderScheme(s){
   const tools = el('div', 'tk-tools');
   const btns = [];
   const mk = (txt, fn, cls) => { const b = el('button', cls || null, txt); b.type = 'button'; b.addEventListener('click', fn); tools.appendChild(b); return b; };
-  const all = mk('Kõik', () => { stopPlay(); setPhase('all'); }); all.dataset.p = 'all'; btns.push(all);
-  s.phases.forEach(p => { const b = mk(p.id, () => { stopPlay(); setPhase(p.id, true); }); b.dataset.p = p.id; btns.push(b); });
-  mk('▶ Esita', play);
-  tools.appendChild(el('span', 'sep'));
+  if(s.layers){         // faasideta skeem (kaitse lahingkord): kihinupud
+    const all = mk('Kõik', () => setLayer('all')); all.dataset.p = 'all'; btns.push(all);
+    s.layers.forEach(L => { const b = mk(L.label, () => setLayer(L.id)); b.dataset.p = L.id; btns.push(b); });
+    tools.appendChild(el('span', 'sep'));
+  } else if(s.phases.length){
+    const all = mk('Kõik', () => { stopPlay(); setPhase('all'); }); all.dataset.p = 'all'; btns.push(all);
+    s.phases.forEach(p => { const b = mk(p.id, () => { stopPlay(); setPhase(p.id, true); }); b.dataset.p = p.id; btns.push(b); });
+    mk('▶ Esita', play);
+    tools.appendChild(el('span', 'sep'));
+  }
   const minus = mk('−', () => zoomTo(St.zoom / 1.5)); minus.setAttribute('aria-label', 'Vähenda');
   const plus = mk('+', () => zoomTo(St.zoom * 1.5)); plus.setAttribute('aria-label', 'Suurenda');
   const fsb = mk('⛶', () => { isFs() ? exitFs() : enterFs(); }, 'tk-fsbtn'); fsb.setAttribute('aria-label', 'Täisekraan');
