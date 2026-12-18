@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Polk (III) sinise ristküliku kohal + ülesande grupi klamber (2525D Task Force), nagu ATP 7-100.1 joonisel. -->
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="612px" height="792px" viewBox="0 0 612 792">
+<g id="echelon" fill="none" stroke="#000000" stroke-width="10">
+	<line x1="283.028" y1="215" x2="283.028" y2="262"/>
+	<line x1="327.137" y1="215" x2="327.137" y2="262"/>
+	<line x1="306.028" y1="215" x2="306.028" y2="262"/>
+	<polyline points="262,268 262,200 349,200 349,268"/>
+</g>
+</svg>
