@@ -1,7 +1,7 @@
 // TTA andmestik. Võti = mudeli `cat` väärtus index.html CATEGORIES-is (nt "BMD-2").
 // Kirje kuju ja töövoog: vt DATA_NOTES.txt. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.TTA_DATA = {
-  "version": 37,
+  "version": 38,
   "models": {
     "BMD-2": {
       "status": "unverified",
@@ -12705,6 +12705,608 @@ window.TTA_DATA = {
       "sources": [
         {"name": "Fenix Insight METIS: PTM-K2N", "url": "https://metis.fenixinsight.com/munition/mine/ptm-k2n", "retrieved": "2026-12-14"},
         {"name": "ITnews: PTM-K2N", "url": "http://itnews.com.ua/news/109497-ptm-k2n-rosijska-protitankova-quotmina-dropquot-dlya-dronovoyi-vijni", "retrieved": "2026-12-14"}
+      ]
+    },
+    "R-169P-2 Granit": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Kaasaskantav kahe sagedusalaga raadiojaam avatud ja krüpteeritud sideks pataljoni, roodu, rühma ja jao sidevõrkudes.",
+        "weightKg": 0.75,
+        "commsFrequency": "33–55 MHz ja 146–174 MHz",
+        "commsRange": "Kuni 10 km",
+        "specialEquipment": "Saatevõimsus 4 W; sagedushüpe 100 hüpet/s (kuni 256 sagedust); teksti ja navigatsiooniandmete edastus"
+      },
+      "notes": {
+        "weightKg": "Koos akuga. Teistel andmetel 0,7 kg."
+      },
+      "sources": []
+    },
+    "R-169P-1 MKM Granit": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Kaasaskantav UKV-raadiojaam krüpteeritud kõneside jaoks taktikalise juhtimistasandi sidevõrkudes.",
+        "weightKg": 0.5,
+        "commsFrequency": "136–174 MHz või 39–48,5 MHz",
+        "specialEquipment": "Saatevõimsus 2–5 W; kuni 98 kanalit; sisseehitatud krüpteerimismoodul",
+        "powerSupply": "Aku 7,4 V"
+      },
+      "notes": {
+        "weightKg": "Koos akuga."
+      },
+      "sources": []
+    },
+    "R-168-5KN-k Akveduk": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Kaasaskantav lühilaineraadiojaam avatud ja krüpteeritud sideks taktikalise juhtimistasandi sidevõrkudes (kasutusel alates 2001. aastast).",
+        "weightKg": 3,
+        "commsFrequency": "1,5–30 MHz",
+        "commsRange": "10–20 km",
+        "specialEquipment": "Saatevõimsus 1–8 W; sagedushüpe 3 või 20 hüpet/s; kõne maskeerimine",
+        "powerSupply": "Aku 10NKGTs-6-2"
+      },
+      "notes": {
+        "weightKg": "Andmed kehtivad R-168-5KNE kohta."
+      },
+      "sources": [
+        {"name": "ARMSNET: R-168-5KNE", "url": "https://armsnet.duckdns.org/equipment/ab042df4-7c6b-4dee-e8db-08de6e3c1543", "retrieved": "2026-12-18"}
+      ]
+    },
+    "R-438": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Kaasaskantav satelliitsidejaam peajõududest eraldi tegutsevatele üksustele ja ülema isiklikuks sideks.",
+        "crew": "1",
+        "weightKg": 16,
+        "commsFrequency": "4–6 GHz",
+        "emplacementTime": "Umbes 30 s",
+        "specialEquipment": "Kõne-, andme- ja tekstiside; andmeedastus 1200 või 2400 bit/s; 51 kanalit"
+      },
+      "sources": [
+        {"name": "ARMSNET: R-438 Barrier-T", "url": "https://armsnet.duckdns.org/equipment/028aa337-1d56-4633-ed81-08de6e3c1543", "retrieved": "2026-12-18"}
+      ]
+    },
+    "R-419A": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Väikese võimsusega raadioreleejaam kiiresti rajatavate ajutiste raadioreleeliinide jaoks.",
+        "chassis": "ZIL-131 (furgoon K2-131)",
+        "commsFrequency": "160–645 MHz",
+        "specialEquipment": "6–60 kanalit; andmeedastus kuni 480 kbit/s; saatevõimsus 6–10 W; kaks suunaantenni",
+        "powerSupply": "Kaks bensiinigeneraatorit AB-4-T/400-M1, välisvõrk 380 V või akud"
+      },
+      "sources": []
+    },
+    "Aistenok 1L271": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Kaasaskantav radar miinipildujate tulepositsioonide avastamiseks ja oma suurtükitule juhtimiseks (kasutusel alates 2008. aastast).",
+        "crew": "3",
+        "weightKg": 135,
+        "radarBand": "J-riba (8 sagedust)",
+        "radarRange": 20,
+        "radarTargets": "Miinipilduja tulepositsioon 5 km, tankitüüpi sihtmärk 20 km, suurtükimürsu plahvatus 10 km",
+        "emplacementTime": "5 min",
+        "powerSupply": "Pidev töö 6 h"
+      },
+      "sources": [
+        {"name": "Wikipedia: Aistyonok", "url": "https://en.wikipedia.org/wiki/Aistyonok", "retrieved": "2026-12-18"},
+        {"name": "ARMSNET: 1L271", "url": "https://armsnet.duckdns.org/equipment/8ae7e406-0b16-48cd-8b7c-08decb838d08", "retrieved": "2026-12-18"},
+        {"name": "Army Recognition: Southern Military District equipped with Aistenok (2015)", "url": "https://www.armyrecognition.com/archives/archives-land-defense/land-defense-2015/russian-artillery-units-of-southern-military-district-equipped-with-new-artillery-radar-aistenok", "retrieved": "2026-12-18"}
+      ]
+    },
+    "1L277": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Kaasaskantav maapealse seire radar liikuvate ja paiksete sihtmärkide avastamiseks ning suurtükitule juhtimiseks (kasutusel alates 2018. aastast).",
+        "crew": "2",
+        "weightKg": 36,
+        "radarBand": "J-riba",
+        "radarRange": 20,
+        "radarTargets": "Inimesed, sõidukid, veesõidukid ja madalal lendavad droonid; jälgib kuni 20 sihtmärki",
+        "specialEquipment": "Faasantennvõre; vaatlussektor 60–120°"
+      },
+      "notes": {
+        "radarRange": "Teistel andmetel 30 km."
+      },
+      "sources": [
+        {"name": "ARMSNET: 1L277", "url": "https://armsnet.duckdns.org/equipment/dcbb0c98-9997-43ef-8b7d-08decb838d08", "retrieved": "2026-12-18"},
+        {"name": "Army Recognition: Russian Airborne forces receive Sobolyatnik portable radar (2020)", "url": "https://www.armyrecognition.com/archives/archives-land-defense/land-defense-2020/russian-airborne-forces-receive-sobolyatnik-portable-radar", "retrieved": "2026-12-18"},
+        {"name": "Army Recognition: Sobolyatnik radar into service with Russian army (2018)", "url": "https://www.armyrecognition.com/archives/archives-land-defense/land-defense-2018/1l227-sobolyatnik-radar-into-service-with-russian-army", "retrieved": "2026-12-18"}
+      ]
+    },
+    "Kredo-1E 1L244-2": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Kaasaskantav radar liikuvate maa-, vee- ja madalal lendavate sihtmärkide avastamiseks ning suurtükitule toetamiseks.",
+        "crew": "2",
+        "weightKg": 100,
+        "radarBand": "Sentimeetrilaine",
+        "radarRange": 40,
+        "radarTargets": "Inimene 15 km, tank ja veoauto 40 km, 155 mm mürsu plahvatus 15 km; jälgib üle 20 sihtmärgi",
+        "emplacementTime": "5 min",
+        "powerSupply": "Pidev töö 24 h"
+      },
+      "notes": {
+        "crew": "Teistel andmetel 2–3.",
+        "weightKg": "Teistel andmetel 48 kg (ilma akude ja kuvarita)."
+      },
+      "sources": [
+        {"name": "ARMSNET: Credo-1E", "url": "https://armsnet.duckdns.org/equipment/50f7ae16-ae73-4e81-eac8-08de6e3c1543", "retrieved": "2026-12-18"}
+      ]
+    },
+    "PSNR-5M Kredo-M 1L133-1": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Kaasaskantav ja sõidukile paigaldatav radar liikuvate maasihtmärkide avastamiseks.",
+        "crew": "1–2",
+        "weightKg": 56,
+        "radarBand": "I-riba (9 GHz)",
+        "radarTargets": "Inimene 3–5 km, sõidukid 10–15 km",
+        "emplacementTime": "5 min (sõiduki mastil)",
+        "powerSupply": "Võimsustarve 90 W"
+      },
+      "notes": {
+        "weightKg": "Andmed kehtivad PSNR-5 kohta.",
+        "radarTargets": "Tuule kiirusel üle 5 m/s väheneb ulatus poole võrra."
+      },
+      "sources": [
+        {"name": "ARMSNET: PSNR-5 Tall Mike", "url": "https://armsnet.duckdns.org/equipment/557e80ca-c367-4469-ee69-08de6e3c1543", "retrieved": "2026-12-18"}
+      ]
+    },
+    "Ironija/Ironija-M": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Kaasaskantav optoelektrooniline luurekompleks maastiku vaatlemiseks, sihtmärkide koordinaatide määramiseks ja andmete edastamiseks (kasutusel alates 2015. aastast).",
+        "weightKg": 3.2,
+        "specialEquipment": "Videokaamera, soojuskaamera ja laserkaugusmõõtja; tehnika avastamine kuni 7 km, inimene soojuskaameraga kuni 2,5 km; liikumisandurid; foto- ja videoedastus raadio teel kuni 10 km"
+      },
+      "notes": {
+        "weightKg": "Optoelektroonilise seadme mass."
+      },
+      "sources": []
+    },
+    "LPR-1": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Laserkaugusmõõtja suurtükiväe luureks, sihtmärkide koordinaatide määramiseks ja tule korrigeerimiseks (kasutusel alates 1985. aastast).",
+        "weightKg": 2.5,
+        "specialEquipment": "Mõõtekaugus 145 m – 20 km (tank kuni 5 km), viga ±3,5 m; optiline suurendus 7×, vaatenurk 6,7°; nurgamõõtur ja kolmjalg"
+      },
+      "sources": []
+    },
+    "LPR-2": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Laserkaugusmõõtja suurtükiväe luureks, maa- ja õhusihtmärkide kauguse mõõtmiseks ning tule juhtimiseks.",
+        "weightKg": 1.6,
+        "specialEquipment": "Mõõtekaugus 50 m – 20 km (tank kuni 5 km); optiline suurendus 8×, vaatenurk 6°; ühendatav öövaatlusseadmetega; kauguse väljund tulejuhtimissüsteemi"
+      },
+      "sources": []
+    },
+    "LPR-3": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Laserkaugusmõõtja maasihtmärkide koordinaatide määramiseks, mürsuplahvatuste jälgimiseks ja visuaalseks luureks (kasutusel alates 2015. aastast).",
+        "specialEquipment": "Magnetkompass ja GLONASS-vastuvõtja operaatori ja sihtmärgi koordinaatide määramiseks"
+      },
+      "sources": [
+        {"name": "Army Recognition: Soldiers of Russian army to start training with new LPR-3 (2015)", "url": "https://www.armyrecognition.com/archives/archives-land-defense/land-defense-2015/soldiers-of-russian-army-to-start-training-with-new-lpr-3-laser-reconnaissance-device-11906153", "retrieved": "2026-12-18"}
+      ]
+    },
+    "Impuls": {
+      "status": "unverified",
+      "values": {
+        "productionStatus": {"status": ["new"], "asOf": 2026},
+        "purpose": "Mitmeotstarbeline roomikrobot lasti veoks, pioneeritöödeks ja moodulrelvastuse kandmiseks.",
+        "crew": "0",
+        "payload": 500,
+        "maxSpeedRoad": 15,
+        "controlRange": 5,
+        "mainArmament": "Moodulid: automaatgranaadiheitja AGS-17 või AGS-30, 82 mm miinipilduja, 107 mm mitmikraketiheitja Type 75",
+        "specialEquipment": "Veab kuni 1500 kg haagist; ületab 25° tõusu; juhtimine raadio (MESH) või valguskaabli kaudu; variandid miinipanekuks, vaatluseks, sillapanekuks, kaevetöödeks, elektrooniliseks luureks ja droonitõrjeks"
+      },
+      "notes": {
+        "controlRange": "Valguskaabli kaudu kuni 20 km.",
+        "payload": "Pikendatud šassiil umbes 1000 kg."
+      },
+      "sources": [
+        {"name": "Militarnyi: Russian Unmanned Ground Vehicles Deployed in the War Against Ukraine", "url": "https://militarnyi.com/en/articles/russian-unmanned-ground-vehicles-deployed-in-the-war-against-ukraine/", "retrieved": "2026-12-18"}
+      ]
+    },
+    "Bogomol V5": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Roomikutel transport-lahingurobot lasti veoks ja haavatute evakueerimiseks.",
+        "crew": "0",
+        "specialEquipment": "FPV-juhtimine"
+      },
+      "sources": [
+        {"name": "Militarnyi: Russian Unmanned Ground Vehicles Deployed in the War Against Ukraine", "url": "https://militarnyi.com/en/articles/russian-unmanned-ground-vehicles-deployed-in-the-war-against-ukraine/", "retrieved": "2026-12-18"}
+      ]
+    },
+    "Šturm": {
+      "status": "unverified",
+      "values": {
+        "productionStatus": {"status": ["prototype"], "asOf": 2024},
+        "purpose": "Raske lahingurobot ründeks, eelkõige asulalahingus; üks juhtimispunkt juhib robotite rühma.",
+        "chassis": "T-72",
+        "caliber": 125,
+        "mainArmament": "Lühendatud toruga 125 mm kahur"
+      },
+      "notes": {
+        "mainArmament": "Kaalutud on ka raketiheitjate, 30 mm automaatkahurite ja termobaariliste rakettidega variante."
+      },
+      "sources": [
+        {"name": "Militarnyi: Russian Unmanned Ground Vehicles Deployed in the War Against Ukraine", "url": "https://militarnyi.com/en/articles/russian-unmanned-ground-vehicles-deployed-in-the-war-against-ukraine/", "retrieved": "2026-12-18"},
+        {"name": "European Security & Defence: Russian UGV developments influenced by Ukraine War (2024)", "url": "https://euro-sd.com/2024/06/articles/38818/russian-ugv-developments-influenced-by-ukraine-war/", "retrieved": "2026-12-18"}
+      ]
+    },
+    "Platforma-M": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Roomikutel lahingurobot luureks, patrullimiseks, objektide valveks ja tuletoetuseks (kasutusel alates 2016. aastast).",
+        "crew": "0",
+        "combatWeight": 0.8,
+        "length": 1.6,
+        "width": 1.2,
+        "height": 1.2,
+        "payload": 300,
+        "maxSpeedRoad": 12,
+        "caliber": 7.62,
+        "mainArmament": "7,62 mm Kalašnikovi automaat; 4 granaadiheitjat",
+        "sensors": "Optoelektroonilised ja raadioluure lokaatorid; päeval avastab sihtmärke kuni 1500 m kaugusel",
+        "specialEquipment": "Pidev töö kuni 10 h"
+      },
+      "sources": [
+        {"name": "Army Guide: Platforma-M", "url": "https://army-guide.com/eng/product5257.html", "retrieved": "2026-12-18"},
+        {"name": "Army Recognition: Russian Special Forces have received Platform-M UGV (2016)", "url": "https://www.armyrecognition.com/archives/archives-land-defense/land-defense-2016/russian-special-forces-have-received-platform-m-ugv-unmanned-ground-vehicles-tass-10102163", "retrieved": "2026-12-18"},
+        {"name": "The Diplomat: Meet Russia's New Killer Robot (2015)", "url": "https://thediplomat.com/2015/07/meet-russias-new-killer-robot", "retrieved": "2026-12-18"}
+      ]
+    },
+    "Argus": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Maismaarobot FPV-droonide veoks ja varitsusest startimiseks; toimib ka sidetranslaatorina.",
+        "crew": "0",
+        "specialEquipment": "Juhtimissüsteem NSU HERMES 2.0; juhib korraga mitut FPV-drooni"
+      },
+      "sources": [
+        {"name": "Militarnyi: Russian Unmanned Ground Vehicles Deployed in the War Against Ukraine", "url": "https://militarnyi.com/en/articles/russian-unmanned-ground-vehicles-deployed-in-the-war-against-ukraine/", "retrieved": "2026-12-18"}
+      ]
+    },
+    "Katran": {
+      "status": "unverified",
+      "values": {
+        "productionStatus": {"status": ["prototype"], "asOf": 2025},
+        "purpose": "Mehitamata paat patrulliks, luureks, radarseireks, sidetranslatsiooniks, miinipanekuks, ründeks ja FPV-droonide kandmiseks.",
+        "mainArmament": "Kuulipilduja",
+        "specialEquipment": "Trimaraan; droonikandja versioon veab kümneid FPV-droone, mille ulatus on 100–200 km"
+      },
+      "sources": [
+        {"name": "Militarnyi: DIU Reveals Details of Russian Naval Drones", "url": "https://militarnyi.com/en/news/diu-reveals-details-of-russian-naval-drones-from-skanda-to-kamikaze-usvs/", "retrieved": "2026-12-18"},
+        {"name": "European Security & Defence: The Russian USV era dawns", "url": "https://euro-sd.com/2025/11/articles/47989/the-russian-usv-era-dawns/", "retrieved": "2026-12-18"},
+        {"name": "Drone Warfare: Russian Naval Drones", "url": "https://drone-warfare.com/research/russian-naval-drones/", "retrieved": "2026-12-18"}
+      ]
+    },
+    "Vizir-700": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Mehitamata paat ründeks, meredroonide hävitamiseks ning dessandi ja lasti veoks.",
+        "length": 7,
+        "width": 2.5,
+        "maxSpeedKn": 43,
+        "range": 600,
+        "payload": 500,
+        "controlRange": 20,
+        "mainArmament": "Vööris kaugjuhitav moodul kuulipilduja ja granaadiheitjatega"
+      },
+      "notes": {
+        "maxSpeedKn": "80 km/h.",
+        "range": "Maksimaalse koormusega 200 km.",
+        "payload": "Teistel andmetel 600 kg."
+      },
+      "sources": [
+        {"name": "Militarnyi: DIU Reveals Details of Russian Naval Drones", "url": "https://militarnyi.com/en/news/diu-reveals-details-of-russian-naval-drones-from-skanda-to-kamikaze-usvs/", "retrieved": "2026-12-18"},
+        {"name": "European Security & Defence: The Russian USV era dawns", "url": "https://euro-sd.com/2025/11/articles/47989/the-russian-usv-era-dawns/", "retrieved": "2026-12-18"},
+        {"name": "Drone Warfare: Russian Naval Drones", "url": "https://drone-warfare.com/research/russian-naval-drones/", "retrieved": "2026-12-18"}
+      ]
+    },
+    "Orkan": {
+      "status": "unverified",
+      "values": {
+        "productionStatus": {"status": ["new"], "asOf": 2024},
+        "purpose": "Mehitamata paat ründeks, radarseireks, miinipanekuks ja lasti veoks; süsteemis on rannajuhtimispunkt ja kaks paati.",
+        "length": 5.3,
+        "width": 1.7,
+        "maxSpeedKn": 35,
+        "range": 400,
+        "payload": 400
+      },
+      "notes": {
+        "maxSpeedKn": "Allikate järgi 15–40 sõlme.",
+        "range": "Teistel andmetel 500 km."
+      },
+      "sources": [
+        {"name": "Militarnyi: DIU Reveals Details of Russian Naval Drones", "url": "https://militarnyi.com/en/news/diu-reveals-details-of-russian-naval-drones-from-skanda-to-kamikaze-usvs/", "retrieved": "2026-12-18"},
+        {"name": "European Security & Defence: The Russian USV era dawns", "url": "https://euro-sd.com/2025/11/articles/47989/the-russian-usv-era-dawns/", "retrieved": "2026-12-18"},
+        {"name": "Drone Warfare: Russian Naval Drones", "url": "https://drone-warfare.com/research/russian-naval-drones/", "retrieved": "2026-12-18"},
+        {"name": "LB.ua: Battle for the sea: Russia tries to replicate Ukraine's naval drones (2026)", "url": "https://en.lb.ua/news/2026/05/13/38034_battle_sea_russia_replicate.html", "retrieved": "2026-12-18"}
+      ]
+    },
+    "Oduvantšik": {
+      "status": "unverified",
+      "values": {
+        "productionStatus": {"status": ["prototype"], "asOf": 2023},
+        "purpose": "Mehitamata kiirründepaat.",
+        "maxSpeedKn": 43,
+        "range": 200,
+        "payload": 600
+      },
+      "notes": {
+        "maxSpeedKn": "80 km/h. Allikate hinnangul võivad andmed olla ekslikult võetud Vizir-700-lt."
+      },
+      "sources": [
+        {"name": "Defence Blog: Russia develops new kamikaze drone boat", "url": "https://defence-blog.com/russia-develops-new-kamikaze-drone-boat/", "retrieved": "2026-12-18"},
+        {"name": "H I Sutton: New Russian USV Dandelion", "url": "https://www.hisutton.com/Russia-KMZ-BBKN-Dandelion-USV.html", "retrieved": "2026-12-18"},
+        {"name": "European Security & Defence: The Russian USV era dawns", "url": "https://euro-sd.com/2025/11/articles/47989/the-russian-usv-era-dawns/", "retrieved": "2026-12-18"}
+      ]
+    },
+    "Bandit": {
+      "status": "unverified",
+      "values": {
+        "productionStatus": {"status": ["prototype"], "asOf": 2025},
+        "purpose": "Mehitamata paat ründeks ja transpordiks (laskemoon, ravimid, toit), ka mitteiseliikuvate aluste pukseerimiseks.",
+        "maxSpeedKn": 40,
+        "range": 400,
+        "payload": 500,
+        "specialEquipment": "Juhtimine raadio- või videoside kaudu"
+      },
+      "notes": {
+        "maxSpeedKn": "Üle 40 sõlme (74 km/h)."
+      },
+      "sources": [
+        {"name": "Drone Warfare: Russian Naval Drones", "url": "https://drone-warfare.com/research/russian-naval-drones/", "retrieved": "2026-12-18"}
+      ]
+    },
+    "Kama": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Mehitamata mitmeotstarbeline paat patrulliks, veealade kaitseks, otsingu- ja päästetöödeks, hüdrograafiliseks uurimiseks ja lasti veoks.",
+        "length": 6.5,
+        "width": 2.1,
+        "draft": 0.4,
+        "maxSpeedKn": 30,
+        "range": 700,
+        "payload": 600,
+        "specialEquipment": "Klaasplastkorpus; tühimass 1000 kg; töötab lainetusega kuni 3 palli; autonoomia 12 h"
+      },
+      "notes": {
+        "length": "Veejoakäituriga versioon; päramootoriga versioon 7,9 m, süvis 0,9 m, mass 1200 kg.",
+        "maxSpeedKn": "Reisikiirus 12 sõlme."
+      },
+      "sources": [
+        {"name": "EDR Magazine: FLEET 2026 – ZALA unveils Kama unmanned surface vessels", "url": "https://www.edrmagazine.eu/fleet-2026-zala-unveils-kama-unmanned-surface-vessels", "retrieved": "2026-12-18"},
+        {"name": "Militarnyi: Russian ZALA Unveils KAMA USVs", "url": "https://militarnyi.com/en/news/russian-zala-unveils-kama-usvs/", "retrieved": "2026-12-18"},
+        {"name": "H I Sutton: Russian Zala Kama Surface Drone", "url": "https://www.hisutton.com/Russian-Zala-Kama-USV.html", "retrieved": "2026-12-18"}
+      ]
+    },
+    "Afalina": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Mehitamata paat patrulliks, otsinguks ja ühekordseks ründeks.",
+        "length": 3.5,
+        "maxSpeedKn": 32,
+        "range": 500,
+        "payload": 200
+      },
+      "sources": [
+        {"name": "Militarnyi: DIU Reveals Details of Russian Naval Drones", "url": "https://militarnyi.com/en/news/diu-reveals-details-of-russian-naval-drones-from-skanda-to-kamikaze-usvs/", "retrieved": "2026-12-18"},
+        {"name": "Drone Warfare: Russian Naval Drones", "url": "https://drone-warfare.com/research/russian-naval-drones/", "retrieved": "2026-12-18"}
+      ]
+    },
+    "Trezubets": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Mehitamata paat mereseireks, miinitõrjeks, evakuatsiooniks ja patrulliks.",
+        "length": 8.6,
+        "width": 3,
+        "height": 3.1,
+        "draft": 0.5,
+        "engine": "2 × 320 hj mootor",
+        "maxSpeedKn": 30
+      },
+      "sources": [
+        {"name": "Militarnyi: DIU Reveals Details of Russian Naval Drones", "url": "https://militarnyi.com/en/news/diu-reveals-details-of-russian-naval-drones-from-skanda-to-kamikaze-usvs/", "retrieved": "2026-12-18"},
+        {"name": "Drone Warfare: Russian Naval Drones", "url": "https://drone-warfare.com/research/russian-naval-drones/", "retrieved": "2026-12-18"}
+      ]
+    },
+    "Farvater": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Mehitatud või mehitamata planeeriv katamaraan otsinguks, merepõhja ja faarvaatrite uurimiseks, lasti veoks ja platvormide pukseerimiseks.",
+        "length": 9.1,
+        "width": 2.31,
+        "maxSpeedKn": 32,
+        "range": 250,
+        "payload": 600,
+        "controlRange": 10,
+        "specialEquipment": "Mass 2,7 t"
+      },
+      "notes": {
+        "maxSpeedKn": "Reisikiirus 18 sõlme.",
+        "range": "Vähemalt 250 km."
+      },
+      "sources": [
+        {"name": "Militarnyi: DIU Reveals Details of Russian Naval Drones", "url": "https://militarnyi.com/en/news/diu-reveals-details-of-russian-naval-drones-from-skanda-to-kamikaze-usvs/", "retrieved": "2026-12-18"},
+        {"name": "Drone Warfare: Russian Naval Drones", "url": "https://drone-warfare.com/research/russian-naval-drones/", "retrieved": "2026-12-18"}
+      ]
+    },
+    "Strekoza": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Mehitamata jäigapõhjaline täispuhutav paat otsingu- ja päästetöödeks ning lasti veoks.",
+        "maxSpeedKn": 43,
+        "payload": 650,
+        "controlRange": 30
+      },
+      "notes": {
+        "maxSpeedKn": "80 km/h."
+      },
+      "sources": [
+        {"name": "Militarnyi: DIU Reveals Details of Russian Naval Drones", "url": "https://militarnyi.com/en/news/diu-reveals-details-of-russian-naval-drones-from-skanda-to-kamikaze-usvs/", "retrieved": "2026-12-18"},
+        {"name": "Drone Warfare: Russian Naval Drones", "url": "https://drone-warfare.com/research/russian-naval-drones/", "retrieved": "2026-12-18"}
+      ]
+    },
+    "Molnja-P": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Tiivikuga püüdurdroon, Molnja-2 edasiarendus."
+      },
+      "sources": [
+        {"name": "Fenix Insight METIS: Molniya-P", "url": "https://metis.fenixinsight.com/munition/weaponizedDrone/molniya-p", "retrieved": "2026-12-18"}
+      ]
+    },
+    "Tu-214R": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Raadiotehnilise ja optoelektroonilise luure lennuk (kasutusel alates 2016. aastast).",
+        "length": 46.2,
+        "wingspan": 42,
+        "height": 13.9,
+        "maxTakeoffWeight": 110.75,
+        "engine": "2 × PS-90A turboventilaatormootor (16 000 kgf iga)",
+        "thrust": 314,
+        "sensors": "Mitmesageduslik raadiotehniline kompleks MRK-411 (külg- ja ringvaate radarid, elektrooniline ja sideluure); optoelektrooniline süsteem Fraktsija (nähtav ja IR-ala)"
+      },
+      "sources": [
+        {"name": "ARMSNET: Tu-214R", "url": "https://armsnet.duckdns.org/equipment/c71c3d14-0990-4314-90ca-08decdca92d5", "retrieved": "2026-12-18"},
+        {"name": "Red Star: Tu-214R", "url": "https://www.redstar.gr/en/russian-aerial-means/aircraft/tupolev/tu-214r-integrated-optical-electronic-reconnaissance.html", "retrieved": "2026-12-18"},
+        {"name": "GlobalSecurity: Tu-214R", "url": "https://www.globalsecurity.org/military/world/russia/tu-214r.htm", "retrieved": "2026-12-18"}
+      ]
+    },
+    "MTO-UB1": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Liikuv hooldustöökoda soomus- ja autotehnika hoolduseks ja remondiks välitingimustes.",
+        "chassis": "Ural-4320",
+        "driveConfig": "6×6"
+      },
+      "sources": [
+        {"name": "IDRW: Indian Army inducts MTO UB1 repair vehicles on Ural-4320 chassis", "url": "https://idrw.org/?p=378560", "retrieved": "2026-12-18"},
+        {"name": "Caliber.az: Russia replaces a tank engine in 48 hours", "url": "https://caliber.az/en/post/russia-replaces-a-tank-engine-in-48-hours-does-it-on-the-front", "retrieved": "2026-12-18"}
+      ]
+    },
+    "ZMG-1": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Termiidiga süütekäsigranaat; kasutatud ka droonidelt heitmiseks."
+      },
+      "sources": [
+        {"name": "Popular Science: Something scarier than a grenade-toting drone", "url": "https://www.popsci.com/drone-grenade-explodes-ukrainian-stockpile/", "retrieved": "2026-12-18"}
+      ]
+    },
+    "KPVT": {
+      "status": "unverified",
+      "values": {
+        "purpose": "14,5 mm tankikuulipilduja, KPV versioon soomukitele.",
+        "caliber": 14.5,
+        "cartridge": "14,5×114 mm",
+        "weaponMass": 49,
+        "muzzleVelocity": 1005,
+        "rateOfFire": 600,
+        "effectiveRange": 3000,
+        "magazine": "50-padruniline lint"
+      },
+      "notes": {
+        "weaponMass": "Andmed kehtivad KPV kohta.",
+        "effectiveRange": "Õhusihtmärgi vastu 2000 m."
+      },
+      "sources": [
+        {"name": "Wikipedia: KPV heavy machine gun", "url": "https://en.wikipedia.org/wiki/KPV_heavy_machine_gun", "retrieved": "2026-12-18"}
+      ]
+    },
+    "Prjanik": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Droonidelt heidetav 3D-prinditud jalaväemiin.",
+        "mineDiameter": 60,
+        "explosiveMass": 30,
+        "explosiveType": "Plastiline lõhkeaine",
+        "casing": "3D-prinditud plastkorpus, mähitud maskeerimiskangasse",
+        "fuze": "Survesüütaja, elektriline süütamine",
+        "delivery": "Heidetakse koptertüüpi droonidelt; isehävitus puudub"
+      },
+      "notes": {
+        "mineDiameter": "Allikate järgi 5–6 cm."
+      },
+      "sources": [
+        {"name": "Militarnyi: Russians Drop 3D-Printed Anti-Personnel Mines on Kherson", "url": "https://militarnyi.com/en/news/russians-drop-3d-printed-anti-personnel-mines-on-kherson/", "retrieved": "2026-12-18"},
+        {"name": "Militarnyi: Russian Forces Drop New Combined-Action Mines on Kherson", "url": "https://militarnyi.com/en/news/russian-forces-drop-new-combined-action-mines-on-kherson/", "retrieved": "2026-12-18"},
+        {"name": "United24: Russia uses 3D-printed mines in Kherson", "url": "https://united24media.com/latest-news/russia-uses-3d-printed-mines-in-kherson-as-substitute-for-butterfly-mines-police-warn-16628", "retrieved": "2026-12-18"},
+        {"name": "Censor.net: Russians have begun dropping new Pryanik mines from UAVs", "url": "https://censor.net/en/photonews/3609078/the-occupiers-are-scattering-russian-pryanik-mines", "retrieved": "2026-12-18"}
+      ]
+    },
+    "9M728": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Iskander-K kompleksi maalt lastav tiibrakett; 9M729 on 9M728 moderniseeritud versioon võimsama lõhkepea ja täpsema juhtimissüsteemiga (9M729 kasutusel alates 2017. aastast).",
+        "launchPlatform": "Iskander-K laskeseade (4 raketti)",
+        "missileLength": 7.9,
+        "missileDiameter": 0.514,
+        "warheadMass": 450,
+        "firingRangeMin": 50,
+        "firingRange": 480,
+        "accuracy": "5–7 m"
+      },
+      "notes": {
+        "missileLength": "Andmed kehtivad 9M729 kohta.",
+        "warheadMass": "Teistel andmetel 500 kg.",
+        "firingRange": "Teistel andmetel 9M729 kuni 2500 km."
+      },
+      "sources": [
+        {"name": "CSIS Missile Threat: 9M729 (SSC-8)", "url": "https://missilethreat.csis.org/missile/ssc-8-novator-9m729", "retrieved": "2026-12-18"},
+        {"name": "Wikipedia: Novator 9M729", "url": "https://en.wikipedia.org/wiki/9M729", "retrieved": "2026-12-18"},
+        {"name": "ARMSNET: Novator 9M729", "url": "https://armsnet.duckdns.org/equipment/b64836a9-1704-4300-e493-08de6e3c1543", "retrieved": "2026-12-18"},
+        {"name": "ARMSNET: 9M729 (Deagel)", "url": "https://armsnet.duckdns.org/equipment/bfc03a8a-c193-40f9-9f02-08decf7cbc1f", "retrieved": "2026-12-18"}
+      ]
+    },
+    "ODAB-500": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Juhitamatu termobaariline lennukipomm kindlustuste, kaevikute, tunnelite ning hoone- ja sõidukirühmade hävitamiseks.",
+        "launchPlatform": "Lennukid; ODAB-500PMV ka kopterid",
+        "bombMass": 525,
+        "bombLength": 2.38,
+        "bombDiameter": 0.5,
+        "bombExplosive": 193,
+        "bombWarhead": "Termobaariline lõhkeaine"
+      },
+      "notes": {
+        "bombMass": "Andmed kehtivad ODAB-500PMV kohta; ODAB-500PM 520 kg, pikkus 2,28 m."
+      },
+      "sources": [
+        {"name": "Army Recognition: Russian Su-34 targets Ukrainian positions with guided ODAB-500 bombs", "url": "https://armyrecognition.com/focus-analysis-conflicts/army/conflicts-in-the-world/russia-ukraine-war-2022/russian-su-34-bomber-targets-ukrainian-positions-with-new-guided-odab-500-thermobaric-bombs", "retrieved": "2026-12-18"},
+        {"name": "GlobalMilitary: ODAB-500PM", "url": "https://www.globalmilitary.net/bombs/odab-500pm/", "retrieved": "2026-12-18"},
+        {"name": "Fenix Insight METIS: ODAB-500PMV", "url": "https://metis.fenixinsight.com/munition/bomb/odab-500pmv", "retrieved": "2026-12-18"}
+      ]
+    },
+    "KAB-500": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Juhitav 500 kg klassi lennukipomm (KAB-500L kasutusel alates 1975. aastast).",
+        "launchPlatform": "Su-24, Su-34, Su-35",
+        "bombMass": 525,
+        "bombLength": 3.05,
+        "bombWarhead": "Lõhkepea 450 kg",
+        "bombGuidance": "KAB-500L: laserjuhtimine, täpsus 7 m; KAB-500S-E: satelliitnavigatsioon (GLONASS), täpsus 7–12 m"
+      },
+      "notes": {
+        "bombMass": "Andmed kehtivad KAB-500L kohta; KAB-500S-E 560 kg, pikkus 3 m, läbimõõt 0,4 m, lõhkepea 195 kg."
+      },
+      "sources": [
+        {"name": "Wikipedia: KAB-500L", "url": "https://en.wikipedia.org/wiki/KAB-500L", "retrieved": "2026-12-18"},
+        {"name": "Wikipedia: KAB-500S-E", "url": "https://en.wikipedia.org/wiki/KAB-500S-E", "retrieved": "2026-12-18"}
       ]
     }
   },
