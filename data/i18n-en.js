@@ -73,7 +73,6 @@ window.I18N_DATA = {
     "Tagalaüksus": "Support unit",
     "Liikursuurtükiüksus": "Self-propelled artillery unit",
     "Pioneeriüksus": "Engineer unit",
-    "Mahuta": "Fit",
     "Suurenda": "Zoom in",
     "Vähenda": "Zoom out",
     "Testi reeglid": "Test rules",
