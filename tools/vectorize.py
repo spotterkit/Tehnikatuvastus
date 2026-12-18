@@ -25,6 +25,7 @@ CFG = {
       (1331,928),(1290,915),(1250,905),(1219,900),(1173,881),(1145,860),(1120,835),(1100,808),(1083,780),(1060,752),
       (1040,728),(1010,712),(976,704),(946,702),(903,701),(859,703),(821,702),(783,697),(745,688),(720,675),(705,655),
       (696,632),(685,605),(670,582),(662,555),(658,525),(648,495),(637,469),(626,443),(620,426)]),
+  'brigaadikaitse': dict(frame=(3, 3, 1317, 604), unblend=False, hide=[], road=[]),  # 7-? motolaskurbrigaad kaitses: teed, jõge ei ole
 }
 src, NAME = sys.argv[1], sys.argv[2]
 C = CFG[NAME]
@@ -169,6 +170,7 @@ def chaikin(p, it=2):
 def lines_path(lines, eps=0.8):
     d = []
     for l in lines:
+        if len(l) < 2: continue
         c = cv2.approxPolyDP(np.array(l, np.int32).reshape(-1, 1, 2), eps, False)[:, 0, :]
         c = chaikin(c)
         d.append('M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in c))

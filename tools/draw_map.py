@@ -60,7 +60,29 @@ def hills_kohtumislahing():
     Z += hill(1090, 200, 120, 60, 1.0)         # legendi all (allikas peidab), servajoon y≈300
     return Z
 
-Z = {'joeuletus': hills_joeuletus, 'kohtumislahing': hills_kohtumislahing}[NAME]()
+def hills_brigaadikaitse():
+    # Kõrgusmudel allika kõrgusjoontest: iga nähtav joonetükk saab taseme (guides.json 'height'),
+    # vahealad (tingmärkide all) täidab harmooniline interpolatsioon → jooned suletud või servani, ei lõiku.
+    from scipy.sparse import lil_matrix
+    from scipy.sparse.linalg import spsolve
+    hgt = g['height']; f = 3; h, w = H // f + 1, W // f + 1
+    val = np.full((h, w), np.nan)
+    for pc in hgt['pieces']:
+        for x, y in pc['pts']: val[int(y) // f, int(x) // f] = (pc['lv'] + 1) * 0.9
+    for x, y, lv in hgt['seeds']: val[int(y) // f, int(x) // f] = (lv + 1) * 0.9
+    idx = -np.ones((h, w), int); free = np.isnan(val); idx[free] = np.arange(free.sum())
+    A = lil_matrix((free.sum(), free.sum())); b = np.zeros(free.sum())
+    for (y, x) in zip(*np.nonzero(free)):
+        i = idx[y, x]; nb = [(y + dy, x + dx) for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= y + dy < h and 0 <= x + dx < w]
+        A[i, i] = len(nb)
+        for q in nb:
+            if free[q]: A[i, idx[q]] = -1
+            else: b[i] += val[q]
+    z = val.copy(); z[free] = spsolve(A.tocsr(), b)
+    z = cv2.GaussianBlur(z.astype(np.float32), (0, 0), 1.2)
+    return cv2.resize(z, (W, H), interpolation=cv2.INTER_CUBIC).astype(float)
+
+Z = {'joeuletus': hills_joeuletus, 'kohtumislahing': hills_kohtumislahing, 'brigaadikaitse': hills_brigaadikaitse}[NAME]()
 
 levels = np.arange(0.9, Z.max(), 0.9)
 
@@ -85,19 +107,22 @@ for lv in levels:
 
 # ---------- river: one smooth course through the traced centreline ----------
 rv = [np.array(l, float) for l in g['river']]
+HAS_RIVER = bool(rv)
 rv.sort(key=lambda l: min(l[0][1], l[-1][1]))
 pts = []
 for l in rv:
     if l[0][1] > l[-1][1]: l = l[::-1]
     pts.extend(l.tolist())
-pts = np.array(pts)
-river = smooth_line(pts, 1.5, 220)
-river[0][1] = -5; river[-1][1] = H + 5
+if HAS_RIVER:
+    pts = np.array(pts)
+    river = smooth_line(pts, 1.5, 220)
+    river[0][1] = -5; river[-1][1] = H + 5
 
 # ---------- roads: smooth, ends snapped to the edge or to another road ----------
 roads = [np.array(l, float) for l in g['roads'] if len(l) >= 25]
 roads = [smooth_line(l, 3.0) for l in roads]
-main = smooth_line(np.array(g['main_road'], float), 2.0, 80)
+HAS_MAIN = len(g['main_road']) >= 4
+main = smooth_line(np.array(g['main_road'], float), 2.0, 80) if HAS_MAIN else np.array([[-1e6, -1e6]])
 if NAME == 'joeuletus': main[0] = [main[0][0] - 30, -5]  # main road leaves the map at the top edge
 def connect_network(roads, main, settle_mask):
     """Every road end must reach the map edge, another road or a settlement."""
@@ -231,8 +256,8 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{
 <path id="korgusjooned" d="{' '.join(contour_d)}" fill="none" stroke="#B8AC45" stroke-width="1.15"/>
 <path id="asulad" d="{' '.join(set_d)}" fill="#D7EBCE" stroke="#6E6E70" stroke-width="1"/>
 <path id="teed" d="{' '.join(d_of(l) for l in roads)}" fill="none" stroke="#828486" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-<g id="maantee" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="{d_of(main)}" stroke="#2C2C2C" stroke-width="4.2"/><path d="{d_of(main)}" stroke="#FFFFFF" stroke-width="2"/></g>
-<path id="jogi" d="{d_of(river)}" fill="none" stroke="#1BA9E1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+{f'<g id="maantee" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="{d_of(main)}" stroke="#2C2C2C" stroke-width="4.2"/><path d="{d_of(main)}" stroke="#FFFFFF" stroke-width="2"/></g>' if HAS_MAIN else ''}
+{f'<path id="jogi" d="{d_of(river)}" fill="none" stroke="#1BA9E1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' if HAS_RIVER else ''}
 </svg>'''
 open(OUT, 'w').write(svg)
 print('contours', len(contour_d), 'roads', len(roads), 'forest', len(forest_d))
