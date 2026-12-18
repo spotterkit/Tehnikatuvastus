@@ -1,604 +1,695 @@
-// Struktuurid: Vene relvajõudude motolaskurpolgu võimalik struktuur (2024). Kasutab structures.js.
-// Genereeritud (gen_structures.py). Allikas: Kaitseväe AVALIK skeem, lk 10–25; masinad: PDF + avalikud allikad
-// (vähemalt 2 allikat, väli src -> sources). Äpp allikaid ei näita.
+// Struktuurid: motolaskurpolgu võimalik struktuur (2024) ja 76. kaardiväe ründedessantdiviis. Kasutab structures.js.
+// Genereeritud (gen_structures.py). Allikad: Kaitseväe AVALIK skeem, lk 10–25 (polk); Grau, Bartles 2026, lk 119–121
+// (diviis); masinad: väli src -> sources. Äpp allikaid ei näita.
 window.STRUCTURE_DATA = {
- "version": 1,
+ "version": 2,
  "asOf": 2024,
  "root": {
-  "id": "polk",
-  "name": "Motolaskurpolk",
-  "sym": "ml",
-  "ech": "17",
-  "n": 3549,
-  "ru": "Мотострелковый полк",
-  "lead": [
-   {
-    "title": "Polgu juhtkond",
-    "n": 10,
-    "staff": [
-     [
-      1,
-      "Polguülem",
-      "plk"
-     ],
-     [
-      1,
-      "Polguülema asetäitja",
-      "a-plk"
-     ],
-     [
-      1,
-      "Polguülema asetäitja sõjalise ja poliitilise kasvatuse alal",
-      "a-plk"
-     ],
-     [
-      1,
-      "Polguülema abi kehalise väljaõppe alal",
-      "kpt"
-     ],
-     [
-      4,
-      "Instruktor",
-      "srs"
-     ],
-     [
-      1,
-      "Instruktor (sõjalise ja poliitilise kasvatuse alal)",
-      "spetsialist"
-     ],
-     [
-      1,
-      "Õigusnõunik",
-      "spetsialist"
-     ]
-    ]
-   },
-   {
-    "title": "Polgu staap",
-    "n": 18,
-    "staff": [
-     [
-      1,
-      "Staabiülem-polguülema asetäitja",
-      "a-plk"
-     ],
-     [
-      1,
-      "Staabiülema asetäitja",
-      "mjr"
-     ],
-     [
-      1,
-      "Staabiülema asetäitja sõjaväeteenistuse ja ohutuse alal",
-      "mjr"
-     ],
-     [
-      1,
-      "Staabiülema asetäitja-luureülem",
-      "mjr"
-     ],
-     [
-      1,
-      "Staabiülema asetäitja-sideülem",
-      "mjr"
-     ],
-     [
-      1,
-      "Staabiülema vanemassistent",
-      "kpt"
-     ],
-     [
-      1,
-      "Topograafilise teenistuse ülem",
-      "kpt"
-     ],
-     [
-      1,
-      "Luureülema abi",
-      "kpt"
-     ],
-     [
-      1,
-      "Sideülema abi",
-      "kpt"
-     ],
-     [
-      1,
-      "Informatsioonijulgeoleku tagamise ohvitser",
-      "v-ltn"
-     ],
-     [
-      1,
-      "Matemaatilise modelleerimise instruktor",
-      "srs"
-     ],
-     [
-      1,
-      "Vanemkodeerija",
-      "v-srs"
-     ],
-     [
-      1,
-      "Vanemoperaator",
-      "v-srs"
-     ],
-     [
-      1,
-      "Kodeerija",
-      "rms"
-     ],
-     [
-      1,
-      "Operaator-matemaatiline modelleerimine",
-      "n-srs"
-     ],
-     [
-      3,
-      "Asjaajaja",
-      "spetsialist"
-     ]
-    ]
-   },
-   {
-    "title": "Mehitamata lennuvahendite teenistus",
-    "n": 2,
-    "staff": [
-     [
-      1,
-      "UAV teenistuse ülem",
-      "kpt"
-     ],
-     [
-      1,
-      "Teenistuse instruktor",
-      "srs"
-     ]
-    ]
-   },
-   {
-    "title": "Salajane teenistus",
-    "n": 2,
-    "staff": [
-     [
-      1,
-      "Salajase teenistuse ülem",
-      "praportšik"
-     ],
-     [
-      1,
-      "Asjaajaja-ametnik",
-      "spetsialist"
-     ]
-    ]
-   },
-   {
-    "title": "Psühholoogilise töö grupp",
-    "n": 4,
-    "staff": [
-     [
-      1,
-      "Sõjalis-psühholoogilise teenistuse ülem",
-      "kpt"
-     ],
-     [
-      1,
-      "Juhtivpsühholoog",
-      "spetsialist"
-     ],
-     [
-      2,
-      "Psühholoog",
-      "spetsialist"
-     ]
-    ]
-   },
-   {
-    "title": "Väed ja teenistused",
-    "n": 6,
-    "staff": [
-     [
-      1,
-      "Suurtükiväeülem",
-      "a-plk"
-     ],
-     [
-      1,
-      "Õhutõrjeülem",
-      "mjr"
-     ],
-     [
-      1,
-      "Pioneeriülem-insenerteenistuse ülem",
-      "kpt"
-     ],
-     [
-      1,
-      "TBK-ülem",
-      "kpt"
-     ],
-     [
-      1,
-      "Meditsiiniteenistuse ülem",
-      "kpt"
-     ],
-     [
-      1,
-      "Suurtükiväeülema abi",
-      "kpt"
-     ]
-    ]
-   },
-   {
-    "title": "Personalijaoskond",
-    "n": 13,
-    "staff": [
-     [
-      1,
-      "Personalijaoskonna ülem",
-      "kpt"
-     ],
-     [
-      2,
-      "Personalijaoskonna vanemohvitser",
-      "kpt"
-     ],
-     [
-      3,
-      "Personalijaoskonna ohvitser",
-      "v-ltn"
-     ],
-     [
-      2,
-      "Personalijaoskonna vanemoperaator",
-      "kpr"
-     ],
-     [
-      4,
-      "Personalijaoskonna operaator",
-      "rms"
-     ],
-     [
-      1,
-      "Personali inspektor",
-      "rms"
-     ]
-    ]
-   },
-   {
-    "title": "Tehnikateenistus",
-    "n": 2,
-    "staff": [
-     [
-      1,
-      "Polguülema asetäitja relvastuse alal-tehnikateenistuse ülem",
-      "a-plk"
-     ],
-     [
-      1,
-      "Liiklusohutuse tehnik-tehnilise kontrollpunkti ülem",
-      "praportšik"
-     ]
-    ]
-   },
-   {
-    "title": "Raketi- ja suurtükiväe teenistus",
-    "n": 4,
-    "staff": [
-     [
-      1,
-      "Raketi- ja suurtükiväe teenistuse ülem",
-      "kpt"
-     ],
-     [
-      1,
-      "Insener",
-      "v-ltn"
-     ],
-     [
-      1,
-      "Tehnik",
-      "praportšik"
-     ],
-     [
-      1,
-      "Asjaajaja-ametnik",
-      "spetsialist"
-     ]
-    ]
-   },
-   {
-    "title": "Soomustehnika teenistus",
-    "n": 3,
-    "staff": [
-     [
-      1,
-      "Soomustehnika teenistuse ülem",
-      "kpt"
-     ],
-     [
-      1,
-      "Tehnik",
-      "praportšik"
-     ],
-     [
-      1,
-      "Asjaajaja-ametnik",
-      "spetsialist"
-     ]
-    ]
-   },
-   {
-    "title": "Autotransporditeenistus",
-    "n": 3,
-    "staff": [
-     [
-      1,
-      "Autotransporditeenistuse ülem",
-      "kpt"
-     ],
-     [
-      1,
-      "Tehnik",
-      "praportšik"
-     ],
-     [
-      1,
-      "Asjaajaja",
-      "spetsialist"
-     ]
-    ]
-   },
-   {
-    "title": "Tagalateenistus",
-    "n": 2,
-    "staff": [
-     [
-      1,
-      "Polguülema asetäitja-tagalaülem",
-      "a-plk"
-     ],
-     [
-      1,
-      "Kortermeister",
-      "spetsialist"
-     ]
-    ]
-   },
-   {
-    "title": "Kütte- ja määrdeainete teenistus",
-    "n": 2,
-    "staff": [
-     [
-      1,
-      "Kütte- ja määrdeainete teenistuse ülem",
-      "kpt"
-     ],
-     [
-      1,
-      "Asjaajaja",
-      "spetsialist"
-     ]
-    ]
-   },
-   {
-    "title": "Toitlustusteenistus",
-    "n": 4,
-    "staff": [
-     [
-      1,
-      "Toitlustusteenistuse ülem",
-      "kpt"
-     ],
-     [
-      1,
-      "Toitlustusteenistuse ülema abi",
-      "n-srs"
-     ],
-     [
-      2,
-      "Asjaajaja-ametnik",
-      "spetsialist"
-     ]
-    ]
-   },
-   {
-    "title": "Varustusteenistus",
-    "n": 2,
-    "staff": [
-     [
-      1,
-      "Varustusteenistuse ülem",
-      "kpt"
-     ],
-     [
-      1,
-      "Teenistuse ülema abi",
-      "spetsialist"
-     ]
-    ]
-   }
-  ],
+  "id": "root",
+  "name": "Struktuurid",
+  "list": true,
   "kids": [
    {
-    "id": "mlpat",
-    "name": "Motolaskurpataljon",
+    "id": "polk",
+    "name": "Motolaskurpolk",
     "sym": "ml",
-    "ech": "16",
-    "n": 604,
-    "k": 3,
-    "ru": "Мотострелковый батальон",
+    "ech": "17",
+    "n": 3549,
+    "ru": "Мотострелковый полк",
     "lead": [
      {
-      "title": "Pataljoni juhtimine",
-      "n": 4,
+      "title": "Polgu juhtkond",
+      "n": 10,
       "staff": [
        [
         1,
-        "Pataljoniülem",
+        "Polguülem",
+        "plk"
+       ],
+       [
+        1,
+        "Polguülema asetäitja",
         "a-plk"
        ],
        [
         1,
-        "Pataljoniülema asetäitja",
-        "mjr"
+        "Polguülema asetäitja sõjalise ja poliitilise kasvatuse alal",
+        "a-plk"
        ],
        [
         1,
-        "Pataljoniülema asetäitja poliittöö alal",
-        "mjr"
+        "Polguülema abi kehalise väljaõppe alal",
+        "kpt"
+       ],
+       [
+        4,
+        "Instruktor",
+        "srs"
        ],
        [
         1,
-        "Pataljoniülema asetäitja relvastuse alal",
-        "mjr"
+        "Instruktor (sõjalise ja poliitilise kasvatuse alal)",
+        "spetsialist"
+       ],
+       [
+        1,
+        "Õigusnõunik",
+        "spetsialist"
        ]
       ]
      },
      {
-      "title": "Pataljoni staap",
-      "n": 3,
+      "title": "Polgu staap",
+      "n": 18,
       "staff": [
        [
         1,
-        "Staabiülem-pataljoniülema asetäitja",
-        "mjr"
+        "Staabiülem-polguülema asetäitja",
+        "a-plk"
        ],
        [
         1,
         "Staabiülema asetäitja",
+        "mjr"
+       ],
+       [
+        1,
+        "Staabiülema asetäitja sõjaväeteenistuse ja ohutuse alal",
+        "mjr"
+       ],
+       [
+        1,
+        "Staabiülema asetäitja-luureülem",
+        "mjr"
+       ],
+       [
+        1,
+        "Staabiülema asetäitja-sideülem",
+        "mjr"
+       ],
+       [
+        1,
+        "Staabiülema vanemassistent",
         "kpt"
        ],
        [
         1,
-        "Instruktor",
+        "Topograafilise teenistuse ülem",
+        "kpt"
+       ],
+       [
+        1,
+        "Luureülema abi",
+        "kpt"
+       ],
+       [
+        1,
+        "Sideülema abi",
+        "kpt"
+       ],
+       [
+        1,
+        "Informatsioonijulgeoleku tagamise ohvitser",
+        "v-ltn"
+       ],
+       [
+        1,
+        "Matemaatilise modelleerimise instruktor",
         "srs"
+       ],
+       [
+        1,
+        "Vanemkodeerija",
+        "v-srs"
+       ],
+       [
+        1,
+        "Vanemoperaator",
+        "v-srs"
+       ],
+       [
+        1,
+        "Kodeerija",
+        "rms"
+       ],
+       [
+        1,
+        "Operaator-matemaatiline modelleerimine",
+        "n-srs"
+       ],
+       [
+        3,
+        "Asjaajaja",
+        "spetsialist"
+       ]
+      ]
+     },
+     {
+      "title": "Mehitamata lennuvahendite teenistus",
+      "n": 2,
+      "staff": [
+       [
+        1,
+        "UAV teenistuse ülem",
+        "kpt"
+       ],
+       [
+        1,
+        "Teenistuse instruktor",
+        "srs"
+       ]
+      ]
+     },
+     {
+      "title": "Salajane teenistus",
+      "n": 2,
+      "staff": [
+       [
+        1,
+        "Salajase teenistuse ülem",
+        "praportšik"
+       ],
+       [
+        1,
+        "Asjaajaja-ametnik",
+        "spetsialist"
+       ]
+      ]
+     },
+     {
+      "title": "Psühholoogilise töö grupp",
+      "n": 4,
+      "staff": [
+       [
+        1,
+        "Sõjalis-psühholoogilise teenistuse ülem",
+        "kpt"
+       ],
+       [
+        1,
+        "Juhtivpsühholoog",
+        "spetsialist"
+       ],
+       [
+        2,
+        "Psühholoog",
+        "spetsialist"
+       ]
+      ]
+     },
+     {
+      "title": "Väed ja teenistused",
+      "n": 6,
+      "staff": [
+       [
+        1,
+        "Suurtükiväeülem",
+        "a-plk"
+       ],
+       [
+        1,
+        "Õhutõrjeülem",
+        "mjr"
+       ],
+       [
+        1,
+        "Pioneeriülem-insenerteenistuse ülem",
+        "kpt"
+       ],
+       [
+        1,
+        "TBK-ülem",
+        "kpt"
+       ],
+       [
+        1,
+        "Meditsiiniteenistuse ülem",
+        "kpt"
+       ],
+       [
+        1,
+        "Suurtükiväeülema abi",
+        "kpt"
+       ]
+      ]
+     },
+     {
+      "title": "Personalijaoskond",
+      "n": 13,
+      "staff": [
+       [
+        1,
+        "Personalijaoskonna ülem",
+        "kpt"
+       ],
+       [
+        2,
+        "Personalijaoskonna vanemohvitser",
+        "kpt"
+       ],
+       [
+        3,
+        "Personalijaoskonna ohvitser",
+        "v-ltn"
+       ],
+       [
+        2,
+        "Personalijaoskonna vanemoperaator",
+        "kpr"
+       ],
+       [
+        4,
+        "Personalijaoskonna operaator",
+        "rms"
+       ],
+       [
+        1,
+        "Personali inspektor",
+        "rms"
+       ]
+      ]
+     },
+     {
+      "title": "Tehnikateenistus",
+      "n": 2,
+      "staff": [
+       [
+        1,
+        "Polguülema asetäitja relvastuse alal-tehnikateenistuse ülem",
+        "a-plk"
+       ],
+       [
+        1,
+        "Liiklusohutuse tehnik-tehnilise kontrollpunkti ülem",
+        "praportšik"
+       ]
+      ]
+     },
+     {
+      "title": "Raketi- ja suurtükiväe teenistus",
+      "n": 4,
+      "staff": [
+       [
+        1,
+        "Raketi- ja suurtükiväe teenistuse ülem",
+        "kpt"
+       ],
+       [
+        1,
+        "Insener",
+        "v-ltn"
+       ],
+       [
+        1,
+        "Tehnik",
+        "praportšik"
+       ],
+       [
+        1,
+        "Asjaajaja-ametnik",
+        "spetsialist"
+       ]
+      ]
+     },
+     {
+      "title": "Soomustehnika teenistus",
+      "n": 3,
+      "staff": [
+       [
+        1,
+        "Soomustehnika teenistuse ülem",
+        "kpt"
+       ],
+       [
+        1,
+        "Tehnik",
+        "praportšik"
+       ],
+       [
+        1,
+        "Asjaajaja-ametnik",
+        "spetsialist"
+       ]
+      ]
+     },
+     {
+      "title": "Autotransporditeenistus",
+      "n": 3,
+      "staff": [
+       [
+        1,
+        "Autotransporditeenistuse ülem",
+        "kpt"
+       ],
+       [
+        1,
+        "Tehnik",
+        "praportšik"
+       ],
+       [
+        1,
+        "Asjaajaja",
+        "spetsialist"
+       ]
+      ]
+     },
+     {
+      "title": "Tagalateenistus",
+      "n": 2,
+      "staff": [
+       [
+        1,
+        "Polguülema asetäitja-tagalaülem",
+        "a-plk"
+       ],
+       [
+        1,
+        "Kortermeister",
+        "spetsialist"
+       ]
+      ]
+     },
+     {
+      "title": "Kütte- ja määrdeainete teenistus",
+      "n": 2,
+      "staff": [
+       [
+        1,
+        "Kütte- ja määrdeainete teenistuse ülem",
+        "kpt"
+       ],
+       [
+        1,
+        "Asjaajaja",
+        "spetsialist"
+       ]
+      ]
+     },
+     {
+      "title": "Toitlustusteenistus",
+      "n": 4,
+      "staff": [
+       [
+        1,
+        "Toitlustusteenistuse ülem",
+        "kpt"
+       ],
+       [
+        1,
+        "Toitlustusteenistuse ülema abi",
+        "n-srs"
+       ],
+       [
+        2,
+        "Asjaajaja-ametnik",
+        "spetsialist"
+       ]
+      ]
+     },
+     {
+      "title": "Varustusteenistus",
+      "n": 2,
+      "staff": [
+       [
+        1,
+        "Varustusteenistuse ülem",
+        "kpt"
+       ],
+       [
+        1,
+        "Teenistuse ülema abi",
+        "spetsialist"
        ]
       ]
      }
     ],
     "kids": [
      {
-      "id": "mlpat-mlrood",
-      "name": "Motolaskurrood",
+      "id": "mlpat",
+      "name": "Motolaskurpataljon",
       "sym": "ml",
-      "ech": "15",
-      "n": 94,
+      "ech": "16",
+      "n": 604,
       "k": 3,
+      "ru": "Мотострелковый батальон",
       "lead": [
        {
-        "title": "Roodu juhtkond",
-        "n": 10,
+        "title": "Pataljoni juhtimine",
+        "n": 4,
         "staff": [
          [
           1,
-          "Rooduülem",
+          "Pataljoniülem",
+          "a-plk"
+         ],
+         [
+          1,
+          "Pataljoniülema asetäitja",
+          "mjr"
+         ],
+         [
+          1,
+          "Pataljoniülema asetäitja poliittöö alal",
+          "mjr"
+         ],
+         [
+          1,
+          "Pataljoniülema asetäitja relvastuse alal",
+          "mjr"
+         ]
+        ]
+       },
+       {
+        "title": "Pataljoni staap",
+        "n": 3,
+        "staff": [
+         [
+          1,
+          "Staabiülem-pataljoniülema asetäitja",
+          "mjr"
+         ],
+         [
+          1,
+          "Staabiülema asetäitja",
           "kpt"
          ],
          [
           1,
-          "Rooduülema asetäitja poliittöö alal",
-          "v-ltn"
-         ],
-         [
-          1,
-          "Vanemmehaanik",
-          "v-praportšik"
-         ],
-         [
-          1,
-          "Rooduvanem",
-          "v-praportšik"
-         ],
-         [
-          1,
-          "Velsker",
-          "praportšik"
-         ],
-         [
-          1,
-          "Jaoülem",
+          "Instruktor",
           "srs"
-         ],
-         [
-          1,
-          "Vanemsõidukijuht",
-          "kpr"
-         ],
-         [
-          1,
-          "Sihtur",
-          "rms"
-         ],
-         [
-          1,
-          "Raadiosidemees",
-          "rms"
-         ],
-         [
-          1,
-          "Operaator",
-          "rms"
          ]
         ]
        }
       ],
       "kids": [
        {
-        "id": "mlpat-mlrood-mlruhm",
-        "name": "Motolaskurrühm",
+        "id": "mlpat-mlrood",
+        "name": "Motolaskurrood",
         "sym": "ml",
-        "ech": "14",
-        "n": 28,
+        "ech": "15",
+        "n": 94,
         "k": 3,
-        "staff": [
-         [
-          1,
-          "Rühmaülem",
-          "v-ltn"
-         ]
-        ],
-        "jaod": [
+        "lead": [
          {
-          "name": "Motolaskurjagu",
-          "n": 9,
+          "title": "Roodu juhtkond",
+          "n": 10,
           "staff": [
            [
-            "Jaoülem*"
+            1,
+            "Rooduülem",
+            "kpt"
            ],
            [
-            "Vanemlaskur"
+            1,
+            "Rooduülema asetäitja poliittöö alal",
+            "v-ltn"
            ],
            [
-            "Meeskonnaliige"
+            1,
+            "Vanemmehaanik",
+            "v-praportšik"
            ],
            [
-            "Granaadiheitur"
+            1,
+            "Rooduvanem",
+            "v-praportšik"
            ],
            [
-            "Sihtur"
+            1,
+            "Velsker",
+            "praportšik"
            ],
            [
-            "Laskur"
+            1,
+            "Jaoülem",
+            "srs"
            ],
            [
-            "Laskur-granaadiheituri abi"
+            1,
+            "Vanemsõidukijuht",
+            "kpr"
            ],
            [
-            "Vanemsõidukijuht"
+            1,
+            "Sihtur",
+            "rms"
            ],
            [
-            "Sihtur"
+            1,
+            "Raadiosidemees",
+            "rms"
+           ],
+           [
+            1,
+            "Operaator",
+            "rms"
+           ]
+          ]
+         }
+        ],
+        "kids": [
+         {
+          "id": "mlpat-mlrood-mlruhm",
+          "name": "Motolaskurrühm",
+          "sym": "ml",
+          "ech": "14",
+          "n": 28,
+          "k": 3,
+          "staff": [
+           [
+            1,
+            "Rühmaülem",
+            "v-ltn"
            ]
           ],
-          "k": 3,
-          "note": "Jalastuv meeskond 7, masina meeskond 2. *1. jao ülem on rühmaülema asetäitja."
+          "jaod": [
+           {
+            "name": "Motolaskurjagu",
+            "n": 9,
+            "staff": [
+             [
+              "Jaoülem*"
+             ],
+             [
+              "Vanemlaskur"
+             ],
+             [
+              "Meeskonnaliige"
+             ],
+             [
+              "Granaadiheitur"
+             ],
+             [
+              "Sihtur"
+             ],
+             [
+              "Laskur"
+             ],
+             [
+              "Laskur-granaadiheituri abi"
+             ],
+             [
+              "Vanemsõidukijuht"
+             ],
+             [
+              "Sihtur"
+             ]
+            ],
+            "k": 3,
+            "note": "Jalastuv meeskond 7, masina meeskond 2. *1. jao ülem on rühmaülema asetäitja."
+           }
+          ],
+          "eq": [
+           {
+            "name": "BMP-2",
+            "cat": "BMP-2",
+            "q": "~3",
+            "alt": "ifv",
+            "src": [
+             "battleorder_bmp",
+             "grau",
+             "tradoc_ref"
+            ]
+           },
+           {
+            "name": "BMP-3",
+            "cat": "BMP-3",
+            "q": "~3",
+            "alt": "ifv",
+            "src": [
+             "battleorder_bmp",
+             "tradoc_ref"
+            ]
+           },
+           {
+            "name": "BTR-82A",
+            "cat": "BTR-82A",
+            "q": "~3",
+            "alt": "ifv",
+            "src": [
+             "battleorder_bmp",
+             "gs_49"
+            ]
+           },
+           {
+            "name": "MT-LB",
+            "cat": "MT-LB",
+            "q": "~3",
+            "alt": "ifv",
+            "src": [
+             "grau",
+             "battleorder_bmp",
+             "gs_49"
+            ]
+           },
+           {
+            "name": "AK-74",
+            "cat": "AK-74M",
+            "src": [
+             "battleorder_bmp",
+             "grau"
+            ]
+           },
+           {
+            "name": "GP-25",
+            "cat": "GP-25",
+            "src": [
+             "battleorder_bmp",
+             "grau"
+            ]
+           },
+           {
+            "name": "PKM",
+            "cat": "PKM",
+            "src": [
+             "battleorder_bmp",
+             "grau"
+            ]
+           },
+           {
+            "name": "PKP Petšeneg",
+            "cat": "PKP „Pecheneg“ (6P41)",
+            "src": [
+             "battleorder_bmp",
+             "cmbs"
+            ]
+           },
+           {
+            "name": "RPG-7",
+            "cat": "RPG-7",
+            "src": [
+             "battleorder_bmp",
+             "oocities"
+            ]
+           }
+          ]
          }
         ],
         "eq": [
          {
           "name": "BMP-2",
           "cat": "BMP-2",
-          "q": "~3",
+          "q": "~10–11",
           "alt": "ifv",
           "src": [
            "battleorder_bmp",
@@ -609,7 +700,7 @@ window.STRUCTURE_DATA = {
          {
           "name": "BMP-3",
           "cat": "BMP-3",
-          "q": "~3",
+          "q": "~10–11",
           "alt": "ifv",
           "src": [
            "battleorder_bmp",
@@ -619,7 +710,7 @@ window.STRUCTURE_DATA = {
          {
           "name": "BTR-82A",
           "cat": "BTR-82A",
-          "q": "~3",
+          "q": "~10–11",
           "alt": "ifv",
           "src": [
            "battleorder_bmp",
@@ -629,255 +720,516 @@ window.STRUCTURE_DATA = {
          {
           "name": "MT-LB",
           "cat": "MT-LB",
-          "q": "~3",
+          "q": "~10–11",
           "alt": "ifv",
           "src": [
            "grau",
            "battleorder_bmp",
            "gs_49"
           ]
-         },
+         }
+        ]
+       },
+       {
+        "id": "mlpat-runderood",
+        "name": "Ründerood",
+        "sym": "ml",
+        "ech": "15",
+        "n": 157,
+        "ru": "Штурмовая рота",
+        "lead": [
          {
-          "name": "AK-74",
-          "cat": "AK-74M",
-          "src": [
-           "battleorder_bmp",
-           "grau"
+          "title": "Ründeroodu juhtimine",
+          "n": 6,
+          "staff": [
+           [
+            1,
+            "Rooduülem",
+            "kpt"
+           ],
+           [
+            1,
+            "Rooduülema asetäitja",
+            "v-ltn"
+           ],
+           [
+            1,
+            "Rooduülema asetäitja poliittöö alal",
+            "v-ltn"
+           ],
+           [
+            1,
+            "Rooduvanem",
+            "v-praportšik"
+           ],
+           [
+            1,
+            "Velsker",
+            "praportšik"
+           ],
+           [
+            1,
+            "Vanemraadiosidemees",
+            "kpr"
+           ]
+          ]
+         }
+        ],
+        "jaod": [
+         {
+          "name": "Evakuatsioonijagu",
+          "n": 5,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            2,
+            "Sanitar"
+           ],
+           [
+            "Juht-õde"
+           ],
+           [
+            "Mehaanik-sõidukijuht"
+           ]
+          ]
+         }
+        ],
+        "kids": [
+         {
+          "id": "mlpat-runderood-runderuhm",
+          "name": "Ründerühm",
+          "sym": "ml",
+          "ech": "14",
+          "n": 19,
+          "k": 5,
+          "staff": [
+           [
+            1,
+            "Rühmaülem",
+            "v-ltn"
+           ],
+           [
+            1,
+            "Rühmaülema asetäitja",
+            "srs"
+           ]
+          ],
+          "jaod": [
+           {
+            "name": "Ründejagu",
+            "n": 8,
+            "staff": [
+             [
+              "Jaoülem"
+             ],
+             [
+              "Vanemlaskur"
+             ],
+             [
+              "Sihtur"
+             ],
+             [
+              "Meeskonnaliige"
+             ],
+             [
+              3,
+              "Laskur"
+             ],
+             [
+              "Laskur-pioneer"
+             ]
+            ]
+           },
+           {
+            "name": "Ründejagu",
+            "n": 9,
+            "staff": [
+             [
+              "Jaoülem"
+             ],
+             [
+              "Vanemlaskur"
+             ],
+             [
+              "Sihtur"
+             ],
+             [
+              "Meeskonnaliige"
+             ],
+             [
+              "Granaadiheitur"
+             ],
+             [
+              "Sõidukijuht"
+             ],
+             [
+              "Laskur"
+             ],
+             [
+              "Laskur-pioneer"
+             ],
+             [
+              "Laskur-granaadiheituri abi"
+             ]
+            ]
+           }
           ]
          },
          {
-          "name": "GP-25",
-          "cat": "GP-25",
-          "src": [
-           "battleorder_bmp",
-           "grau"
+          "id": "mlpat-runderood-tuletoetus",
+          "name": "Tuletoetusrühm",
+          "sym": "inf",
+          "ech": "14",
+          "n": 39,
+          "staff": [
+           [
+            1,
+            "Rühmaülem",
+            "v-ltn"
+           ]
+          ],
+          "jaod": [
+           {
+            "name": "Miinipildujajagu",
+            "n": 8,
+            "staff": [
+             [
+              "Jaoülem-miinipildujate ülem"
+             ],
+             [
+              "Miinipildujate ülem"
+             ],
+             [
+              2,
+              "Meeskonnaliige"
+             ],
+             [
+              2,
+              "Vanemsihtur"
+             ],
+             [
+              2,
+              "Sõidukijuht"
+             ]
+            ]
+           },
+           {
+            "name": "AGS-jagu",
+            "n": 6,
+            "staff": [
+             [
+              "Jaoülem"
+             ],
+             [
+              2,
+              "Meeskonnaliige"
+             ],
+             [
+              2,
+              "Sihtur"
+             ],
+             [
+              "Sõidukijuht"
+             ]
+            ]
+           },
+           {
+            "name": "Tankitõrjejagu",
+            "n": 7,
+            "staff": [
+             [
+              "Jaoülem"
+             ],
+             [
+              3,
+              "Vanemoperaator"
+             ],
+             [
+              2,
+              "Operaator"
+             ],
+             [
+              "Mehaanik-sõidukijuht"
+             ]
+            ]
+           },
+           {
+            "name": "Luurejagu",
+            "n": 6,
+            "staff": [
+             [
+              "Jaoülem"
+             ],
+             [
+              "Vanemluuraja"
+             ],
+             [
+              "Kuulipildur-luuraja"
+             ],
+             [
+              "Täpsuslaskur-luuraja"
+             ],
+             [
+              "Pioneer-luuraja-sõidukijuht"
+             ],
+             [
+              "Sõidukijuht"
+             ]
+            ]
+           },
+           {
+            "name": "Leegiheitjate jagu",
+            "n": 5,
+            "staff": [
+             [
+              "Jaoülem"
+             ],
+             [
+              "Vanemleegiheitur"
+             ],
+             [
+              3,
+              "Leegiheitur"
+             ]
+            ]
+           },
+           {
+            "name": "Kuulipildujajagu",
+            "n": 6,
+            "staff": [
+             [
+              "Jaoülem"
+             ],
+             [
+              2,
+              "Meeskonnaliige"
+             ],
+             [
+              2,
+              "Sihtur"
+             ],
+             [
+              "Sõidukijuht"
+             ]
+            ]
+           }
+          ],
+          "eq": [
+           {
+            "name": "AGS-17",
+            "cat": "AGS-17",
+            "src": [
+             "euromaidan_assault",
+             "fmso_restr"
+            ]
+           },
+           {
+            "name": "RPO-A Šmel",
+            "cat": "RPO-A „Shmel“",
+            "src": [
+             "fmso_restr",
+             "isw_assault"
+            ]
+           }
           ]
          },
          {
-          "name": "PKM",
-          "cat": "PKM",
-          "src": [
-           "battleorder_bmp",
-           "grau"
-          ]
-         },
-         {
-          "name": "PKP Petšeneg",
-          "cat": "PKP „Pecheneg“ (6P41)",
-          "src": [
-           "battleorder_bmp",
-           "cmbs"
-          ]
-         },
-         {
-          "name": "RPG-7",
-          "cat": "RPG-7",
-          "src": [
-           "battleorder_bmp",
-           "oocities"
+          "id": "mlpat-runderood-uav",
+          "name": "UAV rühm",
+          "sym": "uav",
+          "ech": "14",
+          "n": 12,
+          "staff": [
+           [
+            1,
+            "Rühmaülem",
+            "v-ltn"
+           ]
+          ],
+          "jaod": [
+           {
+            "name": "UAV jagu",
+            "n": 4,
+            "staff": [
+             [
+              "Jaoülem-vanemoperaator"
+             ],
+             [
+              2,
+              "Operaator"
+             ],
+             [
+              "Sõidukijuht"
+             ]
+            ]
+           },
+           {
+            "name": "FPV jagu",
+            "n": 7,
+            "staff": [
+             [
+              "Jaoülem"
+             ],
+             [
+              4,
+              "Operaator"
+             ],
+             [
+              "Operaator-pioneer"
+             ],
+             [
+              "Sõidukijuht"
+             ]
+            ]
+           }
           ]
          }
         ]
-       }
-      ],
-      "eq": [
-       {
-        "name": "BMP-2",
-        "cat": "BMP-2",
-        "q": "~10–11",
-        "alt": "ifv",
-        "src": [
-         "battleorder_bmp",
-         "grau",
-         "tradoc_ref"
-        ]
        },
        {
-        "name": "BMP-3",
-        "cat": "BMP-3",
-        "q": "~10–11",
-        "alt": "ifv",
-        "src": [
-         "battleorder_bmp",
-         "tradoc_ref"
-        ]
-       },
-       {
-        "name": "BTR-82A",
-        "cat": "BTR-82A",
-        "q": "~10–11",
-        "alt": "ifv",
-        "src": [
-         "battleorder_bmp",
-         "gs_49"
-        ]
-       },
-       {
-        "name": "MT-LB",
-        "cat": "MT-LB",
-        "q": "~10–11",
-        "alt": "ifv",
-        "src": [
-         "grau",
-         "battleorder_bmp",
-         "gs_49"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "mlpat-runderood",
-      "name": "Ründerood",
-      "sym": "ml",
-      "ech": "15",
-      "n": 157,
-      "ru": "Штурмовая рота",
-      "lead": [
-       {
-        "title": "Ründeroodu juhtimine",
-        "n": 6,
+        "id": "mlpat-miinipatarei",
+        "name": "Miinipildujapatarei",
+        "sym": "mortar",
+        "ech": "15",
+        "n": 45,
         "staff": [
          [
           1,
-          "Rooduülem",
+          "Patareiülem",
           "kpt"
          ],
          [
           1,
-          "Rooduülema asetäitja",
-          "v-ltn"
-         ],
-         [
-          1,
-          "Rooduülema asetäitja poliittöö alal",
-          "v-ltn"
-         ],
-         [
-          1,
-          "Rooduvanem",
+          "Patareivanem",
           "v-praportšik"
-         ],
-         [
-          1,
-          "Velsker",
-          "praportšik"
-         ],
-         [
-          1,
-          "Vanemraadiosidemees",
-          "kpr"
-         ]
-        ]
-       }
-      ],
-      "jaod": [
-       {
-        "name": "Evakuatsioonijagu",
-        "n": 5,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          2,
-          "Sanitar"
-         ],
-         [
-          "Juht-õde"
-         ],
-         [
-          "Mehaanik-sõidukijuht"
-         ]
-        ]
-       }
-      ],
-      "kids": [
-       {
-        "id": "mlpat-runderood-runderuhm",
-        "name": "Ründerühm",
-        "sym": "ml",
-        "ech": "14",
-        "n": 19,
-        "k": 5,
-        "staff": [
-         [
-          1,
-          "Rühmaülem",
-          "v-ltn"
-         ],
-         [
-          1,
-          "Rühmaülema asetäitja",
-          "srs"
          ]
         ],
-        "jaod": [
+        "kids": [
          {
-          "name": "Ründejagu",
-          "n": 8,
-          "staff": [
-           [
-            "Jaoülem"
-           ],
-           [
-            "Vanemlaskur"
-           ],
-           [
-            "Sihtur"
-           ],
-           [
-            "Meeskonnaliige"
-           ],
-           [
-            3,
-            "Laskur"
-           ],
-           [
-            "Laskur-pioneer"
-           ]
-          ]
+          "id": "mlpat-miinipatarei-ruhm",
+          "name": "Miinipildujarühm",
+          "sym": "mortar",
+          "ech": "14",
+          "k": 2,
+          "nText": "16 / 17",
+          "jaod": [
+           {
+            "name": "Miinipildujajagu",
+            "n": 5,
+            "staff": [
+             [
+              "Jaoülem**"
+             ],
+             [
+              "Vanemsihtur"
+             ],
+             [
+              2,
+              "Meeskonnaliige"
+             ],
+             [
+              "Laskur"
+             ]
+            ],
+            "k": 3,
+            "note": "2. rühma 3. jaos on lisaks meister-meeskonnaliige. **1. jao ülem on rühmaülema asetäitja."
+           }
+          ],
+          "eq": [
+           {
+            "name": "2B11/2S12",
+            "cat": "2B11/2S12",
+            "q": "~3",
+            "src": [
+             "grau",
+             "wiki_2s12",
+             "oocities",
+             "cmbs"
+            ]
+           }
+          ],
+          "note": "1. rühmas 16, 2. rühmas 17 inimest. 1. rühma ülem on patarei vanemohvitser."
          },
          {
-          "name": "Ründejagu",
-          "n": 9,
+          "id": "mlpat-miinipatarei-juht",
+          "name": "Juhtimisrühm",
+          "sym": "hq",
+          "ech": "14",
+          "n": 10,
           "staff": [
            [
-            "Jaoülem"
+            1,
+            "Rühmaülem",
+            "v-ltn"
            ],
            [
-            "Vanemlaskur"
-           ],
-           [
-            "Sihtur"
-           ],
-           [
-            "Meeskonnaliige"
-           ],
-           [
-            "Granaadiheitur"
-           ],
-           [
-            "Sõidukijuht"
-           ],
-           [
-            "Laskur"
-           ],
-           [
-            "Laskur-pioneer"
-           ],
-           [
-            "Laskur-granaadiheituri abi"
+            1,
+            "Vanemarvestaja",
+            "kpr"
            ]
+          ],
+          "jaod": [
+           {
+            "name": "Suurtükiluure jagu",
+            "n": 4,
+            "staff": [
+             [
+              "Jaoülem"
+             ],
+             [
+              "Luuraja"
+             ],
+             [
+              "Kaugusmääraja"
+             ],
+             [
+              "Sõidukijuht"
+             ]
+            ]
+           },
+           {
+            "name": "Sidejagu",
+            "n": 4,
+            "staff": [
+             [
+              "Rühmaülema asetäitja-jaoülem"
+             ],
+             [
+              "Vanemraadiosidemees"
+             ],
+             [
+              "Raadiosidemees"
+             ],
+             [
+              "Sõidukijuht-granaadiheitur"
+             ]
+            ]
+           }
+          ]
+         }
+        ],
+        "eq": [
+         {
+          "name": "2B11/2S12",
+          "cat": "2B11/2S12",
+          "q": "~6–8",
+          "src": [
+           "grau",
+           "wiki_2s12",
+           "oocities",
+           "cmbs"
           ]
          }
         ]
        },
        {
-        "id": "mlpat-runderood-tuletoetus",
-        "name": "Tuletoetusrühm",
+        "id": "mlpat-ags",
+        "name": "Automaatgranaadiheitjate rühm",
         "sym": "inf",
         "ech": "14",
-        "n": 39,
+        "n": 22,
         "staff": [
          [
           1,
@@ -887,18 +1239,11 @@ window.STRUCTURE_DATA = {
         ],
         "jaod": [
          {
-          "name": "Miinipildujajagu",
-          "n": 8,
+          "name": "Granaadiheitjate jagu",
+          "n": 7,
           "staff": [
            [
-            "Jaoülem-miinipildujate ülem"
-           ],
-           [
-            "Miinipildujate ülem"
-           ],
-           [
-            2,
-            "Meeskonnaliige"
+            "Jaoülem*"
            ],
            [
             2,
@@ -906,109 +1251,17 @@ window.STRUCTURE_DATA = {
            ],
            [
             2,
-            "Sõidukijuht"
-           ]
-          ]
-         },
-         {
-          "name": "AGS-jagu",
-          "n": 6,
-          "staff": [
-           [
-            "Jaoülem"
-           ],
-           [
-            2,
             "Meeskonnaliige"
            ],
            [
-            2,
             "Sihtur"
            ],
            [
             "Sõidukijuht"
            ]
-          ]
-         },
-         {
-          "name": "Tankitõrjejagu",
-          "n": 7,
-          "staff": [
-           [
-            "Jaoülem"
-           ],
-           [
-            3,
-            "Vanemoperaator"
-           ],
-           [
-            2,
-            "Operaator"
-           ],
-           [
-            "Mehaanik-sõidukijuht"
-           ]
-          ]
-         },
-         {
-          "name": "Luurejagu",
-          "n": 6,
-          "staff": [
-           [
-            "Jaoülem"
-           ],
-           [
-            "Vanemluuraja"
-           ],
-           [
-            "Kuulipildur-luuraja"
-           ],
-           [
-            "Täpsuslaskur-luuraja"
-           ],
-           [
-            "Pioneer-luuraja-sõidukijuht"
-           ],
-           [
-            "Sõidukijuht"
-           ]
-          ]
-         },
-         {
-          "name": "Leegiheitjate jagu",
-          "n": 5,
-          "staff": [
-           [
-            "Jaoülem"
-           ],
-           [
-            "Vanemleegiheitur"
-           ],
-           [
-            3,
-            "Leegiheitur"
-           ]
-          ]
-         },
-         {
-          "name": "Kuulipildujajagu",
-          "n": 6,
-          "staff": [
-           [
-            "Jaoülem"
-           ],
-           [
-            2,
-            "Meeskonnaliige"
-           ],
-           [
-            2,
-            "Sihtur"
-           ],
-           [
-            "Sõidukijuht"
-           ]
-          ]
+          ],
+          "k": 3,
+          "note": "*1. jao ülem on rühmaülema asetäitja."
          }
         ],
         "eq": [
@@ -1016,26 +1269,19 @@ window.STRUCTURE_DATA = {
           "name": "AGS-17",
           "cat": "AGS-17",
           "src": [
-           "euromaidan_assault",
-           "fmso_restr"
-          ]
-         },
-         {
-          "name": "RPO-A Šmel",
-          "cat": "RPO-A „Shmel“",
-          "src": [
+           "grau",
            "fmso_restr",
-           "isw_assault"
+           "oocities"
           ]
          }
         ]
        },
        {
-        "id": "mlpat-runderood-uav",
-        "name": "UAV rühm",
-        "sym": "uav",
+        "id": "mlpat-tt",
+        "name": "Tankitõrjerühm",
+        "sym": "at",
         "ech": "14",
-        "n": 12,
+        "n": 22,
         "staff": [
          [
           1,
@@ -1045,15 +1291,82 @@ window.STRUCTURE_DATA = {
         ],
         "jaod": [
          {
-          "name": "UAV jagu",
-          "n": 4,
+          "name": "TT-relv",
+          "n": 7,
           "staff": [
            [
-            "Jaoülem-vanemoperaator"
+            "Jaoülem"
+           ],
+           [
+            2,
+            "Vanemoperaator"
            ],
            [
             2,
             "Operaator"
+           ],
+           [
+            "Sihtur"
+           ],
+           [
+            "Sõidukijuht"
+           ]
+          ],
+          "k": 3
+         }
+        ],
+        "eq": [
+         {
+          "name": "9K115 Metis-M1",
+          "cat": "AT-13 Saxhorn-2 (Metis-M1 / 9K115)",
+          "src": [
+           "grau",
+           "battleorder_btr",
+           "oocities"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "mlpat-uav",
+        "name": "UAV rühm",
+        "sym": "uav",
+        "ech": "14",
+        "n": 19,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-ltn"
+         ],
+         [
+          1,
+          "Vanemoperaator",
+          "kpr"
+         ],
+         [
+          1,
+          "Operaator",
+          "rms"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "UAV jagu",
+          "n": 8,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Vanemoperaator"
+           ],
+           [
+            4,
+            "Operaator"
+           ],
+           [
+            "Operaator-pioneer"
            ],
            [
             "Sõidukijuht"
@@ -1062,10 +1375,13 @@ window.STRUCTURE_DATA = {
          },
          {
           "name": "FPV jagu",
-          "n": 7,
+          "n": 8,
           "staff": [
            [
             "Jaoülem"
+           ],
+           [
+            "Vanemoperaator"
            ],
            [
             4,
@@ -1080,15 +1396,1958 @@ window.STRUCTURE_DATA = {
           ]
          }
         ]
+       },
+       {
+        "id": "mlpat-side",
+        "name": "Siderühm",
+        "sym": "sig",
+        "ech": "14",
+        "n": 13,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-ltn"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Juhtimis-staabimasin (R-149MA1)",
+          "n": 4,
+          "staff": [
+           [
+            "Sidemees"
+           ],
+           [
+            "Raadiosidemees"
+           ],
+           [
+            "Mehaanik-raadiosidemees"
+           ],
+           [
+            "Sõidukijuht-elektrik"
+           ]
+          ],
+          "k": 2
+         },
+         {
+          "name": "Sidejagu",
+          "n": 4,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Telefonioperaator"
+           ],
+           [
+            "Sihtur"
+           ],
+           [
+            "Sõidukijuht-granaadiheitur"
+           ]
+          ]
+         }
+        ],
+        "eq": [
+         {
+          "name": "BTR-80K",
+          "cat": "BTR-80",
+          "q": "1",
+          "kind": "juhtimissoomuk",
+          "src": [
+           "pdf"
+          ]
+         },
+         {
+          "name": "R-149MA1",
+          "cat": "R-149MA1",
+          "q": "2",
+          "kind": "juhtimis-sidesoomuk",
+          "src": [
+           "pdf"
+          ]
+         },
+         {
+          "name": "R-187P1 Azart",
+          "cat": "R-187-P1 Azart",
+          "q": "4",
+          "kind": "raadiojaam",
+          "src": [
+           "pdf"
+          ]
+         },
+         {
+          "name": "R-168-5UN1",
+          "cat": "R-168-5UN Akveduk",
+          "q": "3",
+          "kind": "raadiojaam",
+          "src": [
+           "pdf"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "mlpat-med",
+        "name": "Meditsiinirühm",
+        "sym": "med",
+        "ech": "14",
+        "n": 10,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-ltn"
+         ],
+         [
+          1,
+          "Velsker",
+          "praportšik"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Meditsiinijagu",
+          "n": 4,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Sanitar-instruktor"
+           ],
+           [
+            "Sanitar"
+           ],
+           [
+            "Vanemsanitar"
+           ]
+          ]
+         },
+         {
+          "name": "Evakuatsioonijagu",
+          "n": 4,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Vanemsanitar"
+           ],
+           [
+            "Sanitar"
+           ],
+           [
+            "Sõidukijuht-sanitar"
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "id": "mlpat-tagala",
+        "name": "Tagalarühm",
+        "sym": "sup",
+        "ech": "14",
+        "n": 27,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-praportšik"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Hooldus- ja remondijagu",
+          "n": 3,
+          "staff": [
+           [
+            "Jaoülem-vanemmeister"
+           ],
+           [
+            "Vanemmehaanik-akude tehnik"
+           ],
+           [
+            "Sõidukijuht"
+           ]
+          ]
+         },
+         {
+          "name": "Transpordijagu",
+          "n": 6,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Sõidukijuht-granaadiheitur"
+           ],
+           [
+            "Sõidukijuht-pioneer"
+           ],
+           [
+            2,
+            "Sõidukijuht-sidemees"
+           ],
+           [
+            "Sõidukijuht"
+           ]
+          ]
+         },
+         {
+          "name": "Evakuatsioonijagu",
+          "n": 4,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Vanemmeister"
+           ],
+           [
+            2,
+            "Sõidukijuht-meister"
+           ]
+          ]
+         },
+         {
+          "name": "Transpordijagu",
+          "n": 6,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            5,
+            "Sõidukijuht"
+           ]
+          ]
+         },
+         {
+          "name": "Toitlustusjagu",
+          "n": 7,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Vanemkokk"
+           ],
+           [
+            3,
+            "Kokk"
+           ],
+           [
+            2,
+            "Pagar"
+           ]
+          ]
+         }
+        ],
+        "eq": [
+         {
+          "name": "BREM-L",
+          "cat": "BREM-L",
+          "src": [
+           "grau_mto"
+          ]
+         },
+         {
+          "name": "REM-KL",
+          "cat": "REM-KL",
+          "src": [
+           "grau_mto"
+          ]
+         },
+         {
+          "name": "MTO-UB1",
+          "cat": "MTO-UB1",
+          "src": [
+           "grau_mto"
+          ]
+         },
+         {
+          "name": "Ural-4320",
+          "cat": "URAL-4320",
+          "src": [
+           "grau_mto"
+          ]
+         },
+         {
+          "name": "KamAZ-4350",
+          "cat": "KAMAZ-4350",
+          "src": [
+           "grau_mto"
+          ]
+         },
+         {
+          "name": "ATs-7,5-4320",
+          "cat": "ATs-7,5-4320",
+          "src": [
+           "grau_mto"
+          ]
+         }
+        ]
        }
       ]
      },
      {
-      "id": "mlpat-miinipatarei",
-      "name": "Miinipildujapatarei",
-      "sym": "mortar",
+      "id": "rundepat",
+      "name": "Ründepataljon",
+      "sym": "assault",
+      "ech": "16",
+      "n": 162,
+      "ru": "Отряд (штурмовой)",
+      "lead": [
+       {
+        "title": "Pataljoni juhtkond",
+        "n": 5,
+        "staff": [
+         [
+          1,
+          "Pataljoniülem",
+          "a-plk"
+         ],
+         [
+          1,
+          "Pataljoniülema asetäitja",
+          "mjr"
+         ],
+         [
+          1,
+          "Pataljoniülema asetäitja poliittöö alal",
+          "mjr"
+         ],
+         [
+          1,
+          "Ohvitser (tulejuht)",
+          "v-ltn"
+         ],
+         [
+          1,
+          "Luuraja-tulejuht",
+          "rms"
+         ]
+        ]
+       }
+      ],
+      "jaod": [
+       {
+        "name": "Tankitõrjejagu",
+        "n": 3,
+        "staff": [
+         [
+          "Jaoülem"
+         ],
+         [
+          "Vanemoperaator"
+         ],
+         [
+          "Operaator"
+         ]
+        ]
+       },
+       {
+        "name": "Leegiheitjate jagu",
+        "n": 4,
+        "staff": [
+         [
+          "Jaoülem"
+         ],
+         [
+          2,
+          "Leegiheitur"
+         ],
+         [
+          "Sõidukijuht"
+         ]
+        ]
+       },
+       {
+        "name": "Luurejagu",
+        "n": 7,
+        "staff": [
+         [
+          "Jaoülem"
+         ],
+         [
+          "Vanemluuraja"
+         ],
+         [
+          "Luuraja"
+         ],
+         [
+          "Luuraja-granaadiheitur"
+         ],
+         [
+          "Luuraja-kuulipildur"
+         ],
+         [
+          "Luuraja-snaiper"
+         ],
+         [
+          "Sõidukijuht"
+         ]
+        ]
+       },
+       {
+        "name": "AGS-jagu",
+        "n": 6,
+        "staff": [
+         [
+          "Jaoülem"
+         ],
+         [
+          2,
+          "Sihtur"
+         ],
+         [
+          3,
+          "Meeskonnaliige"
+         ]
+        ]
+       },
+       {
+        "name": "Pioneerijagu",
+        "n": 5,
+        "staff": [
+         [
+          "Jaoülem"
+         ],
+         [
+          "Vanempioneer"
+         ],
+         [
+          2,
+          "Pioneer"
+         ],
+         [
+          "Sõidukijuht"
+         ]
+        ]
+       },
+       {
+        "name": "Meditsiinijagu",
+        "n": 3,
+        "staff": [
+         [
+          "Jaoülem"
+         ],
+         [
+          "Sanitar-instruktor"
+         ],
+         [
+          "Sõidukijuht-sanitar"
+         ]
+        ]
+       }
+      ],
+      "kids": [
+       {
+        "id": "rundepat-mlrood",
+        "name": "Motolaskurrood",
+        "sym": "ml",
+        "ech": "15",
+        "n": 93,
+        "ru": "Мотострелковая рота отряда (штурмовой)",
+        "lead": [
+         {
+          "title": "Motolaskurroodu juhtimine",
+          "n": 9,
+          "staff": [
+           [
+            1,
+            "Rooduülem",
+            "kpt"
+           ],
+           [
+            "Rooduülema asetäitja poliittöö alal"
+           ],
+           [
+            "Vanemtehnik"
+           ],
+           [
+            "Rooduvanem"
+           ],
+           [
+            "Velsker"
+           ],
+           [
+            "Jaoülem"
+           ],
+           [
+            "Vanemsõidukijuht"
+           ],
+           [
+            "Sihtur"
+           ],
+           [
+            "Sidemees"
+           ]
+          ]
+         }
+        ],
+        "kids": [
+         {
+          "id": "rundepat-mlrood-ruhm",
+          "name": "Motolaskurrühm",
+          "sym": "ml",
+          "ech": "14",
+          "n": 28,
+          "k": 3,
+          "staff": [
+           [
+            1,
+            "Rühmaülem",
+            "v-ltn"
+           ]
+          ],
+          "jaod": [
+           {
+            "name": "Motolaskurjagu",
+            "n": 9,
+            "staff": [
+             [
+              "Jaoülem*"
+             ],
+             [
+              "Vanemlaskur"
+             ],
+             [
+              "Granaadiheitur"
+             ],
+             [
+              "Laskur-granaadiheituri abi"
+             ],
+             [
+              "Laskur"
+             ],
+             [
+              "Sihtur"
+             ],
+             [
+              "Meeskonnaliige"
+             ],
+             [
+              "Sihtur"
+             ],
+             [
+              "Sõidukijuht"
+             ]
+            ],
+            "k": 3,
+            "note": "*1. jao ülem on rühmaülema asetäitja."
+           }
+          ]
+         }
+        ],
+        "eq": [
+         {
+          "name": "BMP-2",
+          "cat": "BMP-2",
+          "src": [
+           "isw_assault",
+           "euromaidan_assault"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "rundepat-tank",
+        "name": "Tankirühm",
+        "sym": "armor",
+        "ech": "14",
+        "n": 9,
+        "jaod": [
+         {
+          "name": "Tanki meeskond",
+          "n": 3,
+          "staff": [
+           [
+            "Tankikomandör/rühmaülem (1. tank)"
+           ],
+           [
+            "Sihtur-operaator"
+           ],
+           [
+            "Vanemmehaanik-tankijuht"
+           ]
+          ],
+          "k": 3
+         }
+        ],
+        "eq": [
+         {
+          "name": "T-72",
+          "cat": "T-72",
+          "q": "~3",
+          "src": [
+           "isw_assault",
+           "euromaidan_assault"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "rundepat-miini",
+        "name": "Miinipildujarühm",
+        "sym": "mortar",
+        "ech": "14",
+        "n": 17,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-ltn"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Relvameeskond",
+          "n": 4,
+          "staff": [
+           [
+            "Relva ülem"
+           ],
+           [
+            "Vanemsihtur"
+           ],
+           [
+            "Sõidukijuht"
+           ],
+           [
+            "Meeskonnaliige"
+           ]
+          ],
+          "k": 4
+         }
+        ],
+        "eq": [
+         {
+          "name": "2B14 Podnos",
+          "cat": "2B14/2B24",
+          "alt": "assault_mortar",
+          "src": [
+           "eurasiantimes_assault",
+           "euromaidan_assault"
+          ]
+         },
+         {
+          "name": "2B11",
+          "cat": "2B11/2S12",
+          "alt": "assault_mortar",
+          "src": [
+           "eurasiantimes_assault",
+           "euromaidan_assault"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "rundepat-liikur",
+        "name": "Liikursuurtükirühm",
+        "sym": "spg",
+        "ech": "14",
+        "n": 10,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-ltn"
+         ],
+         [
+          "Sõidukijuht"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Relvameeskond",
+          "n": 4,
+          "staff": [
+           [
+            "Relva ülem*"
+           ],
+           [
+            "Meeskonnaliige**"
+           ],
+           [
+            "Vanemsihtur"
+           ],
+           [
+            "Mehaanik-sõidukijuht"
+           ]
+          ],
+          "k": 2,
+          "note": "*1. relva ülem on rühmaülema asetäitja. **2. relvameeskonna meeskonnaliige on granaadiheitur."
+         }
+        ],
+        "eq": [
+         {
+          "name": "2S9 Nona-S",
+          "cat": "2S9 Nona",
+          "src": [
+           "eurasiantimes_assault",
+           "euromaidan_assault",
+           "isw_assault"
+          ]
+         }
+        ]
+       }
+      ],
+      "eq": [
+       {
+        "name": "AGS-17",
+        "cat": "AGS-17",
+        "src": [
+         "euromaidan_assault",
+         "fmso_restr"
+        ]
+       },
+       {
+        "name": "RPO-A Šmel",
+        "cat": "RPO-A „Shmel“",
+        "src": [
+         "fmso_restr",
+         "isw_assault"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "laskurpat",
+      "name": "Laskurpataljon (reserv)",
+      "sym": "reserve",
+      "ech": "16",
+      "n": 365,
+      "ru": "Стрелковый батальон (резервный)",
+      "lead": [
+       {
+        "title": "Laskurpataljoni juhtimine",
+        "n": 3,
+        "staff": [
+         [
+          1,
+          "Pataljoniülem",
+          "plk/a-plk"
+         ],
+         [
+          1,
+          "Pataljoniülema asetäitja",
+          "mjr"
+         ],
+         [
+          1,
+          "Pataljoniülema asetäitja poliittöö alal",
+          "mjr"
+         ]
+        ]
+       },
+       {
+        "title": "Staap",
+        "n": 2,
+        "staff": [
+         [
+          1,
+          "Staabiülem-pataljoniülema asetäitja",
+          "mjr"
+         ],
+         [
+          1,
+          "Staabiülema asetäitja",
+          "kpt"
+         ]
+        ]
+       }
+      ],
+      "kids": [
+       {
+        "id": "laskurpat-rood",
+        "name": "Laskurrood",
+        "sym": "reserve",
+        "ech": "15",
+        "n": 120,
+        "k": 3,
+        "lead": [
+         {
+          "title": "Laskurroodu juhtimine",
+          "n": 4,
+          "staff": [
+           [
+            1,
+            "Rooduülem",
+            "kpt"
+           ],
+           [
+            1,
+            "Rooduülema asetäitja poliittöö alal",
+            "v-ltn"
+           ],
+           [
+            1,
+            "Rooduvanem",
+            "v-praportšik"
+           ],
+           [
+            1,
+            "Sanitar-instruktor",
+            "kpr"
+           ]
+          ]
+         }
+        ],
+        "kids": [
+         {
+          "id": "laskurpat-rood-ruhm",
+          "name": "Laskurrühm",
+          "sym": "reserve",
+          "ech": "14",
+          "n": 29,
+          "k": 4,
+          "staff": [
+           [
+            1,
+            "Rühmaülem",
+            "v-ltn"
+           ],
+           [
+            1,
+            "Rühmaülema asetäitja",
+            "srs"
+           ]
+          ],
+          "jaod": [
+           {
+            "name": "Laskurjagu",
+            "n": 9,
+            "staff": [
+             [
+              "Jaoülem"
+             ],
+             [
+              "Sihtur"
+             ],
+             [
+              "Meeskonnaliige"
+             ],
+             [
+              "Vanemlaskur"
+             ],
+             [
+              3,
+              "Laskur"
+             ],
+             [
+              "Granaadiheitur"
+             ],
+             [
+              "Laskur-granaadiheituri abi"
+             ]
+            ],
+            "k": 3
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "tankipat",
+      "name": "Tankipataljon",
+      "sym": "armor",
+      "ech": "16",
+      "n": 165,
+      "ru": "Танковый батальон (ТБ)",
+      "lead": [
+       {
+        "title": "Pataljoni juhtimine",
+        "n": 2,
+        "staff": [
+         [
+          1,
+          "Pataljoniülem",
+          "a-plk"
+         ],
+         [
+          1,
+          "Pataljoniülema asetäitja relvastuse alal",
+          "mjr"
+         ]
+        ]
+       },
+       {
+        "title": "Staap",
+        "n": 3,
+        "staff": [
+         [
+          1,
+          "Staabiülem-pataljoniülema asetäitja",
+          "mjr"
+         ],
+         [
+          1,
+          "Staabiülema asetäitja",
+          "kpt"
+         ],
+         [
+          1,
+          "Instruktor",
+          "srs"
+         ]
+        ]
+       }
+      ],
+      "kids": [
+       {
+        "id": "tankipat-rood",
+        "name": "Tankirood",
+        "sym": "armor",
+        "ech": "15",
+        "n": 33,
+        "k": 3,
+        "lead": [
+         {
+          "title": "Tankiroodu juhtimine",
+          "n": 6,
+          "staff": [
+           [
+            1,
+            "Rooduülem",
+            "kpt"
+           ],
+           [
+            1,
+            "Rooduülema asetäitja relvastuse alal",
+            "v-ltn"
+           ],
+           [
+            1,
+            "Rooduvanem",
+            "v-praportšik"
+           ],
+           [
+            1,
+            "Tanki ülem (komandör)",
+            "v-srs"
+           ],
+           [
+            1,
+            "Sanitar-instruktor",
+            "kpr"
+           ],
+           [
+            1,
+            "Vanemmehaanik-sõidukijuht",
+            "kpr"
+           ]
+          ]
+         }
+        ],
+        "kids": [
+         {
+          "id": "tankipat-rood-ruhm",
+          "name": "Tankirühm",
+          "sym": "armor",
+          "ech": "14",
+          "n": 9,
+          "k": 3,
+          "staff": [
+           [
+            1,
+            "Rühmaülem",
+            "v-ltn"
+           ],
+           [
+            1,
+            "Vanemmehaanik-sõidukijuht",
+            "kpr"
+           ],
+           [
+            1,
+            "Sihtur-operaator",
+            "kpr"
+           ],
+           [
+            1,
+            "Tanki komandör",
+            "v-srs"
+           ],
+           [
+            1,
+            "Mehaanik-sõidukijuht",
+            "rms"
+           ],
+           [
+            1,
+            "Sihtur-operaator",
+            "kpr"
+           ],
+           [
+            1,
+            "Tanki komandör",
+            "v-srs"
+           ],
+           [
+            1,
+            "Mehaanik-sõidukijuht",
+            "rms"
+           ],
+           [
+            1,
+            "Sihtur-operaator",
+            "kpr"
+           ]
+          ],
+          "eq": [
+           {
+            "name": "T-72",
+            "cat": "T-72",
+            "q": "~3",
+            "alt": "tank",
+            "src": [
+             "grau",
+             "janes_tank",
+             "natint_t72"
+            ]
+           },
+           {
+            "name": "T-80",
+            "cat": "T-80",
+            "q": "~3",
+            "alt": "tank",
+            "src": [
+             "janes_tank",
+             "janes_parade",
+             "armymil_losses"
+            ]
+           },
+           {
+            "name": "T-90M",
+            "cat": "T-90M",
+            "q": "~3",
+            "alt": "tank",
+            "src": [
+             "janes_tank",
+             "janes_parade",
+             "armymil_losses"
+            ]
+           }
+          ]
+         }
+        ],
+        "eq": [
+         {
+          "name": "T-72",
+          "cat": "T-72",
+          "q": "~10",
+          "alt": "tank",
+          "src": [
+           "grau",
+           "janes_tank",
+           "natint_t72"
+          ]
+         },
+         {
+          "name": "T-80",
+          "cat": "T-80",
+          "q": "~10",
+          "alt": "tank",
+          "src": [
+           "janes_tank",
+           "janes_parade",
+           "armymil_losses"
+          ]
+         },
+         {
+          "name": "T-90M",
+          "cat": "T-90M",
+          "q": "~10",
+          "alt": "tank",
+          "src": [
+           "janes_tank",
+           "janes_parade",
+           "armymil_losses"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tankipat-uav",
+        "name": "UAV rühm",
+        "sym": "uav",
+        "ech": "14",
+        "n": 19,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-ltn"
+         ],
+         [
+          1,
+          "Vanemoperaator",
+          "kpr"
+         ],
+         [
+          1,
+          "Operaator",
+          "rms"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "UAV jagu",
+          "n": 8,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Vanemoperaator"
+           ],
+           [
+            4,
+            "Operaator"
+           ],
+           [
+            "Operaator-pioneer"
+           ],
+           [
+            "Sõidukijuht"
+           ]
+          ]
+         },
+         {
+          "name": "FPV jagu",
+          "n": 8,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Vanemoperaator"
+           ],
+           [
+            4,
+            "Operaator"
+           ],
+           [
+            "Operaator-pioneer"
+           ],
+           [
+            "Sõidukijuht"
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tankipat-side",
+        "name": "Siderühm",
+        "sym": "sig",
+        "ech": "14",
+        "n": 10,
+        "staff": [
+         [
+          1,
+          "Sideülem-rühmaülem",
+          "v-ltn"
+         ],
+         [
+          1,
+          "Tanki komandör",
+          "v-srs"
+         ],
+         [
+          1,
+          "Vanemmehaanik-sõidukijuht",
+          "kpr"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "R-149MA1 masin",
+          "n": 3,
+          "staff": [
+           [
+            1,
+            "Raadiojaama ülem",
+            "kpr"
+           ],
+           [
+            "Mehaanik-sidemees"
+           ],
+           [
+            "Sõidukijuht-elektrik"
+           ]
+          ]
+         },
+         {
+          "name": "Sidejagu",
+          "n": 4,
+          "staff": [
+           [
+            1,
+            "Jaoülem",
+            "srs"
+           ],
+           [
+            "Vanemsidemees-granaadiheitur"
+           ],
+           [
+            "Sidemees"
+           ],
+           [
+            "Sõidukijuht-elektrik"
+           ]
+          ]
+         }
+        ],
+        "eq": [
+         {
+          "name": "T-62K",
+          "cat": "T-62",
+          "q": "1",
+          "kind": "juhtimistank",
+          "src": [
+           "pdf"
+          ]
+         },
+         {
+          "name": "R-149MA1",
+          "cat": "R-149MA1",
+          "q": "1",
+          "kind": "juhtimis-sidesoomuk",
+          "src": [
+           "pdf"
+          ]
+         },
+         {
+          "name": "R-187P1 Azart",
+          "cat": "R-187-P1 Azart",
+          "q": "4",
+          "kind": "raadiojaam",
+          "src": [
+           "pdf"
+          ]
+         },
+         {
+          "name": "R-168-5UN",
+          "cat": "R-168-5UN Akveduk",
+          "q": "3",
+          "kind": "raadiojaam",
+          "src": [
+           "pdf"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tankipat-tagala",
+        "name": "Tagalarühm",
+        "sym": "sup",
+        "ech": "14",
+        "n": 28,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-praportšik"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Evakuatsioonijagu",
+          "n": 4,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Vanemmeister"
+           ],
+           [
+            2,
+            "Mehaanik-sõidukijuht"
+           ]
+          ]
+         },
+         {
+          "name": "Remondijagu",
+          "n": 3,
+          "staff": [
+           [
+            "Jaoülem-vanemmeister (kütus)"
+           ],
+           [
+            "Vanemmehaanik (elektrik, elektroonika)-akumehaanik"
+           ],
+           [
+            "Sõidukijuht-rehviparandaja"
+           ]
+          ]
+         },
+         {
+          "name": "1. transpordijagu",
+          "n": 8,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Vanemsõidukijuht"
+           ],
+           [
+            3,
+            "Sõidukijuht"
+           ],
+           [
+            "Sõidukijuht-granaadiheitur"
+           ],
+           [
+            2,
+            "Sõidukijuht-pioneer"
+           ]
+          ]
+         },
+         {
+          "name": "2. transpordijagu",
+          "n": 7,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Vanemsõidukijuht-pioneer"
+           ],
+           [
+            4,
+            "Sõidukijuht"
+           ],
+           [
+            "Sõidukijuht-sidemees"
+           ]
+          ]
+         },
+         {
+          "name": "Toitlustusjagu",
+          "n": 5,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            2,
+            "Kokk"
+           ],
+           [
+            2,
+            "Pagar"
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tankipat-med",
+        "name": "Meditsiinipunkt",
+        "sym": "med",
+        "n": 4,
+        "staff": [
+         [
+          1,
+          "Meditsiinipunkti ülem-velsker",
+          "praportšik"
+         ],
+         [
+          "Sanitar-instruktor"
+         ],
+         [
+          "Sanitar"
+         ],
+         [
+          "Sõidukijuht-sanitar"
+         ]
+        ]
+       }
+      ],
+      "eq": [
+       {
+        "name": "T-72",
+        "cat": "T-72",
+        "q": "~31",
+        "alt": "tank",
+        "src": [
+         "grau",
+         "janes_tank",
+         "natint_t72"
+        ]
+       },
+       {
+        "name": "T-80",
+        "cat": "T-80",
+        "q": "~31",
+        "alt": "tank",
+        "src": [
+         "janes_tank",
+         "janes_parade",
+         "armymil_losses"
+        ]
+       },
+       {
+        "name": "T-90M",
+        "cat": "T-90M",
+        "q": "~31",
+        "alt": "tank",
+        "src": [
+         "janes_tank",
+         "janes_parade",
+         "armymil_losses"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "suurtukipat",
+      "name": "Suurtükipataljon",
+      "sym": "spg",
+      "ech": "16",
+      "n": 229,
+      "ru": "Гаубичный артиллерийский дивизион (гадн)",
+      "lead": [
+       {
+        "title": "Pataljoni juhtimine",
+        "n": 4,
+        "staff": [
+         [
+          1,
+          "Pataljoniülem",
+          "a-plk"
+         ],
+         [
+          1,
+          "Pataljoniülema asetäitja poliittöö alal",
+          "mjr"
+         ],
+         [
+          1,
+          "Pataljoniülema asetäitja relvastuse alal",
+          "mjr"
+         ],
+         [
+          1,
+          "Velsker",
+          "praportšik"
+         ]
+        ]
+       },
+       {
+        "title": "Pataljoni staap",
+        "n": 3,
+        "staff": [
+         [
+          1,
+          "Staabiülem-pataljoniülema asetäitja",
+          "mjr"
+         ],
+         [
+          1,
+          "Luureülem",
+          "v-ltn"
+         ],
+         [
+          1,
+          "Instruktor",
+          "srs"
+         ]
+        ]
+       }
+      ],
+      "kids": [
+       {
+        "id": "suurtukipat-patarei",
+        "name": "Suurtükipatarei",
+        "sym": "spg",
+        "ech": "15",
+        "n": 62,
+        "k": 3,
+        "staff": [
+         [
+          1,
+          "Patareiülem",
+          "kpt"
+         ],
+         [
+          1,
+          "Patareivanem",
+          "praportšik"
+         ]
+        ],
+        "kids": [
+         {
+          "id": "suurtukipat-patarei-r1",
+          "name": "1. suurtükirühm",
+          "sym": "spg",
+          "ech": "14",
+          "n": 26,
+          "staff": [
+           [
+            1,
+            "Rühmaülem-patarei vanemohvitser",
+            "v-ltn"
+           ]
+          ],
+          "jaod": [
+           {
+            "name": "1. ja 2. relv",
+            "n": 7,
+            "staff": [
+             [
+              "Relvaülem*"
+             ],
+             [
+              4,
+              "Meeskonnaliige"
+             ],
+             [
+              "Vanemsihtur"
+             ],
+             [
+              "Sõidukijuht"
+             ]
+            ],
+            "k": 2,
+            "note": "*1. relva ülem on rühmaülema asetäitja."
+           },
+           {
+            "name": "3. relv",
+            "n": 7,
+            "staff": [
+             [
+              "Relvaülem"
+             ],
+             [
+              3,
+              "Meeskonnaliige"
+             ],
+             [
+              "Meeskonnaliige-granaadiheitur"
+             ],
+             [
+              "Vanemsihtur"
+             ],
+             [
+              "Sõidukijuht"
+             ]
+            ]
+           },
+           {
+            "name": "Patarei vanemohvitseri juhtimisjagu",
+            "n": 4,
+            "staff": [
+             [
+              "Jaoülem-arvestaja"
+             ],
+             [
+              "Vanemsidemees"
+             ],
+             [
+              "Operaator-topograaf"
+             ],
+             [
+              "Sõidukijuht-elektrik"
+             ]
+            ]
+           }
+          ],
+          "eq": [
+           {
+            "name": "2S19 Msta-S",
+            "cat": "2S19 Msta",
+            "q": "~3",
+            "alt": "how",
+            "src": [
+             "grau",
+             "armyrec_art",
+             "tradoc_ref"
+            ]
+           },
+           {
+            "name": "2S3 Akatsija",
+            "cat": "2S3 Akatsiya",
+            "q": "~3",
+            "alt": "how",
+            "src": [
+             "twz_art",
+             "gs_49"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "suurtukipat-patarei-r2",
+          "name": "2. suurtükirühm",
+          "sym": "spg",
+          "ech": "14",
+          "n": 24,
+          "staff": [
+           [
+            1,
+            "Rühmaülem",
+            "v-ltn"
+           ]
+          ],
+          "jaod": [
+           {
+            "name": "1. ja 2. relv",
+            "n": 8,
+            "staff": [
+             [
+              "Relvaülem*"
+             ],
+             [
+              "Vanemsihtur"
+             ],
+             [
+              4,
+              "Meeskonnaliige"
+             ],
+             [
+              2,
+              "Sõidukijuht"
+             ]
+            ],
+            "k": 2,
+            "note": "*1. relva ülem on rühmaülema asetäitja."
+           },
+           {
+            "name": "3. relv",
+            "n": 7,
+            "staff": [
+             [
+              "Relvaülem"
+             ],
+             [
+              "Vanemsihtur"
+             ],
+             [
+              2,
+              "Meeskonnaliige"
+             ],
+             [
+              "Meeskonnaliige-granaadiheitur"
+             ],
+             [
+              "Meeskonnaliige-meister"
+             ],
+             [
+              "Sõidukijuht"
+             ]
+            ]
+           }
+          ],
+          "eq": [
+           {
+            "name": "2S19 Msta-S",
+            "cat": "2S19 Msta",
+            "q": "~3",
+            "alt": "how",
+            "src": [
+             "grau",
+             "armyrec_art",
+             "tradoc_ref"
+            ]
+           },
+           {
+            "name": "2S3 Akatsija",
+            "cat": "2S3 Akatsiya",
+            "q": "~3",
+            "alt": "how",
+            "src": [
+             "twz_art",
+             "gs_49"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "suurtukipat-patarei-juht",
+          "name": "Patarei juhtimisrühm",
+          "sym": "hq",
+          "ech": "14",
+          "n": 10,
+          "staff": [
+           [
+            1,
+            "Rühmaülem",
+            "v-ltn"
+           ]
+          ],
+          "jaod": [
+           {
+            "name": "Juhtimisjagu (patarei komandör)",
+            "n": 4,
+            "staff": [
+             [
+              "Jaoülem-topogeodeet"
+             ],
+             [
+              "Vanemluuraja-mõõdistaja"
+             ],
+             [
+              "Sidemees"
+             ],
+             [
+              "Sõidukijuht-elektrik"
+             ]
+            ]
+           },
+           {
+            "name": "Juhtimisjagu",
+            "n": 5,
+            "staff": [
+             [
+              "Jaoülem-rühmaülema asetäitja"
+             ],
+             [
+              "Vanemsidemees-granaadiheitur"
+             ],
+             [
+              "Luuraja"
+             ],
+             [
+              "Sidemees"
+             ],
+             [
+              "Sõidukijuht"
+             ]
+            ]
+           }
+          ]
+         }
+        ],
+        "eq": [
+         {
+          "name": "2S19 Msta-S",
+          "cat": "2S19 Msta",
+          "q": "~6",
+          "alt": "how",
+          "src": [
+           "grau",
+           "armyrec_art",
+           "tradoc_ref"
+          ]
+         },
+         {
+          "name": "2S3 Akatsija",
+          "cat": "2S3 Akatsiya",
+          "q": "~6",
+          "alt": "how",
+          "src": [
+           "twz_art",
+           "gs_49"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "suurtukipat-juht",
+        "name": "Pataljoni juhtimisrühm",
+        "sym": "hq",
+        "ech": "14",
+        "n": 20,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-ltn"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Suurtükiluurejagu",
+          "n": 4,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Operaator-luuraja"
+           ],
+           [
+            "Operaator-topogeodeet"
+           ],
+           [
+            "Mehaanik-sõidukijuht"
+           ]
+          ]
+         },
+         {
+          "name": "Juhtimisjagu (pataljoniülem)",
+          "n": 4,
+          "staff": [
+           [
+            "Jaoülem-topogeodeet"
+           ],
+           [
+            "Vanemluuraja-mõõdistaja"
+           ],
+           [
+            "Vanemsidemees"
+           ],
+           [
+            "Sõidukijuht-elektrik"
+           ]
+          ]
+         },
+         {
+          "name": "Juhtimisjagu (pataljoni staap)",
+          "n": 5,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Mehaanik-sidemees"
+           ],
+           [
+            "Arvestaja"
+           ],
+           [
+            "Sidemees"
+           ],
+           [
+            "Sõidukijuht-elektrik"
+           ]
+          ]
+         },
+         {
+          "name": "Juhtimisjagu",
+          "n": 6,
+          "staff": [
+           [
+            "Jaoülem-rühmaülema asetäitja"
+           ],
+           [
+            "Vanemluuraja"
+           ],
+           [
+            "Vanemsidemees"
+           ],
+           [
+            "Luuraja-granaadiheitur"
+           ],
+           [
+            "Kaugusmõõtja"
+           ],
+           [
+            "Sõidukijuht-elektrik"
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "id": "suurtukipat-tagala",
+        "name": "Tagalarühm",
+        "sym": "sup",
+        "ech": "14",
+        "n": 16,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "praportšik"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Hooldusjagu",
+          "n": 4,
+          "staff": [
+           [
+            "Jaoülem (kütus)"
+           ],
+           [
+            "Vanemmehaanik (elekter, elektroonika)"
+           ],
+           [
+            "Treial (remont)"
+           ],
+           [
+            "Sõidukijuht-rehviparandaja"
+           ]
+          ]
+         },
+         {
+          "name": "Transpordijagu",
+          "n": 5,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            3,
+            "Sõidukijuht"
+           ],
+           [
+            "Sõidukijuht-pioneer"
+           ]
+          ]
+         },
+         {
+          "name": "Toitlustusjagu",
+          "n": 6,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            3,
+            "Kokk"
+           ],
+           [
+            2,
+            "Pagar"
+           ]
+          ]
+         }
+        ]
+       }
+      ],
+      "eq": [
+       {
+        "name": "2S19 Msta-S",
+        "cat": "2S19 Msta",
+        "q": "~18",
+        "alt": "how",
+        "src": [
+         "grau",
+         "armyrec_art",
+         "tradoc_ref"
+        ]
+       },
+       {
+        "name": "2S3 Akatsija",
+        "cat": "2S3 Akatsiya",
+        "q": "~18",
+        "alt": "how",
+        "src": [
+         "twz_art",
+         "gs_49"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "reaktiiv",
+      "name": "Reaktiivsuurtükipatarei",
+      "sym": "mrl",
       "ech": "15",
-      "n": 45,
+      "n": 43,
+      "ru": "Реактивная артиллерийская батарея (реаб)",
       "staff": [
        [
         1,
@@ -1103,102 +3362,238 @@ window.STRUCTURE_DATA = {
       ],
       "kids": [
        {
-        "id": "mlpat-miinipatarei-ruhm",
-        "name": "Miinipildujarühm",
-        "sym": "mortar",
+        "id": "reaktiiv-r1",
+        "name": "1. reaktiivsuurtükirühm",
+        "sym": "mrl",
         "ech": "14",
-        "k": 2,
-        "nText": "16 / 17",
+        "n": 14,
+        "staff": [
+         [
+          1,
+          "Rühmaülem-patarei vanemohvitser",
+          "v-ltn"
+         ]
+        ],
         "jaod": [
          {
-          "name": "Miinipildujajagu",
+          "name": "1. relv",
           "n": 5,
           "staff": [
            [
-            "Jaoülem**"
+            1,
+            "Masina ülem-rühmaülema asetäitja",
+            "srs"
            ],
            [
             "Vanemsihtur"
            ],
            [
-            2,
-            "Meeskonnaliige"
+            "Vanemsõidukijuht-laadija"
            ],
            [
-            "Laskur"
+            2,
+            "Meeskonnaliige"
            ]
-          ],
-          "k": 3,
-          "note": "2. rühma 3. jaos on lisaks meister-meeskonnaliige. **1. jao ülem on rühmaülema asetäitja."
+          ]
+         },
+         {
+          "name": "2. relv",
+          "n": 5,
+          "staff": [
+           [
+            "Masina ülem"
+           ],
+           [
+            "Vanemsihtur"
+           ],
+           [
+            "Sõidukijuht-laadija"
+           ],
+           [
+            2,
+            "Meeskonnaliige"
+           ]
+          ]
+         },
+         {
+          "name": "Juhtimisjagu (patarei vanemohvitseri)",
+          "n": 3,
+          "staff": [
+           [
+            "Jaoülem-arvestaja"
+           ],
+           [
+            "Operaator-topogeodeet"
+           ],
+           [
+            "Sõidukijuht-elektrik"
+           ]
+          ]
          }
         ],
         "eq": [
          {
-          "name": "2B11/2S12",
-          "cat": "2B11/2S12",
-          "q": "~3",
+          "name": "BM-21 Grad",
+          "cat": "BM-21 Grad",
+          "q": "~2",
+          "alt": "mrl",
           "src": [
            "grau",
-           "wiki_2s12",
-           "oocities",
-           "cmbs"
+           "tradoc_ref",
+           "defence24_art"
+          ]
+         },
+         {
+          "name": "2B17M Tornado-G",
+          "cat": "2B17M Tornado-G",
+          "q": "~2",
+          "alt": "mrl",
+          "src": [
+           "defence24_art",
+           "gs_58"
           ]
          }
-        ],
-        "note": "1. rühmas 16, 2. rühmas 17 inimest. 1. rühma ülem on patarei vanemohvitser."
+        ]
        },
        {
-        "id": "mlpat-miinipatarei-juht",
-        "name": "Juhtimisrühm",
-        "sym": "hq",
+        "id": "reaktiiv-r2",
+        "name": "2. reaktiivsuurtükirühm",
+        "sym": "mrl",
         "ech": "14",
-        "n": 10,
+        "n": 19,
         "staff": [
          [
           1,
           "Rühmaülem",
           "v-ltn"
-         ],
-         [
-          1,
-          "Vanemarvestaja",
-          "kpr"
          ]
         ],
         "jaod": [
          {
-          "name": "Suurtükiluure jagu",
-          "n": 4,
+          "name": "1. relv",
+          "n": 5,
+          "staff": [
+           [
+            1,
+            "Masina ülem-rühmaülema asetäitja",
+            "srs"
+           ],
+           [
+            "Vanemsihtur"
+           ],
+           [
+            "Vanemsõidukijuht-laadija"
+           ],
+           [
+            2,
+            "Meeskonnaliige"
+           ]
+          ]
+         },
+         {
+          "name": "2. relv",
+          "n": 5,
+          "staff": [
+           [
+            "Masina ülem"
+           ],
+           [
+            "Vanemsihtur"
+           ],
+           [
+            "Sõidukijuht-laadija"
+           ],
+           [
+            2,
+            "Meeskonnaliige"
+           ]
+          ]
+         },
+         {
+          "name": "Veojagu",
+          "n": 8,
           "staff": [
            [
             "Jaoülem"
            ],
            [
-            "Luuraja"
+            "Vanemsõidukijuht-laadija"
            ],
            [
-            "Kaugusmääraja"
+            6,
+            "Sõidukijuht-laadija"
+           ]
+          ]
+         }
+        ],
+        "eq": [
+         {
+          "name": "BM-21 Grad",
+          "cat": "BM-21 Grad",
+          "q": "~2",
+          "alt": "mrl",
+          "src": [
+           "grau",
+           "tradoc_ref",
+           "defence24_art"
+          ]
+         },
+         {
+          "name": "2B17M Tornado-G",
+          "cat": "2B17M Tornado-G",
+          "q": "~2",
+          "alt": "mrl",
+          "src": [
+           "defence24_art",
+           "gs_58"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "reaktiiv-juht",
+        "name": "Juhtimisrühm (rooduülema)",
+        "sym": "hq",
+        "ech": "14",
+        "n": 8,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-ltn"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Juhtimisjagu (rooduülema)",
+          "n": 3,
+          "staff": [
+           [
+            "Jaoülem-topogeodeet"
            ],
            [
-            "Sõidukijuht"
+            "Vanemluuraja-kaugusmääraja"
+           ],
+           [
+            "Sõidukijuht-elektrik"
            ]
           ]
          },
          {
-          "name": "Sidejagu",
+          "name": "Juhtimisjagu",
           "n": 4,
           "staff": [
            [
-            "Rühmaülema asetäitja-jaoülem"
+            "Jaoülem-luuraja"
            ],
            [
-            "Vanemraadiosidemees"
+            "Luuraja"
            ],
            [
-            "Raadiosidemees"
+            "Sidemees"
            ],
            [
-            "Sõidukijuht-granaadiheitur"
+            "Sõidukijuht"
            ]
           ]
          }
@@ -1207,650 +3602,39 @@ window.STRUCTURE_DATA = {
       ],
       "eq": [
        {
-        "name": "2B11/2S12",
-        "cat": "2B11/2S12",
-        "q": "~6–8",
+        "name": "BM-21 Grad",
+        "cat": "BM-21 Grad",
+        "q": "~4–6",
+        "alt": "mrl",
         "src": [
          "grau",
-         "wiki_2s12",
-         "oocities",
-         "cmbs"
+         "tradoc_ref",
+         "defence24_art"
+        ]
+       },
+       {
+        "name": "2B17M Tornado-G",
+        "cat": "2B17M Tornado-G",
+        "q": "~4–6",
+        "alt": "mrl",
+        "src": [
+         "defence24_art",
+         "gs_58"
         ]
        }
       ]
      },
      {
-      "id": "mlpat-ags",
-      "name": "Automaatgranaadiheitjate rühm",
-      "sym": "inf",
-      "ech": "14",
-      "n": 22,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-ltn"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Granaadiheitjate jagu",
-        "n": 7,
-        "staff": [
-         [
-          "Jaoülem*"
-         ],
-         [
-          2,
-          "Vanemsihtur"
-         ],
-         [
-          2,
-          "Meeskonnaliige"
-         ],
-         [
-          "Sihtur"
-         ],
-         [
-          "Sõidukijuht"
-         ]
-        ],
-        "k": 3,
-        "note": "*1. jao ülem on rühmaülema asetäitja."
-       }
-      ],
-      "eq": [
-       {
-        "name": "AGS-17",
-        "cat": "AGS-17",
-        "src": [
-         "grau",
-         "fmso_restr",
-         "oocities"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "mlpat-tt",
-      "name": "Tankitõrjerühm",
-      "sym": "at",
-      "ech": "14",
-      "n": 22,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-ltn"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "TT-relv",
-        "n": 7,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          2,
-          "Vanemoperaator"
-         ],
-         [
-          2,
-          "Operaator"
-         ],
-         [
-          "Sihtur"
-         ],
-         [
-          "Sõidukijuht"
-         ]
-        ],
-        "k": 3
-       }
-      ],
-      "eq": [
-       {
-        "name": "9K115 Metis-M1",
-        "cat": "AT-13 Saxhorn-2 (Metis-M1 / 9K115)",
-        "src": [
-         "grau",
-         "battleorder_btr",
-         "oocities"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "mlpat-uav",
-      "name": "UAV rühm",
-      "sym": "uav",
-      "ech": "14",
-      "n": 19,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-ltn"
-       ],
-       [
-        1,
-        "Vanemoperaator",
-        "kpr"
-       ],
-       [
-        1,
-        "Operaator",
-        "rms"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "UAV jagu",
-        "n": 8,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Vanemoperaator"
-         ],
-         [
-          4,
-          "Operaator"
-         ],
-         [
-          "Operaator-pioneer"
-         ],
-         [
-          "Sõidukijuht"
-         ]
-        ]
-       },
-       {
-        "name": "FPV jagu",
-        "n": 8,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Vanemoperaator"
-         ],
-         [
-          4,
-          "Operaator"
-         ],
-         [
-          "Operaator-pioneer"
-         ],
-         [
-          "Sõidukijuht"
-         ]
-        ]
-       }
-      ]
-     },
-     {
-      "id": "mlpat-side",
-      "name": "Siderühm",
-      "sym": "sig",
-      "ech": "14",
-      "n": 13,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-ltn"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Juhtimis-staabimasin (R-149MA1)",
-        "n": 4,
-        "staff": [
-         [
-          "Sidemees"
-         ],
-         [
-          "Raadiosidemees"
-         ],
-         [
-          "Mehaanik-raadiosidemees"
-         ],
-         [
-          "Sõidukijuht-elektrik"
-         ]
-        ],
-        "k": 2
-       },
-       {
-        "name": "Sidejagu",
-        "n": 4,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Telefonioperaator"
-         ],
-         [
-          "Sihtur"
-         ],
-         [
-          "Sõidukijuht-granaadiheitur"
-         ]
-        ]
-       }
-      ],
-      "eq": [
-       {
-        "name": "BTR-80K",
-        "cat": "BTR-80",
-        "q": "1",
-        "kind": "juhtimissoomuk",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
-        "name": "R-149MA1",
-        "cat": "R-149MA1",
-        "q": "2",
-        "kind": "juhtimis-sidesoomuk",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
-        "name": "R-187P1 Azart",
-        "cat": "R-187-P1 Azart",
-        "q": "4",
-        "kind": "raadiojaam",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
-        "name": "R-168-5UN1",
-        "cat": "R-168-5UN Akveduk",
-        "q": "3",
-        "kind": "raadiojaam",
-        "src": [
-         "pdf"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "mlpat-med",
-      "name": "Meditsiinirühm",
-      "sym": "med",
-      "ech": "14",
-      "n": 10,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-ltn"
-       ],
-       [
-        1,
-        "Velsker",
-        "praportšik"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Meditsiinijagu",
-        "n": 4,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Sanitar-instruktor"
-         ],
-         [
-          "Sanitar"
-         ],
-         [
-          "Vanemsanitar"
-         ]
-        ]
-       },
-       {
-        "name": "Evakuatsioonijagu",
-        "n": 4,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Vanemsanitar"
-         ],
-         [
-          "Sanitar"
-         ],
-         [
-          "Sõidukijuht-sanitar"
-         ]
-        ]
-       }
-      ]
-     },
-     {
-      "id": "mlpat-tagala",
-      "name": "Tagalarühm",
-      "sym": "sup",
-      "ech": "14",
-      "n": 27,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-praportšik"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Hooldus- ja remondijagu",
-        "n": 3,
-        "staff": [
-         [
-          "Jaoülem-vanemmeister"
-         ],
-         [
-          "Vanemmehaanik-akude tehnik"
-         ],
-         [
-          "Sõidukijuht"
-         ]
-        ]
-       },
-       {
-        "name": "Transpordijagu",
-        "n": 6,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Sõidukijuht-granaadiheitur"
-         ],
-         [
-          "Sõidukijuht-pioneer"
-         ],
-         [
-          2,
-          "Sõidukijuht-sidemees"
-         ],
-         [
-          "Sõidukijuht"
-         ]
-        ]
-       },
-       {
-        "name": "Evakuatsioonijagu",
-        "n": 4,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Vanemmeister"
-         ],
-         [
-          2,
-          "Sõidukijuht-meister"
-         ]
-        ]
-       },
-       {
-        "name": "Transpordijagu",
-        "n": 6,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          5,
-          "Sõidukijuht"
-         ]
-        ]
-       },
-       {
-        "name": "Toitlustusjagu",
-        "n": 7,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Vanemkokk"
-         ],
-         [
-          3,
-          "Kokk"
-         ],
-         [
-          2,
-          "Pagar"
-         ]
-        ]
-       }
-      ],
-      "eq": [
-       {
-        "name": "BREM-L",
-        "cat": "BREM-L",
-        "src": [
-         "grau_mto"
-        ]
-       },
-       {
-        "name": "REM-KL",
-        "cat": "REM-KL",
-        "src": [
-         "grau_mto"
-        ]
-       },
-       {
-        "name": "MTO-UB1",
-        "cat": "MTO-UB1",
-        "src": [
-         "grau_mto"
-        ]
-       },
-       {
-        "name": "Ural-4320",
-        "cat": "URAL-4320",
-        "src": [
-         "grau_mto"
-        ]
-       },
-       {
-        "name": "KamAZ-4350",
-        "cat": "KAMAZ-4350",
-        "src": [
-         "grau_mto"
-        ]
-       },
-       {
-        "name": "ATs-7,5-4320",
-        "cat": "ATs-7,5-4320",
-        "src": [
-         "grau_mto"
-        ]
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "rundepat",
-    "name": "Ründepataljon",
-    "sym": "assault",
-    "ech": "16",
-    "n": 162,
-    "ru": "Отряд (штурмовой)",
-    "lead": [
-     {
-      "title": "Pataljoni juhtkond",
-      "n": 5,
-      "staff": [
-       [
-        1,
-        "Pataljoniülem",
-        "a-plk"
-       ],
-       [
-        1,
-        "Pataljoniülema asetäitja",
-        "mjr"
-       ],
-       [
-        1,
-        "Pataljoniülema asetäitja poliittöö alal",
-        "mjr"
-       ],
-       [
-        1,
-        "Ohvitser (tulejuht)",
-        "v-ltn"
-       ],
-       [
-        1,
-        "Luuraja-tulejuht",
-        "rms"
-       ]
-      ]
-     }
-    ],
-    "jaod": [
-     {
-      "name": "Tankitõrjejagu",
-      "n": 3,
-      "staff": [
-       [
-        "Jaoülem"
-       ],
-       [
-        "Vanemoperaator"
-       ],
-       [
-        "Operaator"
-       ]
-      ]
-     },
-     {
-      "name": "Leegiheitjate jagu",
-      "n": 4,
-      "staff": [
-       [
-        "Jaoülem"
-       ],
-       [
-        2,
-        "Leegiheitur"
-       ],
-       [
-        "Sõidukijuht"
-       ]
-      ]
-     },
-     {
-      "name": "Luurejagu",
-      "n": 7,
-      "staff": [
-       [
-        "Jaoülem"
-       ],
-       [
-        "Vanemluuraja"
-       ],
-       [
-        "Luuraja"
-       ],
-       [
-        "Luuraja-granaadiheitur"
-       ],
-       [
-        "Luuraja-kuulipildur"
-       ],
-       [
-        "Luuraja-snaiper"
-       ],
-       [
-        "Sõidukijuht"
-       ]
-      ]
-     },
-     {
-      "name": "AGS-jagu",
-      "n": 6,
-      "staff": [
-       [
-        "Jaoülem"
-       ],
-       [
-        2,
-        "Sihtur"
-       ],
-       [
-        3,
-        "Meeskonnaliige"
-       ]
-      ]
-     },
-     {
-      "name": "Pioneerijagu",
-      "n": 5,
-      "staff": [
-       [
-        "Jaoülem"
-       ],
-       [
-        "Vanempioneer"
-       ],
-       [
-        2,
-        "Pioneer"
-       ],
-       [
-        "Sõidukijuht"
-       ]
-      ]
-     },
-     {
-      "name": "Meditsiinijagu",
-      "n": 3,
-      "staff": [
-       [
-        "Jaoülem"
-       ],
-       [
-        "Sanitar-instruktor"
-       ],
-       [
-        "Sõidukijuht-sanitar"
-       ]
-      ]
-     }
-    ],
-    "kids": [
-     {
-      "id": "rundepat-mlrood",
-      "name": "Motolaskurrood",
-      "sym": "ml",
+      "id": "luurerood",
+      "name": "Luurerood",
+      "sym": "recon",
       "ech": "15",
-      "n": 93,
-      "ru": "Мотострелковая рота отряда (штурмовой)",
+      "n": 80,
+      "ru": "Разведывательная рота (РР)",
       "lead": [
        {
-        "title": "Motolaskurroodu juhtimine",
-        "n": 9,
+        "title": "Luureroodu juhtkond",
+        "n": 8,
         "staff": [
          [
           1,
@@ -1858,39 +3642,50 @@ window.STRUCTURE_DATA = {
           "kpt"
          ],
          [
-          "Rooduülema asetäitja poliittöö alal"
+          1,
+          "Vanemtehnik",
+          "v-praportšik"
          ],
          [
-          "Vanemtehnik"
+          1,
+          "Rooduvanem",
+          "v-praportšik"
          ],
          [
-          "Rooduvanem"
+          1,
+          "Sanitar-instruktor",
+          "kpr"
          ],
          [
-          "Velsker"
+          1,
+          "Vanemluuraja-operaator",
+          "kpr"
          ],
          [
-          "Jaoülem"
+          1,
+          "Vanemsõidukijuht",
+          "kpr"
          ],
          [
-          "Vanemsõidukijuht"
+          1,
+          "Luuraja-sidemees",
+          "rms"
          ],
          [
-          "Sihtur"
-         ],
-         [
-          "Sidemees"
+          1,
+          "Sihtur",
+          "rms"
          ]
         ]
        }
       ],
       "kids": [
        {
-        "id": "rundepat-mlrood-ruhm",
-        "name": "Motolaskurrühm",
-        "sym": "ml",
+        "id": "luurerood-ruhm",
+        "name": "Luurerühm",
+        "sym": "recon",
         "ech": "14",
-        "n": 28,
+        "n": 15,
         "k": 3,
         "staff": [
          [
@@ -1901,29 +3696,25 @@ window.STRUCTURE_DATA = {
         ],
         "jaod": [
          {
-          "name": "Motolaskurjagu",
-          "n": 9,
+          "name": "Luurejagu",
+          "n": 7,
           "staff": [
            [
-            "Jaoülem*"
+            1,
+            "Jaoülem",
+            "srs"
            ],
            [
-            "Vanemlaskur"
+            "Vanemluuraja"
            ],
            [
-            "Granaadiheitur"
+            "Luuraja-granaadiheitur"
            ],
            [
-            "Laskur-granaadiheituri abi"
+            "Luuraja-kuulipildur"
            ],
            [
-            "Laskur"
-           ],
-           [
-            "Sihtur"
-           ],
-           [
-            "Meeskonnaliige"
+            "Luuraja-snaiper"
            ],
            [
             "Sihtur"
@@ -1932,7 +3723,215 @@ window.STRUCTURE_DATA = {
             "Sõidukijuht"
            ]
           ],
-          "k": 3,
+          "k": 2
+         }
+        ]
+       },
+       {
+        "id": "luurerood-uav",
+        "name": "UAV rühm (löögi)",
+        "sym": "uav",
+        "ech": "14",
+        "n": 27,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-ltn"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Luure-löögi UAV jagu",
+          "n": 8,
+          "staff": [
+           [
+            1,
+            "Jaoülem",
+            "srs"
+           ],
+           [
+            "Vanemoperaator"
+           ],
+           [
+            4,
+            "Operaator"
+           ],
+           [
+            "Operaator-pioneer"
+           ],
+           [
+            "Sõidukijuht"
+           ]
+          ]
+         },
+         {
+          "name": "FPV-drooni jagu",
+          "n": 6,
+          "staff": [
+           [
+            1,
+            "Jaoülem",
+            "srs"
+           ],
+           [
+            "Vanemoperaator"
+           ],
+           [
+            2,
+            "Operaator"
+           ],
+           [
+            "Operaator-pioneer"
+           ],
+           [
+            "Sõidukijuht"
+           ]
+          ],
+          "k": 3
+         }
+        ],
+        "eq": [
+         {
+          "name": "Orlan-10",
+          "cat": "Orlan-10",
+          "src": [
+           "jamestown_uav",
+           "gs_recon2015"
+          ]
+         },
+         {
+          "name": "Eleron-3",
+          "cat": "Eleron-3",
+          "src": [
+           "jamestown_uav",
+           "gs_recon2015"
+          ]
+         }
+        ]
+       }
+      ],
+      "eq": [
+       {
+        "name": "BRM-1K",
+        "cat": "BRM-1K",
+        "src": [
+         "armyrec_brm",
+         "gs_brm"
+        ]
+       },
+       {
+        "name": "GAZ-233014 Tigr",
+        "cat": "GAZ-233014/TIGR",
+        "src": [
+         "defence24_recon",
+         "gs_recon2015"
+        ]
+       },
+       {
+        "name": "BRDM-2",
+        "cat": "BRDM-2 / BRDM-2M",
+        "src": [
+         "grau_recon"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "snaiprirood",
+      "name": "Snaiprirood",
+      "sym": "sniper",
+      "ech": "15",
+      "n": 45,
+      "ru": "Стрелковая рота (снайперов) (СР(СН))",
+      "staff": [
+       [
+        1,
+        "Rooduülem",
+        "kpt"
+       ],
+       [
+        1,
+        "Rooduvanem",
+        "v-praportšik"
+       ]
+      ],
+      "kids": [
+       {
+        "id": "snaiprirood-laskur",
+        "name": "Laskurrühm (snaiper)",
+        "sym": "sniper",
+        "ech": "14",
+        "n": 14,
+        "k": 2,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-ltn"
+         ],
+         [
+          1,
+          "Sõidukijuht",
+          "rms"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Laskurjagu (snaiper)",
+          "n": 6,
+          "staff": [
+           [
+            "Jaoülem*"
+           ],
+           [
+            2,
+            "Vanemsnaiper"
+           ],
+           [
+            3,
+            "Snaiper"
+           ]
+          ],
+          "k": 2,
+          "note": "*1. jao ülem on rühmaülema asetäitja."
+         }
+        ]
+       },
+       {
+        "id": "snaiprirood-ml",
+        "name": "Motolaskurrühm (snaiper, spetsiaalne)",
+        "sym": "sniper",
+        "ech": "14",
+        "n": 15,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-ltn"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Motolaskurjagu (snaiper, spetsiaalne)",
+          "n": 7,
+          "staff": [
+           [
+            "Jaoülem*"
+           ],
+           [
+            2,
+            "Vanemsnaiper"
+           ],
+           [
+            3,
+            "Snaiper"
+           ],
+           [
+            "Mehaanik-sõidukijuht"
+           ]
+          ],
+          "k": 2,
           "note": "*1. jao ülem on rühmaülema asetäitja."
          }
         ]
@@ -1940,234 +3939,50 @@ window.STRUCTURE_DATA = {
       ],
       "eq": [
        {
-        "name": "BMP-2",
-        "cat": "BMP-2",
+        "name": "SVD Dragunov",
+        "cat": "SVD „Dragunov“",
         "src": [
-         "isw_assault",
-         "euromaidan_assault"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "rundepat-tank",
-      "name": "Tankirühm",
-      "sym": "armor",
-      "ech": "14",
-      "n": 9,
-      "jaod": [
-       {
-        "name": "Tanki meeskond",
-        "n": 3,
-        "staff": [
-         [
-          "Tankikomandör/rühmaülem (1. tank)"
-         ],
-         [
-          "Sihtur-operaator"
-         ],
-         [
-          "Vanemmehaanik-tankijuht"
-         ]
-        ],
-        "k": 3
-       }
-      ],
-      "eq": [
-       {
-        "name": "T-72",
-        "cat": "T-72",
-        "q": "~3",
-        "src": [
-         "isw_assault",
-         "euromaidan_assault"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "rundepat-miini",
-      "name": "Miinipildujarühm",
-      "sym": "mortar",
-      "ech": "14",
-      "n": 17,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-ltn"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Relvameeskond",
-        "n": 4,
-        "staff": [
-         [
-          "Relva ülem"
-         ],
-         [
-          "Vanemsihtur"
-         ],
-         [
-          "Sõidukijuht"
-         ],
-         [
-          "Meeskonnaliige"
-         ]
-        ],
-        "k": 4
-       }
-      ],
-      "eq": [
-       {
-        "name": "2B14 Podnos",
-        "cat": "2B14/2B24",
-        "alt": "assault_mortar",
-        "src": [
-         "eurasiantimes_assault",
-         "euromaidan_assault"
+         "jamestown_sniper",
+         "cmbs"
         ]
        },
        {
-        "name": "2B11",
-        "cat": "2B11/2S12",
-        "alt": "assault_mortar",
+        "name": "SVDM",
+        "cat": "SVDM",
         "src": [
-         "eurasiantimes_assault",
-         "euromaidan_assault"
+         "ie_sniper",
+         "armyrec_svdm"
+        ]
+       },
+       {
+        "name": "SV-98",
+        "cat": "SV-98",
+        "src": [
+         "defenceblog_sv98",
+         "athlon_sniper"
+        ]
+       },
+       {
+        "name": "ASVK KORD",
+        "cat": "ASVK KORD",
+        "src": [
+         "ie_sniper",
+         "armyrec_svdm"
         ]
        }
       ]
      },
      {
-      "id": "rundepat-liikur",
-      "name": "Liikursuurtükirühm",
-      "sym": "spg",
-      "ech": "14",
-      "n": 10,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-ltn"
-       ],
-       [
-        "Sõidukijuht"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Relvameeskond",
-        "n": 4,
-        "staff": [
-         [
-          "Relva ülem*"
-         ],
-         [
-          "Meeskonnaliige**"
-         ],
-         [
-          "Vanemsihtur"
-         ],
-         [
-          "Mehaanik-sõidukijuht"
-         ]
-        ],
-        "k": 2,
-        "note": "*1. relva ülem on rühmaülema asetäitja. **2. relvameeskonna meeskonnaliige on granaadiheitur."
-       }
-      ],
-      "eq": [
-       {
-        "name": "2S9 Nona-S",
-        "cat": "2S9 Nona",
-        "src": [
-         "eurasiantimes_assault",
-         "euromaidan_assault",
-         "isw_assault"
-        ]
-       }
-      ]
-     }
-    ],
-    "eq": [
-     {
-      "name": "AGS-17",
-      "cat": "AGS-17",
-      "src": [
-       "euromaidan_assault",
-       "fmso_restr"
-      ]
-     },
-     {
-      "name": "RPO-A Šmel",
-      "cat": "RPO-A „Shmel“",
-      "src": [
-       "fmso_restr",
-       "isw_assault"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "laskurpat",
-    "name": "Laskurpataljon (reserv)",
-    "sym": "reserve",
-    "ech": "16",
-    "n": 365,
-    "ru": "Стрелковый батальон (резервный)",
-    "lead": [
-     {
-      "title": "Laskurpataljoni juhtimine",
-      "n": 3,
-      "staff": [
-       [
-        1,
-        "Pataljoniülem",
-        "plk/a-plk"
-       ],
-       [
-        1,
-        "Pataljoniülema asetäitja",
-        "mjr"
-       ],
-       [
-        1,
-        "Pataljoniülema asetäitja poliittöö alal",
-        "mjr"
-       ]
-      ]
-     },
-     {
-      "title": "Staap",
-      "n": 2,
-      "staff": [
-       [
-        1,
-        "Staabiülem-pataljoniülema asetäitja",
-        "mjr"
-       ],
-       [
-        1,
-        "Staabiülema asetäitja",
-        "kpt"
-       ]
-      ]
-     }
-    ],
-    "kids": [
-     {
-      "id": "laskurpat-rood",
-      "name": "Laskurrood",
-      "sym": "reserve",
+      "id": "juhtimisrood",
+      "name": "Juhtimisrood",
+      "sym": "hq",
       "ech": "15",
-      "n": 120,
-      "k": 3,
+      "n": 81,
+      "ru": "Рота управления (РУ)",
       "lead": [
        {
-        "title": "Laskurroodu juhtimine",
-        "n": 4,
+        "title": "Juhtimisroodu juhtimine",
+        "n": 6,
         "staff": [
          [
           1,
@@ -2186,146 +4001,8 @@ window.STRUCTURE_DATA = {
          ],
          [
           1,
-          "Sanitar-instruktor",
-          "kpr"
-         ]
-        ]
-       }
-      ],
-      "kids": [
-       {
-        "id": "laskurpat-rood-ruhm",
-        "name": "Laskurrühm",
-        "sym": "reserve",
-        "ech": "14",
-        "n": 29,
-        "k": 4,
-        "staff": [
-         [
-          1,
-          "Rühmaülem",
-          "v-ltn"
-         ],
-         [
-          1,
-          "Rühmaülema asetäitja",
-          "srs"
-         ]
-        ],
-        "jaod": [
-         {
-          "name": "Laskurjagu",
-          "n": 9,
-          "staff": [
-           [
-            "Jaoülem"
-           ],
-           [
-            "Sihtur"
-           ],
-           [
-            "Meeskonnaliige"
-           ],
-           [
-            "Vanemlaskur"
-           ],
-           [
-            3,
-            "Laskur"
-           ],
-           [
-            "Granaadiheitur"
-           ],
-           [
-            "Laskur-granaadiheituri abi"
-           ]
-          ],
-          "k": 3
-         }
-        ]
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "tankipat",
-    "name": "Tankipataljon",
-    "sym": "armor",
-    "ech": "16",
-    "n": 165,
-    "ru": "Танковый батальон (ТБ)",
-    "lead": [
-     {
-      "title": "Pataljoni juhtimine",
-      "n": 2,
-      "staff": [
-       [
-        1,
-        "Pataljoniülem",
-        "a-plk"
-       ],
-       [
-        1,
-        "Pataljoniülema asetäitja relvastuse alal",
-        "mjr"
-       ]
-      ]
-     },
-     {
-      "title": "Staap",
-      "n": 3,
-      "staff": [
-       [
-        1,
-        "Staabiülem-pataljoniülema asetäitja",
-        "mjr"
-       ],
-       [
-        1,
-        "Staabiülema asetäitja",
-        "kpt"
-       ],
-       [
-        1,
-        "Instruktor",
-        "srs"
-       ]
-      ]
-     }
-    ],
-    "kids": [
-     {
-      "id": "tankipat-rood",
-      "name": "Tankirood",
-      "sym": "armor",
-      "ech": "15",
-      "n": 33,
-      "k": 3,
-      "lead": [
-       {
-        "title": "Tankiroodu juhtimine",
-        "n": 6,
-        "staff": [
-         [
-          1,
-          "Rooduülem",
-          "kpt"
-         ],
-         [
-          1,
-          "Rooduülema asetäitja relvastuse alal",
-          "v-ltn"
-         ],
-         [
-          1,
-          "Rooduvanem",
-          "v-praportšik"
-         ],
-         [
-          1,
-          "Tanki ülem (komandör)",
-          "v-srs"
+          "Tehnik",
+          "praportšik"
          ],
          [
           1,
@@ -2334,745 +4011,19 @@ window.STRUCTURE_DATA = {
          ],
          [
           1,
-          "Vanemmehaanik-sõidukijuht",
-          "kpr"
+          "Operaator",
+          "rms"
          ]
         ]
        }
       ],
       "kids": [
        {
-        "id": "tankipat-rood-ruhm",
-        "name": "Tankirühm",
-        "sym": "armor",
-        "ech": "14",
-        "n": 9,
-        "k": 3,
-        "staff": [
-         [
-          1,
-          "Rühmaülem",
-          "v-ltn"
-         ],
-         [
-          1,
-          "Vanemmehaanik-sõidukijuht",
-          "kpr"
-         ],
-         [
-          1,
-          "Sihtur-operaator",
-          "kpr"
-         ],
-         [
-          1,
-          "Tanki komandör",
-          "v-srs"
-         ],
-         [
-          1,
-          "Mehaanik-sõidukijuht",
-          "rms"
-         ],
-         [
-          1,
-          "Sihtur-operaator",
-          "kpr"
-         ],
-         [
-          1,
-          "Tanki komandör",
-          "v-srs"
-         ],
-         [
-          1,
-          "Mehaanik-sõidukijuht",
-          "rms"
-         ],
-         [
-          1,
-          "Sihtur-operaator",
-          "kpr"
-         ]
-        ],
-        "eq": [
-         {
-          "name": "T-72",
-          "cat": "T-72",
-          "q": "~3",
-          "alt": "tank",
-          "src": [
-           "grau",
-           "janes_tank",
-           "natint_t72"
-          ]
-         },
-         {
-          "name": "T-80",
-          "cat": "T-80",
-          "q": "~3",
-          "alt": "tank",
-          "src": [
-           "janes_tank",
-           "janes_parade",
-           "armymil_losses"
-          ]
-         },
-         {
-          "name": "T-90M",
-          "cat": "T-90M",
-          "q": "~3",
-          "alt": "tank",
-          "src": [
-           "janes_tank",
-           "janes_parade",
-           "armymil_losses"
-          ]
-         }
-        ]
-       }
-      ],
-      "eq": [
-       {
-        "name": "T-72",
-        "cat": "T-72",
-        "q": "~10",
-        "alt": "tank",
-        "src": [
-         "grau",
-         "janes_tank",
-         "natint_t72"
-        ]
-       },
-       {
-        "name": "T-80",
-        "cat": "T-80",
-        "q": "~10",
-        "alt": "tank",
-        "src": [
-         "janes_tank",
-         "janes_parade",
-         "armymil_losses"
-        ]
-       },
-       {
-        "name": "T-90M",
-        "cat": "T-90M",
-        "q": "~10",
-        "alt": "tank",
-        "src": [
-         "janes_tank",
-         "janes_parade",
-         "armymil_losses"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "tankipat-uav",
-      "name": "UAV rühm",
-      "sym": "uav",
-      "ech": "14",
-      "n": 19,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-ltn"
-       ],
-       [
-        1,
-        "Vanemoperaator",
-        "kpr"
-       ],
-       [
-        1,
-        "Operaator",
-        "rms"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "UAV jagu",
-        "n": 8,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Vanemoperaator"
-         ],
-         [
-          4,
-          "Operaator"
-         ],
-         [
-          "Operaator-pioneer"
-         ],
-         [
-          "Sõidukijuht"
-         ]
-        ]
-       },
-       {
-        "name": "FPV jagu",
-        "n": 8,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Vanemoperaator"
-         ],
-         [
-          4,
-          "Operaator"
-         ],
-         [
-          "Operaator-pioneer"
-         ],
-         [
-          "Sõidukijuht"
-         ]
-        ]
-       }
-      ]
-     },
-     {
-      "id": "tankipat-side",
-      "name": "Siderühm",
-      "sym": "sig",
-      "ech": "14",
-      "n": 10,
-      "staff": [
-       [
-        1,
-        "Sideülem-rühmaülem",
-        "v-ltn"
-       ],
-       [
-        1,
-        "Tanki komandör",
-        "v-srs"
-       ],
-       [
-        1,
-        "Vanemmehaanik-sõidukijuht",
-        "kpr"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "R-149MA1 masin",
-        "n": 3,
-        "staff": [
-         [
-          1,
-          "Raadiojaama ülem",
-          "kpr"
-         ],
-         [
-          "Mehaanik-sidemees"
-         ],
-         [
-          "Sõidukijuht-elektrik"
-         ]
-        ]
-       },
-       {
-        "name": "Sidejagu",
-        "n": 4,
-        "staff": [
-         [
-          1,
-          "Jaoülem",
-          "srs"
-         ],
-         [
-          "Vanemsidemees-granaadiheitur"
-         ],
-         [
-          "Sidemees"
-         ],
-         [
-          "Sõidukijuht-elektrik"
-         ]
-        ]
-       }
-      ],
-      "eq": [
-       {
-        "name": "T-62K",
-        "cat": "T-62",
-        "q": "1",
-        "kind": "juhtimistank",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
-        "name": "R-149MA1",
-        "cat": "R-149MA1",
-        "q": "1",
-        "kind": "juhtimis-sidesoomuk",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
-        "name": "R-187P1 Azart",
-        "cat": "R-187-P1 Azart",
-        "q": "4",
-        "kind": "raadiojaam",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
-        "name": "R-168-5UN",
-        "cat": "R-168-5UN Akveduk",
-        "q": "3",
-        "kind": "raadiojaam",
-        "src": [
-         "pdf"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "tankipat-tagala",
-      "name": "Tagalarühm",
-      "sym": "sup",
-      "ech": "14",
-      "n": 28,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-praportšik"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Evakuatsioonijagu",
-        "n": 4,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Vanemmeister"
-         ],
-         [
-          2,
-          "Mehaanik-sõidukijuht"
-         ]
-        ]
-       },
-       {
-        "name": "Remondijagu",
-        "n": 3,
-        "staff": [
-         [
-          "Jaoülem-vanemmeister (kütus)"
-         ],
-         [
-          "Vanemmehaanik (elektrik, elektroonika)-akumehaanik"
-         ],
-         [
-          "Sõidukijuht-rehviparandaja"
-         ]
-        ]
-       },
-       {
-        "name": "1. transpordijagu",
-        "n": 8,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Vanemsõidukijuht"
-         ],
-         [
-          3,
-          "Sõidukijuht"
-         ],
-         [
-          "Sõidukijuht-granaadiheitur"
-         ],
-         [
-          2,
-          "Sõidukijuht-pioneer"
-         ]
-        ]
-       },
-       {
-        "name": "2. transpordijagu",
-        "n": 7,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Vanemsõidukijuht-pioneer"
-         ],
-         [
-          4,
-          "Sõidukijuht"
-         ],
-         [
-          "Sõidukijuht-sidemees"
-         ]
-        ]
-       },
-       {
-        "name": "Toitlustusjagu",
-        "n": 5,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          2,
-          "Kokk"
-         ],
-         [
-          2,
-          "Pagar"
-         ]
-        ]
-       }
-      ]
-     },
-     {
-      "id": "tankipat-med",
-      "name": "Meditsiinipunkt",
-      "sym": "med",
-      "n": 4,
-      "staff": [
-       [
-        1,
-        "Meditsiinipunkti ülem-velsker",
-        "praportšik"
-       ],
-       [
-        "Sanitar-instruktor"
-       ],
-       [
-        "Sanitar"
-       ],
-       [
-        "Sõidukijuht-sanitar"
-       ]
-      ]
-     }
-    ],
-    "eq": [
-     {
-      "name": "T-72",
-      "cat": "T-72",
-      "q": "~31",
-      "alt": "tank",
-      "src": [
-       "grau",
-       "janes_tank",
-       "natint_t72"
-      ]
-     },
-     {
-      "name": "T-80",
-      "cat": "T-80",
-      "q": "~31",
-      "alt": "tank",
-      "src": [
-       "janes_tank",
-       "janes_parade",
-       "armymil_losses"
-      ]
-     },
-     {
-      "name": "T-90M",
-      "cat": "T-90M",
-      "q": "~31",
-      "alt": "tank",
-      "src": [
-       "janes_tank",
-       "janes_parade",
-       "armymil_losses"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "suurtukipat",
-    "name": "Suurtükipataljon",
-    "sym": "spg",
-    "ech": "16",
-    "n": 229,
-    "ru": "Гаубичный артиллерийский дивизион (гадн)",
-    "lead": [
-     {
-      "title": "Pataljoni juhtimine",
-      "n": 4,
-      "staff": [
-       [
-        1,
-        "Pataljoniülem",
-        "a-plk"
-       ],
-       [
-        1,
-        "Pataljoniülema asetäitja poliittöö alal",
-        "mjr"
-       ],
-       [
-        1,
-        "Pataljoniülema asetäitja relvastuse alal",
-        "mjr"
-       ],
-       [
-        1,
-        "Velsker",
-        "praportšik"
-       ]
-      ]
-     },
-     {
-      "title": "Pataljoni staap",
-      "n": 3,
-      "staff": [
-       [
-        1,
-        "Staabiülem-pataljoniülema asetäitja",
-        "mjr"
-       ],
-       [
-        1,
-        "Luureülem",
-        "v-ltn"
-       ],
-       [
-        1,
-        "Instruktor",
-        "srs"
-       ]
-      ]
-     }
-    ],
-    "kids": [
-     {
-      "id": "suurtukipat-patarei",
-      "name": "Suurtükipatarei",
-      "sym": "spg",
-      "ech": "15",
-      "n": 62,
-      "k": 3,
-      "staff": [
-       [
-        1,
-        "Patareiülem",
-        "kpt"
-       ],
-       [
-        1,
-        "Patareivanem",
-        "praportšik"
-       ]
-      ],
-      "kids": [
-       {
-        "id": "suurtukipat-patarei-r1",
-        "name": "1. suurtükirühm",
-        "sym": "spg",
-        "ech": "14",
-        "n": 26,
-        "staff": [
-         [
-          1,
-          "Rühmaülem-patarei vanemohvitser",
-          "v-ltn"
-         ]
-        ],
-        "jaod": [
-         {
-          "name": "1. ja 2. relv",
-          "n": 7,
-          "staff": [
-           [
-            "Relvaülem*"
-           ],
-           [
-            4,
-            "Meeskonnaliige"
-           ],
-           [
-            "Vanemsihtur"
-           ],
-           [
-            "Sõidukijuht"
-           ]
-          ],
-          "k": 2,
-          "note": "*1. relva ülem on rühmaülema asetäitja."
-         },
-         {
-          "name": "3. relv",
-          "n": 7,
-          "staff": [
-           [
-            "Relvaülem"
-           ],
-           [
-            3,
-            "Meeskonnaliige"
-           ],
-           [
-            "Meeskonnaliige-granaadiheitur"
-           ],
-           [
-            "Vanemsihtur"
-           ],
-           [
-            "Sõidukijuht"
-           ]
-          ]
-         },
-         {
-          "name": "Patarei vanemohvitseri juhtimisjagu",
-          "n": 4,
-          "staff": [
-           [
-            "Jaoülem-arvestaja"
-           ],
-           [
-            "Vanemsidemees"
-           ],
-           [
-            "Operaator-topograaf"
-           ],
-           [
-            "Sõidukijuht-elektrik"
-           ]
-          ]
-         }
-        ],
-        "eq": [
-         {
-          "name": "2S19 Msta-S",
-          "cat": "2S19 Msta",
-          "q": "~3",
-          "alt": "how",
-          "src": [
-           "grau",
-           "armyrec_art",
-           "tradoc_ref"
-          ]
-         },
-         {
-          "name": "2S3 Akatsija",
-          "cat": "2S3 Akatsiya",
-          "q": "~3",
-          "alt": "how",
-          "src": [
-           "twz_art",
-           "gs_49"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "suurtukipat-patarei-r2",
-        "name": "2. suurtükirühm",
-        "sym": "spg",
-        "ech": "14",
-        "n": 24,
-        "staff": [
-         [
-          1,
-          "Rühmaülem",
-          "v-ltn"
-         ]
-        ],
-        "jaod": [
-         {
-          "name": "1. ja 2. relv",
-          "n": 8,
-          "staff": [
-           [
-            "Relvaülem*"
-           ],
-           [
-            "Vanemsihtur"
-           ],
-           [
-            4,
-            "Meeskonnaliige"
-           ],
-           [
-            2,
-            "Sõidukijuht"
-           ]
-          ],
-          "k": 2,
-          "note": "*1. relva ülem on rühmaülema asetäitja."
-         },
-         {
-          "name": "3. relv",
-          "n": 7,
-          "staff": [
-           [
-            "Relvaülem"
-           ],
-           [
-            "Vanemsihtur"
-           ],
-           [
-            2,
-            "Meeskonnaliige"
-           ],
-           [
-            "Meeskonnaliige-granaadiheitur"
-           ],
-           [
-            "Meeskonnaliige-meister"
-           ],
-           [
-            "Sõidukijuht"
-           ]
-          ]
-         }
-        ],
-        "eq": [
-         {
-          "name": "2S19 Msta-S",
-          "cat": "2S19 Msta",
-          "q": "~3",
-          "alt": "how",
-          "src": [
-           "grau",
-           "armyrec_art",
-           "tradoc_ref"
-          ]
-         },
-         {
-          "name": "2S3 Akatsija",
-          "cat": "2S3 Akatsiya",
-          "q": "~3",
-          "alt": "how",
-          "src": [
-           "twz_art",
-           "gs_49"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "suurtukipat-patarei-juht",
-        "name": "Patarei juhtimisrühm",
+        "id": "juhtimisrood-jp",
+        "name": "Juhtimisrühm (juhtimispunkt)",
         "sym": "hq",
         "ech": "14",
-        "n": 10,
+        "n": 33,
         "staff": [
          [
           1,
@@ -3082,17 +4033,19 @@ window.STRUCTURE_DATA = {
         ],
         "jaod": [
          {
-          "name": "Juhtimisjagu (patarei komandör)",
+          "name": "Satelliidisidejaam R-441-0",
           "n": 4,
           "staff": [
            [
-            "Jaoülem-topogeodeet"
+            1,
+            "Tehnik",
+            "praportšik"
            ],
            [
-            "Vanemluuraja-mõõdistaja"
+            "Vanemmehaanik"
            ],
            [
-            "Sidemees"
+            "Mehaanik"
            ],
            [
             "Sõidukijuht-elektrik"
@@ -3100,59 +4053,347 @@ window.STRUCTURE_DATA = {
           ]
          },
          {
-          "name": "Juhtimisjagu",
+          "name": "Raadiojaam R-166-0,5",
+          "n": 4,
+          "staff": [
+           [
+            1,
+            "Raadiojaama ülem",
+            "srs"
+           ],
+           [
+            "Vanemraadiosidemees"
+           ],
+           [
+            "Raadiosidemees"
+           ],
+           [
+            "Sõidukijuht-elektrik"
+           ]
+          ]
+         },
+         {
+          "name": "Juhtimis-staabimasin (R-149AKSh-2)",
+          "n": 3,
+          "staff": [
+           [
+            1,
+            "Raadiojaama ülem",
+            "kpr"
+           ],
+           [
+            "Mehaanik-raadiosidemees"
+           ],
+           [
+            "Sõidukijuht-elektrik"
+           ]
+          ]
+         },
+         {
+          "name": "1.–4. juhtimis-staabimasin",
+          "n": 3,
+          "staff": [
+           [
+            1,
+            "Raadiojaama ülem",
+            "kpr"
+           ],
+           [
+            "Mehaanik-raadiosidemees"
+           ],
+           [
+            "Sõidukijuht-elektrik"
+           ]
+          ],
+          "k": 4
+         },
+         {
+          "name": "Aparaat P-240I",
           "n": 5,
           "staff": [
            [
-            "Jaoülem-rühmaülema asetäitja"
+            1,
+            "Aparaadi ülem",
+            "praportšik"
            ],
            [
-            "Vanemsidemees-granaadiheitur"
+            "Vanemmehaanik-sidemees"
            ],
            [
-            "Luuraja"
+            "Mehaanik-sidemees"
            ],
            [
-            "Sidemees"
+            "Mehaanik"
            ],
            [
+            "Sõidukijuht-elektrik"
+           ]
+          ]
+         },
+         {
+          "name": "Mobiilne automatiseeritud aparaat",
+          "n": 2,
+          "staff": [
+           [
+            1,
+            "Aparaadi ülem",
+            "srs"
+           ],
+           [
+            "Sõidukijuht-elektrik"
+           ]
+          ],
+          "k": 2
+         }
+        ],
+        "eq": [
+         {
+          "name": "R-441-0 Liven",
+          "cat": "R-441-0 Liven",
+          "q": "1",
+          "kind": "satelliidisidejaam",
+          "src": [
+           "pdf"
+          ]
+         },
+         {
+          "name": "R-166-0,5",
+          "cat": "R-166-0,5",
+          "q": "1",
+          "kind": "raadiojaam",
+          "src": [
+           "pdf"
+          ]
+         },
+         {
+          "name": "R-149MA1",
+          "cat": "R-149MA1",
+          "q": "4",
+          "kind": "juhtimis-staabimasin",
+          "src": [
+           "pdf"
+          ]
+         },
+         {
+          "name": "R-168-5UN",
+          "cat": "R-168-5UN Akveduk",
+          "q": "5",
+          "kind": "raadiojaam",
+          "src": [
+           "pdf"
+          ]
+         },
+         {
+          "name": "R-187P1 Azart",
+          "cat": "R-187-P1 Azart",
+          "q": "1",
+          "kind": "raadiojaam",
+          "src": [
+           "pdf"
+          ]
+         },
+         {
+          "name": "Ural-43206",
+          "cat": "URAL-43206",
+          "q": "1",
+          "kind": "veoauto",
+          "src": [
+           "pdf"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "juhtimisrood-ejp",
+        "name": "Juhtimisrühm (eesmine juhtimispunkt)",
+        "sym": "hq",
+        "ech": "14",
+        "n": 20,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-ltn"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Raadiojaam R-166-0,5",
+          "n": 4,
+          "staff": [
+           [
+            1,
+            "Raadiojaama ülem",
+            "srs"
+           ],
+           [
+            "Vanemraadiosidemees"
+           ],
+           [
+            "Raadiosidemees"
+           ],
+           [
+            "Sõidukijuht-elektrik"
+           ]
+          ]
+         },
+         {
+          "name": "Juhtimis-staabimasin R-149MA1",
+          "n": 3,
+          "staff": [
+           [
+            1,
+            "Raadiojaama ülem",
+            "kpr"
+           ],
+           [
+            "Mehaanik-raadiosidemees"
+           ],
+           [
+            "Sõidukijuht-elektrik"
+           ]
+          ]
+         },
+         {
+          "name": "Kantava satelliitsideseadme jagu",
+          "n": 4,
+          "staff": [
+           [
+            1,
+            "Jaoülem",
+            "srs"
+           ],
+           [
+            3,
+            "Mehaanik"
+           ]
+          ]
+         },
+         {
+          "name": "Kantava sideseadme jagu",
+          "n": 6,
+          "staff": [
+           [
+            1,
+            "Jaoülem",
+            "srs"
+           ],
+           [
+            4,
+            "Raadiosidemees"
+           ],
+           [
+            "Sõidukijuht-raadiosidemees"
+           ]
+          ]
+         },
+         {
+          "name": "Aparaat P-391P1M",
+          "n": 2,
+          "staff": [
+           [
+            "Infovahetuspunkti ülem"
+           ],
+           [
+            "Sõidukijuht-ekspediitor"
+           ]
+          ]
+         }
+        ],
+        "eq": [
+         {
+          "name": "R-166-0,5",
+          "cat": "R-166-0,5",
+          "q": "1",
+          "kind": "raadiojaam",
+          "src": [
+           "pdf"
+          ]
+         },
+         {
+          "name": "R-149MA1",
+          "cat": "R-149MA1",
+          "q": "1",
+          "kind": "juhtimis-staabimasin",
+          "src": [
+           "pdf"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "juhtimisrood-komandant",
+        "name": "Komandandirühm",
+        "sym": "fp",
+        "ech": "14",
+        "n": 22,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-praportšik"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Komandandijagu",
+          "n": 8,
+          "staff": [
+           [
+            1,
+            "Jaoülem*",
+            "srs"
+           ],
+           [
+            3,
+            "Reguleerija"
+           ],
+           [
+            "Reguleerija-sihtur"
+           ],
+           [
+            2,
+            "Reguleerija-raadiotelefonist"
+           ],
+           [
+            "Sõidukijuht-reguleerija"
+           ]
+          ],
+          "k": 2,
+          "note": "*1. jao ülem on rühmaülema asetäitja."
+         },
+         {
+          "name": "Transpordijagu",
+          "n": 5,
+          "staff": [
+           [
+            1,
+            "Jaoülem",
+            "srs"
+           ],
+           [
+            2,
             "Sõidukijuht"
+           ],
+           [
+            "Sõidukijuht-granaadiheitur"
+           ],
+           [
+            "Sõidukijuht-elektrik"
            ]
           ]
          }
         ]
        }
-      ],
-      "eq": [
-       {
-        "name": "2S19 Msta-S",
-        "cat": "2S19 Msta",
-        "q": "~6",
-        "alt": "how",
-        "src": [
-         "grau",
-         "armyrec_art",
-         "tradoc_ref"
-        ]
-       },
-       {
-        "name": "2S3 Akatsija",
-        "cat": "2S3 Akatsiya",
-        "q": "~6",
-        "alt": "how",
-        "src": [
-         "twz_art",
-         "gs_49"
-        ]
-       }
       ]
      },
      {
-      "id": "suurtukipat-juht",
-      "name": "Pataljoni juhtimisrühm",
-      "sym": "hq",
+      "id": "svjuht",
+      "name": "Suurtükiväe juhtimisrühm",
+      "sym": "fahq",
       "ech": "14",
-      "n": 20,
+      "n": 8,
+      "ru": "Взвод управления (начальника артиллерии) (вуна)",
       "staff": [
        [
         1,
@@ -3166,1432 +4407,220 @@ window.STRUCTURE_DATA = {
         "n": 4,
         "staff": [
          [
-          "Jaoülem"
+          "Jaoülem-kaugusmääraja"
+         ],
+         [
+          "Mehaanik-sõidukijuht"
          ],
          [
           "Operaator-luuraja"
          ],
          [
-          "Operaator-topogeodeet"
-         ],
-         [
-          "Mehaanik-sõidukijuht"
-         ]
-        ]
-       },
-       {
-        "name": "Juhtimisjagu (pataljoniülem)",
-        "n": 4,
-        "staff": [
-         [
-          "Jaoülem-topogeodeet"
-         ],
-         [
-          "Vanemluuraja-mõõdistaja"
-         ],
-         [
-          "Vanemsidemees"
-         ],
-         [
-          "Sõidukijuht-elektrik"
-         ]
-        ]
-       },
-       {
-        "name": "Juhtimisjagu (pataljoni staap)",
-        "n": 5,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Mehaanik-sidemees"
-         ],
-         [
-          "Arvestaja"
-         ],
-         [
-          "Sidemees"
-         ],
-         [
-          "Sõidukijuht-elektrik"
+          "Operaator-topograaf"
          ]
         ]
        },
        {
         "name": "Juhtimisjagu",
-        "n": 6,
+        "n": 3,
         "staff": [
          [
-          "Jaoülem-rühmaülema asetäitja"
+          "Jaoülem"
          ],
          [
-          "Vanemluuraja"
+          "Sõidukijuht-sidemees"
          ],
          [
-          "Vanemsidemees"
-         ],
+          "Sidemees-granaadiheitur"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "id": "ttpatarei",
+      "name": "Tankitõrjepatarei",
+      "sym": "at",
+      "ech": "15",
+      "n": 24,
+      "ru": "Батарея противотанковых управляемых ракет (ПТУР)",
+      "staff": [
+       [
+        1,
+        "Patareiülem",
+        "kpt"
+       ],
+       [
+        1,
+        "Patareivanem",
+        "v-praportšik"
+       ]
+      ],
+      "jaod": [
+       {
+        "name": "Juhtimisjagu",
+        "n": 4,
+        "staff": [
          [
-          "Luuraja-granaadiheitur"
+          "Jaoülem-sidemees"
          ],
          [
           "Kaugusmõõtja"
          ],
          [
-          "Sõidukijuht-elektrik"
-         ]
-        ]
-       }
-      ]
-     },
-     {
-      "id": "suurtukipat-tagala",
-      "name": "Tagalarühm",
-      "sym": "sup",
-      "ech": "14",
-      "n": 16,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "praportšik"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Hooldusjagu",
-        "n": 4,
-        "staff": [
-         [
-          "Jaoülem (kütus)"
-         ],
-         [
-          "Vanemmehaanik (elekter, elektroonika)"
-         ],
-         [
-          "Treial (remont)"
-         ],
-         [
-          "Sõidukijuht-rehviparandaja"
-         ]
-        ]
-       },
-       {
-        "name": "Transpordijagu",
-        "n": 5,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          3,
-          "Sõidukijuht"
-         ],
-         [
-          "Sõidukijuht-pioneer"
-         ]
-        ]
-       },
-       {
-        "name": "Toitlustusjagu",
-        "n": 6,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          3,
-          "Kokk"
-         ],
-         [
-          2,
-          "Pagar"
-         ]
-        ]
-       }
-      ]
-     }
-    ],
-    "eq": [
-     {
-      "name": "2S19 Msta-S",
-      "cat": "2S19 Msta",
-      "q": "~18",
-      "alt": "how",
-      "src": [
-       "grau",
-       "armyrec_art",
-       "tradoc_ref"
-      ]
-     },
-     {
-      "name": "2S3 Akatsija",
-      "cat": "2S3 Akatsiya",
-      "q": "~18",
-      "alt": "how",
-      "src": [
-       "twz_art",
-       "gs_49"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "reaktiiv",
-    "name": "Reaktiivsuurtükipatarei",
-    "sym": "mrl",
-    "ech": "15",
-    "n": 43,
-    "ru": "Реактивная артиллерийская батарея (реаб)",
-    "staff": [
-     [
-      1,
-      "Patareiülem",
-      "kpt"
-     ],
-     [
-      1,
-      "Patareivanem",
-      "v-praportšik"
-     ]
-    ],
-    "kids": [
-     {
-      "id": "reaktiiv-r1",
-      "name": "1. reaktiivsuurtükirühm",
-      "sym": "mrl",
-      "ech": "14",
-      "n": 14,
-      "staff": [
-       [
-        1,
-        "Rühmaülem-patarei vanemohvitser",
-        "v-ltn"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "1. relv",
-        "n": 5,
-        "staff": [
-         [
-          1,
-          "Masina ülem-rühmaülema asetäitja",
-          "srs"
-         ],
-         [
-          "Vanemsihtur"
-         ],
-         [
-          "Vanemsõidukijuht-laadija"
-         ],
-         [
-          2,
-          "Meeskonnaliige"
-         ]
-        ]
-       },
-       {
-        "name": "2. relv",
-        "n": 5,
-        "staff": [
-         [
-          "Masina ülem"
-         ],
-         [
-          "Vanemsihtur"
-         ],
-         [
-          "Sõidukijuht-laadija"
-         ],
-         [
-          2,
-          "Meeskonnaliige"
-         ]
-        ]
-       },
-       {
-        "name": "Juhtimisjagu (patarei vanemohvitseri)",
-        "n": 3,
-        "staff": [
-         [
-          "Jaoülem-arvestaja"
-         ],
-         [
-          "Operaator-topogeodeet"
-         ],
-         [
-          "Sõidukijuht-elektrik"
-         ]
-        ]
-       }
-      ],
-      "eq": [
-       {
-        "name": "BM-21 Grad",
-        "cat": "BM-21 Grad",
-        "q": "~2",
-        "alt": "mrl",
-        "src": [
-         "grau",
-         "tradoc_ref",
-         "defence24_art"
-        ]
-       },
-       {
-        "name": "2B17M Tornado-G",
-        "cat": "2B17M Tornado-G",
-        "q": "~2",
-        "alt": "mrl",
-        "src": [
-         "defence24_art",
-         "gs_58"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "reaktiiv-r2",
-      "name": "2. reaktiivsuurtükirühm",
-      "sym": "mrl",
-      "ech": "14",
-      "n": 19,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-ltn"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "1. relv",
-        "n": 5,
-        "staff": [
-         [
-          1,
-          "Masina ülem-rühmaülema asetäitja",
-          "srs"
-         ],
-         [
-          "Vanemsihtur"
-         ],
-         [
-          "Vanemsõidukijuht-laadija"
-         ],
-         [
-          2,
-          "Meeskonnaliige"
-         ]
-        ]
-       },
-       {
-        "name": "2. relv",
-        "n": 5,
-        "staff": [
-         [
-          "Masina ülem"
-         ],
-         [
-          "Vanemsihtur"
-         ],
-         [
-          "Sõidukijuht-laadija"
-         ],
-         [
-          2,
-          "Meeskonnaliige"
-         ]
-        ]
-       },
-       {
-        "name": "Veojagu",
-        "n": 8,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Vanemsõidukijuht-laadija"
-         ],
-         [
-          6,
-          "Sõidukijuht-laadija"
-         ]
-        ]
-       }
-      ],
-      "eq": [
-       {
-        "name": "BM-21 Grad",
-        "cat": "BM-21 Grad",
-        "q": "~2",
-        "alt": "mrl",
-        "src": [
-         "grau",
-         "tradoc_ref",
-         "defence24_art"
-        ]
-       },
-       {
-        "name": "2B17M Tornado-G",
-        "cat": "2B17M Tornado-G",
-        "q": "~2",
-        "alt": "mrl",
-        "src": [
-         "defence24_art",
-         "gs_58"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "reaktiiv-juht",
-      "name": "Juhtimisrühm (rooduülema)",
-      "sym": "hq",
-      "ech": "14",
-      "n": 8,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-ltn"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Juhtimisjagu (rooduülema)",
-        "n": 3,
-        "staff": [
-         [
-          "Jaoülem-topogeodeet"
-         ],
-         [
-          "Vanemluuraja-kaugusmääraja"
-         ],
-         [
-          "Sõidukijuht-elektrik"
-         ]
-        ]
-       },
-       {
-        "name": "Juhtimisjagu",
-        "n": 4,
-        "staff": [
-         [
-          "Jaoülem-luuraja"
-         ],
-         [
-          "Luuraja"
-         ],
-         [
-          "Sidemees"
-         ],
-         [
-          "Sõidukijuht"
-         ]
-        ]
-       }
-      ]
-     }
-    ],
-    "eq": [
-     {
-      "name": "BM-21 Grad",
-      "cat": "BM-21 Grad",
-      "q": "~4–6",
-      "alt": "mrl",
-      "src": [
-       "grau",
-       "tradoc_ref",
-       "defence24_art"
-      ]
-     },
-     {
-      "name": "2B17M Tornado-G",
-      "cat": "2B17M Tornado-G",
-      "q": "~4–6",
-      "alt": "mrl",
-      "src": [
-       "defence24_art",
-       "gs_58"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "luurerood",
-    "name": "Luurerood",
-    "sym": "recon",
-    "ech": "15",
-    "n": 80,
-    "ru": "Разведывательная рота (РР)",
-    "lead": [
-     {
-      "title": "Luureroodu juhtkond",
-      "n": 8,
-      "staff": [
-       [
-        1,
-        "Rooduülem",
-        "kpt"
-       ],
-       [
-        1,
-        "Vanemtehnik",
-        "v-praportšik"
-       ],
-       [
-        1,
-        "Rooduvanem",
-        "v-praportšik"
-       ],
-       [
-        1,
-        "Sanitar-instruktor",
-        "kpr"
-       ],
-       [
-        1,
-        "Vanemluuraja-operaator",
-        "kpr"
-       ],
-       [
-        1,
-        "Vanemsõidukijuht",
-        "kpr"
-       ],
-       [
-        1,
-        "Luuraja-sidemees",
-        "rms"
-       ],
-       [
-        1,
-        "Sihtur",
-        "rms"
-       ]
-      ]
-     }
-    ],
-    "kids": [
-     {
-      "id": "luurerood-ruhm",
-      "name": "Luurerühm",
-      "sym": "recon",
-      "ech": "14",
-      "n": 15,
-      "k": 3,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-ltn"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Luurejagu",
-        "n": 7,
-        "staff": [
-         [
-          1,
-          "Jaoülem",
-          "srs"
-         ],
-         [
-          "Vanemluuraja"
-         ],
-         [
-          "Luuraja-granaadiheitur"
-         ],
-         [
-          "Luuraja-kuulipildur"
-         ],
-         [
-          "Luuraja-snaiper"
-         ],
-         [
-          "Sihtur"
-         ],
-         [
-          "Sõidukijuht"
-         ]
-        ],
-        "k": 2
-       }
-      ]
-     },
-     {
-      "id": "luurerood-uav",
-      "name": "UAV rühm (löögi)",
-      "sym": "uav",
-      "ech": "14",
-      "n": 27,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-ltn"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Luure-löögi UAV jagu",
-        "n": 8,
-        "staff": [
-         [
-          1,
-          "Jaoülem",
-          "srs"
-         ],
-         [
-          "Vanemoperaator"
-         ],
-         [
-          4,
-          "Operaator"
-         ],
-         [
-          "Operaator-pioneer"
-         ],
-         [
-          "Sõidukijuht"
-         ]
-        ]
-       },
-       {
-        "name": "FPV-drooni jagu",
-        "n": 6,
-        "staff": [
-         [
-          1,
-          "Jaoülem",
-          "srs"
-         ],
-         [
-          "Vanemoperaator"
-         ],
-         [
-          2,
-          "Operaator"
-         ],
-         [
-          "Operaator-pioneer"
-         ],
-         [
-          "Sõidukijuht"
-         ]
-        ],
-        "k": 3
-       }
-      ],
-      "eq": [
-       {
-        "name": "Orlan-10",
-        "cat": "Orlan-10",
-        "src": [
-         "jamestown_uav",
-         "gs_recon2015"
-        ]
-       },
-       {
-        "name": "Eleron-3",
-        "cat": "Eleron-3",
-        "src": [
-         "jamestown_uav",
-         "gs_recon2015"
-        ]
-       }
-      ]
-     }
-    ],
-    "eq": [
-     {
-      "name": "BRM-1K",
-      "cat": "BRM-1K",
-      "src": [
-       "armyrec_brm",
-       "gs_brm"
-      ]
-     },
-     {
-      "name": "GAZ-233014 Tigr",
-      "cat": "GAZ-233014/TIGR",
-      "src": [
-       "defence24_recon",
-       "gs_recon2015"
-      ]
-     },
-     {
-      "name": "BRDM-2",
-      "cat": "BRDM-2 / BRDM-2M",
-      "src": [
-       "grau_recon"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "snaiprirood",
-    "name": "Snaiprirood",
-    "sym": "sniper",
-    "ech": "15",
-    "n": 45,
-    "ru": "Стрелковая рота (снайперов) (СР(СН))",
-    "staff": [
-     [
-      1,
-      "Rooduülem",
-      "kpt"
-     ],
-     [
-      1,
-      "Rooduvanem",
-      "v-praportšik"
-     ]
-    ],
-    "kids": [
-     {
-      "id": "snaiprirood-laskur",
-      "name": "Laskurrühm (snaiper)",
-      "sym": "sniper",
-      "ech": "14",
-      "n": 14,
-      "k": 2,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-ltn"
-       ],
-       [
-        1,
-        "Sõidukijuht",
-        "rms"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Laskurjagu (snaiper)",
-        "n": 6,
-        "staff": [
-         [
-          "Jaoülem*"
-         ],
-         [
-          2,
-          "Vanemsnaiper"
-         ],
-         [
-          3,
-          "Snaiper"
-         ]
-        ],
-        "k": 2,
-        "note": "*1. jao ülem on rühmaülema asetäitja."
-       }
-      ]
-     },
-     {
-      "id": "snaiprirood-ml",
-      "name": "Motolaskurrühm (snaiper, spetsiaalne)",
-      "sym": "sniper",
-      "ech": "14",
-      "n": 15,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-ltn"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Motolaskurjagu (snaiper, spetsiaalne)",
-        "n": 7,
-        "staff": [
-         [
-          "Jaoülem*"
-         ],
-         [
-          2,
-          "Vanemsnaiper"
-         ],
-         [
-          3,
-          "Snaiper"
-         ],
-         [
           "Mehaanik-sõidukijuht"
-         ]
-        ],
-        "k": 2,
-        "note": "*1. jao ülem on rühmaülema asetäitja."
-       }
-      ]
-     }
-    ],
-    "eq": [
-     {
-      "name": "SVD Dragunov",
-      "cat": "SVD „Dragunov“",
-      "src": [
-       "jamestown_sniper",
-       "cmbs"
-      ]
-     },
-     {
-      "name": "SVDM",
-      "cat": "SVDM",
-      "src": [
-       "ie_sniper",
-       "armyrec_svdm"
-      ]
-     },
-     {
-      "name": "SV-98",
-      "cat": "SV-98",
-      "src": [
-       "defenceblog_sv98",
-       "athlon_sniper"
-      ]
-     },
-     {
-      "name": "ASVK KORD",
-      "cat": "ASVK KORD",
-      "src": [
-       "ie_sniper",
-       "armyrec_svdm"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "juhtimisrood",
-    "name": "Juhtimisrood",
-    "sym": "hq",
-    "ech": "15",
-    "n": 81,
-    "ru": "Рота управления (РУ)",
-    "lead": [
-     {
-      "title": "Juhtimisroodu juhtimine",
-      "n": 6,
-      "staff": [
-       [
-        1,
-        "Rooduülem",
-        "kpt"
-       ],
-       [
-        1,
-        "Rooduülema asetäitja poliittöö alal",
-        "v-ltn"
-       ],
-       [
-        1,
-        "Rooduvanem",
-        "v-praportšik"
-       ],
-       [
-        1,
-        "Tehnik",
-        "praportšik"
-       ],
-       [
-        1,
-        "Sanitar-instruktor",
-        "kpr"
-       ],
-       [
-        1,
-        "Operaator",
-        "rms"
-       ]
-      ]
-     }
-    ],
-    "kids": [
-     {
-      "id": "juhtimisrood-jp",
-      "name": "Juhtimisrühm (juhtimispunkt)",
-      "sym": "hq",
-      "ech": "14",
-      "n": 33,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-ltn"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Satelliidisidejaam R-441-0",
-        "n": 4,
-        "staff": [
-         [
-          1,
-          "Tehnik",
-          "praportšik"
          ],
          [
-          "Vanemmehaanik"
-         ],
-         [
-          "Mehaanik"
-         ],
-         [
-          "Sõidukijuht-elektrik"
-         ]
-        ]
-       },
-       {
-        "name": "Raadiojaam R-166-0,5",
-        "n": 4,
-        "staff": [
-         [
-          1,
-          "Raadiojaama ülem",
-          "srs"
-         ],
-         [
-          "Vanemraadiosidemees"
-         ],
-         [
-          "Raadiosidemees"
-         ],
-         [
-          "Sõidukijuht-elektrik"
-         ]
-        ]
-       },
-       {
-        "name": "Juhtimis-staabimasin (R-149AKSh-2)",
-        "n": 3,
-        "staff": [
-         [
-          1,
-          "Raadiojaama ülem",
-          "kpr"
-         ],
-         [
-          "Mehaanik-raadiosidemees"
-         ],
-         [
-          "Sõidukijuht-elektrik"
-         ]
-        ]
-       },
-       {
-        "name": "1.–4. juhtimis-staabimasin",
-        "n": 3,
-        "staff": [
-         [
-          1,
-          "Raadiojaama ülem",
-          "kpr"
-         ],
-         [
-          "Mehaanik-raadiosidemees"
-         ],
-         [
-          "Sõidukijuht-elektrik"
-         ]
-        ],
-        "k": 4
-       },
-       {
-        "name": "Aparaat P-240I",
-        "n": 5,
-        "staff": [
-         [
-          1,
-          "Aparaadi ülem",
-          "praportšik"
-         ],
-         [
-          "Vanemmehaanik-sidemees"
-         ],
-         [
-          "Mehaanik-sidemees"
-         ],
-         [
-          "Mehaanik"
-         ],
-         [
-          "Sõidukijuht-elektrik"
-         ]
-        ]
-       },
-       {
-        "name": "Mobiilne automatiseeritud aparaat",
-        "n": 2,
-        "staff": [
-         [
-          1,
-          "Aparaadi ülem",
-          "srs"
-         ],
-         [
-          "Sõidukijuht-elektrik"
-         ]
-        ],
-        "k": 2
-       }
-      ],
-      "eq": [
-       {
-        "name": "R-441-0 Liven",
-        "cat": "R-441-0 Liven",
-        "q": "1",
-        "kind": "satelliidisidejaam",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
-        "name": "R-166-0,5",
-        "cat": "R-166-0,5",
-        "q": "1",
-        "kind": "raadiojaam",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
-        "name": "R-149MA1",
-        "cat": "R-149MA1",
-        "q": "4",
-        "kind": "juhtimis-staabimasin",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
-        "name": "R-168-5UN",
-        "cat": "R-168-5UN Akveduk",
-        "q": "5",
-        "kind": "raadiojaam",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
-        "name": "R-187P1 Azart",
-        "cat": "R-187-P1 Azart",
-        "q": "1",
-        "kind": "raadiojaam",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
-        "name": "Ural-43206",
-        "cat": "URAL-43206",
-        "q": "1",
-        "kind": "veoauto",
-        "src": [
-         "pdf"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "juhtimisrood-ejp",
-      "name": "Juhtimisrühm (eesmine juhtimispunkt)",
-      "sym": "hq",
-      "ech": "14",
-      "n": 20,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-ltn"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Raadiojaam R-166-0,5",
-        "n": 4,
-        "staff": [
-         [
-          1,
-          "Raadiojaama ülem",
-          "srs"
-         ],
-         [
-          "Vanemraadiosidemees"
-         ],
-         [
-          "Raadiosidemees"
-         ],
-         [
-          "Sõidukijuht-elektrik"
-         ]
-        ]
-       },
-       {
-        "name": "Juhtimis-staabimasin R-149MA1",
-        "n": 3,
-        "staff": [
-         [
-          1,
-          "Raadiojaama ülem",
-          "kpr"
-         ],
-         [
-          "Mehaanik-raadiosidemees"
-         ],
-         [
-          "Sõidukijuht-elektrik"
-         ]
-        ]
-       },
-       {
-        "name": "Kantava satelliitsideseadme jagu",
-        "n": 4,
-        "staff": [
-         [
-          1,
-          "Jaoülem",
-          "srs"
-         ],
-         [
-          3,
-          "Mehaanik"
-         ]
-        ]
-       },
-       {
-        "name": "Kantava sideseadme jagu",
-        "n": 6,
-        "staff": [
-         [
-          1,
-          "Jaoülem",
-          "srs"
-         ],
-         [
-          4,
-          "Raadiosidemees"
-         ],
-         [
-          "Sõidukijuht-raadiosidemees"
-         ]
-        ]
-       },
-       {
-        "name": "Aparaat P-391P1M",
-        "n": 2,
-        "staff": [
-         [
-          "Infovahetuspunkti ülem"
-         ],
-         [
-          "Sõidukijuht-ekspediitor"
-         ]
-        ]
-       }
-      ],
-      "eq": [
-       {
-        "name": "R-166-0,5",
-        "cat": "R-166-0,5",
-        "q": "1",
-        "kind": "raadiojaam",
-        "src": [
-         "pdf"
-        ]
-       },
-       {
-        "name": "R-149MA1",
-        "cat": "R-149MA1",
-        "q": "1",
-        "kind": "juhtimis-staabimasin",
-        "src": [
-         "pdf"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "juhtimisrood-komandant",
-      "name": "Komandandirühm",
-      "sym": "fp",
-      "ech": "14",
-      "n": 22,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-praportšik"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Komandandijagu",
-        "n": 8,
-        "staff": [
-         [
-          1,
-          "Jaoülem*",
-          "srs"
-         ],
-         [
-          3,
-          "Reguleerija"
-         ],
-         [
-          "Reguleerija-sihtur"
-         ],
-         [
-          2,
-          "Reguleerija-raadiotelefonist"
-         ],
-         [
-          "Sõidukijuht-reguleerija"
-         ]
-        ],
-        "k": 2,
-        "note": "*1. jao ülem on rühmaülema asetäitja."
-       },
-       {
-        "name": "Transpordijagu",
-        "n": 5,
-        "staff": [
-         [
-          1,
-          "Jaoülem",
-          "srs"
-         ],
-         [
-          2,
           "Sõidukijuht"
-         ],
-         [
-          "Sõidukijuht-granaadiheitur"
-         ],
-         [
-          "Sõidukijuht-elektrik"
          ]
         ]
        }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "svjuht",
-    "name": "Suurtükiväe juhtimisrühm",
-    "sym": "fahq",
-    "ech": "14",
-    "n": 8,
-    "ru": "Взвод управления (начальника артиллерии) (вуна)",
-    "staff": [
-     [
-      1,
-      "Rühmaülem",
-      "v-ltn"
-     ]
-    ],
-    "jaod": [
-     {
-      "name": "Suurtükiluurejagu",
-      "n": 4,
-      "staff": [
-       [
-        "Jaoülem-kaugusmääraja"
-       ],
-       [
-        "Mehaanik-sõidukijuht"
-       ],
-       [
-        "Operaator-luuraja"
-       ],
-       [
-        "Operaator-topograaf"
-       ]
-      ]
-     },
-     {
-      "name": "Juhtimisjagu",
-      "n": 3,
-      "staff": [
-       [
-        "Jaoülem"
-       ],
-       [
-        "Sõidukijuht-sidemees"
-       ],
-       [
-        "Sidemees-granaadiheitur"
-       ]
-      ]
-     }
-    ]
-   },
-   {
-    "id": "ttpatarei",
-    "name": "Tankitõrjepatarei",
-    "sym": "at",
-    "ech": "15",
-    "n": 24,
-    "ru": "Батарея противотанковых управляемых ракет (ПТУР)",
-    "staff": [
-     [
-      1,
-      "Patareiülem",
-      "kpt"
-     ],
-     [
-      1,
-      "Patareivanem",
-      "v-praportšik"
-     ]
-    ],
-    "jaod": [
-     {
-      "name": "Juhtimisjagu",
-      "n": 4,
-      "staff": [
-       [
-        "Jaoülem-sidemees"
-       ],
-       [
-        "Kaugusmõõtja"
-       ],
-       [
-        "Mehaanik-sõidukijuht"
-       ],
-       [
-        "Sõidukijuht"
-       ]
-      ]
-     }
-    ],
-    "kids": [
-     {
-      "id": "ttpatarei-ruhm",
-      "name": "Tankitõrjerühm",
-      "sym": "at",
-      "ech": "14",
-      "n": 6,
-      "k": 3,
-      "jaod": [
+      ],
+      "kids": [
        {
-        "name": "Tankitõrjejagu",
-        "n": 2,
-        "staff": [
-         [
-          "Rühmaülem/jaoülem"
-         ],
-         [
-          "Mehaanik-sõidukijuht-operaator"
-         ]
-        ],
+        "id": "ttpatarei-ruhm",
+        "name": "Tankitõrjerühm",
+        "sym": "at",
+        "ech": "14",
+        "n": 6,
         "k": 3,
-        "note": "Kaheliikmeline tankitõrjesoomuk."
+        "jaod": [
+         {
+          "name": "Tankitõrjejagu",
+          "n": 2,
+          "staff": [
+           [
+            "Rühmaülem/jaoülem"
+           ],
+           [
+            "Mehaanik-sõidukijuht-operaator"
+           ]
+          ],
+          "k": 3,
+          "note": "Kaheliikmeline tankitõrjesoomuk."
+         }
+        ],
+        "eq": [
+         {
+          "name": "9P162 Kornet-T",
+          "cat": "9P162 Kornet-T",
+          "q": "~3",
+          "src": [
+           "grau",
+           "tradoc_ref"
+          ]
+         }
+        ]
        }
       ],
       "eq": [
        {
         "name": "9P162 Kornet-T",
         "cat": "9P162 Kornet-T",
-        "q": "~3",
+        "q": "~6–9",
         "src": [
          "grau",
          "tradoc_ref"
         ]
        }
       ]
-     }
-    ],
-    "eq": [
+     },
      {
-      "name": "9P162 Kornet-T",
-      "cat": "9P162 Kornet-T",
-      "q": "~6–9",
-      "src": [
-       "grau",
-       "tradoc_ref"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "otpatarei",
-    "name": "Õhutõrjepatarei",
-    "sym": "ad",
-    "ech": "15",
-    "n": 58,
-    "ru": "Зенитная ракетная батарея (зрбатр)",
-    "staff": [
-     [
-      1,
-      "Patareiülem",
-      "kpt"
-     ],
-     [
-      1,
-      "Patareivanem",
-      "v-praportšik"
-     ]
-    ],
-    "jaod": [
-     {
-      "name": "Arvestuskeskus",
-      "n": 4,
-      "staff": [
-       [
-        "Ülem"
-       ],
-       [
-        "Vanemoperaator"
-       ],
-       [
-        "Operaator-telefonist"
-       ],
-       [
-        "Mehaanik-juht-elektrik"
-       ]
-      ]
-     }
-    ],
-    "kids": [
-     {
-      "id": "otpatarei-ruhm",
-      "name": "Õhutõrjerühm",
+      "id": "otpatarei",
+      "name": "Õhutõrjepatarei",
       "sym": "ad",
-      "ech": "14",
-      "n": 13,
-      "k": 4,
+      "ech": "15",
+      "n": 58,
+      "ru": "Зенитная ракетная батарея (зрбатр)",
       "staff": [
        [
         1,
-        "Rühmaülem",
-        "v-ltn"
+        "Patareiülem",
+        "kpt"
+       ],
+       [
+        1,
+        "Patareivanem",
+        "v-praportšik"
        ]
       ],
       "jaod": [
        {
-        "name": "Relvajagu",
+        "name": "Arvestuskeskus",
         "n": 4,
         "staff": [
          [
-          "Jaoülem*"
+          "Ülem"
          ],
          [
-          2,
-          "Laskur-õhutõrjur"
+          "Vanemoperaator"
          ],
          [
-          "Mehaanik-sõidukijuht"
+          "Operaator-telefonist"
+         ],
+         [
+          "Mehaanik-juht-elektrik"
+         ]
+        ]
+       }
+      ],
+      "kids": [
+       {
+        "id": "otpatarei-ruhm",
+        "name": "Õhutõrjerühm",
+        "sym": "ad",
+        "ech": "14",
+        "n": 13,
+        "k": 4,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-ltn"
          ]
         ],
-        "k": 3,
-        "note": "*1. jao ülem on rühmaülema asetäitja."
+        "jaod": [
+         {
+          "name": "Relvajagu",
+          "n": 4,
+          "staff": [
+           [
+            "Jaoülem*"
+           ],
+           [
+            2,
+            "Laskur-õhutõrjur"
+           ],
+           [
+            "Mehaanik-sõidukijuht"
+           ]
+          ],
+          "k": 3,
+          "note": "*1. jao ülem on rühmaülema asetäitja."
+         }
+        ],
+        "eq": [
+         {
+          "name": "9K38 Igla",
+          "cat": "Igla (9K38)",
+          "alt": "manpads",
+          "src": [
+           "grau",
+           "tradoc_ref",
+           "armyrec_ad"
+          ]
+         },
+         {
+          "name": "9K333 Verba",
+          "cat": "Verba (9K333)",
+          "alt": "manpads",
+          "src": [
+           "grau",
+           "shephard_verba",
+           "armyrec_ad"
+          ]
+         }
+        ]
        }
       ],
       "eq": [
@@ -4616,220 +4645,341 @@ window.STRUCTURE_DATA = {
         ]
        }
       ]
-     }
-    ],
-    "eq": [
-     {
-      "name": "9K38 Igla",
-      "cat": "Igla (9K38)",
-      "alt": "manpads",
-      "src": [
-       "grau",
-       "tradoc_ref",
-       "armyrec_ad"
-      ]
      },
      {
-      "name": "9K333 Verba",
-      "cat": "Verba (9K333)",
-      "alt": "manpads",
-      "src": [
-       "grau",
-       "shephard_verba",
-       "armyrec_ad"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "pioneerirood",
-    "name": "Pioneerirood",
-    "sym": "eng",
-    "ech": "15",
-    "n": 66,
-    "ru": "Инженерно-саперная рота (ИСР)",
-    "lead": [
-     {
-      "title": "Pioneeriroodu juhtimine",
-      "n": 6,
-      "staff": [
-       [
-        1,
-        "Rooduülem",
-        "kpt"
-       ],
-       [
-        1,
-        "Rooduvanem",
-        "v-praportšik"
-       ],
-       [
-        1,
-        "Vanemtehnik",
-        "v-praportšik"
-       ],
-       [
-        1,
-        "Sanitar-instruktor",
-        "kpr"
-       ],
-       [
-        1,
-        "Sihtur",
-        "rms"
-       ],
-       [
-        1,
-        "Sõidukijuht-sidemees",
-        "rms"
-       ]
-      ]
-     }
-    ],
-    "kids": [
-     {
-      "id": "pioneerirood-pioneer",
-      "name": "Pioneerirühm",
+      "id": "pioneerirood",
+      "name": "Pioneerirood",
       "sym": "eng",
-      "ech": "14",
-      "n": 21,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-ltn"
-       ]
-      ],
-      "jaod": [
+      "ech": "15",
+      "n": 66,
+      "ru": "Инженерно-саперная рота (ИСР)",
+      "lead": [
        {
-        "name": "Pioneerijagu",
-        "n": 10,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Vanempioneer"
-         ],
-         [
-          4,
-          "Pioneer"
-         ],
-         [
-          "Pioneer-mehaanik"
-         ],
-         [
-          "Sihtur"
-         ],
-         [
-          "Sõidukijuht-elektrik"
-         ],
-         [
-          "Sõidukijuht"
-         ]
-        ]
-       },
-       {
-        "name": "Tõkestusjagu",
+        "title": "Pioneeriroodu juhtimine",
         "n": 6,
         "staff": [
          [
-          "Jaoülem-rühmaülema asetäitja"
+          1,
+          "Rooduülem",
+          "kpt"
          ],
          [
-          "Masinaülem"
+          1,
+          "Rooduvanem",
+          "v-praportšik"
          ],
          [
-          3,
-          "Mehaanik-sõidukijuht"
+          1,
+          "Vanemtehnik",
+          "v-praportšik"
          ],
          [
-          "Paigaldise ülem"
-         ]
-        ]
-       },
-       {
-        "name": "Pioneeritehnikajagu",
-        "n": 4,
-        "staff": [
-         [
-          "Jaoülem"
+          1,
+          "Sanitar-instruktor",
+          "kpr"
          ],
          [
-          "Elektripaigaldise ülem"
+          1,
+          "Sihtur",
+          "rms"
          ],
          [
-          "Ekskavaatori juht"
-         ],
-         [
-          "Sõidukijuht"
+          1,
+          "Sõidukijuht-sidemees",
+          "rms"
          ]
         ]
        }
-      ]
-     },
-     {
-      "id": "pioneerirood-tokestus",
-      "name": "Tõkestusrühm",
-      "sym": "eng",
-      "ech": "14",
-      "n": 13,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-ltn"
-       ]
       ],
-      "jaod": [
+      "kids": [
        {
-        "name": "Tõkestusjagu",
-        "n": 4,
+        "id": "pioneerirood-pioneer",
+        "name": "Pioneerirühm",
+        "sym": "eng",
+        "ech": "14",
+        "n": 21,
         "staff": [
          [
-          "Jaoülem-lahingumasina ülem*"
-         ],
-         [
-          "Mehaanik-sõidukijuht"
-         ],
-         [
-          "Operaator"
-         ],
-         [
-          "Sõidukijuht"
+          1,
+          "Rühmaülem",
+          "v-ltn"
          ]
         ],
-        "k": 3,
-        "note": "*1. jao ülem on rühmaülema asetäitja."
-       }
-      ],
-      "eq": [
-       {
-        "name": "GMZ-3",
-        "cat": "GMZ-3",
-        "q": "~2–3",
-        "src": [
-         "fm2032",
-         "ebmil_eng"
+        "jaod": [
+         {
+          "name": "Pioneerijagu",
+          "n": 10,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Vanempioneer"
+           ],
+           [
+            4,
+            "Pioneer"
+           ],
+           [
+            "Pioneer-mehaanik"
+           ],
+           [
+            "Sihtur"
+           ],
+           [
+            "Sõidukijuht-elektrik"
+           ],
+           [
+            "Sõidukijuht"
+           ]
+          ]
+         },
+         {
+          "name": "Tõkestusjagu",
+          "n": 6,
+          "staff": [
+           [
+            "Jaoülem-rühmaülema asetäitja"
+           ],
+           [
+            "Masinaülem"
+           ],
+           [
+            3,
+            "Mehaanik-sõidukijuht"
+           ],
+           [
+            "Paigaldise ülem"
+           ]
+          ]
+         },
+         {
+          "name": "Pioneeritehnikajagu",
+          "n": 4,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Elektripaigaldise ülem"
+           ],
+           [
+            "Ekskavaatori juht"
+           ],
+           [
+            "Sõidukijuht"
+           ]
+          ]
+         }
         ]
        },
        {
-        "name": "UMZ",
-        "cat": "UMZ",
-        "q": "~3",
-        "src": [
-         "fm2032",
-         "coldwargamer"
+        "id": "pioneerirood-tokestus",
+        "name": "Tõkestusrühm",
+        "sym": "eng",
+        "ech": "14",
+        "n": 13,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-ltn"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Tõkestusjagu",
+          "n": 4,
+          "staff": [
+           [
+            "Jaoülem-lahingumasina ülem*"
+           ],
+           [
+            "Mehaanik-sõidukijuht"
+           ],
+           [
+            "Operaator"
+           ],
+           [
+            "Sõidukijuht"
+           ]
+          ],
+          "k": 3,
+          "note": "*1. jao ülem on rühmaülema asetäitja."
+         }
+        ],
+        "eq": [
+         {
+          "name": "GMZ-3",
+          "cat": "GMZ-3",
+          "q": "~2–3",
+          "src": [
+           "fm2032",
+           "ebmil_eng"
+          ]
+         },
+         {
+          "name": "UMZ",
+          "cat": "UMZ",
+          "q": "~3",
+          "src": [
+           "fm2032",
+           "coldwargamer"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "pioneerirood-tee",
+        "name": "Tee-ehitusrühm",
+        "sym": "eng",
+        "ech": "14",
+        "n": 12,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-ltn"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Tee-ehitusjagu",
+          "n": 4,
+          "staff": [
+           [
+            "Jaoülem-rühmaülema asetäitja"
+           ],
+           [
+            "Vanemsõidukijuht"
+           ],
+           [
+            2,
+            "Mehaanik-sõidukijuht"
+           ]
+          ]
+         },
+         {
+          "name": "Mehhaniseeritud sillaehitusjagu",
+          "n": 7,
+          "staff": [
+           [
+            "Jaoülem-sõidukijuht"
+           ],
+           [
+            "Vanempioneer"
+           ],
+           [
+            2,
+            "Pioneer"
+           ],
+           [
+            "Vanemsõidukijuht"
+           ],
+           [
+            2,
+            "Mehaanik-sõidukijuht"
+           ]
+          ]
+         }
+        ],
+        "eq": [
+         {
+          "name": "BAT-2",
+          "cat": "BAT-2",
+          "src": [
+           "grau_eng",
+           "coldwargamer"
+          ]
+         },
+         {
+          "name": "TMM-3",
+          "cat": "TMM-3",
+          "src": [
+           "grau_eng",
+           "coldwargamer"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "pioneerirood-tehnika",
+        "name": "Tehnikarühm",
+        "sym": "eng",
+        "ech": "14",
+        "n": 14,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-ltn"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Pioneeri-positsioonijagu",
+          "n": 6,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Elektripaigaldise ülem"
+           ],
+           [
+            "Mehaanik-sõidukijuht"
+           ],
+           [
+            2,
+            "Sõidukijuht"
+           ],
+           [
+            "Sõidukijuht-elektrik"
+           ]
+          ]
+         },
+         {
+          "name": "Filtreerimisjaam",
+          "n": 3,
+          "staff": [
+           [
+            "Jaama ülem"
+           ],
+           [
+            "Mehaanik"
+           ],
+           [
+            "Sõidukijuht-motorist"
+           ]
+          ]
+         },
+         {
+          "name": "Transpordijagu",
+          "n": 4,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            2,
+            "Sõidukijuht"
+           ],
+           [
+            "Sõidukijuht-kraanajuht"
+           ]
+          ]
+         }
         ]
        }
       ]
      },
      {
-      "id": "pioneerirood-tee",
-      "name": "Tee-ehitusrühm",
-      "sym": "eng",
+      "id": "tbk",
+      "name": "TBK-kaitse rühm",
+      "sym": "cbrn",
       "ech": "14",
-      "n": 12,
+      "n": 13,
+      "ru": "Взвод радиационной, химической и биологической защиты (врхбз)",
       "staff": [
        [
         1,
@@ -4839,199 +4989,375 @@ window.STRUCTURE_DATA = {
       ],
       "jaod": [
        {
-        "name": "Tee-ehitusjagu",
-        "n": 4,
-        "staff": [
-         [
-          "Jaoülem-rühmaülema asetäitja"
-         ],
-         [
-          "Vanemsõidukijuht"
-         ],
-         [
-          2,
-          "Mehaanik-sõidukijuht"
-         ]
-        ]
-       },
-       {
-        "name": "Mehhaniseeritud sillaehitusjagu",
-        "n": 7,
-        "staff": [
-         [
-          "Jaoülem-sõidukijuht"
-         ],
-         [
-          "Vanempioneer"
-         ],
-         [
-          2,
-          "Pioneer"
-         ],
-         [
-          "Vanemsõidukijuht"
-         ],
-         [
-          2,
-          "Mehaanik-sõidukijuht"
-         ]
-        ]
-       }
-      ],
-      "eq": [
-       {
-        "name": "BAT-2",
-        "cat": "BAT-2",
-        "src": [
-         "grau_eng",
-         "coldwargamer"
-        ]
-       },
-       {
-        "name": "TMM-3",
-        "cat": "TMM-3",
-        "src": [
-         "grau_eng",
-         "coldwargamer"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "pioneerirood-tehnika",
-      "name": "Tehnikarühm",
-      "sym": "eng",
-      "ech": "14",
-      "n": 14,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-ltn"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Pioneeri-positsioonijagu",
-        "n": 6,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Elektripaigaldise ülem"
-         ],
-         [
-          "Mehaanik-sõidukijuht"
-         ],
-         [
-          2,
-          "Sõidukijuht"
-         ],
-         [
-          "Sõidukijuht-elektrik"
-         ]
-        ]
-       },
-       {
-        "name": "Filtreerimisjaam",
+        "name": "TBK jagu",
         "n": 3,
         "staff": [
          [
-          "Jaama ülem"
+          "Jaoülem*"
          ],
          [
-          "Mehaanik"
+          "Keemik"
          ],
          [
-          "Sõidukijuht-motorist"
+          "Sõidukijuht-keemik"
          ]
-        ]
+        ],
+        "k": 2,
+        "note": "*1. jao ülem on rühmaülema asetäitja."
        },
        {
-        "name": "Transpordijagu",
-        "n": 4,
+        "name": "Gaasidevastane jagu",
+        "n": 6,
         "staff": [
          [
           "Jaoülem"
          ],
          [
-          2,
-          "Sõidukijuht"
+          "Vanemkeemik"
          ],
          [
-          "Sõidukijuht-kraanajuht"
+          "Keemik"
+         ],
+         [
+          2,
+          "Sõidukijuht-keemik"
          ]
         ]
        }
       ]
-     }
-    ]
-   },
-   {
-    "id": "tbk",
-    "name": "TBK-kaitse rühm",
-    "sym": "cbrn",
-    "ech": "14",
-    "n": 13,
-    "ru": "Взвод радиационной, химической и биологической защиты (врхбз)",
-    "staff": [
-     [
-      1,
-      "Rühmaülem",
-      "v-ltn"
-     ]
-    ],
-    "jaod": [
-     {
-      "name": "TBK jagu",
-      "n": 3,
-      "staff": [
-       [
-        "Jaoülem*"
-       ],
-       [
-        "Keemik"
-       ],
-       [
-        "Sõidukijuht-keemik"
-       ]
-      ],
-      "k": 2,
-      "note": "*1. jao ülem on rühmaülema asetäitja."
      },
      {
-      "name": "Gaasidevastane jagu",
-      "n": 6,
-      "staff": [
-       [
-        "Jaoülem"
-       ],
-       [
-        "Vanemkeemik"
-       ],
-       [
-        "Keemik"
-       ],
-       [
-        2,
-        "Sõidukijuht-keemik"
-       ]
+      "id": "remondirood",
+      "name": "Remondirood",
+      "sym": "maint",
+      "ech": "15",
+      "n": 78,
+      "ru": "Ремонтная рота (РЕМ.р)",
+      "lead": [
+       {
+        "title": "Remondiroodu juhtimine",
+        "n": 4,
+        "staff": [
+         [
+          1,
+          "Rooduülem",
+          "kpt"
+         ],
+         [
+          1,
+          "Rooduülema asetäitja poliittöö alal",
+          "v-ltn"
+         ],
+         [
+          1,
+          "Rooduvanem",
+          "v-praportšik"
+         ],
+         [
+          1,
+          "Sõidukijuht-sidemees",
+          "rms"
+         ]
+        ]
+       }
+      ],
+      "kids": [
+       {
+        "id": "remondirood-soomus",
+        "name": "Soomustehnika remondirühm",
+        "sym": "maint",
+        "ech": "14",
+        "n": 20,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-praportšik"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Evakuatsioonijagu",
+          "n": 4,
+          "staff": [
+           [
+            "Jaoülem-rühmaülema asetäitja"
+           ],
+           [
+            "Vanemmeister"
+           ],
+           [
+            2,
+            "Mehaanik-sõidukijuht"
+           ]
+          ]
+         },
+         {
+          "name": "Soomusmasinate remondijagu",
+          "n": 4,
+          "staff": [
+           [
+            "Jaoülem-vanemmeister (kütusesüsteemid)"
+           ],
+           [
+            "Vanemmeister"
+           ],
+           [
+            "Meister (elekter ja elektroonika)"
+           ],
+           [
+            "Sõidukijuht-elektrik"
+           ]
+          ],
+          "k": 3
+         },
+         {
+          "name": "Tehniline hooldusjagu",
+          "n": 3,
+          "staff": [
+           [
+            "Jaoülem-vanemmeister (kütusesüsteemid)"
+           ],
+           [
+            "Vanemmehaanik"
+           ],
+           [
+            "Sõidukijuht-rehviparandaja"
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "id": "remondirood-auto",
+        "name": "Autotehnika remondirühm",
+        "sym": "maint",
+        "ech": "14",
+        "n": 18,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-praportšik"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Evakuatsioonijagu",
+          "n": 6,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            2,
+            "Vanemmeister"
+           ],
+           [
+            3,
+            "Sõidukijuht-meister"
+           ]
+          ]
+         },
+         {
+          "name": "Autotehnika remondijagu",
+          "n": 4,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            2,
+            "Meister"
+           ],
+           [
+            "Sõidukijuht-lukksepp"
+           ]
+          ],
+          "k": 2
+         },
+         {
+          "name": "Tehniline hooldusjagu",
+          "n": 3,
+          "staff": [
+           [
+            "Jaoülem-vanemmeister (kütusesüsteemid)"
+           ],
+           [
+            "Vanemmehaanik"
+           ],
+           [
+            "Sõidukijuht-rehviparandaja"
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "id": "remondirood-eri",
+        "name": "Eritööde remondirühm",
+        "sym": "maint",
+        "ech": "14",
+        "n": 14,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-praportšik"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Eritööde jagu (remondi- ja keevitustööd)",
+          "n": 7,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Mehaanik-plekksepp-sepp"
+           ],
+           [
+            "Keevitaja"
+           ],
+           [
+            "Lukksepp"
+           ],
+           [
+            "Sõidukijuht-keevitaja"
+           ],
+           [
+            "Sõidukijuht-tisler"
+           ],
+           [
+            "Sõidukijuht-survesüsteemid"
+           ]
+          ]
+         },
+         {
+          "name": "Elektriseadmete ja akude jagu",
+          "n": 6,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Vanemmeister-akude tehnik"
+           ],
+           [
+            "Meister-akude tehnik"
+           ],
+           [
+            "Meister-elektrik"
+           ],
+           [
+            "Sõidukijuht-akude tehnik"
+           ],
+           [
+            "Sõidukijuht-elektrik"
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "id": "remondirood-relv",
+        "name": "Relvastuse remondirühm",
+        "sym": "maint",
+        "ech": "14",
+        "n": 22,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-praportšik"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Remondijagu (suurtükid ja JTTRK)",
+          "n": 9,
+          "staff": [
+           [
+            "Jaoülem-rühmaülema asetäitja"
+           ],
+           [
+            "Vanemmeister"
+           ],
+           [
+            3,
+            "Meister"
+           ],
+           [
+            "Lukksepp"
+           ],
+           [
+            2,
+            "Sõidukijuht-elektrik"
+           ],
+           [
+            "Sõidukijuht-tisler"
+           ]
+          ]
+         },
+         {
+          "name": "Remondijagu (akud sihikutele ja suurtükiseadmetele)",
+          "n": 3,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Meister"
+           ],
+           [
+            "Sõidukijuht-elektrik (akud)"
+           ]
+          ]
+         },
+         {
+          "name": "Remondijagu (suurtükid ja tankirelvad)",
+          "n": 3,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Meister"
+           ],
+           [
+            "Sõidukijuht-elektrik (akud)"
+           ]
+          ]
+         },
+         {
+          "name": "Tehnilise luure jagu",
+          "n": 6,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            2,
+            "Vanemmeister"
+           ],
+           [
+            3,
+            "Sõidukijuht-meister"
+           ]
+          ]
+         }
+        ]
+       }
       ]
-     }
-    ]
-   },
-   {
-    "id": "remondirood",
-    "name": "Remondirood",
-    "sym": "maint",
-    "ech": "15",
-    "n": 78,
-    "ru": "Ремонтная рота (РЕМ.р)",
-    "lead": [
+     },
      {
-      "title": "Remondiroodu juhtimine",
-      "n": 4,
+      "id": "tagalarood",
+      "name": "Tagalarood",
+      "sym": "sup",
+      "ech": "15",
+      "n": 113,
+      "ru": "Рота материального обеспечения (РМО)",
       "staff": [
        [
         1,
@@ -5047,1122 +5373,1715 @@ window.STRUCTURE_DATA = {
         1,
         "Rooduvanem",
         "v-praportšik"
+       ]
+      ],
+      "kids": [
+       {
+        "id": "tagalarood-moon",
+        "name": "Autorühm (laskemoona juurdevedu)",
+        "sym": "trans",
+        "ech": "14",
+        "n": 16,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-praportšik"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "1. autojagu",
+          "n": 8,
+          "staff": [
+           [
+            "Jaoülem*"
+           ],
+           [
+            "Vanemsõidukijuht"
+           ],
+           [
+            "Vanemsõidukijuht-raadiosidemees"
+           ],
+           [
+            5,
+            "Sõidukijuht"
+           ]
+          ],
+          "note": "*1. jao ülem on rühmaülema asetäitja."
+         },
+         {
+          "name": "2. transpordijagu",
+          "n": 7,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            5,
+            "Sõidukijuht"
+           ],
+           [
+            "Sõidukijuht-granaadiheitur"
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tagalarood-kytus",
+        "name": "Autorühm (kütuse juurdevedu)",
+        "sym": "trans",
+        "ech": "14",
+        "n": 32,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-praportšik"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Kütusejagu",
+          "n": 10,
+          "staff": [
+           [
+            "Jaoülem*"
+           ],
+           [
+            "Vanemsõidukijuht-pioneer"
+           ],
+           [
+            7,
+            "Sõidukijuht"
+           ],
+           [
+            "Sõidukijuht-pioneer"
+           ]
+          ],
+          "k": 2,
+          "note": "*1. jao ülem on rühmaülema asetäitja."
+         },
+         {
+          "name": "Kütusejagu",
+          "n": 11,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Vanemsõidukijuht-pioneer"
+           ],
+           [
+            7,
+            "Sõidukijuht"
+           ],
+           [
+            "Sõidukijuht-pioneer"
+           ],
+           [
+            "Sõidukijuht-granaadiheitur"
+           ],
+           [
+            "Sõidukijuht-sidemees"
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tagalarood-toit",
+        "name": "Autorühm (toit, riided, sõjaväevarustus)",
+        "sym": "trans",
+        "ech": "14",
+        "n": 20,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-praportšik"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Autojagu",
+          "n": 7,
+          "staff": [
+           [
+            "Jaoülem*"
+           ],
+           [
+            2,
+            "Sõidukijuht"
+           ],
+           [
+            2,
+            "Sõidukijuht-kokk"
+           ],
+           [
+            2,
+            "Sõidukijuht-pagar"
+           ]
+          ],
+          "k": 2,
+          "note": "*1. jao ülem on rühmaülema asetäitja."
+         },
+         {
+          "name": "Autojagu",
+          "n": 5,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Sõidukijuht-granaadiheitur"
+           ],
+           [
+            "Sõidukijuht-sidemees"
+           ],
+           [
+            2,
+            "Sõidukijuht"
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tagalarood-majandus",
+        "name": "Majandusrühm",
+        "sym": "sup",
+        "ech": "14",
+        "n": 34,
+        "staff": [
+         [
+          1,
+          "Rühmaülem",
+          "v-praportšik"
+         ],
+         [
+          1,
+          "Operaator (soojusjaam)",
+          "rms"
+         ],
+         [
+          1,
+          "Elektrik-motorist (generaator)",
+          "rms"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Autojagu",
+          "n": 9,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Vanemsõidukijuht"
+           ],
+           [
+            "Sõidukijuht"
+           ],
+           [
+            4,
+            "Sõidukijuht-kokk"
+           ],
+           [
+            "Sõidukijuht-granaadiheitur"
+           ],
+           [
+            "Sõidukijuht-sidemees"
+           ]
+          ]
+         },
+         {
+          "name": "Autojagu",
+          "n": 7,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Vanemsõidukijuht"
+           ],
+           [
+            5,
+            "Sõidukijuht"
+           ]
+          ]
+         },
+         {
+          "name": "Väliköögijagu",
+          "n": 6,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Vanemkokk"
+           ],
+           [
+            3,
+            "Kokk"
+           ],
+           [
+            "Kokk-pagar"
+           ]
+          ]
+         },
+         {
+          "name": "Väliköögijagu",
+          "n": 5,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            3,
+            "Kokk"
+           ],
+           [
+            "Kokk-pagar"
+           ]
+          ]
+         },
+         {
+          "name": "Riideparanduse töökoda",
+          "n": 4,
+          "staff": [
+           [
+            "Töökoja ülem"
+           ],
+           [
+            2,
+            "Rätsep"
+           ],
+           [
+            "Kingsepp"
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tagalarood-laod",
+        "name": "Laod",
+        "sym": "sup",
+        "n": 6,
+        "staff": [
+         [
+          3,
+          "Laoülem"
+         ],
+         [
+          "Laojuhataja (sõjaväevarustus)"
+         ],
+         [
+          2,
+          "Laojuhataja"
+         ]
+        ]
+       },
+       {
+        "id": "tagalarood-reserv",
+        "name": "Reservladu",
+        "sym": "sup",
+        "n": 2,
+        "staff": [
+         [
+          "Laojuhataja (sõjaväevarustus)"
+         ],
+         [
+          "Laojuhataja"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "id": "meditsiinirood",
+      "name": "Meditsiinirood",
+      "sym": "med",
+      "ech": "15",
+      "n": 57,
+      "ru": "Медицинская рота (МР)",
+      "staff": [
+       [
+        1,
+        "Rooduülem-arst-spetsialist",
+        "meditsiiniteenistuse kapten"
        ],
        [
         1,
-        "Sõidukijuht-sidemees",
-        "rms"
-       ]
-      ]
-     }
-    ],
-    "kids": [
-     {
-      "id": "remondirood-soomus",
-      "name": "Soomustehnika remondirühm",
-      "sym": "maint",
-      "ech": "14",
-      "n": 20,
-      "staff": [
+        "Rooduvanem",
+        "v-praportšik"
+       ],
        [
         1,
-        "Rühmaülem",
+        "Vanemtehnik",
         "v-praportšik"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Evakuatsioonijagu",
-        "n": 4,
-        "staff": [
-         [
-          "Jaoülem-rühmaülema asetäitja"
-         ],
-         [
-          "Vanemmeister"
-         ],
-         [
-          2,
-          "Mehaanik-sõidukijuht"
-         ]
-        ]
-       },
-       {
-        "name": "Soomusmasinate remondijagu",
-        "n": 4,
-        "staff": [
-         [
-          "Jaoülem-vanemmeister (kütusesüsteemid)"
-         ],
-         [
-          "Vanemmeister"
-         ],
-         [
-          "Meister (elekter ja elektroonika)"
-         ],
-         [
-          "Sõidukijuht-elektrik"
-         ]
-        ],
-        "k": 3
-       },
-       {
-        "name": "Tehniline hooldusjagu",
-        "n": 3,
-        "staff": [
-         [
-          "Jaoülem-vanemmeister (kütusesüsteemid)"
-         ],
-         [
-          "Vanemmehaanik"
-         ],
-         [
-          "Sõidukijuht-rehviparandaja"
-         ]
-        ]
-       }
-      ]
-     },
-     {
-      "id": "remondirood-auto",
-      "name": "Autotehnika remondirühm",
-      "sym": "maint",
-      "ech": "14",
-      "n": 18,
-      "staff": [
+       ],
        [
         1,
-        "Rühmaülem",
-        "v-praportšik"
+        "Meditsiinistatistik",
+        "spetsialist"
        ]
       ],
-      "jaod": [
+      "kids": [
        {
-        "name": "Evakuatsioonijagu",
-        "n": 6,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          2,
-          "Vanemmeister"
-         ],
-         [
-          3,
-          "Sõidukijuht-meister"
-         ]
-        ]
-       },
-       {
-        "name": "Autotehnika remondijagu",
-        "n": 4,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          2,
-          "Meister"
-         ],
-         [
-          "Sõidukijuht-lukksepp"
-         ]
-        ],
-        "k": 2
-       },
-       {
-        "name": "Tehniline hooldusjagu",
-        "n": 3,
-        "staff": [
-         [
-          "Jaoülem-vanemmeister (kütusesüsteemid)"
-         ],
-         [
-          "Vanemmehaanik"
-         ],
-         [
-          "Sõidukijuht-rehviparandaja"
-         ]
-        ]
-       }
-      ]
-     },
-     {
-      "id": "remondirood-eri",
-      "name": "Eritööde remondirühm",
-      "sym": "maint",
-      "ech": "14",
-      "n": 14,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-praportšik"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Eritööde jagu (remondi- ja keevitustööd)",
-        "n": 7,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Mehaanik-plekksepp-sepp"
-         ],
-         [
-          "Keevitaja"
-         ],
-         [
-          "Lukksepp"
-         ],
-         [
-          "Sõidukijuht-keevitaja"
-         ],
-         [
-          "Sõidukijuht-tisler"
-         ],
-         [
-          "Sõidukijuht-survesüsteemid"
-         ]
-        ]
-       },
-       {
-        "name": "Elektriseadmete ja akude jagu",
-        "n": 6,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Vanemmeister-akude tehnik"
-         ],
-         [
-          "Meister-akude tehnik"
-         ],
-         [
-          "Meister-elektrik"
-         ],
-         [
-          "Sõidukijuht-akude tehnik"
-         ],
-         [
-          "Sõidukijuht-elektrik"
-         ]
-        ]
-       }
-      ]
-     },
-     {
-      "id": "remondirood-relv",
-      "name": "Relvastuse remondirühm",
-      "sym": "maint",
-      "ech": "14",
-      "n": 22,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-praportšik"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Remondijagu (suurtükid ja JTTRK)",
-        "n": 9,
-        "staff": [
-         [
-          "Jaoülem-rühmaülema asetäitja"
-         ],
-         [
-          "Vanemmeister"
-         ],
-         [
-          3,
-          "Meister"
-         ],
-         [
-          "Lukksepp"
-         ],
-         [
-          2,
-          "Sõidukijuht-elektrik"
-         ],
-         [
-          "Sõidukijuht-tisler"
-         ]
-        ]
-       },
-       {
-        "name": "Remondijagu (akud sihikutele ja suurtükiseadmetele)",
-        "n": 3,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Meister"
-         ],
-         [
-          "Sõidukijuht-elektrik (akud)"
-         ]
-        ]
-       },
-       {
-        "name": "Remondijagu (suurtükid ja tankirelvad)",
-        "n": 3,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Meister"
-         ],
-         [
-          "Sõidukijuht-elektrik (akud)"
-         ]
-        ]
-       },
-       {
-        "name": "Tehnilise luure jagu",
-        "n": 6,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          2,
-          "Vanemmeister"
-         ],
-         [
-          3,
-          "Sõidukijuht-meister"
-         ]
-        ]
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "tagalarood",
-    "name": "Tagalarood",
-    "sym": "sup",
-    "ech": "15",
-    "n": 113,
-    "ru": "Рота материального обеспечения (РМО)",
-    "staff": [
-     [
-      1,
-      "Rooduülem",
-      "kpt"
-     ],
-     [
-      1,
-      "Rooduülema asetäitja poliittöö alal",
-      "v-ltn"
-     ],
-     [
-      1,
-      "Rooduvanem",
-      "v-praportšik"
-     ]
-    ],
-    "kids": [
-     {
-      "id": "tagalarood-moon",
-      "name": "Autorühm (laskemoona juurdevedu)",
-      "sym": "trans",
-      "ech": "14",
-      "n": 16,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-praportšik"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "1. autojagu",
-        "n": 8,
-        "staff": [
-         [
-          "Jaoülem*"
-         ],
-         [
-          "Vanemsõidukijuht"
-         ],
-         [
-          "Vanemsõidukijuht-raadiosidemees"
-         ],
-         [
-          5,
-          "Sõidukijuht"
-         ]
-        ],
-        "note": "*1. jao ülem on rühmaülema asetäitja."
-       },
-       {
-        "name": "2. transpordijagu",
-        "n": 7,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          5,
-          "Sõidukijuht"
-         ],
-         [
-          "Sõidukijuht-granaadiheitur"
-         ]
-        ]
-       }
-      ]
-     },
-     {
-      "id": "tagalarood-kytus",
-      "name": "Autorühm (kütuse juurdevedu)",
-      "sym": "trans",
-      "ech": "14",
-      "n": 32,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-praportšik"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Kütusejagu",
-        "n": 10,
-        "staff": [
-         [
-          "Jaoülem*"
-         ],
-         [
-          "Vanemsõidukijuht-pioneer"
-         ],
-         [
-          7,
-          "Sõidukijuht"
-         ],
-         [
-          "Sõidukijuht-pioneer"
-         ]
-        ],
-        "k": 2,
-        "note": "*1. jao ülem on rühmaülema asetäitja."
-       },
-       {
-        "name": "Kütusejagu",
+        "id": "meditsiinirood-triaaz",
+        "name": "Vastuvõtu- ja triaažirühm",
+        "sym": "med",
+        "ech": "14",
         "n": 11,
         "staff": [
          [
-          "Jaoülem"
-         ],
-         [
-          "Vanemsõidukijuht-pioneer"
-         ],
-         [
-          7,
-          "Sõidukijuht"
-         ],
-         [
-          "Sõidukijuht-pioneer"
-         ],
-         [
-          "Sõidukijuht-granaadiheitur"
-         ],
-         [
-          "Sõidukijuht-sidemees"
-         ]
-        ]
-       }
-      ]
-     },
-     {
-      "id": "tagalarood-toit",
-      "name": "Autorühm (toit, riided, sõjaväevarustus)",
-      "sym": "trans",
-      "ech": "14",
-      "n": 20,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-praportšik"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Autojagu",
-        "n": 7,
-        "staff": [
-         [
-          "Jaoülem*"
-         ],
-         [
-          2,
-          "Sõidukijuht"
-         ],
-         [
-          2,
-          "Sõidukijuht-kokk"
-         ],
-         [
-          2,
-          "Sõidukijuht-pagar"
+          1,
+          "Rühmaülem",
+          "meditsiiniteenistuse v-ltn"
          ]
         ],
-        "k": 2,
-        "note": "*1. jao ülem on rühmaülema asetäitja."
-       },
-       {
-        "name": "Autojagu",
-        "n": 5,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Sõidukijuht-granaadiheitur"
-         ],
-         [
-          "Sõidukijuht-sidemees"
-         ],
-         [
-          2,
-          "Sõidukijuht"
-         ]
-        ]
-       }
-      ]
-     },
-     {
-      "id": "tagalarood-majandus",
-      "name": "Majandusrühm",
-      "sym": "sup",
-      "ech": "14",
-      "n": 34,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "v-praportšik"
-       ],
-       [
-        1,
-        "Operaator (soojusjaam)",
-        "rms"
-       ],
-       [
-        1,
-        "Elektrik-motorist (generaator)",
-        "rms"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Autojagu",
-        "n": 9,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Vanemsõidukijuht"
-         ],
-         [
-          "Sõidukijuht"
-         ],
-         [
-          4,
-          "Sõidukijuht-kokk"
-         ],
-         [
-          "Sõidukijuht-granaadiheitur"
-         ],
-         [
-          "Sõidukijuht-sidemees"
-         ]
+        "jaod": [
+         {
+          "name": "Vastuvõtujagu (triaaž ja evakuatsioon)",
+          "n": 5,
+          "staff": [
+           [
+            2,
+            "Velsker",
+            "praportšik"
+           ],
+           [
+            1,
+            "Sanitar-instruktor-dosimetrist",
+            "kpr"
+           ],
+           [
+            2,
+            "Sanitar",
+            "rms"
+           ]
+          ]
+         },
+         {
+          "name": "Haavatute kogumis- ja evakuatsioonijagu",
+          "n": 5,
+          "staff": [
+           [
+            1,
+            "Jaoülem-sanitar",
+            "srs"
+           ],
+           [
+            4,
+            "Sõidukijuht-sanitar",
+            "rms"
+           ]
+          ]
+         }
         ]
        },
        {
-        "name": "Autojagu",
-        "n": 7,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Vanemsõidukijuht"
-         ],
-         [
-          5,
-          "Sõidukijuht"
-         ]
-        ]
-       },
-       {
-        "name": "Väliköögijagu",
-        "n": 6,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Vanemkokk"
-         ],
-         [
-          3,
-          "Kokk"
-         ],
-         [
-          "Kokk-pagar"
-         ]
-        ]
-       },
-       {
-        "name": "Väliköögijagu",
-        "n": 5,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          3,
-          "Kokk"
-         ],
-         [
-          "Kokk-pagar"
-         ]
-        ]
-       },
-       {
-        "name": "Riideparanduse töökoda",
-        "n": 4,
-        "staff": [
-         [
-          "Töökoja ülem"
-         ],
-         [
-          2,
-          "Rätsep"
-         ],
-         [
-          "Kingsepp"
-         ]
-        ]
-       }
-      ]
-     },
-     {
-      "id": "tagalarood-laod",
-      "name": "Laod",
-      "sym": "sup",
-      "n": 6,
-      "staff": [
-       [
-        3,
-        "Laoülem"
-       ],
-       [
-        "Laojuhataja (sõjaväevarustus)"
-       ],
-       [
-        2,
-        "Laojuhataja"
-       ]
-      ]
-     },
-     {
-      "id": "tagalarood-reserv",
-      "name": "Reservladu",
-      "sym": "sup",
-      "n": 2,
-      "staff": [
-       [
-        "Laojuhataja (sõjaväevarustus)"
-       ],
-       [
-        "Laojuhataja"
-       ]
-      ]
-     }
-    ]
-   },
-   {
-    "id": "meditsiinirood",
-    "name": "Meditsiinirood",
-    "sym": "med",
-    "ech": "15",
-    "n": 57,
-    "ru": "Медицинская рота (МР)",
-    "staff": [
-     [
-      1,
-      "Rooduülem-arst-spetsialist",
-      "meditsiiniteenistuse kapten"
-     ],
-     [
-      1,
-      "Rooduvanem",
-      "v-praportšik"
-     ],
-     [
-      1,
-      "Vanemtehnik",
-      "v-praportšik"
-     ],
-     [
-      1,
-      "Meditsiinistatistik",
-      "spetsialist"
-     ]
-    ],
-    "kids": [
-     {
-      "id": "meditsiinirood-triaaz",
-      "name": "Vastuvõtu- ja triaažirühm",
-      "sym": "med",
-      "ech": "14",
-      "n": 11,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "meditsiiniteenistuse v-ltn"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Vastuvõtujagu (triaaž ja evakuatsioon)",
-        "n": 5,
-        "staff": [
-         [
-          2,
-          "Velsker",
-          "praportšik"
-         ],
-         [
-          1,
-          "Sanitar-instruktor-dosimetrist",
-          "kpr"
-         ],
-         [
-          2,
-          "Sanitar",
-          "rms"
-         ]
-        ]
-       },
-       {
-        "name": "Haavatute kogumis- ja evakuatsioonijagu",
-        "n": 5,
+        "id": "meditsiinirood-op",
+        "name": "Operatsiooni- ja sidumisrühm",
+        "sym": "med",
+        "ech": "14",
+        "n": 11,
         "staff": [
          [
           1,
-          "Jaoülem-sanitar",
-          "srs"
-         ],
-         [
-          4,
-          "Sõidukijuht-sanitar",
-          "rms"
-         ]
-        ]
-       }
-      ]
-     },
-     {
-      "id": "meditsiinirood-op",
-      "name": "Operatsiooni- ja sidumisrühm",
-      "sym": "med",
-      "ech": "14",
-      "n": 11,
-      "staff": [
-       [
-        1,
-        "Rühmaülem",
-        "meditsiiniteenistuse v-ltn"
-       ],
-       [
-        1,
-        "Operatsiooni vanemõde",
-        "v-srs"
-       ],
-       [
-        2,
-        "Operatsiooniõde",
-        "srs"
-       ],
-       [
-        1,
-        "Radioloog",
-        "kpr"
-       ],
-       [
-        1,
-        "Sanitar",
-        "kpr"
-       ],
-       [
-        2,
-        "Sõidukijuht-sanitar",
-        "rms"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Anestesioloogia- ja elustamisjagu",
-        "n": 3,
-        "staff": [
-         [
-          1,
-          "Jaoülem-arst (spetsialist)",
+          "Rühmaülem",
           "meditsiiniteenistuse v-ltn"
          ],
          [
           1,
-          "Meditsiiniõde-anestesioloog",
-          "kpr"
-         ],
-         [
-          1,
-          "Meditsiiniõde-anestesioloog",
-          "spetsialist"
-         ]
-        ]
-       }
-      ]
-     },
-     {
-      "id": "meditsiinirood-haigla",
-      "name": "Haiglarühm",
-      "sym": "med",
-      "ech": "14",
-      "n": 14,
-      "staff": [
-       [
-        1,
-        "Rühmaülem-arst",
-        "meditsiiniteenistuse v-ltn"
-       ]
-      ],
-      "jaod": [
-       {
-        "name": "Haiglajagu",
-        "n": 11,
-        "staff": [
-         [
-          2,
-          "Arst",
-          "meditsiiniteenistuse v-ltn"
-         ],
-         [
-          1,
-          "Vanemõde",
+          "Operatsiooni vanemõde",
           "v-srs"
          ],
          [
           2,
-          "Õde",
-          "spetsialist"
-         ],
-         [
-          4,
-          "Valveõde",
-          "spetsialist"
+          "Operatsiooniõde",
+          "srs"
          ],
          [
           1,
-          "Füsioterapeut",
-          "spetsialist"
+          "Radioloog",
+          "kpr"
          ],
          [
           1,
           "Sanitar",
-          "spetsialist"
+          "kpr"
+         ],
+         [
+          2,
+          "Sõidukijuht-sanitar",
+          "rms"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Anestesioloogia- ja elustamisjagu",
+          "n": 3,
+          "staff": [
+           [
+            1,
+            "Jaoülem-arst (spetsialist)",
+            "meditsiiniteenistuse v-ltn"
+           ],
+           [
+            1,
+            "Meditsiiniõde-anestesioloog",
+            "kpr"
+           ],
+           [
+            1,
+            "Meditsiiniõde-anestesioloog",
+            "spetsialist"
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "id": "meditsiinirood-haigla",
+        "name": "Haiglarühm",
+        "sym": "med",
+        "ech": "14",
+        "n": 14,
+        "staff": [
+         [
+          1,
+          "Rühmaülem-arst",
+          "meditsiiniteenistuse v-ltn"
+         ]
+        ],
+        "jaod": [
+         {
+          "name": "Haiglajagu",
+          "n": 11,
+          "staff": [
+           [
+            2,
+            "Arst",
+            "meditsiiniteenistuse v-ltn"
+           ],
+           [
+            1,
+            "Vanemõde",
+            "v-srs"
+           ],
+           [
+            2,
+            "Õde",
+            "spetsialist"
+           ],
+           [
+            4,
+            "Valveõde",
+            "spetsialist"
+           ],
+           [
+            1,
+            "Füsioterapeut",
+            "spetsialist"
+           ],
+           [
+            1,
+            "Sanitar",
+            "spetsialist"
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "id": "meditsiinirood-epid",
+        "name": "Sanitaar- ja epidemioloogiarühm",
+        "sym": "med",
+        "ech": "14",
+        "n": 7,
+        "staff": [
+         [
+          1,
+          "Rühmaülem-arst",
+          "meditsiiniteenistuse v-ltn"
+         ],
+         [
+          2,
+          "Laborant",
+          "kpr"
+         ],
+         [
+          "Sanitar-instruktor"
+         ],
+         [
+          "Sõidukijuht-elektrik"
+         ],
+         [
+          "Desinfitseerija"
+         ],
+         [
+          "Sanitar"
+         ]
+        ]
+       },
+       {
+        "id": "meditsiinirood-mp",
+        "name": "Meditsiinipunkt",
+        "sym": "med",
+        "jaod": [
+         {
+          "name": "Hambaravikabinet",
+          "n": 2,
+          "staff": [
+           [
+            1,
+            "Kabineti ülem (arst-spetsialist)",
+            "meditsiiniteenistuse v-ltn"
+           ],
+           [
+            1,
+            "Õde",
+            "spetsialist"
+           ]
+          ]
+         },
+         {
+          "name": "Meditsiinitarvete jagu",
+          "n": 3,
+          "staff": [
+           [
+            1,
+            "Jaoülem",
+            "meditsiiniteenistuse v-ltn"
+           ],
+           [
+            1,
+            "Apteegi juhataja",
+            "spetsialist"
+           ],
+           [
+            1,
+            "Lao juhataja",
+            "spetsialist"
+           ]
+          ]
+         },
+         {
+          "name": "Transpordijagu",
+          "n": 4,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            "Sõidukijuht-sidemees"
+           ],
+           [
+            "Sõidukijuht-elektrik"
+           ],
+           [
+            "Elektrik-mehaanik"
+           ]
+          ]
+         },
+         {
+          "name": "Majandusjagu",
+          "n": 3,
+          "staff": [
+           [
+            "Jaoülem"
+           ],
+           [
+            2,
+            "Kokk"
+           ]
+          ]
+         }
+        ]
+       }
+      ],
+      "eq": [
+       {
+        "name": "BMM-3",
+        "cat": "BMM-3",
+        "src": [
+         "armsnet_bmm",
+         "armyguide_bmm"
+        ]
+       }
+      ],
+      "note": "50 voodikohta."
+     },
+     {
+      "id": "mp",
+      "name": "Sõjaväepolitseirühm",
+      "sym": "mp",
+      "ech": "14",
+      "n": 15,
+      "ru": "Взвод военной полиции (ВЗВ.ВП)",
+      "staff": [
+       [
+        1,
+        "Rühmaülem",
+        "v-praportšik"
+       ]
+      ],
+      "jaod": [
+       {
+        "name": "1. jagu",
+        "n": 7,
+        "staff": [
+         [
+          "Rühmaülema asetäitja-jaoülem"
+         ],
+         [
+          5,
+          "Inspektor"
+         ],
+         [
+          "Inspektor-sõidukijuht"
+         ]
+        ]
+       },
+       {
+        "name": "2. jagu",
+        "n": 7,
+        "staff": [
+         [
+          "Vaneminspektor"
+         ],
+         [
+          5,
+          "Inspektor"
+         ],
+         [
+          "Inspektor-sõidukijuht"
          ]
         ]
        }
       ]
      },
      {
-      "id": "meditsiinirood-epid",
-      "name": "Sanitaar- ja epidemioloogiarühm",
-      "sym": "med",
+      "id": "polkuav",
+      "name": "UAV rühm",
+      "sym": "uav",
       "ech": "14",
-      "n": 7,
+      "n": 24,
+      "ru": "Взвод беспилотных летательных аппаратов (БЛА)",
       "staff": [
        [
         1,
-        "Rühmaülem-arst",
-        "meditsiiniteenistuse v-ltn"
-       ],
-       [
-        2,
-        "Laborant",
-        "kpr"
-       ],
-       [
-        "Sanitar-instruktor"
-       ],
-       [
-        "Sõidukijuht-elektrik"
-       ],
-       [
-        "Desinfitseerija"
-       ],
-       [
-        "Sanitar"
+        "Rühmaülem",
+        "v-ltn"
        ]
-      ]
-     },
-     {
-      "id": "meditsiinirood-mp",
-      "name": "Meditsiinipunkt",
-      "sym": "med",
+      ],
       "jaod": [
        {
-        "name": "Hambaravikabinet",
-        "n": 2,
-        "staff": [
-         [
-          1,
-          "Kabineti ülem (arst-spetsialist)",
-          "meditsiiniteenistuse v-ltn"
-         ],
-         [
-          1,
-          "Õde",
-          "spetsialist"
-         ]
-        ]
-       },
-       {
-        "name": "Meditsiinitarvete jagu",
-        "n": 3,
-        "staff": [
-         [
-          1,
-          "Jaoülem",
-          "meditsiiniteenistuse v-ltn"
-         ],
-         [
-          1,
-          "Apteegi juhataja",
-          "spetsialist"
-         ],
-         [
-          1,
-          "Lao juhataja",
-          "spetsialist"
-         ]
-        ]
-       },
-       {
-        "name": "Transpordijagu",
-        "n": 4,
-        "staff": [
-         [
-          "Jaoülem"
-         ],
-         [
-          "Sõidukijuht-sidemees"
-         ],
-         [
-          "Sõidukijuht-elektrik"
-         ],
-         [
-          "Elektrik-mehaanik"
-         ]
-        ]
-       },
-       {
-        "name": "Majandusjagu",
-        "n": 3,
+        "name": "Lühimaa UAV jagu",
+        "n": 7,
         "staff": [
          [
           "Jaoülem"
          ],
          [
           2,
-          "Kokk"
+          "Vanemoperaator"
+         ],
+         [
+          3,
+          "Operaator"
+         ],
+         [
+          "Sõidukijuht"
          ]
+        ]
+       },
+       {
+        "name": "Kopteri tüüpi UAV jagu",
+        "n": 8,
+        "staff": [
+         [
+          "Jaoülem"
+         ],
+         [
+          "Vanemoperaator"
+         ],
+         [
+          4,
+          "Operaator"
+         ],
+         [
+          "Operaator-pioneer"
+         ],
+         [
+          "Sõidukijuht"
+         ]
+        ]
+       },
+       {
+        "name": "FPV jagu",
+        "n": 8,
+        "staff": [
+         [
+          "Jaoülem"
+         ],
+         [
+          "Vanemoperaator"
+         ],
+         [
+          4,
+          "Operaator"
+         ],
+         [
+          "Operaator-pioneer"
+         ],
+         [
+          "Sõidukijuht"
+         ]
+        ]
+       }
+      ],
+      "eq": [
+       {
+        "name": "Orlan-10",
+        "cat": "Orlan-10",
+        "src": [
+         "natint_uav",
+         "jamestown_uav"
+        ]
+       },
+       {
+        "name": "Eleron-3",
+        "cat": "Eleron-3",
+        "src": [
+         "natint_uav",
+         "jamestown_uav"
         ]
        }
       ]
      }
     ],
-    "eq": [
-     {
-      "name": "BMM-3",
-      "cat": "BMM-3",
-      "src": [
-       "armsnet_bmm",
-       "armyguide_bmm"
-      ]
-     }
-    ],
-    "note": "50 voodikohta."
+    "note": "Vene relvajõudude motolaskurpolgu võimalik struktuur Ukraina sõja näitel (2024). Struktuur ei pruugi olla täielik.",
+    "leadNote": "Polgu juhtkond 10 ja staap 67 ametikohta."
    },
    {
-    "id": "mp",
-    "name": "Sõjaväepolitseirühm",
-    "sym": "mp",
-    "ech": "14",
-    "n": 15,
-    "ru": "Взвод военной полиции (ВЗВ.ВП)",
-    "staff": [
-     [
-      1,
-      "Rühmaülem",
-      "v-praportšik"
-     ]
-    ],
-    "jaod": [
+    "id": "d76",
+    "name": "76. kaardiväe ründedessantdiviis",
+    "sym": "aa",
+    "ech": "21",
+    "vo": "07264",
+    "kids": [
      {
-      "name": "1. jagu",
-      "n": 7,
-      "staff": [
-       [
-        "Rühmaülema asetäitja-jaoülem"
-       ],
-       [
-        5,
-        "Inspektor"
-       ],
-       [
-        "Inspektor-sõidukijuht"
-       ]
+      "id": "d76-104",
+      "name": "104. kaardiväe ründedessantpolk",
+      "sym": "aa",
+      "ech": "17",
+      "n": 1772,
+      "vo": "32515",
+      "kids": [
+       {
+        "id": "d76-104-rdp",
+        "name": "Ründedessantpataljon",
+        "sym": "aa",
+        "ech": "16",
+        "k": 2,
+        "eq": [
+         {
+          "name": "BMD-2",
+          "cat": "BMD-2",
+          "src": [
+           "grau_vdv"
+          ]
+         },
+         {
+          "name": "BTR-D",
+          "cat": "BTR-D",
+          "src": [
+           "grau_vdv"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "d76-104-ldp",
+        "name": "Õhudessantpataljon",
+        "sym": "para",
+        "ech": "16",
+        "eq": [
+         {
+          "name": "BMD-2",
+          "cat": "BMD-2",
+          "src": [
+           "grau_vdv"
+          ]
+         },
+         {
+          "name": "BTR-D",
+          "cat": "BTR-D",
+          "src": [
+           "grau_vdv"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "d76-104-spg",
+        "name": "Liikursuurtükipataljon",
+        "sym": "spg",
+        "ech": "16",
+        "eq": [
+         {
+          "name": "2S9 Nona-S",
+          "cat": "2S9 Nona",
+          "src": [
+           "grau_vdv"
+          ]
+         },
+         {
+          "name": "1V119",
+          "cat": "1V119",
+          "src": [
+           "grau_vdv"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "d76-104-otsp",
+        "name": "Õhutõrjepatarei",
+        "sym": "adaa",
+        "ech": "15",
+        "eq": [
+         {
+          "name": "BTR-ZD",
+          "cat": "BTR-ZD",
+          "src": [
+           "grau_vdv"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "d76-104-ttp",
+        "name": "Tankitõrjepatarei",
+        "sym": "atv",
+        "ech": "15",
+        "eq": [
+         {
+          "name": "BTR-RD",
+          "cat": "BTR-RD",
+          "src": [
+           "grau_vdv"
+          ]
+         },
+         {
+          "name": "2S25 Sprut-SD",
+          "cat": "2S25 Sprut-SD",
+          "src": [
+           "grau_vdv"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "d76-104-luure",
+        "name": "Luurerood",
+        "sym": "recon",
+        "ech": "15"
+       },
+       {
+        "id": "d76-104-pion",
+        "name": "Pioneerirood",
+        "sym": "eng",
+        "ech": "15"
+       },
+       {
+        "id": "d76-104-side",
+        "name": "Siderood",
+        "sym": "sig",
+        "ech": "15"
+       },
+       {
+        "id": "d76-104-log",
+        "name": "Logistikarood",
+        "sym": "sup",
+        "ech": "15"
+       },
+       {
+        "id": "d76-104-dtr",
+        "name": "Dessandi tagalarood",
+        "sym": "land",
+        "ech": "15"
+       },
+       {
+        "id": "d76-104-rem",
+        "name": "Remondirood",
+        "sym": "maint",
+        "ech": "15"
+       },
+       {
+        "id": "d76-104-kom",
+        "name": "Komandandirühm",
+        "sym": "fp",
+        "ech": "14"
+       },
+       {
+        "id": "d76-104-tbk",
+        "name": "TBK-kaitse rühm",
+        "sym": "cbrn",
+        "ech": "14"
+       },
+       {
+        "id": "d76-104-med",
+        "name": "Meditsiinirood",
+        "sym": "med",
+        "ech": "15"
+       },
+       {
+        "id": "d76-104-svj",
+        "name": "Suurtükiväe tulejuhtimisrühm",
+        "sym": "fafc",
+        "ech": "14",
+        "eq": [
+         {
+          "name": "1V119",
+          "cat": "1V119",
+          "src": [
+           "grau_vdv"
+          ]
+         }
+        ]
+       }
+      ],
+      "eq": [
+       {
+        "name": "BMD-2",
+        "cat": "BMD-2",
+        "q": "112",
+        "src": [
+         "grau_vdv"
+        ]
+       },
+       {
+        "name": "BTR-D",
+        "cat": "BTR-D",
+        "q": "41",
+        "src": [
+         "grau_vdv"
+        ]
+       },
+       {
+        "name": "BMD-1KSh",
+        "cat": "BMD-1Ksh",
+        "q": "7",
+        "src": [
+         "grau_vdv"
+        ]
+       },
+       {
+        "name": "BTR-RD",
+        "cat": "BTR-RD",
+        "q": "4",
+        "src": [
+         "grau_vdv"
+        ]
+       },
+       {
+        "name": "BTR-ZD",
+        "cat": "BTR-ZD",
+        "q": "9",
+        "src": [
+         "grau_vdv"
+        ]
+       },
+       {
+        "name": "1V119",
+        "cat": "1V119",
+        "q": "12",
+        "src": [
+         "grau_vdv"
+        ]
+       },
+       {
+        "name": "2S9 Nona-S",
+        "cat": "2S9 Nona",
+        "q": "26",
+        "src": [
+         "grau_vdv"
+        ]
+       },
+       {
+        "name": "2S25 Sprut-SD",
+        "cat": "2S25 Sprut-SD",
+        "q": "6",
+        "src": [
+         "grau_vdv"
+        ]
+       }
       ]
      },
      {
-      "name": "2. jagu",
-      "n": 7,
-      "staff": [
-       [
-        "Vaneminspektor"
-       ],
-       [
-        5,
-        "Inspektor"
-       ],
-       [
-        "Inspektor-sõidukijuht"
-       ]
+      "id": "d76-234",
+      "name": "234. kaardiväe ründedessantpolk",
+      "sym": "aa",
+      "ech": "17",
+      "n": 1772,
+      "vo": "74268",
+      "kids": [
+       {
+        "id": "d76-234-rdp",
+        "name": "Ründedessantpataljon",
+        "sym": "aa",
+        "ech": "16",
+        "k": 2,
+        "eq": [
+         {
+          "name": "BMD-2",
+          "cat": "BMD-2",
+          "src": [
+           "grau_vdv"
+          ]
+         },
+         {
+          "name": "BTR-D",
+          "cat": "BTR-D",
+          "src": [
+           "grau_vdv"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "d76-234-ldp",
+        "name": "Õhudessantpataljon",
+        "sym": "para",
+        "ech": "16",
+        "eq": [
+         {
+          "name": "BMD-2",
+          "cat": "BMD-2",
+          "src": [
+           "grau_vdv"
+          ]
+         },
+         {
+          "name": "BTR-D",
+          "cat": "BTR-D",
+          "src": [
+           "grau_vdv"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "d76-234-spg",
+        "name": "Liikursuurtükipataljon",
+        "sym": "spg",
+        "ech": "16",
+        "eq": [
+         {
+          "name": "2S9 Nona-S",
+          "cat": "2S9 Nona",
+          "src": [
+           "grau_vdv"
+          ]
+         },
+         {
+          "name": "1V119",
+          "cat": "1V119",
+          "src": [
+           "grau_vdv"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "d76-234-otsp",
+        "name": "Õhutõrjepatarei",
+        "sym": "adaa",
+        "ech": "15",
+        "eq": [
+         {
+          "name": "BTR-ZD",
+          "cat": "BTR-ZD",
+          "src": [
+           "grau_vdv"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "d76-234-ttp",
+        "name": "Tankitõrjepatarei",
+        "sym": "atv",
+        "ech": "15",
+        "eq": [
+         {
+          "name": "BTR-RD",
+          "cat": "BTR-RD",
+          "src": [
+           "grau_vdv"
+          ]
+         },
+         {
+          "name": "2S25 Sprut-SD",
+          "cat": "2S25 Sprut-SD",
+          "src": [
+           "grau_vdv"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "d76-234-luure",
+        "name": "Luurerood",
+        "sym": "recon",
+        "ech": "15"
+       },
+       {
+        "id": "d76-234-pion",
+        "name": "Pioneerirood",
+        "sym": "eng",
+        "ech": "15"
+       },
+       {
+        "id": "d76-234-side",
+        "name": "Siderood",
+        "sym": "sig",
+        "ech": "15"
+       },
+       {
+        "id": "d76-234-log",
+        "name": "Logistikarood",
+        "sym": "sup",
+        "ech": "15"
+       },
+       {
+        "id": "d76-234-dtr",
+        "name": "Dessandi tagalarood",
+        "sym": "land",
+        "ech": "15"
+       },
+       {
+        "id": "d76-234-rem",
+        "name": "Remondirood",
+        "sym": "maint",
+        "ech": "15"
+       },
+       {
+        "id": "d76-234-kom",
+        "name": "Komandandirühm",
+        "sym": "fp",
+        "ech": "14"
+       },
+       {
+        "id": "d76-234-tbk",
+        "name": "TBK-kaitse rühm",
+        "sym": "cbrn",
+        "ech": "14"
+       },
+       {
+        "id": "d76-234-med",
+        "name": "Meditsiinirood",
+        "sym": "med",
+        "ech": "15"
+       },
+       {
+        "id": "d76-234-svj",
+        "name": "Suurtükiväe tulejuhtimisrühm",
+        "sym": "fafc",
+        "ech": "14",
+        "eq": [
+         {
+          "name": "1V119",
+          "cat": "1V119",
+          "src": [
+           "grau_vdv"
+          ]
+         }
+        ]
+       }
+      ],
+      "eq": [
+       {
+        "name": "BMD-2",
+        "cat": "BMD-2",
+        "q": "112",
+        "src": [
+         "grau_vdv"
+        ]
+       },
+       {
+        "name": "BTR-D",
+        "cat": "BTR-D",
+        "q": "41",
+        "src": [
+         "grau_vdv"
+        ]
+       },
+       {
+        "name": "BMD-1KSh",
+        "cat": "BMD-1Ksh",
+        "q": "7",
+        "src": [
+         "grau_vdv"
+        ]
+       },
+       {
+        "name": "BTR-RD",
+        "cat": "BTR-RD",
+        "q": "4",
+        "src": [
+         "grau_vdv"
+        ]
+       },
+       {
+        "name": "BTR-ZD",
+        "cat": "BTR-ZD",
+        "q": "9",
+        "src": [
+         "grau_vdv"
+        ]
+       },
+       {
+        "name": "1V119",
+        "cat": "1V119",
+        "q": "12",
+        "src": [
+         "grau_vdv"
+        ]
+       },
+       {
+        "name": "2S9 Nona-S",
+        "cat": "2S9 Nona",
+        "q": "26",
+        "src": [
+         "grau_vdv"
+        ]
+       },
+       {
+        "name": "2S25 Sprut-SD",
+        "cat": "2S25 Sprut-SD",
+        "q": "6",
+        "src": [
+         "grau_vdv"
+        ]
+       }
       ]
+     },
+     {
+      "id": "d76-237",
+      "name": "237. kaardiväe ründedessantpolk",
+      "sym": "aa",
+      "ech": "17",
+      "vo": "12865",
+      "kids": [
+       {
+        "id": "d76-237-rdp",
+        "name": "Ründedessantpataljon",
+        "sym": "aa",
+        "ech": "16",
+        "k": 2
+       },
+       {
+        "id": "d76-237-ldp",
+        "name": "Õhudessantpataljon",
+        "sym": "para",
+        "ech": "16"
+       },
+       {
+        "id": "d76-237-spg",
+        "name": "Liikursuurtükipataljon",
+        "sym": "spg",
+        "ech": "16"
+       },
+       {
+        "id": "d76-237-otsp",
+        "name": "Õhutõrjepatarei",
+        "sym": "adaa",
+        "ech": "15"
+       },
+       {
+        "id": "d76-237-ttp",
+        "name": "Tankitõrjepatarei",
+        "sym": "atv",
+        "ech": "15"
+       },
+       {
+        "id": "d76-237-luure",
+        "name": "Luurerood",
+        "sym": "recon",
+        "ech": "15"
+       },
+       {
+        "id": "d76-237-pion",
+        "name": "Pioneerirood",
+        "sym": "eng",
+        "ech": "15"
+       },
+       {
+        "id": "d76-237-side",
+        "name": "Siderood",
+        "sym": "sig",
+        "ech": "15"
+       },
+       {
+        "id": "d76-237-log",
+        "name": "Logistikarood",
+        "sym": "sup",
+        "ech": "15"
+       },
+       {
+        "id": "d76-237-dtr",
+        "name": "Dessandi tagalarood",
+        "sym": "land",
+        "ech": "15"
+       },
+       {
+        "id": "d76-237-rem",
+        "name": "Remondirood",
+        "sym": "maint",
+        "ech": "15"
+       },
+       {
+        "id": "d76-237-kom",
+        "name": "Komandandirühm",
+        "sym": "fp",
+        "ech": "14"
+       },
+       {
+        "id": "d76-237-tbk",
+        "name": "TBK-kaitse rühm",
+        "sym": "cbrn",
+        "ech": "14"
+       },
+       {
+        "id": "d76-237-med",
+        "name": "Meditsiinirood",
+        "sym": "med",
+        "ech": "15"
+       },
+       {
+        "id": "d76-237-svj",
+        "name": "Suurtükiväe tulejuhtimisrühm",
+        "sym": "fafc",
+        "ech": "14"
+       }
+      ]
+     },
+     {
+      "id": "d76-1140",
+      "name": "1140. kaardiväe suurtükiväepolk",
+      "sym": "art",
+      "ech": "17",
+      "n": 563,
+      "vo": "45377",
+      "kids": [
+       {
+        "id": "d76-1140-mp",
+        "name": "Meditsiinipunkt",
+        "sym": "med"
+       },
+       {
+        "id": "d76-1140-rem",
+        "name": "Remondirühm",
+        "sym": "maint",
+        "ech": "14"
+       },
+       {
+        "id": "d76-1140-log",
+        "name": "Logistikarood",
+        "sym": "sup",
+        "ech": "15"
+       },
+       {
+        "id": "d76-1140-dtr",
+        "name": "Dessandi tagalarood",
+        "sym": "land",
+        "ech": "15"
+       },
+       {
+        "id": "d76-1140-how",
+        "name": "Järelveetav haubitsapataljon",
+        "sym": "art",
+        "ech": "16",
+        "eq": [
+         {
+          "name": "D-30",
+          "cat": "D-30",
+          "src": [
+           "grau_vdv"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "d76-1140-spg",
+        "name": "Liikursuurtükipataljon",
+        "sym": "spg",
+        "ech": "16",
+        "eq": [
+         {
+          "name": "2S9 Nona",
+          "cat": "2S9 Nona",
+          "src": [
+           "grau_vdv"
+          ]
+         },
+         {
+          "name": "1V119",
+          "cat": "1V119",
+          "src": [
+           "grau_vdv"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "d76-1140-tjl",
+        "name": "Suurtükiväe juhtimis- ja luurepatarei",
+        "sym": "tahq",
+        "ech": "15",
+        "eq": [
+         {
+          "name": "1V119",
+          "cat": "1V119",
+          "src": [
+           "grau_vdv"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "d76-1140-ttp",
+        "name": "Tankitõrjepatarei",
+        "sym": "atv",
+        "ech": "15",
+        "eq": [
+         {
+          "name": "BTR-RD",
+          "cat": "BTR-RD",
+          "src": [
+           "grau_vdv"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "d76-1140-ltt",
+        "name": "Tankitõrjerühm",
+        "sym": "atarm",
+        "ech": "14",
+        "eq": [
+         {
+          "name": "2S25 Sprut-SD",
+          "cat": "2S25 Sprut-SD",
+          "src": [
+           "grau_vdv"
+          ]
+         }
+        ]
+       }
+      ],
+      "eq": [
+       {
+        "name": "D-30",
+        "cat": "D-30",
+        "q": "12",
+        "src": [
+         "grau_vdv"
+        ]
+       },
+       {
+        "name": "2S9 Nona",
+        "cat": "2S9 Nona",
+        "q": "18",
+        "src": [
+         "grau_vdv"
+        ]
+       },
+       {
+        "name": "BTR-RD",
+        "cat": "BTR-RD",
+        "q": "5",
+        "src": [
+         "grau_vdv"
+        ]
+       },
+       {
+        "name": "1V119",
+        "cat": "1V119",
+        "q": "10",
+        "src": [
+         "grau_vdv"
+        ]
+       },
+       {
+        "name": "2S25 Sprut-SD",
+        "cat": "2S25 Sprut-SD",
+        "q": "3",
+        "src": [
+         "grau_vdv"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "d76-4ot",
+      "name": "4. õhutõrjepolk",
+      "sym": "adgen",
+      "ech": "17",
+      "n": 158,
+      "vo": "81851",
+      "kids": [
+       {
+        "id": "d76-4ot-tj",
+        "name": "Tulejuhtimisrühm",
+        "sym": "adfc",
+        "ech": "14"
+       },
+       {
+        "id": "d76-4ot-otr",
+        "name": "Õhutõrjeraketipatarei",
+        "sym": "ad",
+        "ech": "15",
+        "stack": true,
+        "eq": [
+         {
+          "name": "Strela-10MN",
+          "cat": "STRELA-10/SA-13 Gopher",
+          "src": [
+           "grau_vdv"
+          ]
+         }
+        ],
+        "note": "Allika skeemil on patarei kujutatud mitmekordsena; patareide arvu allikas ei märgi."
+       },
+       {
+        "id": "d76-4ot-ots",
+        "name": "Õhutõrjepatarei",
+        "sym": "adgun",
+        "ech": "15",
+        "eq": [
+         {
+          "name": "BTR-ZD",
+          "cat": "BTR-ZD",
+          "src": [
+           "grau_vdv"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "d76-4ot-toe",
+        "name": "Toetusrühm",
+        "sym": "sup",
+        "ech": "14"
+       }
+      ],
+      "eq": [
+       {
+        "name": "Strela-10MN",
+        "cat": "STRELA-10/SA-13 Gopher",
+        "q": "12",
+        "src": [
+         "grau_vdv"
+        ]
+       },
+       {
+        "name": "BTR-ZD",
+        "cat": "BTR-ZD",
+        "q": "6",
+        "src": [
+         "grau_vdv"
+        ]
+       },
+       {
+        "name": "BTR-D",
+        "cat": "BTR-D",
+        "q": "14",
+        "src": [
+         "grau_vdv"
+        ]
+       },
+       {
+        "name": "BMD-1KSh",
+        "cat": "BMD-1Ksh",
+        "q": "1",
+        "src": [
+         "grau_vdv"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "d76-124tp",
+      "name": "124. tankipataljon",
+      "sym": "armor",
+      "ech": "16"
+     },
+     {
+      "id": "d76-175lp",
+      "name": "175. luurepataljon",
+      "sym": "recon",
+      "ech": "16",
+      "vo": "54399"
+     },
+     {
+      "id": "d76-656pp",
+      "name": "656. pioneeripataljon",
+      "sym": "eng",
+      "ech": "16",
+      "vo": "45293"
+     },
+     {
+      "id": "d76-728sp",
+      "name": "728. sidepataljon",
+      "sym": "sig",
+      "ech": "16",
+      "vo": "24538"
+     },
+     {
+      "id": "d76-35med",
+      "name": "35. meditsiinisalk",
+      "sym": "medair",
+      "vo": "64833"
+     },
+     {
+      "id": "d76-1682log",
+      "name": "1682. logistikapataljon",
+      "sym": "sup",
+      "ech": "16",
+      "vo": "42689"
+     },
+     {
+      "id": "d76-968dtr",
+      "name": "968. dessandi tagalarood",
+      "sym": "land",
+      "ech": "15",
+      "vo": "77011"
+     },
+     {
+      "id": "d76-ev",
+      "name": "Elektroonilise võitluse rood",
+      "sym": "ew",
+      "ech": "15"
+     },
+     {
+      "id": "d76-uav",
+      "name": "UAV pataljon",
+      "sym": "uav",
+      "ech": "16"
      }
-    ]
-   },
-   {
-    "id": "polkuav",
-    "name": "UAV rühm",
-    "sym": "uav",
-    "ech": "14",
-    "n": 24,
-    "ru": "Взвод беспилотных летательных аппаратов (БЛА)",
-    "staff": [
-     [
-      1,
-      "Rühmaülem",
-      "v-ltn"
-     ]
     ],
-    "jaod": [
-     {
-      "name": "Lühimaa UAV jagu",
-      "n": 7,
-      "staff": [
-       [
-        "Jaoülem"
-       ],
-       [
-        2,
-        "Vanemoperaator"
-       ],
-       [
-        3,
-        "Operaator"
-       ],
-       [
-        "Sõidukijuht"
-       ]
-      ]
-     },
-     {
-      "name": "Kopteri tüüpi UAV jagu",
-      "n": 8,
-      "staff": [
-       [
-        "Jaoülem"
-       ],
-       [
-        "Vanemoperaator"
-       ],
-       [
-        4,
-        "Operaator"
-       ],
-       [
-        "Operaator-pioneer"
-       ],
-       [
-        "Sõidukijuht"
-       ]
-      ]
-     },
-     {
-      "name": "FPV jagu",
-      "n": 8,
-      "staff": [
-       [
-        "Jaoülem"
-       ],
-       [
-        "Vanemoperaator"
-       ],
-       [
-        4,
-        "Operaator"
-       ],
-       [
-        "Operaator-pioneer"
-       ],
-       [
-        "Sõidukijuht"
-       ]
-      ]
-     }
-    ],
-    "eq": [
-     {
-      "name": "Orlan-10",
-      "cat": "Orlan-10",
-      "src": [
-       "natint_uav",
-       "jamestown_uav"
-      ]
-     },
-     {
-      "name": "Eleron-3",
-      "cat": "Eleron-3",
-      "src": [
-       "natint_uav",
-       "jamestown_uav"
-      ]
-     }
-    ]
+    "note": "Paiknemine: Pihkva (Leningradi sõjaväeringkond)."
    }
-  ],
-  "note": "Vene relvajõudude motolaskurpolgu võimalik struktuur Ukraina sõja näitel (2024). Struktuur ei pruugi olla täielik.",
-  "leadNote": "Polgu juhtkond 10 ja staap 67 ametikohta."
+  ]
  },
  "sources": {
   "pdf": {
@@ -6340,6 +7259,14 @@ window.STRUCTURE_DATA = {
   "ebmil_eng": {
    "name": "Doutrina Militar Terrestre (eb.mil.br): Russian engineer units",
    "url": "https://ebrevistas.eb.mil.br/DMT/article/download/10925/8807"
+  },
+  "lbua_uav": {
+   "name": "LB.ua: Russia’s unmanned systems battalions (03.03.2026), 76. diviisi mehitamata süsteemide pataljon",
+   "url": "https://en.lb.ua/news/2026/03/03/37574_heat_small_sky.html"
+  },
+  "grau_vdv": {
+   "name": "L. Grau, C. Bartles. The Russian Way of War: The History, Force Structure, and Tactics of the Russian Airborne Troops (General Tadeusz Kościuszko Military University of Land Forces, 2026), lk 119–121 (76. kaardiväe õhuründediviisi koosseis)",
+   "url": ""
   }
  }
 };
