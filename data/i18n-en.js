@@ -74,7 +74,7 @@ window.I18N_DATA = {
     "Pioneeriüksus": "Engineer unit",
     "Motolaskurbrigaad kaitses": "Motor rifle brigade in the defence",
     "Maastik on illustratiivne. Allikas: ATP 7-100.1 Russian Tactics (2024), 6. peatükk.": "The terrain is illustrative. Source: ATP 7-100.1 Russian Tactics (2024), chapter 6.",
-    "Kaks motolaskurpataljoni esimeses ešelonis, üks teises. Pataljonides on kaks roodu ees ja üks taga. Teine kaevik on 400–600 m esimesest, kolmas 600–1000 m teisest ja neljas 600–1000 m kolmandast. Vali kiht, et näha selgitust.": "Two motor rifle battalions in the first echelon, one in the second. Each battalion has two companies forward and one behind. The second trench is 400–600 m behind the first, the third 600–1000 m behind the second and the fourth 600–1000 m behind the third. Choose a layer to see an explanation.",
+    "Kaks motolaskurpataljoni esimeses ešelonis, üks teises. Pataljonides on kaks roodu ees ja üks taga. Teine kaevik on 400–600 m esimesest, kolmas 600–1000 m teisest ja neljas 600–1000 m kolmandast. Brigaadi kaitsepositsioonide laius on üldiselt 15–20 km. Vali kiht, et näha selgitust.": "Two motor rifle battalions in the first echelon, one in the second. Each battalion has two companies forward and one behind. The second trench is 400–600 m behind the first, the third 600–1000 m behind the second and the fourth 600–1000 m behind the third. The brigade defensive positions are generally 15–20 km wide. Choose a layer to see an explanation.",
     "1. ešelon": "1st echelon",
     "2. ešelon": "2nd echelon",
     "Suurtükigrupp": "Artillery group",
