@@ -657,7 +657,7 @@ const CATEGORIES = [
   { label: "BaoFeng UV-5R/BaoFeng BF-F8", group: "radios", type: "Raadiojaam", cat: "BaoFeng UV-5R/BaoFeng BF-F8", files: ["Baofeng_UV-5R_transceiver_5.jpg"] },
   { label: "TA-57", group: "radios", type: "Välitelefon", cat: "TA-57", files: ["TA-57.JPG"] },
   { label: "R-438 Barrier-T", group: "radios", type: "Satelliitside kompleks", cat: "R-438", files: ["R-438M_-_4thTankDivisionOpenDay17p2-46.jpg"] },
-  { label: "R-169P-2 Granit", group: "radios", type: "Raadiojaam", cat: "R-169P-2 Granit", aka: ["Granit-P-2", "R-169"], files: ["images/radio/granit.jpg] },
+  { label: "R-169P-2 Granit", group: "radios", type: "Raadiojaam", cat: "R-169P-2 Granit", aka: ["Granit-P-2", "R-169"], files: ["images/radio/granit.jpg"] },
   { label: "R-169P-1 MKM Granit", group: "radios", type: "Raadiojaam", cat: "R-169P-1 MKM Granit", aka: ["Granit", "R-169"], files: ["images/radio/r-169p.jfif"] },
   { label: "R-168-5KN-K Akveduk", group: "radios", type: "Raadiojaam", cat: "R-168-5KN-k Akveduk", aka: ["Akveduk-5KN", "Aqueduct"], files: ["R-168-5KN-K_-_4thTankDivisionOpenDay17p2-40.jpg"] },
 
