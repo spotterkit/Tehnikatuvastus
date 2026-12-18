@@ -292,7 +292,7 @@ def scheme_brigaadikaitse():
       'id': 'brigaadikaitse', 'name': 'Motolaskurbrigaad kaitses',
       'map': 'images/tactics/brigaadikaitse.svg', 'w': 1314, 'h': 601, 'sym': 0.173, 'k': 1.6,
       'source': 'ATP 7-100.1 Russian Tactics (2024), 6. peatükk',
-      'desc': 'Kaks motolaskurpataljoni esimeses ešelonis, üks teises. Pataljonides on kaks roodu ees ja üks taga. Teine kaevik on 400–600 m esimesest, kolmas 600–1000 m teisest ja neljas 600–1000 m kolmandast. Vali kiht, et näha selgitust.',
+      'desc': 'Kaks motolaskurpataljoni esimeses ešelonis, üks teises. Pataljonides on kaks roodu ees ja üks taga. Teine kaevik on 400–600 m esimesest, kolmas 600–1000 m teisest ja neljas 600–1000 m kolmandast. Brigaadi kaitsepositsioonide laius on üldiselt 15–20 km. Vali kiht, et näha selgitust.',
       'phases': [], 'layers': LAYERS, 'letters': [], 'units': units, 'graphics': G,
     }
 
