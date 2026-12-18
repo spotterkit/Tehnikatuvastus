@@ -125,9 +125,8 @@ function render(){
   renderQuiz();
 }
 
-const CREDIT = `<div class="sy-credit">Kõik märgid on vastase üksused. Tingmärgid: DISA MIL-STD-2525D ametlikud SVG osad
-  (vastavad maaväe üksustel APP-6(D)-le), mõnel märgil kinnitatud asendus (images/symbols/ovr_*),
-  <a href="images/symbols/LICENSE.txt" target="_blank" rel="noopener">litsents</a>.</div>`;
+// Allikaviide eemaldatud kasutaja soovil (18.12.2026); litsents jääb hoidlasse images/symbols/LICENSE.txt.
+const CREDIT = '';
 
 // ---------------------------------------------------------------------------
 // Menüü

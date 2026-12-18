@@ -1,5 +1,5 @@
 // ============================================================================
-// STRUKTUURID: motolaskurpolgu võimalik struktuur (2024) ja 76. kaardiväe ründedessantdiviis
+// STRUKTUURID: motolaskurpolgu võimalik struktuur (2024) ja 76. ründedessantdiviis
 // Avalehe nupp „Struktuurid“ avab struktuuride nimekirja (juur `list: true`), sealt polgu või diviisi skeemi. Liikumine samm-sammult: klõps alluval üksusel avab
 // selle skeemi (kui tal on alluvaid) või üksuse info. Üleval on rada (Motolaskurpolk › Tankipataljon).
 // Üksuse infos: isikkoosseis, juhtimine, jaod ja ametikohad, vene nimi, varustus (masinad, relvad, seadmed).
@@ -50,9 +50,9 @@ const SYM = {
   art:     ['icon_10130300.svg'],
   adgen:   ['icon_10130100_3.svg'],
   adgun:   ['icon_10130101_3.svg'],
-  adfc:    ['icon_10130100_3.svg'],
+  adfc:    ['icon_10130100_3.svg'],                                         // õhutõrje kaar + FC keskel (kasutaja 18.12)
   fafc:    ['icon_10130300.svg'],                                            // suurtükiväe tulejuhtimine: täpp + FC (kasutaja 18.12)
-  atv:     ['ovr_10120400_3.svg', 'mod1_10011.svg'],                         // tankitõrje + V (kasutaja 18.12)                                         // õhutõrje kaar + FC keskel (kasutaja 18.12)
+  atv:     ['icon_10120401_3.svg', 'mod1_10011.svg'],                         // tankitõrje (soomustatud, ovaal) + V (kasutaja 18.12)
   atarm:   ['icon_10120401_3.svg'],
   tahq:    ['icon_10130302_3.svg', 'ovr_juhtimine_joon_v.svg', 'mod1_10011.svg'],   // kasutaja 18.12
   adaa:    ['icon_10130102_3.svg', 'mod1_10011.svg'],                            // kasutaja 18.12

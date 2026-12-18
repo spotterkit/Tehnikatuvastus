@@ -249,7 +249,7 @@ function renderList(){
     const img = el('img');
     img.src = s.map; img.alt = ''; img.loading = 'lazy';
     const txt = el('div');
-    txt.append(el('div', 'nm', s.name), el('div', 'meta', 'Faasid ' + s.phases.map(p => p.id).join(', ')));
+    txt.append(el('div', 'nm', s.name));
     b.append(img, txt);
     b.addEventListener('click', () => go(s.id));
     list.appendChild(b);
