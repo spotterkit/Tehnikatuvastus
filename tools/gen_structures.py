@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genereerib data/structures.js (motolaskurpolgu võimalik struktuur 2024 + 76. kaardiväe ründedessantdiviis).
+"""Genereerib data/structures.js (motolaskurpolgu võimalik struktuur 2024 + 76. ründedessantdiviis).
 
 Kasutus: python3 tools/gen_structures.py data/structures.js
 Allikas: projekti fail 20241230_A_RUS_DIVIIS_POLK_STRUKTUUR_V1.pdf, lk 10–25 (AVALIK).
@@ -118,7 +118,7 @@ SOURCES = {
     'lbua_uav': {'name': 'LB.ua: Russia’s unmanned systems battalions (03.03.2026), 76. diviisi mehitamata süsteemide pataljon',
                  'url': 'https://en.lb.ua/news/2026/03/03/37574_heat_small_sky.html'},
     'grau_vdv': {'name': 'L. Grau, C. Bartles. The Russian Way of War: The History, Force Structure, and Tactics of the Russian Airborne Troops '
-                         '(General Tadeusz Kościuszko Military University of Land Forces, 2026), lk 119–121 (76. kaardiväe õhuründediviisi koosseis)',
+                         '(General Tadeusz Kościuszko Military University of Land Forces, 2026), lk 119–121 (76. õhuründediviisi koosseis)',
                  'url': ''},
 }
 
@@ -658,7 +658,7 @@ polk = U('polk', 'Motolaskurpolk', 'ml', '17', 3549, ru='Мотострелко�
 polk['leadNote'] = 'Polgu juhtkond 10 ja staap 67 ametikohta.'
 
 # ---------------------------------------------------------------------------
-# 76. kaardiväe ründedessantdiviis (Grau, Bartles 2026, lk 119–121). Üks ühele allika skeemidega:
+# 76. ründedessantdiviis (Grau, Bartles 2026, lk 119–121). Üks ühele allika skeemidega:
 # ainult allikas nimetatud üksused, isikkoosseis ja varustus (kogused allika järgi, polgu tasemel, sest allikas
 # alluvate kaupa ei jaota). Kataloogis puuduvad (BMD-1R, R-149BMRD) jäävad välja (kasutaja 03.12.2026).
 # Tingmärgid (kasutaja 18.12): ründedessant = soomusjalavägi (10121102) + Air Mobile/Air Assault (mod1 01);
@@ -678,7 +678,7 @@ def vdv_regiment(num, vo, n, eq):
     p = f'd76-{num}'
     has = bool(eq)
     se = (lambda rows: sub_eq(rows)) if has else (lambda rows: [])
-    return U(p, f'{num}. kaardiväe ründedessantpolk', 'aa', '17', n, vo=vo, eq=eq, kids=[
+    return U(p, f'{num}. ründedessantpolk', 'aa', '17', n, vo=vo, eq=eq, kids=[
         U(p + '-rdp', 'Ründedessantpataljon', 'aa', '16', None, k=2, eq=se([('BMD-2', 'BMD-2'), ('BTR-D', 'BTR-D')])),
         U(p + '-ldp', 'Õhudessantpataljon', 'para', '16', None, eq=se([('BMD-2', 'BMD-2'), ('BTR-D', 'BTR-D')])),
         U(p + '-spg', 'Liikursuurtükipataljon', 'spg', '16', None, eq=se([('2S9 Nona-S', '2S9 Nona'), ('1V119', '1V119')])),
@@ -702,7 +702,7 @@ AA_REG_EQ = [('BMD-2', 'BMD-2', '112'), ('BTR-D', 'BTR-D', '41'), ('BMD-1KSh', '
              ('BTR-RD', 'BTR-RD', '4'), ('BTR-ZD', 'BTR-ZD', '9'), ('1V119', '1V119', '12'),
              ('2S9 Nona-S', '2S9 Nona', '26'), ('2S25 Sprut-SD', '2S25 Sprut-SD', '6')]
 
-sp1140 = U('d76-1140', '1140. kaardiväe suurtükiväepolk', 'art', '17', 563, vo='45377',
+sp1140 = U('d76-1140', '1140. suurtükiväepolk', 'art', '17', 563, vo='45377',
     eq=vdv_eq([('D-30', 'D-30', '12'), ('2S9 Nona', '2S9 Nona', '18'), ('BTR-RD', 'BTR-RD', '5'),
                ('1V119', '1V119', '10'), ('2S25 Sprut-SD', '2S25 Sprut-SD', '3')]),
     kids=[U('d76-1140-mp', 'Meditsiinipunkt', 'med', None, None),
@@ -725,7 +725,7 @@ otp4 = U('d76-4ot', '4. õhutõrjepolk', 'adgen', '17', 158, vo='81851',
           U('d76-4ot-ots', 'Õhutõrjepatarei', 'adgun', '15', None, eq=sub_eq([('BTR-ZD', 'BTR-ZD')])),
           U('d76-4ot-toe', 'Toetusrühm', 'sup', '14', None)])
 
-div76 = U('d76', '76. kaardiväe ründedessantdiviis', 'aa', '21', None, vo='07264',
+div76 = U('d76', '76. ründedessantdiviis', 'aa', '21', None, vo='07264',
     note='Paiknemine: Pihkva (Leningradi sõjaväeringkond).',
     kids=[vdv_regiment(104, '32515', 1772, vdv_eq(AA_REG_EQ)),
           vdv_regiment(234, '74268', 1772, vdv_eq(AA_REG_EQ)),
@@ -743,14 +743,14 @@ div76 = U('d76', '76. kaardiväe ründedessantdiviis', 'aa', '21', None, vo='072
           U('d76-uav', 'UAV pataljon', 'uav', '16', None),
           ])  # 201. kullerteenistus jäetud välja (kasutaja 18.12)
 
-# Juur: struktuuride nimekiri (Struktuurid › Motolaskurpolk / 76. kaardiväe ründedessantdiviis)
+# Juur: struktuuride nimekiri (Struktuurid › Motolaskurpolk / 76. ründedessantdiviis)
 root = {'id': 'root', 'name': 'Struktuurid', 'list': True, 'kids': [polk, div76]}
 
 DATA = {'version': 2, 'asOf': 2024, 'root': root, 'sources': SOURCES}
 
 out = sys.argv[1]
 body = json.dumps(DATA, ensure_ascii=False, indent=1)
-header = ('// Struktuurid: motolaskurpolgu võimalik struktuur (2024) ja 76. kaardiväe ründedessantdiviis. Kasutab structures.js.\n'
+header = ('// Struktuurid: motolaskurpolgu võimalik struktuur (2024) ja 76. ründedessantdiviis. Kasutab structures.js.\n'
           '// Genereeritud (gen_structures.py). Allikad: Kaitseväe AVALIK skeem, lk 10–25 (polk); Grau, Bartles 2026, lk 119–121\n'
           '// (diviis); masinad: väli src -> sources. Äpp allikaid ei näita.\n')
 open(out, 'w', encoding='utf-8').write(header + 'window.STRUCTURE_DATA = ' + body + ';\n')
