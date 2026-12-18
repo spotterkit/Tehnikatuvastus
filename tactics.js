@@ -29,7 +29,7 @@ const CSS = `
 #tacticsScreen .tk-list{display:grid;gap:12px;max-width:640px;margin:0 auto;}
 #tacticsScreen .tk-item{white-space:normal;display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--panel-2);padding:10px;cursor:pointer;color:inherit;font:inherit;letter-spacing:0;text-transform:none;font-weight:400;min-height:0;width:100%;box-sizing:border-box;}
 #tacticsScreen .tk-item:hover,#tacticsScreen .tk-item:focus-visible{border-color:var(--olive);}
-#tacticsScreen .tk-item img{width:120px;flex:0 0 auto;display:block;border:1px solid var(--line);}
+#tacticsScreen .tk-item img{width:120px;height:82px;object-fit:cover;object-position:left center;flex:0 0 auto;display:block;border:1px solid var(--line);}
 #tacticsScreen .tk-item .nm{font-size:15px;font-weight:600;color:var(--bone);line-height:1.3;}
 #tacticsScreen .tk-item .meta{font-size:12px;color:var(--bone-dim);margin-top:4px;line-height:1.4;}
 #tacticsScreen .tk-name{font-size:17px;font-weight:600;color:var(--bone);margin:0 0 10px;line-height:1.3;}
@@ -328,6 +328,7 @@ function select(g, info){
     const u = byId && byId.get(id);
     (u && u.eq || []).forEach(e => { if(e.cat && !cats.includes(e.cat)) cats.push(e.cat); });
   });
+  (info.cats || []).forEach(c => { if(!cats.includes(c)) cats.push(c); });   // skeemi enda lisaseosed kataloogi
   const entries = cats.map(catalogEntry).filter(Boolean);
   if(entries.length){
     const row = el('div', 'tk-eq');
