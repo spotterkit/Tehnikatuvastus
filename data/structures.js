@@ -1,4 +1,4 @@
-// Struktuurid: motolaskurpolgu võimalik struktuur (2024) ja 76. kaardiväe ründedessantdiviis. Kasutab structures.js.
+// Struktuurid: motolaskurpolgu võimalik struktuur (2024) ja 76. ründedessantdiviis. Kasutab structures.js.
 // Genereeritud (gen_structures.py). Allikad: Kaitseväe AVALIK skeem, lk 10–25 (polk); Grau, Bartles 2026, lk 119–121
 // (diviis); masinad: väli src -> sources. Äpp allikaid ei näita.
 window.STRUCTURE_DATA = {
@@ -6171,14 +6171,14 @@ window.STRUCTURE_DATA = {
    },
    {
     "id": "d76",
-    "name": "76. kaardiväe ründedessantdiviis",
+    "name": "76. ründedessantdiviis",
     "sym": "aa",
     "ech": "21",
     "vo": "07264",
     "kids": [
      {
       "id": "d76-104",
-      "name": "104. kaardiväe ründedessantpolk",
+      "name": "104. ründedessantpolk",
       "sym": "aa",
       "ech": "17",
       "n": 1772,
@@ -6427,7 +6427,7 @@ window.STRUCTURE_DATA = {
      },
      {
       "id": "d76-234",
-      "name": "234. kaardiväe ründedessantpolk",
+      "name": "234. ründedessantpolk",
       "sym": "aa",
       "ech": "17",
       "n": 1772,
@@ -6676,7 +6676,7 @@ window.STRUCTURE_DATA = {
      },
      {
       "id": "d76-237",
-      "name": "237. kaardiväe ründedessantpolk",
+      "name": "237. ründedessantpolk",
       "sym": "aa",
       "ech": "17",
       "vo": "12865",
@@ -6776,7 +6776,7 @@ window.STRUCTURE_DATA = {
      },
      {
       "id": "d76-1140",
-      "name": "1140. kaardiväe suurtükiväepolk",
+      "name": "1140. suurtükiväepolk",
       "sym": "art",
       "ech": "17",
       "n": 563,
@@ -7265,7 +7265,7 @@ window.STRUCTURE_DATA = {
    "url": "https://en.lb.ua/news/2026/03/03/37574_heat_small_sky.html"
   },
   "grau_vdv": {
-   "name": "L. Grau, C. Bartles. The Russian Way of War: The History, Force Structure, and Tactics of the Russian Airborne Troops (General Tadeusz Kościuszko Military University of Land Forces, 2026), lk 119–121 (76. kaardiväe õhuründediviisi koosseis)",
+   "name": "L. Grau, C. Bartles. The Russian Way of War: The History, Force Structure, and Tactics of the Russian Airborne Troops (General Tadeusz Kościuszko Military University of Land Forces, 2026), lk 119–121 (76. õhuründediviisi koosseis)",
    "url": ""
   }
  }
