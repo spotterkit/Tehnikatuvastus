@@ -1,6 +1,6 @@
 // ============================================================================
-// STRUKTUURID: Vene relvajõudude motolaskurpolgu võimalik struktuur (2024)
-// Avalehe nupp „Struktuurid“ avab polgu skeemi. Liikumine samm-sammult: klõps alluval üksusel avab
+// STRUKTUURID: motolaskurpolgu võimalik struktuur (2024) ja 76. kaardiväe ründedessantdiviis
+// Avalehe nupp „Struktuurid“ avab struktuuride nimekirja (juur `list: true`), sealt polgu või diviisi skeemi. Liikumine samm-sammult: klõps alluval üksusel avab
 // selle skeemi (kui tal on alluvaid) või üksuse info. Üleval on rada (Motolaskurpolk › Tankipataljon).
 // Üksuse infos: isikkoosseis, juhtimine, jaod ja ametikohad, vene nimi, varustus (masinad, relvad, seadmed).
 // Masinakaart viib kataloogi kirjeni (openModelGallery); kataloogis puuduv masin on hall.
@@ -44,9 +44,24 @@ const SYM = {
   sig:     ['icon_10111000_3.svg'],
   fp:      [],
   band:    [],
+  // 76. ründedessantdiviis (rc159): ründedessant = soomusjalavägi + Air Mobile/Air Assault (mod1 01); õhudessant = + Airborne (mod2 01)
+  aa:      ['icon_10121102_3.svg', 'mod1_10011.svg'],                       // ründedessant (kasutaja 18.12)
+  para:    ['icon_10121102_3.svg', 'mod1_10011.svg', 'ovr_mod2_10012.svg'], // õhudessant (kasutaja 18.12)
+  art:     ['icon_10130300.svg'],
+  adgen:   ['icon_10130100_3.svg'],
+  adgun:   ['icon_10130101_3.svg'],
+  adfc:    ['icon_10130100_3.svg'],
+  fafc:    ['icon_10130300.svg'],                                            // suurtükiväe tulejuhtimine: täpp + FC (kasutaja 18.12)
+  atv:     ['ovr_10120400_3.svg', 'mod1_10011.svg'],                         // tankitõrje + V (kasutaja 18.12)                                         // õhutõrje kaar + FC keskel (kasutaja 18.12)
+  atarm:   ['icon_10120401_3.svg'],
+  tahq:    ['icon_10130302_3.svg', 'ovr_juhtimine_joon_v.svg', 'mod1_10011.svg'],   // kasutaja 18.12
+  adaa:    ['icon_10130102_3.svg', 'mod1_10011.svg'],                            // kasutaja 18.12
+  land:    ['icon_10163400_3.svg', 'mod1_10011.svg'],
+  ew:      ['icon_10150500.svg'],
+  medair:  ['icon_10161300_3.svg', 'mod1_10011.svg'],
 };
 // Standardiväline tekst raamis (nagu Kaitseväe skeemil): R = reserv, FP = komandandiüksus.
-const SYM_TEXT = {reserve: {t: 'R', y: 300, s: 80}, fp: {t: 'FP', y: 437, s: 110}};
+const SYM_TEXT = {reserve: {t: 'R', y: 300, s: 80}, fp: {t: 'FP', y: 437, s: 110}, adfc: {t: 'FC', y: 420, s: 90}, fafc: {t: 'FC', y: 500, s: 62}};
 
 // SVG osade lõuend on 612×792; tingmärk koos suurusmärgiga mahub sellesse aknasse (nagu symbol-practice.js).
 const CROP = {x: 100, y: 135, w: 412, h: 460};
@@ -87,6 +102,14 @@ const CSS = `
 .st-card.multi3{box-shadow:5px 5px 0 -1px var(--panel-2),5px 5px 0 0 var(--line),10px 10px 0 -1px var(--panel-2),10px 10px 0 0 var(--line);}
 .st-card.multi2:hover,.st-card.multi3:hover{box-shadow:5px 5px 0 -1px var(--panel-2),5px 5px 0 0 var(--olive),10px 10px 0 -1px var(--panel-2),10px 10px 0 0 var(--olive);}
 .st-card.multi2:hover{box-shadow:5px 5px 0 -1px var(--panel-2),5px 5px 0 0 var(--olive);}
+/* Struktuuride nimekiri (juur): nagu Taktika nimekiri (tactics.js .tk-list/.tk-item) */
+.st-list{display:grid;gap:12px;max-width:640px;margin:0 auto;}
+.st-item{white-space:normal;display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--panel-2);padding:10px;cursor:pointer;color:inherit;font:inherit;letter-spacing:0;text-transform:none;font-weight:400;min-height:0;width:100%;box-sizing:border-box;}
+.st-item:hover,.st-item:focus-visible{border-color:var(--olive);}
+.st-item .st-stage{background:#f4f4ee;padding:4px;flex:0 0 auto;border:1px solid var(--line);}
+.st-item .st-sym{width:80px;}
+.st-item .nm{font-size:15px;font-weight:600;color:var(--bone);line-height:1.3;}
+.st-item .meta{font-size:12px;color:var(--bone-dim);margin-top:4px;line-height:1.4;}
 .st-k{color:var(--olive);font-size:17px;font-weight:700;margin-right:4px;white-space:nowrap;}
 .st-n:before{content:"(";}.st-n:after{content:")";}
 /* Info (külgpaneel / alt avanev leht) */
@@ -175,6 +198,16 @@ function peopleEl(u){
   if(u.n == null) return null;
   return el('span', 'st-n', String(u.n));
 }
+// Väeosa number (в/ч) allika järgi: „Väeosa 32515“.
+function voAppend(meta, u){
+  if(!u.vo) return;
+  if(meta.childNodes.length) meta.append(' · ');
+  const s = el('span', 'st-vo');
+  s.append(el('span', null, 'Väeosa'), ' ');
+  const n = el('span', null, u.vo); n.setAttribute('data-i18n-skip', '');
+  s.appendChild(n);
+  meta.appendChild(s);
+}
 function walk(u, fn){ fn(u); (u.kids || []).forEach(k => walk(k, fn)); }
 const BY_ID = new Map();
 const PARENT = new Map();
@@ -227,6 +260,29 @@ function render(){
   });
   // Praegune üksus
   body.innerHTML = '';
+  if(u.list){                                       // juur: struktuuride nimekiri, sama stiil nagu Taktika nimekirjas
+    crumbs.innerHTML = '';
+    const list = el('div', 'st-list');
+    u.kids.forEach(k => {
+      const b = el('button', 'st-item');
+      b.type = 'button';
+      b.appendChild(symbolEl(k));
+      const txt = el('div');
+      txt.appendChild(el('div', 'nm', k.name));
+      const meta = el('div', 'meta');
+      const pe = peopleEl(k);
+      if(pe) meta.append(el('span', null, 'Isikkoosseis'), ' ', pe);
+      voAppend(meta, k);
+      const ne = countEq(k);
+      if(ne){ if(meta.childNodes.length) meta.append(' · '); meta.appendChild(el('span', null, 'Varustus: ' + ne)); }
+      if(meta.childNodes.length) txt.appendChild(meta);
+      b.appendChild(txt);
+      b.addEventListener('click', () => go(k.id));
+      list.appendChild(b);
+    });
+    body.appendChild(list);
+    return;
+  }
   const top = el('div', 'st-top');
   top.appendChild(symbolEl(u));
   const info = el('div');
@@ -235,6 +291,7 @@ function render(){
   const pe = peopleEl(u);
   if(pe){ meta.append(el('span', null, 'Isikkoosseis'), ' ', pe); }
   if(u.k > 1){ meta.append(pe ? ' · ' : '', el('span', null, '×' + u.k)); }
+  voAppend(meta, u);
   if(meta.childNodes.length) info.appendChild(meta);
   const acts = el('div', 'acts');
   const ib = el('button', 'primary', 'Üksuse info');
@@ -267,6 +324,7 @@ function cardEl(k){
   c.type = 'button';
   c.appendChild(symbolEl(k));
   const nm = el('div', 'nm');
+  if(k.stack && !(k.k > 1)) c.classList.add('multi2');   // allikas näitab mitmekordsena, arvu pole
   if(k.k > 1){
     c.classList.add(k.k >= 3 ? 'multi3' : 'multi2');
     nm.appendChild(el('span', 'st-k', '×' + k.k));
@@ -290,7 +348,7 @@ function cardEl(k){
 // Äpi nuppudega liikudes hoitakse history kirjete arv sama: üles/rada → popLayers, alla → pushLayer.
 // stDepth = selle mooduli lisatud kirjed (ekraan + tasemed, infopaneel eraldi muutujas sheetLayer).
 let stDepth = 0;
-const depthOf = id => pathTo(id).length;            // polk = 1
+const depthOf = id => pathTo(id).length;            // struktuuride nimekiri = 1, polk/diviis = 2
 function go(id, opts){
   opts = opts || {};
   const from = depthOf(S.cur), to = depthOf(id);
@@ -422,6 +480,7 @@ function openSheet(u){
   const meta = el('div', 'meta');
   if(pe) meta.append(el('span', null, 'Isikkoosseis'), ' ', pe);
   if(u.k > 1) meta.append(pe ? ' · ' : '', el('span', null, '×' + u.k));
+  voAppend(meta, u);
   if(meta.childNodes.length) t.appendChild(meta);
   hd.appendChild(t);
   const cl = el('button', 'close', 'Sulge');
