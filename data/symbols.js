@@ -933,6 +933,35 @@ window.SYMBOL_DATA = {
     "images/symbols/icon_01110300.svg",
     "images/symbols/mod1_01181.svg"
    ]
+  },
+  {
+   "id": "ohutorjeraketipatarei",
+   "name": "Õhutõrjeraketipatarei",
+   "cat": "Õhutõrje",
+   "ech": "15",
+   "echName": "rood / patarei",
+   "std": "Fires / Air Defense / Missile, Company/Battery",
+   "nonstandard": false,
+   "layers": [
+    "images/symbols/frame_hostile.svg",
+    "images/symbols/icon_10130102_3.svg",
+    "images/symbols/ech_15.svg"
+   ]
+  },
+  {
+   "id": "brigaadi-juhtimispunkt",
+   "name": "Brigaadi juhtimispunkt",
+   "cat": "Juhtimine ja side",
+   "ech": "18",
+   "echName": "brigaad",
+   "std": "Movement and Maneuver / Infantry / Armored/Mechanized/Tracked, Brigade + Headquarters staff",
+   "nonstandard": false,
+   "layers": [
+    "images/symbols/frame_hostile.svg",
+    "images/symbols/icon_10121102_3.svg",
+    "images/symbols/ovr_hq_h.svg",
+    "images/symbols/ech_18.svg"
+   ]
   }
  ]
 };
