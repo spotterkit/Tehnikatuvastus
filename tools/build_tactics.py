@@ -87,6 +87,8 @@ def make_units(U):
         for kk in ('ph', 'lbl', 'cat', 'mod', 'grp'):
             if d.get(kk): o[kk] = d[kk]
         o.update(LINKS.get(o['name'], {}))
+        for kk in ('eq', 'cats'):              # skeemi enda seosed (kirjutavad LINKS-i üle)
+            if kk in d: o[kk] = d[kk]
         units.append(o)
     return units
 
@@ -254,13 +256,15 @@ def scheme_brigaadikaitse():
     def f(t, e, x, y, grp): u(t, e, x, y, grp); FORT.append((x, y, grp))
     # 1. ešelon: kaks motolaskurpataljoni (kumbki 2 roodu ees, 1 taga)
     for x, y in [(358, 97), (358, 200), (524, 162), (358, 390), (359, 515), (522, 426)]: f('mech', 'rood', x, y, ['e1'])
-    for x, y in [(436, 112), (436, 305), (436, 498)]: u('sam', 'rühm', x, y, ['ot'])
-    u('sam', 'rood', 567, 72, ['ot']); u('sam', 'rood', 576, 483, ['ot']); u('sam', 'rood', 1020, 309, ['ot'])
+    # Varustus (kasutaja 18.12): õhutõrjeraketirühmad → Strela-10, õhutõrjeraketipatareid → Tor (mitte MANPADS)
+    STRELA = dict(eq=[], cats=['STRELA-10/SA-13 Gopher']); TOR = dict(eq=[], cats=['Tor'])
+    for x, y in [(436, 112), (436, 305), (436, 498)]: u('sam', 'rühm', x, y, ['ot'], **STRELA)
+    u('sam', 'rood', 567, 72, ['ot'], **TOR); u('sam', 'rood', 576, 483, ['ot'], **TOR); u('sam', 'rood', 1020, 309, ['ot'], **TOR)
     # Juhtimine, suurtükigrupp, EV, pioneerid
     u('hq', 'brigaad', 723, 82, ['jp']); u('ewc', 'rood', 872, 212, [])
     u('spa', 'pataljon', 643, 132, ['sg']); u('spa', 'pataljon', 643, 378, ['sg']); u('mrl', 'pataljon', 791, 245, ['sg'])
     u('engp', 'rood', 786, 363, ['pi'])
-    u('atp', 'pataljon', 745, 490, ['tt'])                              # tankitõrjereserv (allikas 3 roodu)
+    u('atp', 'pataljon', 745, 490, ['tt'], cats=['9P149 Shturm-S', '9P157-2 Krizantema-S'])  # + Kornet-T (LINKS); kasutaja 18.12                              # tankitõrjereserv (allikas 3 roodu)
     # 2. ešelon: motolaskurpataljon ja tankipataljon (allikas 4 roodu)
     for x, y in [(1106, 96), (1106, 200), (1262, 151)]: f('mech', 'rood', x, y, ['e2'])
     f('tank', 'pataljon', 1178, 455, ['e2'])
@@ -282,7 +286,7 @@ def scheme_brigaadikaitse():
       {'id': 'ot', 'label': 'Õhutõrje', 'text': 'Brigaadi kaitset toetavad tema enda õhutõrjekahuri- ja raketisüsteemid.'},
       {'id': 'pi', 'label': 'Pioneerid', 'text': 'Pioneerid rajavad tõkked. Miinid on tavaliselt esimese kaeviku ees.'},
       {'id': 'lu', 'label': 'Luure', 'text': 'Luurepataljon tegutseb kaitsepositsioonide ees.'},
-      {'id': 'jp', 'label': 'Juhtimispunkt', 'text': 'Brigaadi juhtimispunkt on kaitse eesliinist nii kaugel, et vastase otsese tule relvad seda ei ohusta.'},
+      {'id': 'jp', 'label': 'Juhtimispunkt', 'text': 'Brigaadi juhtimispunkt on kaitse eesliinist nii kaugel, et vastase otsesihtimine seda ei ohusta.'},
     ]
     return {
       'id': 'brigaadikaitse', 'name': 'Motolaskurbrigaad kaitses',
