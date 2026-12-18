@@ -90,7 +90,7 @@ window.I18N_DATA = {
     "Brigaadi kaitset toetavad tema enda õhutõrjekahuri- ja raketisüsteemid.": "The defending brigade is supported by its organic anti-aircraft gun and missile systems.",
     "Pioneerid rajavad tõkked. Miinid on tavaliselt esimese kaeviku ees.": "Engineers construct the obstacles. Mines are typically placed in front of the first trench.",
     "Luurepataljon tegutseb kaitsepositsioonide ees.": "The reconnaissance battalion operates in front of the defensive positions.",
-    "Brigaadi juhtimispunkt on kaitse eesliinist nii kaugel, et vastase otsese tule relvad seda ei ohusta.": "The brigade command post is far enough from the forward edge of the defence to be out of reach of enemy direct fire weapons.",
+    "Brigaadi juhtimispunkt on kaitse eesliinist nii kaugel, et vastase otsesihtimine seda ei ohusta.": "The brigade command post is far enough from the forward edge of the defence to be out of reach of enemy direct fire.",
     "Brigaadi juhtimispunkt": "Brigade command post",
     "Õhutõrjeraketipatarei": "Air defence missile battery",
     "Tankitõrjepataljon": "Anti-tank battalion",
