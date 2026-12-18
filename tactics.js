@@ -37,7 +37,7 @@ const CSS = `
 #tacticsScreen .tk-tools button{min-width:40px;padding-left:10px;padding-right:10px;}
 #tacticsScreen .tk-tools .sep{flex:1 1 8px;}
 #tacticsScreen .tk-tools button.on{border-color:var(--olive);color:var(--bone);background:var(--panel-2);box-shadow:inset 0 -2px 0 var(--olive);}
-#tacticsScreen .tk-map{overflow:auto;border:1px solid var(--line);background:#C5E0B5;-webkit-overflow-scrolling:touch;max-height:72vh;}
+#tacticsScreen .tk-map{overflow:auto;border:1px solid var(--line);background:#C5E0B5;-webkit-overflow-scrolling:touch;max-height:72vh;touch-action:pan-x pan-y;overscroll-behavior:contain;}
 #tacticsScreen .tk-map svg{display:block;margin:0 auto;user-select:none;-webkit-user-select:none;}
 #tacticsScreen .tk-cap{font-size:15px;line-height:1.5;color:var(--bone);margin:10px 0 0;min-height:1.5em;}
 #tacticsScreen .tk-cap b{color:var(--olive);margin-right:6px;}
@@ -333,17 +333,29 @@ function select(g, info){
     scene.info.appendChild(row);
   }
 }
-// Struktuuri avamine: Taktika ekraan suletakse (tema history kirjed eemaldatakse), siis avatakse struktuur.
-// Tagasi struktuurist (sellelt üksuselt) avab uuesti sama skeemi samas faasis (kasutaja 17.12).
+// Struktuuri avamine: Taktika ekraan peidetakse, aga tema history kirjed ja skeem jäävad alles; struktuur lisab
+// ühe kirje. Tagasi struktuurist (äpi nupp või telefoni tagasi) näitab sama skeemi samas faasis ja suurenduses
+// (kasutaja 17.12/18.12). Kui struktuurist minnakse mujale (nt avalehele), eemaldab struktuur ka Taktika kirjed (discard).
+let keepOnHide = false, parkedY = 0;
 function openStructure(id){
-  const back = {cur: St.cur, phase: St.phase};
+  if(!window.StructureView) return;
   stopPlay(); exitFs();
-  hide();
-  setTimeout(() => { if(window.StructureView) window.StructureView.openAt(id, {onReturn: () => reopen(back)}); }, 160);
+  parkedY = window.scrollY || 0;
+  keepOnHide = true;
+  try{ window.StructureView.openAt(id, {onReturn: resume, onDiscard: discard}); }
+  finally{ keepOnHide = false; }
 }
-function reopen(back){
-  open();
-  if(back.cur && SCHEMES.some(x => x.id === back.cur)){ go(back.cur); if(scene && back.phase) setPhase(back.phase); }
+function resume(){
+  showAppScreen(null, 'home-active', 'TacticsView');
+  screen.style.display = 'block';
+  window.scrollTo(0, parkedY);
+}
+function discard(){
+  const n = tkDepth;
+  tkDepth = 0;
+  St.cur = null;
+  screen.style.display = 'none';
+  return n;
 }
 let catMap = null;
 function catalogEntry(cat){
@@ -414,7 +426,6 @@ function renderScheme(s){
   tools.appendChild(el('span', 'sep'));
   const minus = mk('−', () => zoomTo(St.zoom / 1.5)); minus.setAttribute('aria-label', 'Vähenda');
   const plus = mk('+', () => zoomTo(St.zoom * 1.5)); plus.setAttribute('aria-label', 'Suurenda');
-  mk('Mahuta', () => scene.fit());
   const fsb = mk('⛶', () => { isFs() ? exitFs() : enterFs(); }, 'tk-fsbtn'); fsb.setAttribute('aria-label', 'Täisekraan');
   const box = el('div', 'tk-map');
   const {svg, items} = buildSvg(s);
@@ -427,14 +438,58 @@ function renderScheme(s){
     const zh = box.clientHeight / (box.clientWidth * s.h / s.w);
     zoomTo(isFs() ? zh : 1);   // püsti: täidab kõrguse; rõhtsalt: kogu kaart nähtav
   };
-  function zoomTo(z){
-    const cx = (box.scrollLeft + box.clientWidth / 2) / box.scrollWidth;
-    const cy = (box.scrollTop + box.clientHeight / 2) / box.scrollHeight;
-    St.zoom = Math.max(isFs() ? 0.3 : 1, Math.min(4, z));
+  const zMin = () => isFs() ? 0.3 : 1, zMax = 6;
+  // Suurendus nii, et kaardi punkt ekraanipunktis (fx, fy) jääb paigale (vaikimisi kaardiakna keskel).
+  function zoomTo(z, fx, fy){
+    const r = box.getBoundingClientRect();
+    if(fx == null){ fx = r.left + box.clientWidth / 2; fy = r.top + box.clientHeight / 2; }
+    const s0 = svg.getBoundingClientRect();
+    const px = (fx - s0.left) / (s0.width || 1), py = (fy - s0.top) / (s0.height || 1);
+    St.zoom = Math.max(zMin(), Math.min(zMax, z));
     apply();
-    box.scrollLeft = cx * box.scrollWidth - box.clientWidth / 2;
-    box.scrollTop = cy * box.scrollHeight - box.clientHeight / 2;
+    const s1 = svg.getBoundingClientRect();
+    box.scrollLeft += s1.left + px * s1.width - fx;
+    box.scrollTop += s1.top + py * s1.height - fy;
   }
+  // Kahe sõrmega suurendus (telefon): liigutuse ajal CSS-i transform (sujuv), lõpus päris suurendus.
+  // Lehe enda suurendus kaardi kohal on keelatud (touch-action), ühe sõrmega kerimine töötab nagu enne.
+  let pin = null;
+  const mid = t => [(t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2];
+  const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1;
+  box.addEventListener('touchstart', e => {
+    if(e.touches.length !== 2) return;
+    e.preventDefault();
+    const m = mid(e.touches), r = svg.getBoundingClientRect();
+    pin = {d0: dist(e.touches), z0: St.zoom, m0: m, m, ratio: 1, left: r.left, top: r.top, px: m[0] - r.left, py: m[1] - r.top};
+    svg.style.transformOrigin = '0 0';
+  }, {passive: false});
+  box.addEventListener('touchmove', e => {
+    if(!pin || e.touches.length !== 2) return;
+    e.preventDefault();
+    const z = Math.max(zMin(), Math.min(zMax, pin.z0 * dist(e.touches) / pin.d0));
+    pin.ratio = z / pin.z0; pin.m = mid(e.touches);
+    const tx = pin.m[0] - pin.left - pin.px * pin.ratio, ty = pin.m[1] - pin.top - pin.py * pin.ratio;
+    svg.style.transform = `translate(${tx}px, ${ty}px) scale(${pin.ratio})`;
+  }, {passive: false});
+  const pinEnd = e => {
+    if(!pin || (e.touches && e.touches.length >= 2)) return;
+    const p = pin; pin = null;
+    svg.style.transform = ''; svg.style.transformOrigin = '';
+    St.zoom = p.z0 * p.ratio;
+    apply();
+    const s1 = svg.getBoundingClientRect();
+    box.scrollLeft += s1.left + p.px * p.ratio - p.m[0];
+    box.scrollTop += s1.top + p.py * p.ratio - p.m[1];
+  };
+  box.addEventListener('touchend', pinEnd);
+  box.addEventListener('touchcancel', pinEnd);
+  ['gesturestart', 'gesturechange'].forEach(t => box.addEventListener(t, e => e.preventDefault()));   // iPhone Safari
+  // Arvutis: Ctrl + hiireratas või puuteplaadi näpistus suurendab kursori kohal.
+  box.addEventListener('wheel', e => {
+    if(!e.ctrlKey) return;
+    e.preventDefault();
+    zoomTo(St.zoom * Math.exp(-e.deltaY / 200), e.clientX, e.clientY);
+  }, {passive: false});
   apply();
   body.append(tools, box, cap, info, el('p', 'tk-note', 'Maastik on illustratiivne. Allikas: ' + s.source + '.'));
   setPhase('all');
@@ -468,6 +523,7 @@ function open(){
 // Ekraanilt lahkumisel eemaldatakse kõik selle mooduli history kirjed ühe korraga.
 function hide(){
   stopPlay(); exitFs();
+  if(keepOnHide){ screen.style.display = 'none'; return; }   // struktuur avati Taktikast: kirjed jäävad
   const n = tkDepth;
   tkDepth = 0;
   if(n > 0 && typeof popLayers === 'function') popLayers(n);

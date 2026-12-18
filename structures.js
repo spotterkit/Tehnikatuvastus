@@ -297,7 +297,10 @@ function go(id, opts){
   if(!opts.fromPop && stDepth > 0){
     let need = to - from - (opts.reuse || 0);        // reuse: infopaneeli kirje jääb uue taseme kirjeks
     if(need > 0){ for(let i = 0; i < need; i++) pushLayer(); stDepth += need; }
-    else if(need < 0){ popLayers(-need); stDepth += need; }
+    else if(need < 0){
+      const k = ret ? Math.min(-need, stDepth - 1) : -need;   // Taktikast avatud: alumine kirje jääb (see viib Taktikasse)
+      if(k > 0){ popLayers(k); stDepth -= k; }
+    }
   }else if(opts.fromPop){
     stDepth = Math.max(1, stDepth - 1);
   }
@@ -466,9 +469,12 @@ function closeSheet(fromPop){
 // ---------------------------------------------------------------------------
 // Ekraani näitamine, navigeerimine
 // ---------------------------------------------------------------------------
-// Taktikast avatud struktuur (openAt koos onReturn-iga): tagasi samalt üksuselt viib Taktikasse, mitte avalehele.
+// Taktikast avatud struktuur (openAt koos onReturn-iga): tagasi viib Taktikasse, mitte avalehele.
+// Avamisel lisatakse ainult üks history kirje (Taktika kirjed jäävad alles). Kui see kirje ära kasutatakse
+// (tagasi avamise tasemelt või kõrgemalt), naaseb vaade Taktikasse ilma uute history muudatusteta.
 // Tavaline avamine (avalehe nupp) kustutab selle, seega mujalt avatud struktuur töötab nagu varem.
-let ret = null;                                     // {fn, at}: tagasipöördumise funktsioon ja üksus, millelt avati
+let ret = null;                                     // {fn, discard}: tagasipöördumine Taktikasse / Taktika kirjete loovutamine
+let returning = false;
 function open(){
   ret = null;
   showAppScreen(null, 'home-active', 'StructureView');   // peidab teised ekraanid ja moodulid (index.html)
@@ -480,21 +486,23 @@ function open(){
 }
 // Ekraanilt lahkumisel (‹ Tagasi, avalehe nupp, muu moodul) eemaldatakse kõik selle mooduli history kirjed ühe korraga.
 function hide(){
+  const r = ret;
   ret = null;
-  const n = stDepth + (sheet && sheetLayer ? 1 : 0);
+  let n = stDepth + (sheet && sheetLayer ? 1 : 0);
+  if(r && !returning && r.discard) n += r.discard();   // mujale (nt avalehele): Taktika kirjed eemaldatakse samas sammus
   removeSheetDom(); sheetLayer = false; stDepth = 0;
   if(n > 0 && typeof popLayers === 'function') popLayers(n);
   screen.style.display = 'none';
 }
 function leave(){
   const r = ret;
+  if(r){ returning = true; hide(); returning = false; r.fn(); return; }   // Taktika ekraan näidatakse kohe (history ei muutu)
   hide();
-  if(r) setTimeout(r.fn, 160);                      // pärast history kirjete eemaldamist (popLayers on asünkroonne)
-  else if(typeof goHome === 'function') goHome();
+  if(typeof goHome === 'function') goHome();
 }
 // Tagasi-nupp (index.html popstate): kirje on juba eemaldatud, seega ainult liigutakse.
 function backFromPop(){
-  if(ret && S.cur === ret.at){ stDepth = Math.max(0, stDepth - 1); leave(); return; }   // kirje on juba eemaldatud
+  if(ret && stDepth <= 1){ stDepth = 0; leave(); return; }   // Taktikast avatud: viimane kirje on juba eemaldatud
   const p = PARENT.get(S.cur);
   if(p){ go(p.id, {fromPop: true}); return; }
   stDepth = 0;
@@ -502,7 +510,7 @@ function backFromPop(){
 }
 const isOpen = () => screen.style.display !== 'none';
 backBtn.addEventListener('click', () => {
-  if(ret && S.cur === ret.at){ leave(); return; }
+  if(ret && stDepth <= 1){ leave(); return; }
   const p = PARENT.get(S.cur);
   if(p) go(p.id); else leave();
 });
@@ -516,12 +524,18 @@ document.addEventListener('keydown', e => {
 const btn = document.getElementById('startStructuresBtn');
 if(btn) btn.addEventListener('click', open);
 
-// Ava kindla üksuse skeem (nt Taktika vaatest): avaleht → polk → … → üksus, iga tase oma history kirjega.
-// opts.onReturn: tagasi (nupp või telefoni tagasi) sellelt üksuselt kutsub selle välja avalehe asemel.
+// Ava kindla üksuse skeem. Ilma opts-ita: avaleht → polk → … → üksus, iga tase oma history kirjega.
+// opts.onReturn (Taktika): üks history kirje; tagasi (nupp või telefoni tagasi) sellelt üksuselt kutsub onReturn-i
+// avalehe asemel. opts.onDiscard: kui struktuurist minnakse mujale, tagastab Taktika history kirjete arvu.
 function openAt(id, opts){
   open();
-  if(id && BY_ID.has(id) && id !== D.root.id) go(id);
-  if(opts && typeof opts.onReturn === 'function') ret = {fn: opts.onReturn, at: S.cur};
+  const ok = id && BY_ID.has(id) && id !== D.root.id;
+  if(opts && typeof opts.onReturn === 'function'){
+    if(ok){ S.cur = id; render(); window.scrollTo(0, 0); }
+    ret = {fn: opts.onReturn, discard: opts.onDiscard};
+    return;
+  }
+  if(ok) go(id);
 }
 window.StructureView = {open, openAt, hide, closeSheet, backFromPop, isOpen, sheetOpen: () => !!sheet, _data: D, _byId: BY_ID};
 })();
