@@ -657,6 +657,8 @@ const CATEGORIES = [
   { label: "BaoFeng UV-5R/BaoFeng BF-F8", group: "radios", type: "Raadiojaam", cat: "BaoFeng UV-5R/BaoFeng BF-F8", files: ["Baofeng_UV-5R_transceiver_5.jpg"] },
   { label: "TA-57", group: "radios", type: "Välitelefon", cat: "TA-57", files: ["TA-57.JPG"] },
   { label: "R-438 Barrier-T", group: "radios", type: "Satelliitside kompleks", cat: "R-438", files: ["R-438M_-_4thTankDivisionOpenDay17p2-46.jpg"] },
+  { label: "R-169P-2 Granit", group: "radios", type: "Raadiojaam", cat: "R-169P-2 Granit", aka: ["Granit-P-2", "R-169"], files: ["images/radio/granit.jpg] },
+  { label: "R-169P-1 MKM Granit", group: "radios", type: "Raadiojaam", cat: "R-169P-1 MKM Granit", aka: ["Granit", "R-169"], files: ["images/radio/r-169p.jfif"] },
 
   // Luurejaamad (radarid) ja -seadmed (group: "ground_radars")
   { label: "1L120 Kredo-M1", group: "ground_radars", type: "Kaasaskantav maismaa luurejaam", cat: "PSNR-8M Kredo-M1 1L120", aka: ["PSNR-8M"], files: ["Kredo-M1_-_IDELF-2008-248.jpg"] },
