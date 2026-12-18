@@ -117,6 +117,14 @@ SOURCES = {
     'ebmil_eng': {'name': 'Doutrina Militar Terrestre (eb.mil.br): Russian engineer units', 'url': 'https://ebrevistas.eb.mil.br/DMT/article/download/10925/8807'},
     'lbua_uav': {'name': 'LB.ua: Russia’s unmanned systems battalions (03.03.2026), 76. diviisi mehitamata süsteemide pataljon',
                  'url': 'https://en.lb.ua/news/2026/03/03/37574_heat_small_sky.html'},
+    'cna_west': {'name': 'CNA (K. Muzyka): Russian Forces in the Western Military District (2021), tabel 1: 104. ja 234. polgule kaks BMD-4/BTR-MDM pataljonikomplekti',
+                 'url': 'https://apps.dtic.mil/sti/trecms/pdf/AD1145629.pdf'},
+    'rdp_bmd4': {'name': 'Russian Defense Policy: New Airborne Armor Deliveries (25.06.2020), 234. polk 31 BMD-4M + 8 BTR-MDM',
+                 'url': 'https://russiandefpolicy.com/2020/06/25/new-airborne-armor-deliveries'},
+    'd24_bmd4': {'name': 'Defence24: Rosja – kolejny batalion desantu przezbrojony (234. polgu pataljon, 31 BMD-4M + 8 BTR-MDM)',
+                 'url': 'https://defence24.pl/sily-zbrojne/rosja-kolejny-batalion-desantu-przezbrojony'},
+    'shephard_bmd4': {'name': 'Shephard: Russian airborne troops continue recapitalisation (2018), 76. diviisi pataljon BMD-4M/BTR-MDM',
+                      'url': 'https://www.shephardmedia.com/news/landwarfareintl/russian-airborne-troops-continue-recapitalisation/'},
     'grau_vdv': {'name': 'L. Grau, C. Bartles. The Russian Way of War: The History, Force Structure, and Tactics of the Russian Airborne Troops '
                          '(General Tadeusz Kościuszko Military University of Land Forces, 2026), lk 119–121 (76. õhuründediviisi koosseis)',
                  'url': ''},
@@ -673,15 +681,21 @@ def sub_eq(names):
     return [E(n, c, None, VDV) for n, c in names]
 
 # Alluvate varustus: Grau polgu loetelu masinad oma loogilise üksuse juurde (kasutaja 18.12).
+# 1V119 ainult tulejuhtimise / suurtükiväe juhtimis- ja luure üksuse juures, mitte liikursuurtükipataljonis (kasutaja 18.12).
 # Kataloogis puudu (lisada, kui pildid leitakse): BMD-1R (polk), R-149BMRD (suurtükiväepolgu juhtimis- ja luurepatarei).
 def vdv_regiment(num, vo, n, eq):
     p = f'd76-{num}'
     has = bool(eq)
     se = (lambda rows: sub_eq(rows)) if has else (lambda rows: [])
+    # BMD-4M / BTR-MDM variantidena (kasutaja 18.12): CNA 2021, Russian Defense Policy 2020, Defence24, Shephard 2018.
+    NEW = ['cna_west', 'rdp_bmd4', 'd24_bmd4', 'shephard_bmd4']
+    bn_eq = ([E('BMD-2', 'BMD-2', None, VDV, alt='bmd'), E('BMD-4M', 'BMD-4M', None, NEW, alt='bmd'),
+              E('BTR-D', 'BTR-D', None, VDV, alt='btr'), E('BTR-MDM', 'BTR-MDM', None, NEW, alt='btr')] if has else [])
+    if has: eq = eq + [E('BMD-4M', 'BMD-4M', None, NEW), E('BTR-MDM', 'BTR-MDM', None, NEW)]
     return U(p, f'{num}. ründedessantpolk', 'aa', '17', n, vo=vo, eq=eq, kids=[
-        U(p + '-rdp', 'Ründedessantpataljon', 'aa', '16', None, k=2, eq=se([('BMD-2', 'BMD-2'), ('BTR-D', 'BTR-D')])),
-        U(p + '-ldp', 'Õhudessantpataljon', 'para', '16', None, eq=se([('BMD-2', 'BMD-2'), ('BTR-D', 'BTR-D')])),
-        U(p + '-spg', 'Liikursuurtükipataljon', 'spg', '16', None, eq=se([('2S9 Nona-S', '2S9 Nona'), ('1V119', '1V119')])),
+        U(p + '-rdp', 'Ründedessantpataljon', 'aa', '16', None, k=2, eq=bn_eq),
+        U(p + '-ldp', 'Õhudessantpataljon', 'para', '16', None, eq=bn_eq),
+        U(p + '-spg', 'Liikursuurtükipataljon', 'spg', '16', None, eq=se([('2S9 Nona-S', '2S9 Nona')])),
         U(p + '-otsp', 'Õhutõrjepatarei', 'adaa', '15', None, eq=se([('BTR-ZD', 'BTR-ZD')])),
         # allikas 2 (tankitõrjepatarei + liikurtankitõrjepatarei); äpis üks (kasutaja 18.12)
         U(p + '-ttp', 'Tankitõrjepatarei', 'atv', '15', None, eq=se([('BTR-RD', 'BTR-RD'), ('2S25 Sprut-SD', '2S25 Sprut-SD')])),
@@ -710,7 +724,7 @@ sp1140 = U('d76-1140', '1140. suurtükiväepolk', 'art', '17', 563, vo='45377',
           U('d76-1140-log', 'Logistikarood', 'sup', '15', None),
           U('d76-1140-dtr', 'Dessandi tagalarood', 'land', '15', None),
           U('d76-1140-how', 'Järelveetav haubitsapataljon', 'art', '16', None, eq=sub_eq([('D-30', 'D-30')])),
-          U('d76-1140-spg', 'Liikursuurtükipataljon', 'spg', '16', None, eq=sub_eq([('2S9 Nona', '2S9 Nona'), ('1V119', '1V119')])),
+          U('d76-1140-spg', 'Liikursuurtükipataljon', 'spg', '16', None, eq=sub_eq([('2S9 Nona', '2S9 Nona')])),
           U('d76-1140-tjl', 'Suurtükiväe juhtimis- ja luurepatarei', 'tahq', '15', None, eq=sub_eq([('1V119', '1V119')])),
           U('d76-1140-ttp', 'Tankitõrjepatarei', 'atv', '15', None, eq=sub_eq([('BTR-RD', 'BTR-RD')])),
           U('d76-1140-ltt', 'Tankitõrjerühm', 'atarm', '14', None, eq=sub_eq([('2S25 Sprut-SD', '2S25 Sprut-SD')]))])
@@ -722,7 +736,7 @@ otp4 = U('d76-4ot', '4. õhutõrjepolk', 'adgen', '17', 158, vo='81851',
           U('d76-4ot-otr', 'Õhutõrjeraketipatarei', 'ad', '15', None, stack=True,
             note='Allika skeemil on patarei kujutatud mitmekordsena; patareide arvu allikas ei märgi.',
             eq=sub_eq([('Strela-10MN', 'STRELA-10/SA-13 Gopher')])),
-          U('d76-4ot-ots', 'Õhutõrjepatarei', 'adgun', '15', None, eq=sub_eq([('BTR-ZD', 'BTR-ZD')])),
+          U('d76-4ot-ots', 'Õhutõrjepatarei', 'adgen', '15', None, eq=sub_eq([('BTR-ZD', 'BTR-ZD')])),
           U('d76-4ot-toe', 'Toetusrühm', 'sup', '14', None)])
 
 div76 = U('d76', '76. ründedessantdiviis', 'aa', '21', None, vo='07264',
