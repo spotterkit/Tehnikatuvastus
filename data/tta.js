@@ -6,7 +6,7 @@ window.TTA_DATA = {
     "BMD-2": {
       "status": "unverified",
       "values": {
-        "typicalUnit": "Langevarjurpolk; Dessantründepolk",
+        "typicalUnit": "Õhudessantpolk; Ründedessantpolk",
         "productionStatus": {"status": ["stocks"], "asOf": 2026},
         "purpose": "Õhudessantvägede ujuv lahingumasin (kasutusel alates 1985. aastast).",
         "crew": "3 + 4",
@@ -3547,7 +3547,7 @@ window.TTA_DATA = {
     "PPRU-1/PPRU-M1": {
       "status": "unverified",
       "values": {
-        "purpose": "Õhutõrje luure- ja juhtimissoomuk, mis juhib õhutõrjesoomukeid ja taskuraketimeeskondi.",
+        "purpose": "Õhutõrje luure- ja juhtimissoomuk, mis juhib õhutõrjesoomukeid ja kaasaskantavate õhutõrjeraketikomplekside meeskondi.",
         "typicalUnit": "Motolaskur- või tankipolgu õhutõrje juhtimispunkt",
         "crew": "5",
         "chassis": "MT-LBu",
@@ -10744,10 +10744,10 @@ window.TTA_DATA = {
       "status": "unverified",
       "values": {
         "productionStatus": {"status": ["stocks"], "asOf": 2026},
-        "purpose": "Õhudessantvägede õhutõrjesoomuk (kasutusel alates 1984. aastast), mis veab kaht õhutõrje-taskuraketimeeskonda.",
+        "purpose": "Õhudessantvägede õhutõrjesoomuk (kasutusel alates 1984. aastast), mis veab kaht kaasaskantava õhutõrjeraketikompleksi meeskonda.",
         "typicalUnit": "Õhudessantpolk; Õhudessantdiviisi õhutõrjepataljon",
         "chassis": "BTR-D",
-        "samMissiles": "Strela/Igla taskuraketid (2 meeskonda), varuraketid riiulitel"
+        "samMissiles": "Kaasaskantavad õhutõrjeraketikompleksid Strela/Igla (2 meeskonda), varuraketid riiulitel"
       },
       "sources": [
         {"name": "WeaponSystems.net: BTR-ZD Skrezhet", "url": "https://weaponsystems.net/system/64-BTR-ZD+%22Skrezhet%22", "retrieved": "2026-11-25"},

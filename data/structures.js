@@ -6194,15 +6194,39 @@ window.STRUCTURE_DATA = {
          {
           "name": "BMD-2",
           "cat": "BMD-2",
+          "alt": "bmd",
           "src": [
            "grau_vdv"
           ]
          },
          {
+          "name": "BMD-4M",
+          "cat": "BMD-4M",
+          "alt": "bmd",
+          "src": [
+           "cna_west",
+           "rdp_bmd4",
+           "d24_bmd4",
+           "shephard_bmd4"
+          ]
+         },
+         {
           "name": "BTR-D",
           "cat": "BTR-D",
+          "alt": "btr",
           "src": [
            "grau_vdv"
+          ]
+         },
+         {
+          "name": "BTR-MDM",
+          "cat": "BTR-MDM",
+          "alt": "btr",
+          "src": [
+           "cna_west",
+           "rdp_bmd4",
+           "d24_bmd4",
+           "shephard_bmd4"
           ]
          }
         ]
@@ -6216,15 +6240,39 @@ window.STRUCTURE_DATA = {
          {
           "name": "BMD-2",
           "cat": "BMD-2",
+          "alt": "bmd",
           "src": [
            "grau_vdv"
           ]
          },
          {
+          "name": "BMD-4M",
+          "cat": "BMD-4M",
+          "alt": "bmd",
+          "src": [
+           "cna_west",
+           "rdp_bmd4",
+           "d24_bmd4",
+           "shephard_bmd4"
+          ]
+         },
+         {
           "name": "BTR-D",
           "cat": "BTR-D",
+          "alt": "btr",
           "src": [
            "grau_vdv"
+          ]
+         },
+         {
+          "name": "BTR-MDM",
+          "cat": "BTR-MDM",
+          "alt": "btr",
+          "src": [
+           "cna_west",
+           "rdp_bmd4",
+           "d24_bmd4",
+           "shephard_bmd4"
           ]
          }
         ]
@@ -6238,13 +6286,6 @@ window.STRUCTURE_DATA = {
          {
           "name": "2S9 Nona-S",
           "cat": "2S9 Nona",
-          "src": [
-           "grau_vdv"
-          ]
-         },
-         {
-          "name": "1V119",
-          "cat": "1V119",
           "src": [
            "grau_vdv"
           ]
@@ -6422,6 +6463,26 @@ window.STRUCTURE_DATA = {
         "src": [
          "grau_vdv"
         ]
+       },
+       {
+        "name": "BMD-4M",
+        "cat": "BMD-4M",
+        "src": [
+         "cna_west",
+         "rdp_bmd4",
+         "d24_bmd4",
+         "shephard_bmd4"
+        ]
+       },
+       {
+        "name": "BTR-MDM",
+        "cat": "BTR-MDM",
+        "src": [
+         "cna_west",
+         "rdp_bmd4",
+         "d24_bmd4",
+         "shephard_bmd4"
+        ]
        }
       ]
      },
@@ -6443,15 +6504,39 @@ window.STRUCTURE_DATA = {
          {
           "name": "BMD-2",
           "cat": "BMD-2",
+          "alt": "bmd",
           "src": [
            "grau_vdv"
           ]
          },
          {
+          "name": "BMD-4M",
+          "cat": "BMD-4M",
+          "alt": "bmd",
+          "src": [
+           "cna_west",
+           "rdp_bmd4",
+           "d24_bmd4",
+           "shephard_bmd4"
+          ]
+         },
+         {
           "name": "BTR-D",
           "cat": "BTR-D",
+          "alt": "btr",
           "src": [
            "grau_vdv"
+          ]
+         },
+         {
+          "name": "BTR-MDM",
+          "cat": "BTR-MDM",
+          "alt": "btr",
+          "src": [
+           "cna_west",
+           "rdp_bmd4",
+           "d24_bmd4",
+           "shephard_bmd4"
           ]
          }
         ]
@@ -6465,15 +6550,39 @@ window.STRUCTURE_DATA = {
          {
           "name": "BMD-2",
           "cat": "BMD-2",
+          "alt": "bmd",
           "src": [
            "grau_vdv"
           ]
          },
          {
+          "name": "BMD-4M",
+          "cat": "BMD-4M",
+          "alt": "bmd",
+          "src": [
+           "cna_west",
+           "rdp_bmd4",
+           "d24_bmd4",
+           "shephard_bmd4"
+          ]
+         },
+         {
           "name": "BTR-D",
           "cat": "BTR-D",
+          "alt": "btr",
           "src": [
            "grau_vdv"
+          ]
+         },
+         {
+          "name": "BTR-MDM",
+          "cat": "BTR-MDM",
+          "alt": "btr",
+          "src": [
+           "cna_west",
+           "rdp_bmd4",
+           "d24_bmd4",
+           "shephard_bmd4"
           ]
          }
         ]
@@ -6487,13 +6596,6 @@ window.STRUCTURE_DATA = {
          {
           "name": "2S9 Nona-S",
           "cat": "2S9 Nona",
-          "src": [
-           "grau_vdv"
-          ]
-         },
-         {
-          "name": "1V119",
-          "cat": "1V119",
           "src": [
            "grau_vdv"
           ]
@@ -6671,6 +6773,26 @@ window.STRUCTURE_DATA = {
         "src": [
          "grau_vdv"
         ]
+       },
+       {
+        "name": "BMD-4M",
+        "cat": "BMD-4M",
+        "src": [
+         "cna_west",
+         "rdp_bmd4",
+         "d24_bmd4",
+         "shephard_bmd4"
+        ]
+       },
+       {
+        "name": "BTR-MDM",
+        "cat": "BTR-MDM",
+        "src": [
+         "cna_west",
+         "rdp_bmd4",
+         "d24_bmd4",
+         "shephard_bmd4"
+        ]
        }
       ]
      },
@@ -6832,13 +6954,6 @@ window.STRUCTURE_DATA = {
           "src": [
            "grau_vdv"
           ]
-         },
-         {
-          "name": "1V119",
-          "cat": "1V119",
-          "src": [
-           "grau_vdv"
-          ]
          }
         ]
        },
@@ -6965,7 +7080,7 @@ window.STRUCTURE_DATA = {
        {
         "id": "d76-4ot-ots",
         "name": "Õhutõrjepatarei",
-        "sym": "adgun",
+        "sym": "adgen",
         "ech": "15",
         "eq": [
          {
@@ -7263,6 +7378,22 @@ window.STRUCTURE_DATA = {
   "lbua_uav": {
    "name": "LB.ua: Russia’s unmanned systems battalions (03.03.2026), 76. diviisi mehitamata süsteemide pataljon",
    "url": "https://en.lb.ua/news/2026/03/03/37574_heat_small_sky.html"
+  },
+  "cna_west": {
+   "name": "CNA (K. Muzyka): Russian Forces in the Western Military District (2021), tabel 1: 104. ja 234. polgule kaks BMD-4/BTR-MDM pataljonikomplekti",
+   "url": "https://apps.dtic.mil/sti/trecms/pdf/AD1145629.pdf"
+  },
+  "rdp_bmd4": {
+   "name": "Russian Defense Policy: New Airborne Armor Deliveries (25.06.2020), 234. polk 31 BMD-4M + 8 BTR-MDM",
+   "url": "https://russiandefpolicy.com/2020/06/25/new-airborne-armor-deliveries"
+  },
+  "d24_bmd4": {
+   "name": "Defence24: Rosja – kolejny batalion desantu przezbrojony (234. polgu pataljon, 31 BMD-4M + 8 BTR-MDM)",
+   "url": "https://defence24.pl/sily-zbrojne/rosja-kolejny-batalion-desantu-przezbrojony"
+  },
+  "shephard_bmd4": {
+   "name": "Shephard: Russian airborne troops continue recapitalisation (2018), 76. diviisi pataljon BMD-4M/BTR-MDM",
+   "url": "https://www.shephardmedia.com/news/landwarfareintl/russian-airborne-troops-continue-recapitalisation/"
   },
   "grau_vdv": {
    "name": "L. Grau, C. Bartles. The Russian Way of War: The History, Force Structure, and Tactics of the Russian Airborne Troops (General Tadeusz Kościuszko Military University of Land Forces, 2026), lk 119–121 (76. õhuründediviisi koosseis)",
