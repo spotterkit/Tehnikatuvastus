@@ -398,6 +398,7 @@ const CATEGORIES = [
   { label: "R-145BM1", group: "comms", type: "Juhtimissoomuk", cat: "R-145BM1", files: ["Interpolitex2015part3-32.jpg", "R-145BM1_command_vehicle_on_BTR-60_base.jpg", "R-145BM1_command_vehicle_on_BTR-60_base_1.jpg"] },
   { label: "R-416GM Granit-M", group: "comms", type: "Raadioreleejaam", cat: "R-416GM Granit-M", files: ["images/comms/R461.jpg"] },
   { label: "R-419L1", group: "comms", type: "Raadioreleejaam", cat: "R-419L1", files: ["Цифровая_радиорелейная_станция_Р-419Л1.jpg"] },
+  { label: "R-419A", group: "comms", type: "Raadioreleejaam", cat: "R-419A", files: ["Radio_relay_station_R-419A_%281%29.jpg"] },
   { label: "R-142NMR", group: "comms", type: "Kombineeritud raadiojaam", cat: "R-142NMR", files: ["R-142NMR_radistation_-_TVM2012ch2p4photo050.jpg"] },
   { label: "R-149AKSh-1", group: "comms", type: "Juhtimis- ja staabimasin", cat: "R-149AKSh-1", files: ["images/comms/r2ksh.jpg"] },
   { label: "R-149MA3", group: "comms", type: "Juhtimissoomuk", cat: "R-149MA3", files: ["RaceofHeroes072016-38.jpg", "RaceofHeroes072016-39.jpg"] },
