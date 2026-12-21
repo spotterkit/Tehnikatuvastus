@@ -317,6 +317,7 @@ const CATEGORIES = [
   { label: "Ural-63704 Tornado-U", group: "trucks", type: "Veok", cat: "Ural-63704", files: ["images/trucks/uraltornadou.jfif"] },
   { label: "MTO-UB1", group: "trucks", type: "Mobiilne töökoda", cat: "MTO-UB1", files: ["MaintenanceBattalion2018-05.jpg", "TB2015ExhibitionP3-32.jpg"] },
   { label: "ZS-88", group: "trucks", type: "Valjuhääldi", cat: "ZS-88", files: ["ZS-88-1-1024x682.jpg"] },
+  { label: "MTP-A2.1", group: "trucks", type: "Remondi- ja äraveomasin", cat: "MTP-A2.1", files: ["Interpolitex_2011_%28402-19%29.jpg"] },
   
   // Õhutõrjesoomukid, -juhtimissoomukid ja -radarid
   { label: "Strela-10", group: "ad", type: "Õhutõrjesoomuk", cat: "STRELA-10/SA-13 Gopher", nato: "SA-13 Gopher", files: ["9A35_combat_vehicle_9K35_Strela-10_-_TankBiathlon14part2-37.jpg", "9A34_Strela-10_-_4th_Separate_Tank_Brigade_%284%29.jpg", "9A34_Strela-10_-_4th_Separate_Tank_Brigade_%283%29.jpg", "MasteringTheArmament2018-01.jpg", "SummerAirborneExercise2018-36.jpg"] },
