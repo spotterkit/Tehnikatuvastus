@@ -448,6 +448,7 @@ const CATEGORIES = [
   { label: "Tirada-2S", group: "ew", type: "Satelliitside segamise kompleks", cat: "Tirada-2S", files: ["ECM_station_2.jpg"] },
   { label: "Palantin-K", group: "ew", type: "Raadiohäirete jaam", cat: "Palantin-K", files: ["РЭБ_Палантин_на_базе_КамАЗ.png"] },
   { label: "R-381T1 Taran-1", group: "ew", type: "Raadioluurejaam", cat: "R-381T1 Taran-1", files: ["images/ew/taran1.png"] },
+  { label: "RB-109A Bylina", group: "ew", type: "EV ja SIGINT kompleks", cat: "RB-109A Bylina", files: ["images/ew/bylina.png"] },
   
   // Auastmed — pildid on toodud üle olemasolevast Auastmete quizist Base64 kujul.
   { label: "Armeekindral / Генерал армии", group: "ranks", type: "", cat: "Armeekindral", files: ["images/ranks/armeekindral.png"] },
