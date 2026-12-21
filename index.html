@@ -3075,6 +3075,31 @@ function searchHit(f, w){
   for(let i = f.s.indexOf(w); i >= 0; i = f.s.indexOf(w, i + 1)) if(f.starts.has(i)) return true;
   return false;
 }
+// Kategooria otsingus (kasutaja 21.12): grupi nimi ja alamgrupi puhul ka ülemise kategooria nimi
+// („Tankid“, „Seadmed“, „Raketid ja pommid“), mõlemas keeles. Leid on järjestuses „mujal“ (2).
+const GROUP_SEARCH_NAMES = new Map();
+function groupSearchNames(gid){
+  if(!gid) return [];
+  if(GROUP_SEARCH_NAMES.has(gid)) return GROUP_SEARCH_NAMES.get(gid);
+  const g = GROUPS.find(x => x.id === gid);
+  const out = g ? [g.label, g.labelEt] : [];
+  if(g && g.parent && GROUP_PARENTS[g.parent]){
+    const p = GROUP_PARENTS[g.parent];
+    out.push(p, (window.I18N && I18N.active && I18N.tr) ? I18N.tr(p) : null);
+  }
+  const res = out.filter(Boolean);
+  // full = kogu nimi kokkusurutult („raketidjapommid“), words = nime sõnad eraldi
+  const g2 = {full: res.map(searchNorm), words: res.flatMap(t => String(t).split(/[\s,;()\-–]+/).map(searchNorm).filter(Boolean))};
+  GROUP_SEARCH_NAMES.set(gid, g2);
+  return g2;
+}
+// Grupi nimes: kogu päring sobib, kui grupi nimi algab sellega; üksik sõna ainult siis, kui see on vähemalt 3 tähte ja algab grupi nime
+// sõna algusest („droon“ → Droonid, „luure“ → Luuresoomukid), et „su 34“ ei leiaks 2S34 („Liikursuurtükid“).
+function grpHit(g, w){
+  if(!g || !w) return false;
+  if(w.length >= 3 && g.words.some(x => x.startsWith(w))) return true;
+  return w.length >= 3 && g.full.some(x => x.startsWith(w));   // mitmesõnaline nimi tervikuna: „raketid ja pommid“
+}
 // Kas mudel sobib? Tagastab järjestuse numbri (0 = nimi algab päringuga, 1 = nimes, 2 = mujal) või -1.
 function modelSearchRank(e, sq){
   if(!sq) return 0;
@@ -3083,7 +3108,8 @@ function modelSearchRank(e, sq){
   const tr = (window.TTA_DATA && window.TTA_DATA.models && window.TTA_DATA.models[e.cat]) || null;
   const drive = ((tr && tr.values && tr.values.driveConfig) || '').match(/\d+\s*[×x]\s*\d+/);
   const fields = names.concat([e.type, e.typeEt, e.cat, drive && drive[0]].concat(e.aka || []).filter(Boolean).map(searchField));
-  const hit = w => fields.some(f => searchHit(f, w));
+  const grp = groupSearchNames(e.group);
+  const hit = w => fields.some(f => searchHit(f, w)) || grpHit(grp, w);
   if(!hit(sq.whole) && !sq.words.every(hit)) return -1;
   if(names.some(f => f.s.startsWith(sq.whole))) return 0;
   if(names.some(f => searchHit(f, sq.whole))) return 1;
@@ -7482,7 +7508,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc163'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc164'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');
