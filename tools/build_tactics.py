@@ -12,7 +12,7 @@ SYM = 'images/symbols/'
 H, F, AIR, EQ = 'frame_hostile.svg', 'frame_friend.svg', 'frame_air_hostile.svg', 'frame_equip_hostile.svg'
 ECH = {'meeskond': 'ech_11.svg', 'poolrühm': 'ech_13.svg', 'rühm': 'ech_14.svg', 'rood': 'ech_15.svg', 'pataljon': 'ech_16.svg',
        'polk': 'ech_17.svg', 'brigaad': 'ech_18.svg'}
-ECH_F = {'rühm': 'ech_f_14.svg', 'rood': 'ech_f_15.svg', 'polk_tf': 'ech_f_17tf.svg'}   # sinise ristküliku kohal
+ECH_F = {'rühm': 'ech_f_14.svg', 'rood': 'ech_f_15.svg', 'pataljon': 'ech_f_16.svg', 'polk_tf': 'ech_f_17tf.svg'}   # sinise ristküliku kohal
 AIR_F = 'frame_air_friend.svg'
 
 # Tingmärgid: nimi (ET), kihid. Nimi tõlgitakse i18n-en.js „ui“ kaudu.
@@ -297,8 +297,8 @@ def scheme_brigaadikaitse():
     # Tagala teise ešeloni taga (kaugus allikates puudub; kasutaja 21.12: kaugused pole olulised)
     u('med', 'rühm', 1010, 270, ['ta']); u('sup', 'rühm', 1030, 390, ['ta'])
     u('ewc', 'rood', 1160, 130, [], txt=HIGHER)
-    # Vastane (sinine): kolm roodu ründavad läänest
-    for y in (120, 300, 480): u('f_mech', 'rood', 55, y, [])
+    # Vastane (sinine): kolm pataljoni ründavad läänest
+    for y in (120, 300, 480): u('f_mech', 'pataljon', 55, y, [])   # kolm pataljoni (kasutaja 21.12)
     units = make_units(U)
     G = [{'t': 'fort', 'side': 'h', 'cx': x + 6, 'cy': y, 'r': 56, 'a0': 122, 'a1': 238, 'tk': 2.2, 'grp': g} for x, y, g in FORT]
     # Miiniväljad: eesliini ees ja tugipunktide vahel (2525D Minefield, completed; tankitõrjemiinid)
