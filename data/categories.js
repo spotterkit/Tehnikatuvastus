@@ -389,6 +389,7 @@ const CATEGORIES = [
   { label: "Ural-4320 Zvezda-V", group: "recon_special", type: "Soomustatud veok", cat: "Ural-4320 Zvezda-V", files: ["Interpolitex2015part1-20.jpg", "VVday2015_49.jpg"] },
   { label: "KamAZ-43269 BPM-97", group: "recon_special", type: "Soomustatud auto", cat: "BPM-97 KamAZ-43269", files: ["DayTechnologies2017p2-02.jpg"] },
   { label: "K-53949 Taifun-K, 4x4", group: "recon_special", type: "Soomustatud veok", cat: "K-53949 Taifun-K, 4x4", aka: ["Typhoon-K"], files: ["ZA-53949A8_Typhoon-4x4_Army-2022_2022-08-20_2669.jpg"] },
+  { label: "RHM", group: "recon_special", type: "TBK-luuresoomuk", cat: "RHM", aka: ["RKhM"], files: ["Verkhnyaya_Pyshma_Tank_Museum_2012_0186.jpg"] },
   
   // Side- ja juhtimissoomukid ning autod
   { label: "BMP-1Ksh", group: "comms", type: "Juhtimissoomuk", cat: "BMP-1Ksh", files: ["ParkPatriot2015part10-24.jpg", "ParkPatriot2015part11-131.jpg", "ParkPatriot2015part11-133.jpg"] },
