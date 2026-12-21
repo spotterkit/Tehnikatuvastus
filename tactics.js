@@ -303,7 +303,7 @@ function buildSvg(s){
       destroy: (gg, dd) => xTask(gg, dd, 'D', false), suppress: (gg, dd) => xTask(gg, dd, 'S', true),
       neutralize: (gg, dd) => xTask(gg, dd, 'N', 'half')})[d.t](g, d);
     if(d.t === 'fo') makeHit(g, d.x, d.y, 12, {name: d.name}, items);
-    if(d.t === 'adzone') makeHit(g, d.lx, d.ly - 4 * K, 30 * K, {name: d.name, txt: d.txt, cats: d.cats}, items);
+    if(d.t === 'adzone') makeHit(g, d.lx, d.ly - 4 * K, 30 * K, {name: d.name, txt: d.txt, cats: d.cats, grp: d.grp}, items);
     items.push({el: g, ph: d.ph || null, hl: d.hl || null, grp: d.grp || null});
   });
   const ul = sv('g', {}, svg);
@@ -336,8 +336,14 @@ function select(g, info){
   if(!scene) return;
   scene.svg.querySelectorAll('.tk-u.sel').forEach(e => e.classList.remove('sel'));
   scene.info.textContent = '';
-  if(!g){ St.sel = null; return; }
+  const sc = SCHEMES.find(x => x.id === St.cur);
+  if(!g){ St.sel = null; if(sc && sc.layers) layerCap(sc, St.phase); return; }
   g.classList.add('sel'); St.sel = info;
+  // Kihtidega skeemis näitab klõps ka märgi kihi selgitust (kasutaja 21.12): valitud kiht, kui märk kuulub sinna, muidu märgi esimene kiht.
+  if(sc && sc.layers){
+    const gr = info.grp || [];
+    layerCap(sc, gr.includes(St.phase) ? St.phase : (gr.find(id => sc.layers.some(L => L.id === id)) || St.phase));
+  }
   scene.info.appendChild(el('span', 'nm', info.name));
   if(info.txt) scene.info.appendChild(el('span', 'tx', info.txt));   // lühiselgitus (nt kõrgema tasandi toetus)
   const SV = window.StructureView, byId = SV && SV._byId;
@@ -407,6 +413,10 @@ function setLayer(p){
     it.el.querySelectorAll('.draw').forEach(d => d.classList.add('go'));
   });
   scene.btns.forEach(b => b.classList.toggle('on', b.dataset.p === p));
+  layerCap(s, p);
+}
+// Kihi selgitus kaardi all (p = kihi id või 'all').
+function layerCap(s, p){
   scene.cap.textContent = '';
   const L = s.layers.find(x => x.id === p);
   if(L) scene.cap.append(el('b', null, L.label), el('span', null, L.text));
