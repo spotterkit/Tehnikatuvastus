@@ -238,6 +238,7 @@ const CATEGORIES = [
   { label: "BMR-3M Vepr", group: "engineer", type: "Demineerimissoomuk", cat: "BMR-3M Vepr", files: ["Engineering_Technologies_-_2012_%285-36%29.jpg"] },
   { label: "USM-3", group: "engineer", type: "Sillaehitusseade", cat: "USM-3", files: ["Army2016-355.jpg"] },
   { label: "USA-2", group: "engineer", type: "Universaalne rammimisseade", cat: "USA-2", files: ["Army2016-345.jpg"] },
+  { label: "EOV-3521", group: "engineer", type: "Ural Ekskavaator", cat: "EOV-3521", files: ["Excavator_EOV-3521_%281%29.jpg"] },
 
   // Helikopterid
   { label: "Mi-8", group: "helicopters", type: "Transpordikopter", cat: "Mi-8", nato: "Hip", files: ["Mi-8_AMTSH.jpg", "Moscow%2C_VDNKh%2C_Mi-8_July_2026_01.jpg", "VII_Małopolski_Piknik_Lotniczy_–_Mil_Mi-8_%281%29.jpg", "Russian_helicopter_in_Minsk%2C_Belarus_%2826_February_2022%29_2.jpg", "Aviamix2015-27.jpg"] },
