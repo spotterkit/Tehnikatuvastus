@@ -21,6 +21,7 @@ const BASE = 'images/symbols/';
 const SYM = {
   ml:      ['icon_10121102_3.svg'],
   inf:     ['icon_10121100_3.svg'],
+  ags:     ['icon_ags.svg'],               // automaatgranaadiheitja – äpi oma märk (kasutaja 21.12)
   assault: ['icon_10121102_3.svg', 'mod1_10031.svg'],
   reserve: ['icon_10121100_3.svg'],
   armor:   ['icon_10120500.svg'],
@@ -273,8 +274,6 @@ function render(){
       const pe = peopleEl(k);
       if(pe) meta.append(el('span', null, 'Isikkoosseis'), ' ', pe);
       voAppend(meta, k);
-      const ne = countEq(k);
-      if(ne){ if(meta.childNodes.length) meta.append(' · '); meta.appendChild(el('span', null, 'Varustus: ' + ne)); }
       if(meta.childNodes.length) txt.appendChild(meta);
       b.appendChild(txt);
       b.addEventListener('click', () => go(k.id));
@@ -336,7 +335,7 @@ function cardEl(k){
   if(pe){ const m = el('div', 'meta'); m.appendChild(pe); c.appendChild(m); }
   const chips = el('div', 'chips');
   const ne = countEq(k);
-  if(ne) chips.appendChild(el('span', 'st-chip', 'Varustus: ' + ne));
+  if(ne) chips.appendChild(el('span', 'st-chip', 'Varustus'));
   if(k.kids && k.kids.length) chips.appendChild(el('span', 'st-chip more', 'alluvad ›'));
   if(chips.childNodes.length) c.appendChild(chips);
   c.addEventListener('click', () => { if(k.kids && k.kids.length) go(k.id); else openSheet(k); });
@@ -437,7 +436,7 @@ function removeSheetDom(){
 }
 function eqSection(u){
   const s = section('Varustus');
-  s.appendChild(el('div', 'st-disc', 'Varustus on koondatud avalikest allikatest. Loetelu ei pruugi olla täielik ja üksuses ei pruugi olla kõiki nimetatud masinaid korraga.'));
+  s.appendChild(el('div', 'st-disc', 'Varustus on koondatud avalikest allikatest. Loetelu ei pruugi olla täielik ja üksuses ei pruugi olla kogu nimetatud varustust korraga.'));
   const g = el('div', 'st-eq');
   const list = u.eq;
   for(let i = 0; i < list.length; ){

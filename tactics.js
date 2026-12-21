@@ -43,6 +43,7 @@ const CSS = `
 #tacticsScreen .tk-cap b{color:var(--olive);margin-right:6px;}
 #tacticsScreen .tk-info{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--bone);margin-top:6px;min-height:36px;}
 #tacticsScreen .tk-info .nm{font-weight:600;}
+#tacticsScreen .tk-info .tx{color:var(--bone-dim);}
 #tacticsScreen .tk-eq{display:flex;gap:6px;align-items:center;flex-wrap:wrap;flex-basis:100%;}
 #tacticsScreen .tk-eq .lab{font-size:12px;color:var(--bone-dim);}
 #tacticsScreen .tk-eq button,#tacticsScreen .tk-info > button{min-height:32px;padding:4px 10px;font-size:12px;letter-spacing:.04em;}
@@ -227,6 +228,29 @@ function fo(g, d){
   sv('circle', {cx: d.x, cy: d.y, r: 2.6, fill: INK}, g);
   sv('line', {x1: bl[0], y1: bl[1], x2: (top[0] + br[0]) / 2, y2: (top[1] + br[1]) / 2, stroke: INK, 'stroke-width': 1.1}, g);
 }
+// Kaevik: peenike punane joon, vastase (lääne) poolel väikesed hambad; silt (1., 2. …) ülemise otsa kohal.
+// planned = katkendjoon (kaevik ei pruugi olla).
+function trench(g, d){
+  const pts = smooth(d.pts, 2), th = 4 * K, seg = 5 * K, out = [];
+  let acc = 0, up = false;
+  for(let i = 0; i < pts.length; i++){
+    if(i){ acc += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if(acc >= seg){ acc = 0; up = !up; } }
+    const p = pts[i], q = pts[Math.min(i + 1, pts.length - 1)], r = pts[Math.max(i - 1, 0)];
+    const dx = q[0] - r[0], dy = q[1] - r[1], L = Math.hypot(dx, dy) || 1, o = up ? th : 0;
+    out.push([p[0] - dy / L * o, p[1] + dx / L * o]);
+  }
+  const attrs = {d: dstr(out), fill: 'none', stroke: RED, 'stroke-width': 1.1 * K, 'stroke-linejoin': 'miter'};
+  if(d.planned) attrs['stroke-dasharray'] = `${6 * K} ${4 * K}`;
+  sv('path', attrs, g);
+  if(d.lbl){ const t = sv('text', {x: d.pts[0][0], y: d.pts[0][1] - 8 * K, 'text-anchor': 'middle', 'font-size': 10 * K, 'font-weight': 700, fill: RED, 'font-family': 'Arial, sans-serif'}, g); t.textContent = d.lbl; }
+}
+// Õhutõrje tegevusala (2525D Short-Range Air Defence Engagement Zone, SHORADEZ): katkendjoonega ala ja silt.
+// Klõps sildil näitab nime, selgitust ja kataloogi masinaid (kasutaja 21.12).
+function adzone(g, d){
+  sv('path', {d: dstr(d.pts, true), fill: 'none', stroke: RED, 'stroke-width': 1.6 * K, 'stroke-dasharray': `${7 * K} ${5 * K}`}, g);
+  const fs = 11 * K, t = sv('text', {x: d.lx, y: d.ly, 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 700, fill: RED, 'font-family': 'Arial, sans-serif'}, g);
+  t.textContent = d.lbl || 'SHORADEZ';
+}
 function aa(g, d){
   sv('ellipse', {cx: d.cx, cy: d.cy, rx: d.rx, ry: d.ry, fill: 'none', stroke: INK, 'stroke-width': 2, class: 'draw', pathLength: 1}, g);
 }
@@ -272,13 +296,14 @@ function buildSvg(s){
   sv('image', {href: s.map, x: 0, y: 0, width: s.w, height: s.h}, svg);
   const items = [];
   const gl = sv('g', {}, svg);
-  const order = ['aa', 'minefield', 'fort', 'axis', 'route', 'abf', 'fix', 'bridge', 'ford', 'destroy', 'suppress', 'neutralize', 'fo'];
+  const order = ['adzone', 'trench', 'aa', 'minefield', 'fort', 'axis', 'route', 'abf', 'fix', 'bridge', 'ford', 'destroy', 'suppress', 'neutralize', 'fo'];
   s.graphics.slice().sort((a, b) => order.indexOf(a.t) - order.indexOf(b.t)).forEach(d => {
     const g = sv('g', {class: 'tk-g'}, gl);
-    ({axis, fort, route, minefield, bridge, ford, fo, aa, fix, abf,
+    ({axis, fort, route, minefield, bridge, ford, fo, aa, fix, abf, adzone, trench,
       destroy: (gg, dd) => xTask(gg, dd, 'D', false), suppress: (gg, dd) => xTask(gg, dd, 'S', true),
       neutralize: (gg, dd) => xTask(gg, dd, 'N', 'half')})[d.t](g, d);
     if(d.t === 'fo') makeHit(g, d.x, d.y, 12, {name: d.name}, items);
+    if(d.t === 'adzone') makeHit(g, d.lx, d.ly - 4 * K, 30 * K, {name: d.name, txt: d.txt, cats: d.cats}, items);
     items.push({el: g, ph: d.ph || null, hl: d.hl || null, grp: d.grp || null});
   });
   const ul = sv('g', {}, svg);
@@ -314,6 +339,7 @@ function select(g, info){
   if(!g){ St.sel = null; return; }
   g.classList.add('sel'); St.sel = info;
   scene.info.appendChild(el('span', 'nm', info.name));
+  if(info.txt) scene.info.appendChild(el('span', 'tx', info.txt));   // lühiselgitus (nt kõrgema tasandi toetus)
   const SV = window.StructureView, byId = SV && SV._byId;
   // Struktuur: sama nimega üksus motolaskurpolgu struktuuris (data/structures.js).
   if(info.st && byId && byId.get(info.st)){
