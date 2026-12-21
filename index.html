@@ -2578,6 +2578,7 @@ const LOCAL_IMAGE_SOURCES = {
   'images/ground_radars/grotm.jpg': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
   'images/fire_control/LTsD-1.png': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
   'images/fire_control/ltsd-4.jpg': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
+  'images/fire_control/malachitekm15.jpg': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
   'images/ground_radars/AKV-05.png': {name: 'ERR News', url: 'https://news.err.ee/1609629845/innocent-looking-balloons-in-the-service-of-a-hostile-neighbor'}
 };
 function localImageSource(info){
@@ -7599,7 +7600,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc168'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc169'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');

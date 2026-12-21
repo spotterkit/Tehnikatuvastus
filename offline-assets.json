@@ -278,5 +278,14 @@
   "./images/drones/ovod.webp",
   "./images/drones/vt40.png",
   "./images/drones/BM35.jpg",
-  "./images/cruise_missile/filin.webp"
+  "./images/cruise_missile/filin.webp",
+  "./images/recon_special/KDHR-1DAL.png",
+  "./images/ew/taran1.png",
+  "./images/ew/bylina.png",
+  "./images/weapons/kpvt.png",
+  "./images/ground_radars/grotm.jpg",
+  "./images/ground_radars/AKV-05.png",
+  "./images/fire_control/LTsD-1.png",
+  "./images/fire_control/ltsd-4.jpg",
+  "./images/fire_control/malachitekm15.jpg"
 ]
