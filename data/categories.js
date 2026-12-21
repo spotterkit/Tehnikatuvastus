@@ -236,6 +236,7 @@ const CATEGORIES = [
   { label: "Tanki miinitraal/sahk", group: "engineer", type: "Miinitraal/sahk", cat: "Tanki miinitraal/sahk", aka: ["TMT-K", "TMT-S", "KMT-6", "KMT-7", "KMT-8"], files: ["Army2016-317.jpg", "Army2016-319.jpg"] },
   { label: "TDA-3", group: "engineer", type: "Varjestamismasin", cat: "TDA-3", files: ["Smoke_vehicle_TDA-3_%281%29.jpg"] },
   { label: "BMR-3M Vepr", group: "engineer", type: "Demineerimissoomuk", cat: "BMR-3M Vepr", files: ["Engineering_Technologies_-_2012_%285-36%29.jpg"] },
+  { label: "USM-3", group: "engineer", type: "Sillaehitusseade", cat: "USM-3", files: ["Army2016-355.jpg"] },
 
   // Helikopterid
   { label: "Mi-8", group: "helicopters", type: "Transpordikopter", cat: "Mi-8", nato: "Hip", files: ["Mi-8_AMTSH.jpg", "Moscow%2C_VDNKh%2C_Mi-8_July_2026_01.jpg", "VII_Małopolski_Piknik_Lotniczy_–_Mil_Mi-8_%281%29.jpg", "Russian_helicopter_in_Minsk%2C_Belarus_%2826_February_2022%29_2.jpg", "Aviamix2015-27.jpg"] },
