@@ -699,6 +699,9 @@ const CATEGORIES = [
   { label: "LTsD-1", group: "fire_control", type: "Lasersihtmärgiosutaja komplekt", cat: "LTsD-1", aka: ["1D15"], files: ["images/fire_control/LTsD-1.png"] },
   { label: "LTsD-4", group: "fire_control", type: "Lasersihtmärgiosutaja komplekt", cat: "LTsD-1", files: ["images/fire_control/ltsd-4.jpg"] },
   { label: "KM-15 Malachite", group: "fire_control", type: "Automatiseeritud suurtükiväe kontrollseade", cat: "KM-15 Malachite", aka: ["KM-15"], files: ["malachitekm15.jpg"] },
+
+  // Elektroonilise sõjapidamise seadmed (group: "ew_equipment")
+  // Uus kirje: { label: "…", group: "ew_equipment", type: "…", cat: "…", files: ["images/ew_equipment/….jpg"] },
   
   // ----- RAKETID JA POMMID (ülemine kategooria „Raketid ja pommid“) – ainult rakett/pomm ise, heitja jääb oma gruppi -----
 
