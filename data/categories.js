@@ -676,7 +676,10 @@ const CATEGORIES = [
   { label: "LPR-2 Anod", group: "fire_control", type: "Laserkaugusmõõtja", cat: "LPR-2", files: ["4thGuardsTankDivisionExercises2011_05.jpg"] },
   { label: "LPR-3", group: "fire_control", type: "Laserkaugusmõõtja", cat: "LPR-3", files: ["MAKS_Airshow_2013_%28Ramenskoye_Airport%2C_Russia%29_%28525-36%29.jpg"] },
   { label: "LPR-4", group: "fire_control", type: "Laserkaugusmõõtja", cat: "LPR-4", files: ["MAKS_Airshow_2013_%28Ramenskoye_Airport%2C_Russia%29_%28525-35%29.jpg"] },
-
+  { label: "LTsD-1", group: "fire_control", type: "Lasersihtmärgiosutaja komplekt", cat: "LTsD-1", aka: ["1D15"], files: ["images/fire_control/LTsD-1.png"] },
+  { label: "LTsD-4", group: "fire_control", type: "Lasersihtmärgiosutaja komplekt", cat: "LTsD-1", files: ["images/fire_control/ltsd-4.jpg"] },
+  { label: "KM-15 Malachite", group: "fire_control", type: "Automatiseeritud suurtükiväe kontrollseade", cat: "KM-15 Malachite", aka: ["KM-15"], files: ["malachitekm15.jpg"] },
+  
   // ----- RAKETID JA POMMID (ülemine kategooria „Raketid ja pommid“) – ainult rakett/pomm ise, heitja jääb oma gruppi -----
 
   // Ballistilised raketid (group: "ballistic_missiles")
