@@ -682,7 +682,7 @@ const CATEGORIES = [
   { label: "1L244-2 Kredo-1E", group: "ground_radars", type: "Kaasaskantav maismaa luurejaam", cat: "Kredo-1E 1L244-2", files: ["images/ground_radars/CREDO1E.jfif"] },
   { label: "Ironija/Ironija-M", group: "ground_radars", type: "Luurekompleks", cat: "Ironija/Ironija-M", files: ["images/ground_radars/iroonia.jfif", "images/ground_radars/irooniaM.jpg"] },
   { label: "14Ts822 GROT-M", group: "ground_radars", type: "Kaasaskantav luure- ja navigatsioonisüsteem", cat: "14Ts822 GROT-M", files: ["images/ground_radars/grotm.jpg"] },
-  { label: "AKV-05", group: "fire_control", type: "Luureaerostaat", cat: "AKV-05", files: ["images/ground_radars/AKV-05.png"] },
+  { label: "AKV-05", group: "ground_radars", type: "Luureaerostaat", cat: "AKV-05", files: ["images/ground_radars/AKV-05.png"] },
 
   // Sihitamisseadmed, vaatlusvahendid ja mõõteseadmed (group: "fire_control")
   { label: "LPR-1 Karalon-M", group: "fire_control", type: "Laserkaugusmõõtja", cat: "LPR-1", aka: ["1D13"], files: ["MechanizedInfantryExercise2018-06.jpg"] },
