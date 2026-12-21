@@ -359,6 +359,7 @@ const CATEGORIES = [
   { label: "9T244 (Tor)", group: "ad", type: "Õhutõrjekompleksi laadimismasin", cat: "9T244", files: ["Oboronexpo2014part2-43.jpg"] },
   { label: "59N6-E Protivnik-GE", group: "ad", type: "ÕT radar", cat: "59N6", files: ["Protivnik-GE_radar_-_MAKS_2011.jpg", ] },
   { label: "Zubr", group: "ad", type: "Automaatne lähiõhutõrjekompleks", cat: "Zubr", files: ["images/ad/zubr1.webp", "images/ad/zubr2.jpg"] },
+  { label: "1L122 Garmon", group: "ad", type: "ÕT radar", cat: "1L122 Garmon", files: ["MAKS-2009-212.jpg"] },
 
   // Tankitõrjesoomukid
   { label: "9P149 Šturm-S", group: "antitank", type: "Tankitõrjesoomuk", cat: "9P149 Shturm-S", nato: "AT-6 Spiral", files: ["9P149.jpg", "Штурм-С_-_Контрольная_проверка_курсантов_Учебного_центра_боевого_применения_ракетных_войск_и_артиллерии_02.jpg", "images/antitank/shturms_01.jpg", "Army2016demo-028.jpg", "Battle_of_Konotop_24.jpg"] },
@@ -407,6 +408,7 @@ const CATEGORIES = [
   { label: "R-439MD2", group: "comms", type: "Mobiilne satelliitside jaam", cat: "R-439MD2", files: ["images/comms/R-439.jpeg"] },
   { label: "R-161PU", group: "comms", type: "HF/VHF raadiosaatejaam ja sidesõlm", cat: "R-161PU", files: ["ParkPatriot2015part9-53.jpg"] },
   { label: "MP-1IM/MP-2IM", group: "comms", type: "Sidesoomuk", cat: "MP-1IM", files: ["images/comms/mp1lm.png"] },
+  { label: "P-230T", group: "comms", type: "Juhtimis- ja staabimasin", cat: "P-230T", files: ["AirborneMilitaryExercises2017-01.jpg"] },
 
   // Pind-pind tüüpi juhitavad raketid
   { label: "9K720 Iskander", group: "guided_ground_rockets", type: "Pind-pind tüüpi juhitav rakett", cat: "9K720 Iskander/SS-26 Stone", nato: "SS-26 Stone", files: ["9K720_Iskander_%28SS-26_Stone%29_%2827102990117%29.jpg","Army-2023_vehicle_showcase_08.jpg", "A_camouflaged_Iskander-M_complex_during_an_exercise_in_Transbaikalia._June_2021.jpg", "Кадры_работы_расчетов_ОТРК_«Искандер»_002.png"] },
@@ -445,6 +447,7 @@ const CATEGORIES = [
   { label: "RP-377LA Lorandit", group: "ew", type: "Suunamääraja ja raadiosignaalide mahasurumise süsteem", cat: "RP-377LA Lorandit", files: ["images/ew/lorandit.jpg"] },
   { label: "Tirada-2S", group: "ew", type: "Satelliitside segamise kompleks", cat: "Tirada-2S", files: ["ECM_station_2.jpg"] },
   { label: "Palantin-K", group: "ew", type: "Raadiohäirete jaam", cat: "Palantin-K", files: ["РЭБ_Палантин_на_базе_КамАЗ.png"] },
+  { label: "R-381T1 Taran-1", group: "ew", type: "Raadioluurejaam", cat: "R-381T1 Taran-1", files: ["images/ew/taran1.png"] },
   
   // Auastmed — pildid on toodud üle olemasolevast Auastmete quizist Base64 kujul.
   { label: "Armeekindral / Генерал армии", group: "ranks", type: "", cat: "Armeekindral", files: ["images/ranks/armeekindral.png"] },
@@ -670,6 +673,7 @@ const CATEGORIES = [
   { label: "1L271 Aistjonok", group: "ground_radars", type: "Kaasaskantav maismaa luurejaam", cat: "Aistenok 1L271", files: ["1L271_Aistyonok_portable_radar%2C_Army-2023.jpg"] },
   { label: "1L244-2 Kredo-1E", group: "ground_radars", type: "Kaasaskantav maismaa luurejaam", cat: "Kredo-1E 1L244-2", files: ["images/ground_radars/CREDO1E.jfif"] },
   { label: "Ironija/Ironija-M", group: "ground_radars", type: "Luurekompleks", cat: "Ironija/Ironija-M", files: ["images/ground_radars/iroonia.jfif", "images/ground_radars/irooniaM.jpg"] },
+  { label: "14Ts822 GROT-M", group: "ground_radars", type: "Kaasaskantav luure- ja navigatsioonisüsteem", cat: "14Ts822 GROT-M", files: ["images/ground_radars/grotm.jpg"] },
 
   // Sihitamisseadmed, vaatlusvahendid ja mõõteseadmed (group: "fire_control")
   { label: "LPR-1 Karalon-M", group: "fire_control", type: "Laserkaugusmõõtja", cat: "LPR-1", aka: ["1D13"], files: ["MechanizedInfantryExercise2018-06.jpg"] },
