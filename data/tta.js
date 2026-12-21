@@ -1,7 +1,7 @@
 // TTA andmestik. Võti = mudeli `cat` väärtus index.html CATEGORIES-is (nt "BMD-2").
 // Kirje kuju ja töövoog: vt DATA_NOTES.txt. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.TTA_DATA = {
-  "version": 38,
+  "version": 39,
   "models": {
     "BMD-2": {
       "status": "unverified",
@@ -13307,6 +13307,389 @@ window.TTA_DATA = {
       "sources": [
         {"name": "Wikipedia: KAB-500L", "url": "https://en.wikipedia.org/wiki/KAB-500L", "retrieved": "2026-12-18"},
         {"name": "Wikipedia: KAB-500S-E", "url": "https://en.wikipedia.org/wiki/KAB-500S-E", "retrieved": "2026-12-18"}
+      ]
+    },
+    "Tanki miinitraal/sahk": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Tankile kinnitatav rull- ja sahktraal tankitõrjemiinide hävitamiseks tankiroomikute eest (KMT-7 kasutusel alates 1984. aastast).",
+        "launchPlatform": "T-55, T-62, T-64, T-72, T-80U, T-90",
+        "weightKg": 7500,
+        "length": 3.45,
+        "width": 3.95,
+        "mineClearing": "Kaks 0,8 m laiust rada, nende vahel 2,16 m; kiirus 8–12 km/h; kummalgi rullisektsioonil kolm ketast; magnetsüütega miinide vastu kasutatakse elektromagnetseadet EMT-7",
+        "emplacementTime": "30–45 min; avariiline lahtiühendamine 1 min"
+      },
+      "notes": {
+        "purpose": "Andmed kehtivad KMT-7 kohta."
+      },
+      "sources": [
+        {"name": "ARMSNET: KMT-7", "url": "https://armsnet.duckdns.org/equipment/768d8f0e-0641-4039-ec71-08de6e3c1543", "retrieved": "2026-12-21"},
+        {"name": "Army Recognition: KMT-7 on T-64A mine clearing vehicle", "url": "https://armyrecognition.com/wufk", "retrieved": "2026-12-21"}
+      ]
+    },
+    "TDA-3": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Liikuv suitsumasin aerosoolsuitsu tekitamiseks vägede ja objektide varjamiseks visuaalse vaatluse ja IR-seadmete eest (kasutusel alates 2016. aastast).",
+        "crew": "2",
+        "chassis": "KamAZ-5350",
+        "driveConfig": "6×6",
+        "combatWeight": 15.75,
+        "length": 7.85,
+        "width": 2.5,
+        "height": 3.29,
+        "engine": "KamAZ-740.13 diisel",
+        "power": 260,
+        "maxSpeedRoad": 100,
+        "range": 1000,
+        "amphibious": false,
+        "gradient": 60,
+        "sideSlope": 40,
+        "verticalStep": 0.6,
+        "trench": 0.6,
+        "fording": 1.75,
+        "specialEquipment": "Gaasiturbiin TA-6A (320 hj) suitsusegu aurustamiseks; suitsusegu paagid 2500 l ja 900 l, pulbripaak 2700 l; horisontaalne ja vertikaalne suitsukate; kaugjuhtimispult; TBK-kaitse",
+        "emplacementTime": "5,5 min"
+      },
+      "notes": {},
+      "sources": [
+        {"name": "ARMSNET: TDA-3", "url": "https://armsnet.duckdns.org/equipment/337a6793-700e-4f4b-eb5f-08de6e3c1543", "retrieved": "2026-12-21"},
+        {"name": "Army Recognition: Russian army CBRN unit receives TDA-3 mobile smokescreen generators (2017)", "url": "https://www.armyrecognition.com/archives/archives-land-defense/land-defense-2017/russian-army-southern-military-district-cbrn-unit-receives-tda-3-mobile-smokescreen-generators-tass-82103173", "retrieved": "2026-12-21"},
+        {"name": "Army Recognition: Russian NBC troops armed with new hardware (2018)", "url": "https://armyrecognition.com/news/army-news/2018/russian-ncb-troops-armed-with-new-hardware", "retrieved": "2026-12-21"}
+      ]
+    },
+    "BMR-3M Vepr": {
+      "status": "unverified",
+      "values": {
+        "productionStatus": {"status": ["new"], "asOf": 2024},
+        "purpose": "Soomustatud demineerimismasin teede ja kolonnide liikumisteede miinidest puhastamiseks.",
+        "crew": "2 + 3",
+        "chassis": "T-90",
+        "combatWeight": 48,
+        "length": 6.93,
+        "width": 3.78,
+        "height": 2.93,
+        "engine": "V-84MS diisel",
+        "power": 840,
+        "maxSpeedRoad": 50,
+        "range": 500,
+        "gradient": 60,
+        "sideSlope": 30,
+        "verticalStep": 0.8,
+        "trench": 2.8,
+        "fording": 1.2,
+        "caliber": 12.7,
+        "mainArmament": "12,7 mm kuulipilduja kaugjuhitavas relvajaamas",
+        "mineClearing": "Rulltraal KMT-7 (0,8 m laiused rajad, kuni 12 km/h) või TMT-S; elektromagnetseade magnetsüütega miinide vastu; raadiohäireseade raadiojuhitavate lõhkekehade vastu; kaks käsimiiniotsijat",
+        "armor": "Keevitatud pealisehitis aktiivsoomusega, miinikindel põhi; kaks 81 mm suitsugranaadiheitjat; TBK-kaitse"
+      },
+      "notes": {
+        "maxSpeedRoad": "Teistel andmetel 60 km/h.",
+        "fording": "Ettevalmistusega 5 m.",
+        "mainArmament": "Allikate järgi Kord või NSV."
+      },
+      "sources": [
+        {"name": "ARMSNET: BMR-3M", "url": "https://armsnet.duckdns.org/equipment/d5d08a0d-7bb6-426a-eae6-08de6e3c1543", "retrieved": "2026-12-21"},
+        {"name": "Army Recognition: Deployment of new Russian BMR-3MA Vepr armored mine-clearing vehicles in Ukraine (2024)", "url": "https://armyrecognition.com/news/army-news/2024/deployment-of-new-russian-bmr-3ma-vepr-armored-mine-clearing-vehicles-in-ukraine", "retrieved": "2026-12-21"},
+        {"name": "Turdef: Russia introduced BMR-3M Vepr mine clearance vehicles in Donbas", "url": "https://turdef.com/article/russia-introduced-bmr-3m-vepr-mine-clearance-vehicles-in-donbas", "retrieved": "2026-12-21"}
+      ]
+    },
+    "USM-3": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Sillaehitusmasin sildade ehitamiseks valmis sillakonstruktsioonidest või üksikelementidest (kasutusel alates 2010. aastast).",
+        "crew": "11",
+        "specialEquipment": "Hüdrauliline kraana tõstevõimega kuni 3 t; ehituskiirus valmis konstruktsioonidest 10–18 m/h, üksikelementidest 4–6 m/h; sildade kandevõime kuni 60 t",
+        "emplacementTime": "Kuni 5 min"
+      },
+      "notes": {},
+      "sources": []
+    },
+    "KRVD": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Ajutiste teede paigaldamise kompleks raske tehnika liikumiseks soisel ja pehmel pinnasel (kasutusel alates 2018. aastast).",
+        "chassis": "KamAZ-63501",
+        "specialEquipment": "Kaks moodulit; kumbki paigaldab ja kogub tagasi 50 m pikkuse teelõigu; kokku 100 m pikkune ja 4,6 m laiune tee"
+      },
+      "notes": {},
+      "sources": [
+        {"name": "Militarnyi: Rare Russian KRVD engineering vehicle destroyed in first confirmed loss", "url": "https://militarnyi.com/en/news/rare-russian-krvd-engineering-vehicle-destroyed-in-first-confirmed-loss/", "retrieved": "2026-12-21"},
+        {"name": "United24: Ukraine takes out Russia's unique river crossing system", "url": "https://united24media.com/latest-news/ukraine-takes-out-russias-unique-river-crossing-system-in-first-registered-hit-7740", "retrieved": "2026-12-21"},
+        {"name": "Army Recognition: Army-2023 KRVD temporary road deployment system", "url": "https://www.armyrecognition.com/archives/archives-land-defense/land-defense-2023/army-2023-krvd-displayed-operational-deployment-system-of-temporary-road", "retrieved": "2026-12-21"}
+      ]
+    },
+    "PBU-100": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Liikuv puurmasin veekaevude puurimiseks välitingimustes.",
+        "chassis": "Ural või KamAZ",
+        "maxSpeedRoad": 70,
+        "specialEquipment": "Puurimissügavus 65–100 m, manustoru paigaldatakse puurimise ajal; kaevu rajamine kuni ööpäevaga; veepumpamise jõudlus 6 m³/h",
+        "emplacementTime": "Kuni 30 min"
+      },
+      "notes": {},
+      "sources": []
+    },
+    "MMK-Pisk": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Mehhaniseeritud sillakompleks kitsaste vee- ja maismaatõkete ületamiseks (kasutusel alates 2013. aastast).",
+        "crew": "11",
+        "chassis": "Ural-53236",
+        "specialEquipment": "Toeta sild pikkusega kuni 40 m, laius 4 m, kandevõime 60 t",
+        "emplacementTime": "45 min (40 m sild)"
+      },
+      "notes": {
+        "specialEquipment": "Teistel andmetel 41 m."
+      },
+      "sources": [
+        {"name": "Army Recognition: OmskTransmash's new MMK bridge layer at Army 2016", "url": "https://armyrecognition.com/news/army-news/army-news-2016/omsktrasnmash-s-new-mmk-bridge-layer-makes-first-appearance-at-army-2016-20809163", "retrieved": "2026-12-21"}
+      ]
+    },
+    "ZS-88": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Helivõimendusjaam psühholoogilisteks operatsioonideks: propaganda edastamine ning tehnika liikumise ja lahingumüra imiteerimine.",
+        "chassis": "BTR-80"
+      },
+      "notes": {},
+      "sources": [
+        {"name": "ArmyInform: Яку техніку використовує РФ в інформаційній війні проти України", "url": "https://armyinform.com.ua/2022/06/27/yaku-tehniku-vykorystovuye-rf-v-informaczijnij-vijni-proty-ukrayiny/", "retrieved": "2026-12-21"},
+        {"name": "Militarnyi: Russian Army PsyOps units", "url": "https://militarnyi.com/en/articles/russian-army-psyops-units/", "retrieved": "2026-12-21"},
+        {"name": "Jamestown: Russian information warfare activities in the temporarily occupied territories of Ukraine", "url": "https://jamestown.org/russian-information-warfare-activities-in-the-temporarily-occupied-territories-of-ukraine/", "retrieved": "2026-12-21"}
+      ]
+    },
+    "USSO": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Universaalne eritöötlusjaam isikkoosseisu sanitaartöötluseks ja relvastuse saastest puhastamiseks (kasutusel alates 2019. aastast).",
+        "chassis": "KamAZ-6350",
+        "specialEquipment": "Tunnis kuni 30 sõdurit ja kuni 3 relvaühikut"
+      },
+      "notes": {},
+      "sources": []
+    },
+    "1L122 Garmon": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Kaasaskantav või sõidukile paigaldatav õhuseireradar madalal lendavate õhusihtmärkide avastamiseks õhutõrjeüksustes (kasutusel alates 2016. aastast).",
+        "radarBand": "L-sagedusala (1–2 GHz)",
+        "radarRange": 40,
+        "radarTargets": "Madalal lendavad õhusihtmärgid kiirusega kuni 700 m/s",
+        "specialEquipment": "Avastusala 1–40 km, asimuut 360°, kõrgusnurk −5…+45°; täpsus 100 m; antenni pöörlemiskiirus 15 või 30 p/min; antenni saab paigaldada kandjast kuni 300 m kaugusele"
+      },
+      "notes": {
+        "radarRange": "Andmed kehtivad 1L122-1E kohta; 1L122-2E kuni 80 km."
+      },
+      "sources": [
+        {"name": "ARMSNET: 1L122", "url": "https://armsnet.duckdns.org/equipment/cfa4a2c2-5d9a-442a-89d1-08decb838d08", "retrieved": "2026-12-21"},
+        {"name": "ARMSNET: 1L122-1E Barnaul-T", "url": "https://armsnet.duckdns.org/equipment/c88a56dc-4133-472e-e81f-08de6e3c1543", "retrieved": "2026-12-21"},
+        {"name": "IndraStra: Russia unveils new 1L122E-series air-defense radars", "url": "https://www.indrastra.com/2018/07/Russia-Unveils-New-1L122-Series-Air-Defense-Radars-004-07-2018-0012.html", "retrieved": "2026-12-21"},
+        {"name": "Red Star: 1L122-2E small-sized radar system", "url": "https://www.redstar.gr/en/other/others-systems/1l122-2e-small-sized-radar-system.html", "retrieved": "2026-12-21"}
+      ]
+    },
+    "9S737MK Ranzhir-M1": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Õhutõrjepatarei ühtne juhtimispunkt, mis juhib 4–6 õhutõrjekompleksi või -kahurit (Tor, Tunguska, Strela-10, Igla, Osa).",
+        "chassis": "Tata LPK 2518",
+        "driveConfig": "6×6",
+        "specialEquipment": "Jälgib kuni 80 õhusihtmärki; andmevahetus lahingumasinatega iga 1 s ja kõrgema juhtimispunktiga iga 5 s; side raadiojaamadega Azart-P (4 km), Azart-N (12 km) või Azart-BM (40 km)"
+      },
+      "notes": {
+        "specialEquipment": "Andmed kehtivad 9S737 Ranzhir kohta."
+      },
+      "sources": [
+        {"name": "ARMSNET: 9S737 Ranzhir", "url": "https://armsnet.duckdns.org/equipment/47ae474f-87f1-4468-eb76-08de6e3c1543", "retrieved": "2026-12-21"},
+        {"name": "Wikipedia: Ranzhir", "url": "https://en.wikipedia.org/wiki/Ranzhir", "retrieved": "2026-12-21"}
+      ]
+    },
+    "RHM": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Keemialuuresoomuk kiirgus- ja keemialuureks ning saastunud alade märgistamiseks ja hoiatamiseks.",
+        "crew": "3",
+        "chassis": "Modifitseeritud MT-LB",
+        "combatWeight": 13.3
+      },
+      "notes": {},
+      "sources": [
+        {"name": "Army Recognition: MT-LB", "url": "https://armyrecognition.com/military-products/army/armoured-personnel-carriers/tracked-vehicles/mt-lb-russia-uk", "retrieved": "2026-12-21"},
+        {"name": "Tanks Encyclopedia: MT-LB", "url": "https://tanks-encyclopedia.com/coldwar/ussr/MT-LB.php", "retrieved": "2026-12-21"}
+      ]
+    },
+    "KDKhR-1N": {
+      "status": "unverified",
+      "values": {
+        "purpose": "TBK-kaugluure soomuk keemiliste ainete aerosoolipilvede kaugavastamiseks, pilve koordinaatide ja mõõtmete määramiseks ning kiirgus- ja keemialuureks (kasutusel alates 1990. aastast).",
+        "chassis": "MT-LBu",
+        "specialEquipment": "Lidar 360° pöörlevas tornis; kiirgusmõõtur IMD-21B, keemiliste ainete indikaatorid GSA-12 ja PGO-11, proovivõtukomplekt KPO-1; seireala kuni 30 km²; autonoomne töö 3 h; andmed edastatakse juhtimissüsteemi; TBK-kaitse"
+      },
+      "notes": {},
+      "sources": [
+        {"name": "Red Star: KDXR-1N Dal", "url": "https://www.redstar.gr/en/other/others-systems/kdxr-1n-dal-autonomous-system-for-detecting-and-identifying-various-kinds-of-radio-bio-chemical-pollution.html", "retrieved": "2026-12-21"},
+        {"name": "Tanks Encyclopedia: MT-LBu", "url": "https://tanks-encyclopedia.com/coldwar/ussr/MT-LBu.php", "retrieved": "2026-12-21"}
+      ]
+    },
+    "P-230T": {
+      "status": "unverified",
+      "values": {
+        "productionStatus": {"status": ["new"], "asOf": 2023},
+        "purpose": "Juhtimis- ja sidemasin turvalise kõne-, video- ja andmeside jaoks juhtimispunkti ja pataljoniülemate vahel (kasutusel alates 2019. aastast).",
+        "chassis": "Tigr-M",
+        "driveConfig": "4×4",
+        "radioSets": "Neli raadiokanalit, igaüks 2048 kbit/s; automatiseeritud töökohad"
+      },
+      "notes": {},
+      "sources": [
+        {"name": "Army Recognition: Russian Tigr-M armored vehicle upgraded with P-230T command system (2023)", "url": "https://armyrecognition.com/news/army-news/2023/russia-s-tigr-m-upgraded-with-p-230t-command-system", "retrieved": "2026-12-21"},
+        {"name": "Army Recognition: Russian Southern district trains on new Tigr-M P-230T command and signal vehicles (2019)", "url": "https://armyrecognition.com/news/army-news/army-news-2019/russian-southern-district-trains-on-new-tigr-m-p-230t-command-and-signal-vehicles", "retrieved": "2026-12-21"},
+        {"name": "Army Recognition: Russian Western Military District signal unit receives P-230T vehicles (2020)", "url": "https://www.armyrecognition.com/archives/archives-land-defense/land-defense-2020/russian-western-military-district-signal-unit-receives-p-230t-vehicles", "retrieved": "2026-12-21"}
+      ]
+    },
+    "R-381T1 Taran-1": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Raadioluurejaam raadioside, lennuraadioside ja raadioreleeliinide jälgimiseks ning suuna määramiseks; kompleksi R-381T Taran osa (kasutusel alates 1986. aastast).",
+        "crew": "2",
+        "chassis": "MT-LB",
+        "combatWeight": 11,
+        "length": 6.45,
+        "width": 2.86,
+        "height": 1.86,
+        "engine": "YaMZ-238 diisel",
+        "power": 240,
+        "maxSpeedRoad": 60,
+        "maxSpeedOffroad": 30,
+        "maxSpeedWater": 5,
+        "range": 500,
+        "amphibious": true,
+        "emplacementTime": "Alla 10 min",
+        "frequencyRange": "1,5–30 MHz; 100–400 MHz (lennuraadioside); 300–1000 MHz (raadioreleeliinid)",
+        "detectionRange": 40,
+        "specialEquipment": "Suunamõõtja Orljonok; raadiojaama avastamisaeg 0,3 s"
+      },
+      "notes": {
+        "detectionRange": "Lennuraadioside sagedustel 100 km."
+      },
+      "sources": [
+        {"name": "ARMSNET: R-381T1", "url": "https://armsnet.duckdns.org/equipment/d60d42cd-b28b-4302-e65a-08de6e3c1543", "retrieved": "2026-12-21"},
+        {"name": "ARMSNET: R-381T3", "url": "https://armsnet.duckdns.org/equipment/cce05c81-b9f8-4546-e651-08de6e3c1543", "retrieved": "2026-12-21"}
+      ]
+    },
+    "RB-109A Bylina": {
+      "status": "unverified",
+      "values": {
+        "typicalUnit": "Elektroonilise võitluse brigaad",
+        "productionStatus": {"status": ["new"], "asOf": 2024},
+        "purpose": "Elektroonilise võitluse automatiseeritud juhtimissüsteem, mis avastab ja klassifitseerib vastase raadiosaatjad ning jagab häirimisülesanded EV-jaamadele (kasutusel alates 2018. aastast).",
+        "chassis": "KamAZ",
+        "detectionRange": 800,
+        "specialEquipment": "Viis veokit ja elutagamissüsteem; tehisintellekti abil sihtmärkide valik ja häirimise tõhususe kontroll; sõlmed vahetavad andmeid reaalajas"
+      },
+      "notes": {
+        "detectionRange": "Sõltub raadiohorisondist ja luuremoodulite kõrgusest."
+      },
+      "sources": [
+        {"name": "Army Recognition: Ukrainian forces destroy rare Russian EW vehicle RB-109A Bylina", "url": "https://armyrecognition.com/focus-analysis-conflicts/army/conflicts-in-the-world/russia-ukraine-war-2022/ukrainian-forces-destroy-rare-russian-ew-vehicle-rb-109a-bylina-with-us-donated-himars-rockets", "retrieved": "2026-12-21"},
+        {"name": "Jamestown: Russia's armed forces test and refine electronic warfare capability (2020)", "url": "https://jamestown.org/program/russias-armed-forces-test-and-refine-electronic-warfare-capability/", "retrieved": "2026-12-21"},
+        {"name": "Ukrinform: New Russian electronic warfare systems identified in Donbas", "url": "https://ukrinform.net/rubric-defense/2535420-new-russian-electronic-warfare-systems-identified-in-donbas.html", "retrieved": "2026-12-21"},
+        {"name": "3GIMBALS / COGINT: Russian Electronic Warfare Systems (7 June 2023)", "url": "https://www.sprotyvg7.com.ua/wp-content/uploads/2023/11/COGINT_Analytic_Insight_Report_Russian_EW_Systems__231119_114942.pdf", "retrieved": "2026-12-21"}
+      ]
+    },
+    "14Ts822 GROT-M": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Kaasaskantav GLONASS/GPS satelliitnavigatsiooni vastuvõtja luure-, suurtükiväe- ja eriüksustele."
+      },
+      "notes": {},
+      "sources": [
+        {"name": "Defence24: Rosyjscy zwiadowcy z odbiornikami GLONASS i GPS", "url": "https://defence24.pl/sily-zbrojne/rosyjscy-zwiadowcy-z-odbiornikami-glonass-i-gps", "retrieved": "2026-12-21"},
+        {"name": "Shephard: Russia buys Grot-M satnavs", "url": "https://www.shephardmedia.com/news/digital-battlespace/russia-buys-groth-m-satnavs", "retrieved": "2026-12-21"}
+      ]
+    },
+    "AKV-05": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Seotud luureaerostaat optiliseks, termo- ja raadioseireks (kasutusel alates 2018. aastast).",
+        "specialEquipment": "Heeliumiga täidetud 50 m³ õhupall video- ja termokaameratega; seireraadius kuni 10 km; komplekti kuuluvad juhtimismasin ja gaasitäitejaam autošassiil"
+      },
+      "notes": {},
+      "sources": [
+        {"name": "ERR: „Impulss“: süütuna näivad õhupallid vaenuliku naabri teenistuses", "url": "https://www.err.ee/1609629755/impulss-suutuna-naivad-ohupallid-vaenuliku-naabri-teenistuses", "retrieved": "2026-12-21"},
+        {"name": "Militarnyi: Russia uses aerostats to monitor abroad with Finland", "url": "https://militarnyi.com/en/news/russia-uses-aerostats-to-monitor-abroad-with-finland/", "retrieved": "2026-12-21"},
+        {"name": "Army Recognition: Russia unveils aerostat-based anti-drone defense system (2024)", "url": "https://armyrecognition.com/news/aerospace-news/2024/russia-unveils-aerostat-based-anti-drone-defense-system-2", "retrieved": "2026-12-21"}
+      ]
+    },
+    "LPR-4": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Kaasaskantav laserluureseade sihtmärkide avastamiseks, tuvastamiseks ja koordinaatide määramiseks ööpäev läbi (kasutusel alates 2012. aastast).",
+        "weightKg": 4.5,
+        "specialEquipment": "Suurendus 7× ja 14×; GLONASS/GPS; andmete salvestamine ja edastamine välisseadmetele; aku tööaeg 12 h; töötemperatuur −50…+50 °C"
+      },
+      "notes": {},
+      "sources": [
+        {"name": "ARMSNET: LPR-4", "url": "https://armsnet.duckdns.org/equipment/d7029871-bd43-4d04-f1f0-08de6e3c1543", "retrieved": "2026-12-21"}
+      ]
+    },
+    "LTsD-1": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Laserkaugusmõõtja ja sihtmärgiosutaja laserjuhitava suurtükiväe laskemoona sihtmärkide valgustamiseks.",
+        "weightKg": 60,
+        "specialEquipment": "Sihtmärgi valgustamise kaugus 0,2–5 km; kantakse kahes pakis"
+      },
+      "notes": {},
+      "sources": [
+        {"name": "GlobalSecurity: 1K113 Smelchak", "url": "https://www.globalsecurity.org/military/world/russia/1k113.htm", "retrieved": "2026-12-21"}
+      ]
+    },
+    "KM-15 Malachite": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Kaasaskantav automatiseeritud suurtükiväe tulejuhtimissüsteem laserjuhitava ja juhitamatu laskemoona tule juhtimiseks.",
+        "weightKg": 42,
+        "specialEquipment": "Kolmjalal sihik päeva- ja termokanaliga, laserkaugusmõõtja ja sihtmärgiosutaja, raadiojaam ja satelliitnavigatsioon; laskeandmed jõuavad patareisse 15 s jooksul sihtmärgi avastamisest; sihtmärgi valgustamine: tank päeval 5–7 km, öösel 4 km, laev 15 km; kantakse kolmes pakis"
+      },
+      "notes": {},
+      "sources": [
+        {"name": "European Security & Defence: Modern artillery fire control equipment (2024)", "url": "https://euro-sd.com/2024/03/articles/36885/modern-artillery-fire-control-equipment-is-a-requirement-for-all-armed-forces/", "retrieved": "2026-12-21"},
+        {"name": "Wikipedia: Kitolov-2M", "url": "https://en.wikipedia.org/wiki/Kitolov-2M", "retrieved": "2026-12-21"}
+      ]
+    },
+    "RP-337UV-M1L": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Sõidukile paigaldatav häireseade raadioside ja raadiojuhitavate lõhkekehade juhtimisliinide häirimiseks (RP-377 sari kasutusel alates 2013. aastast).",
+        "weightKg": 50,
+        "frequencyRange": "20–1000 MHz",
+        "jammerPower": 130
+      },
+      "notes": {
+        "frequencyRange": "Andmed kehtivad RP-377UVM1/UVM2 kohta.",
+        "weightKg": "Ilma akuta."
+      },
+      "sources": [
+        {"name": "3GIMBALS / COGINT: Russian Electronic Warfare Systems (7 June 2023)", "url": "https://www.sprotyvg7.com.ua/wp-content/uploads/2023/11/COGINT_Analytic_Insight_Report_Russian_EW_Systems__231119_114942.pdf", "retrieved": "2026-12-21"},
+        {"name": "Armada International: More trees for the little forest", "url": "https://armadainternational.com/?p=22656", "retrieved": "2026-12-21"}
+      ]
+    },
+    "Pelena-6B-F": {
+      "status": "unverified",
+      "values": {
+        "purpose": "Sõidukile paigaldatav häireseade raadiojuhitavate lõhkekehade juhtimissignaalide häirimiseks.",
+        "frequencyRange": "20–1000 MHz ja 1700–2000 MHz",
+        "jammerPower": 70,
+        "specialEquipment": "Kaitsetsooni raadius keskmiselt vähemalt 70 m; töötab liikumisel ja seisvas masinas; pidev töö 8 h masina toitelt"
+      },
+      "notes": {
+        "frequencyRange": "Andmed kehtivad Pelena-6BS-F kohta."
+      },
+      "sources": [
+        {"name": "3GIMBALS / COGINT: Russian Electronic Warfare Systems (7 June 2023)", "url": "https://www.sprotyvg7.com.ua/wp-content/uploads/2023/11/COGINT_Analytic_Insight_Report_Russian_EW_Systems__231119_114942.pdf", "retrieved": "2026-12-21"}
       ]
     }
   },
