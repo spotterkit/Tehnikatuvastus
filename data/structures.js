@@ -1227,7 +1227,7 @@ window.STRUCTURE_DATA = {
        {
         "id": "mlpat-ags",
         "name": "Automaatgranaadiheitjate rühm",
-        "sym": "inf",
+        "sym": "ags",
         "ech": "14",
         "n": 22,
         "staff": [

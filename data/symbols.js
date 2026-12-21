@@ -962,6 +962,35 @@ window.SYMBOL_DATA = {
     "images/symbols/ovr_hq_h.svg",
     "images/symbols/ech_18.svg"
    ]
+  },
+  {
+   "id": "pataljoni-juhtimispunkt",
+   "name": "Pataljoni juhtimispunkt",
+   "cat": "Juhtimine ja side",
+   "ech": "16",
+   "echName": "pataljon",
+   "std": "Movement and Maneuver / Infantry / Armored/Mechanized/Tracked, Battalion + Headquarters staff",
+   "nonstandard": false,
+   "layers": [
+    "images/symbols/frame_hostile.svg",
+    "images/symbols/icon_10121102_3.svg",
+    "images/symbols/ovr_hq_h.svg",
+    "images/symbols/ech_16.svg"
+   ]
+  },
+  {
+   "id": "automaatgranaadiheitjate-ruhm",
+   "name": "Automaatgranaadiheitjate rühm",
+   "cat": "Jalavägi",
+   "ech": "14",
+   "echName": "rühm",
+   "std": "STANDARDIVÄLINE: äpi oma märk automaatgranaadiheitjale (ring ja nool), Platoon",
+   "nonstandard": true,
+   "layers": [
+    "images/symbols/frame_hostile.svg",
+    "images/symbols/icon_ags.svg",
+    "images/symbols/ech_14.svg"
+   ]
   }
  ]
 };
