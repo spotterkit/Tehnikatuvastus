@@ -287,13 +287,13 @@ def scheme_brigaadikaitse():
     # Tankitõrjereserv, soomusgrupp, õhutõrje, pioneerid
     u('atp', 'rühm', 600, 420, ['tt'])
     u('mech', 'rühm', 590, 270, ['sg'], nm='Soomusgrupp', eq=['mlpat-mlrood'])
-    u('sam', 'rühm', 690, 190, ['ot'], txt='Kinnitatud.', eq=[], cats=['Igla (9K38)', 'Verba (9K333)'])   # MANPADS (kasutaja 21.12)
+    u('sam', None, 690, 190, ['ot'], nm='Õhutõrjeüksus', txt=MAYBE, eq=[], cats=['Igla (9K38)', 'Verba (9K333)'])   # MANPADS, suurus lahtine (kasutaja 21.12)
     u('engp', 'rühm', 730, 500, ['pi'])
     # 2. ešelon: motolaskurrood (tema rühm on lahingujulgestuses) ja võimalik tankirühm
     f('mech', 'rood', 820, 300, ['e2'])
     u('tank', 'rühm', 880, 400, ['e2'], txt=MAYBE)
     # Juhtimine; kõrgema tasandi EV
-    u('hq', 'pataljon', 965, 150, ['jp'])
+    u('hq', 'pataljon', 872, 232, ['jp'])   # 2. ešeloni roodu kõrval, veidi põhja pool (kasutaja 21.12)
     # Tagala teise ešeloni taga (kaugus allikates puudub; kasutaja 21.12: kaugused pole olulised)
     u('med', 'rühm', 1010, 270, ['ta']); u('sup', 'rühm', 1030, 390, ['ta'])
     u('ewc', 'rood', 1160, 130, [], txt=HIGHER)
@@ -322,7 +322,7 @@ def scheme_brigaadikaitse():
       {'id': 'tl', 'label': 'Tuletoetus', 'text': 'Miinipildujapatarei ja automaatgranaadiheitjate rühm alluvad otse pataljoniülemale. Pataljonile võib olla allutatud suurtükiväeüksus, aga ei pruugi.'},
       {'id': 'tt', 'label': 'Tankitõrjereserv', 'text': 'Pataljoni tankitõrjereserv on tankitõrjerühm. See hävitab tankid ja soomusmasinad, mis murravad kaitse sügavusse.'},
       {'id': 'sg', 'label': 'Soomusgrupp', 'text': 'Soomusgrupp moodustatakse lahingumasinatest, kui jalavägi on neist maha tulnud. Seda juhib tavaliselt esimese ešeloni rühmaülem. Soomusgrupp on liikuv reserv.'},
-      {'id': 'ot', 'label': 'Õhutõrje', 'text': 'Pataljonis endas õhutõrjeüksust tavaliselt ei ole. Talle võidakse kinnitada õhutõrjerühm. Pataljoni katab brigaadi või diviisi õhutõrje.'},
+      {'id': 'ot', 'label': 'Õhutõrje', 'text': 'Pataljonis endas õhutõrjeüksust tavaliselt ei ole. Talle võib olla allutatud õhutõrjeüksus, aga ei pruugi. Pataljoni katab brigaadi või diviisi õhutõrje.'},
       {'id': 'pi', 'label': 'Pioneerid', 'text': 'Pioneerirühm rajab tõkked: miiniväljad kaitse eesliini ees, tugipunktide vahel ja tiibadel.'},
       {'id': 'ta', 'label': 'Tagala', 'text': 'Tagalarühm ja meditsiinirühm on teise ešeloni taga varjatud kohas. Need liiguvad pataljoniga kaasa.'},
       {'id': 'jp', 'label': 'Juhtimispunkt', 'text': 'Pataljoni juhtimispunkt on kaitse eesliinist umbes 2 km kaugusel, esimese ešeloni roodude või teise ešeloni roodu lähedal.'},
@@ -331,7 +331,7 @@ def scheme_brigaadikaitse():
       'id': 'brigaadikaitse', 'name': 'Motolaskurpataljon kaitses',
       'map': 'images/tactics/brigaadikaitse.svg', 'w': 1314, 'h': 601, 'sym': 0.173, 'k': 1.6,
       'source': 'Grau, Bartles. The Russian Way of War (2016); ATP 7-100.1 Russian Tactics (2024); Grau. Defending Forward (1990); FM 100-2-1 (1984); FM 71-123 (1992); ICDS (2025)',
-      'desc': 'Pataljoni kaitseala on kuni 5 km lai ja kuni 3 km sügav. Esimeses ešelonis on kaks või kolm roodu, teises üks. Kaevikuid on kolm või neli. Skeem näitab doktriini. Ukraina sõjas on positsioonid droonide tõttu hajutatumad ja väiksemad.',
+      'desc': 'Pataljoni kaitseala on kuni 5 km lai ja kuni 3 km sügav. Esimeses ešelonis on kaks või kolm roodu, teises üks. Kaevikuid on kolm või neli. Pataljonile võivad olla allutatud tankiüksus, suurtükiväeüksus, õhutõrjeüksus ja elektroonilise võitluse üksus, aga ei pruugi. Skeem näitab doktriini. Ukraina sõjas on positsioonid droonide tõttu rohkem hajutatud ja väiksemad.',
       'phases': [], 'layers': LAYERS, 'letters': [], 'units': units, 'graphics': G,
     }
 
