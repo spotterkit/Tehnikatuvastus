@@ -675,6 +675,7 @@ const CATEGORIES = [
   { label: "LPR-1 Karalon-M", group: "fire_control", type: "Laserkaugusmõõtja", cat: "LPR-1", aka: ["1D13"], files: ["MechanizedInfantryExercise2018-06.jpg"] },
   { label: "LPR-2 Anod", group: "fire_control", type: "Laserkaugusmõõtja", cat: "LPR-2", files: ["4thGuardsTankDivisionExercises2011_05.jpg"] },
   { label: "LPR-3", group: "fire_control", type: "Laserkaugusmõõtja", cat: "LPR-3", files: ["MAKS_Airshow_2013_%28Ramenskoye_Airport%2C_Russia%29_%28525-36%29.jpg"] },
+  { label: "LPR-4", group: "fire_control", type: "Laserkaugusmõõtja", cat: "LPR-4", files: ["MAKS_Airshow_2013_%28Ramenskoye_Airport%2C_Russia%29_%28525-35%29.jpg"] },
 
   // ----- RAKETID JA POMMID (ülemine kategooria „Raketid ja pommid“) – ainult rakett/pomm ise, heitja jääb oma gruppi -----
 
