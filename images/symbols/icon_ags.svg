@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Automaatgranaadiheitja (AGS) – äpi oma märk (kasutaja 21.12), mitte 2525D: miinipilduja kujul, ring keskel ja nool läbi ringi. -->
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="612px" height="792px" viewBox="0 0 612 792">
+<g id="main">
+	<circle fill="none" stroke="#000000" stroke-width="6" cx="306" cy="405" r="30"/>
+	<line fill="none" stroke="#000000" stroke-width="6" x1="306" y1="512" x2="306" y2="290"/>
+	<polygon fill="#000000" points="306,262 292,298 320,298"/>
+</g>
+</svg>
