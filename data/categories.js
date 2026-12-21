@@ -14,6 +14,9 @@
 //           „Frogfoot“, radarid „Grave Stone“. Äpp näitab seda väikselt nime järel ja testi vastuse all; otsing leiab selle järgi.
 //   aka   – (valikuline) muud nimed ainult otsingu jaoks, nt aka: ["PSNR-8M"]. Äpp neid ei näita.
 //   files – pildid. Ilma piltideta mudelit äpp ei näita.
+//   marks – (valikuline) punane ring pildil, kui mudel on seade masina küljes:
+//           marks: { "Failinimi.jpg": [x, y, r] } – x ja y on ringi keskpunkt (0 = vasak/ülemine serv,
+//           1 = parem/alumine serv), r on raadius pildi laiuse osana (nt 0.05). Failinimi nagu `files`-is.
 //
 // NIME (label) KUJU:
 //   * tähis ees, nimi järel: „2S19 Msta-S“, „9K38 Igla“; kui on ainult üks, siis ainult see („T-72“);
@@ -704,6 +707,7 @@ const CATEGORIES = [
   // Uus kirje: { label: "…", group: "ew_equipment", type: "…", cat: "…", files: ["images/ew_equipment/….jpg"] },
   { label: "RP-337UV-M1L", group: "ew_equipment", type: "Raadioside häireseade", cat: "RP-337UV-M1L", files: ["RP-377UVM1L_-_4thTankDivisionOpenDay17p2-66.jpg"] },
   { label: "Pelena-6RM22", group: "ew_equipment", type: "Kaasaskantav raadioside häireseade", cat: "Pelena-6RM22", files: ["Pelena-6RM22_portable_jammer_at_Interpolitex-2016_01.jpg"] },
+  { label: "Pelena-6B-F", group: "ew_equipment", type: "Raadioside häireseade", cat: "Pelena-6B-F", files: ["Pelena-6B-F_-_MAKS-2009-318.jpg"], marks: { "Pelena-6B-F_-_MAKS-2009-318.jpg": [0.60, 0.415, 0.055] } },
   
   
   // ----- RAKETID JA POMMID (ülemine kategooria „Raketid ja pommid“) – ainult rakett/pomm ise, heitja jääb oma gruppi -----
