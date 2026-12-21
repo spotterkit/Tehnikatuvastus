@@ -702,6 +702,9 @@ const CATEGORIES = [
 
   // Elektroonilise sõjapidamise seadmed (group: "ew_equipment")
   // Uus kirje: { label: "…", group: "ew_equipment", type: "…", cat: "…", files: ["images/ew_equipment/….jpg"] },
+  { label: "RP-337UV-M1L", group: "ew_equipment", type: "Raadioside häireseade", cat: "RP-337UV-M1L", files: ["RP-377UVM1L_-_4thTankDivisionOpenDay17p2-66.jpg"] },
+  { label: "Pelena-6RM22", group: "ew_equipment", type: "Kaasaskantav raadioside häireseade", cat: "Pelena-6RM22", files: ["Pelena-6RM22_portable_jammer_at_Interpolitex-2016_01.jpg"] },
+  
   
   // ----- RAKETID JA POMMID (ülemine kategooria „Raketid ja pommid“) – ainult rakett/pomm ise, heitja jääb oma gruppi -----
 
