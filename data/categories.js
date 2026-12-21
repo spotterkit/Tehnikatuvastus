@@ -233,6 +233,7 @@ const CATEGORIES = [
   { label: "ISDM Zemledelije", group: "engineer", type: "Kaugmineerimissüsteem", cat: "ISDM Zemledelije", files: ["Engineering_reconnaissance_and_firing_complex_Zemledelie_on_the_march.jpg", "ISDM_Zemledeliye_at_Army-2022.jpg"] },
   { label: "EOV-3523", group: "engineer", type: "KamAZ-5350 Ekskavaator", cat: "EOV-3523", files: ["Army2016-347.jpg", "Army2016-346.jpg"] },
   { label: "BMK-460/BMK-MO/BMK-MT", group: "engineer", type: "Puksiirkaater", cat: "BMK-460/BMK-MO/BMK-MT", files: ["Openwater2016-16.jpg", "OpenWater2017qualifying-34.jpg"] },
+  { label: "Tanki miinitraal/sahk", group: "engineer", type: "Miinitraal/sahk", cat: "Tanki miinitraal/sahk", aka: ["TMT-K", "TMT-S", "KMT-6", "KMT-7", "KMT-8"], files: ["Army2016-317.jpg", "Army2016-319.jpg"] },
 
   // Helikopterid
   { label: "Mi-8", group: "helicopters", type: "Transpordikopter", cat: "Mi-8", nato: "Hip", files: ["Mi-8_AMTSH.jpg", "Moscow%2C_VDNKh%2C_Mi-8_July_2026_01.jpg", "VII_Małopolski_Piknik_Lotniczy_–_Mil_Mi-8_%281%29.jpg", "Russian_helicopter_in_Minsk%2C_Belarus_%2826_February_2022%29_2.jpg", "Aviamix2015-27.jpg"] },
@@ -445,7 +446,6 @@ const CATEGORIES = [
   { label: "Tirada-2S", group: "ew", type: "Satelliitside segamise kompleks", cat: "Tirada-2S", files: ["ECM_station_2.jpg"] },
   { label: "Palantin-K", group: "ew", type: "Raadiohäirete jaam", cat: "Palantin-K", files: ["РЭБ_Палантин_на_базе_КамАЗ.png"] },
   
-
   // Auastmed — pildid on toodud üle olemasolevast Auastmete quizist Base64 kujul.
   { label: "Armeekindral / Генерал армии", group: "ranks", type: "", cat: "Armeekindral", files: ["images/ranks/armeekindral.png"] },
   { label: "Kindralpolkovnik / Генерал-полковник", group: "ranks", type: "", cat: "Kindralpolkovnik", files: ["images/ranks/kindralpolkovnik.png"] },
