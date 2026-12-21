@@ -1623,6 +1623,7 @@ const GROUPS = [
   { id: "radios", label: "Sidevahendid", parent: "equipment" },   // id jääb „radios“ (raadiojaamad, välitelefonid jm)
   { id: "ground_radars", label: "Luurejaamad (radarid) ja -seadmed", parent: "equipment" },
   { id: "fire_control", label: "Sihitamisseadmed, vaatlusvahendid ja mõõteseadmed", parent: "equipment" },
+  { id: "ew_equipment", label: "Elektroonilise sõjapidamise seadmed", parent: "equipment" },
   // Ülemine kategooria „Raketid ja pommid“ (parent: "munitions") – ainult rakett/pomm ise, heitja jääb oma gruppi
   { id: "ballistic_missiles", label: "Ballistilised raketid", parent: "munitions" },
   { id: "cruise_missiles", label: "Tiibraketid", parent: "munitions" },
@@ -2487,7 +2488,15 @@ const LOCAL_IMAGE_SOURCES = {
   'images/drones/BM35.jpg': {name: 'Militarnyi', url: 'https://militarnyi.com/en/news/russia-begins-using-bm-35-and-bm-70-jet-powered-uavs-ukrainian-military-shows-their-destruction/'},
   'images/cruise_missile/filin.webp': {name: 'Defence Blog', url: 'https://defence-blog.com/russias-new-filin-cruise-missile-caught-on-camera/'},
   'images/radio/granit.jpg': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
-  'images/radio/r-169p.jfif': LOCAL_IMAGE_SOURCE_RU_SOCIAL
+  'images/radio/r-169p.jfif': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
+  'images/recon_special/KDHR-1DAL.png': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
+  'images/ew/taran1.png': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
+  'images/ew/bylina.png': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
+  'images/weapons/kpvt.png': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
+  'images/ground_radars/grotm.jpg': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
+  'images/fire_control/LTsD-1.png': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
+  'images/fire_control/ltsd-4.jpg': LOCAL_IMAGE_SOURCE_RU_SOCIAL,
+  'images/ground_radars/AKV-05.png': {name: 'ERR News', url: 'https://news.err.ee/1609629845/innocent-looking-balloons-in-the-service-of-a-hostile-neighbor'}
 };
 function localImageSource(info){
   const path = String((info && (info.rawTitle || info.url)) || '').trim().replace(/^\.\//, '');
@@ -7508,7 +7517,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc165'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc166'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');
