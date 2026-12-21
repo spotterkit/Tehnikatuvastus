@@ -262,7 +262,7 @@ mlpat = U('mlpat', 'Motolaskurpataljon', 'ml', '16', 604, k=3, ru='Мотост�
                   staff=SL(['Rühmaülem (v-ltn)', 'Vanemarvestaja (kpr)']),
                   jaod=[J('Suurtükiluure jagu', 4, ['Jaoülem', 'Luuraja', 'Kaugusmääraja', 'Sõidukijuht']),
                         J('Sidejagu', 4, ['Rühmaülema asetäitja-jaoülem', 'Vanemraadiosidemees', 'Raadiosidemees', 'Sõidukijuht-granaadiheitur'])])]),
-        U('mlpat-ags', 'Automaatgranaadiheitjate rühm', 'inf', '14', 22,
+        U('mlpat-ags', 'Automaatgranaadiheitjate rühm', 'ags', '14', 22,
           staff=SL(['Rühmaülem (v-ltn)']),
           jaod=[J('Granaadiheitjate jagu', 7, ['Jaoülem*', '2x Vanemsihtur', '2x Meeskonnaliige', 'Sihtur', 'Sõidukijuht'], k=3,
                   note='*1. jao ülem on rühmaülema asetäitja.')],

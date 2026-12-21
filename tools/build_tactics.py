@@ -33,7 +33,11 @@ TYPES = {
   'atp':    ('Tankitõrje', [H, 'ovr_10120400_3.svg']),          # soomustuseta (allika „lehvik“, joonis „Motolaskurbrigaad kaitses“)
   'engp':   ('Pioneer', [H, 'icon_10140700.svg']),
   'ewc':    ('EV', [H, 'icon_10150500.svg']),                    # allikas „EW“
-  'hq':     ('Juhtimispunkt', [H, 'icon_10121102_3.svg', 'ovr_hq_h.svg']),   # motolaskurbrigaadi staap (2525D HQ staff)
+  'hq':     ('Juhtimispunkt', [H, 'icon_10121102_3.svg', 'ovr_hq_h.svg']),   # motolaskurüksuse staap (2525D HQ staff)
+  'mortar': ('Miinipilduja', [H, 'icon_10130800.svg']),
+  'inf':    ('Jalavägi', [H, 'icon_10121100_3.svg']),
+  'ags':    ('Automaatgranaadiheitja', [H, 'icon_ags.svg']),     # äpi oma märk (kasutaja 21.12), ka Struktuurides
+  'med':    ('Meditsiin', [H, 'icon_10161300_3.svg']),
   'f_mech': ('Mehhaniseeritud jalaväeüksus', [F, 'icon_10121102_1.svg']),
   'f_tank': ('Tankiüksus', [F, 'icon_10120500.svg']),
   'f_recon':('Soomusluureüksus', [F, 'icon_10120501_1.svg']),
@@ -56,6 +60,8 @@ NAMES = {  # (tüüp, suurus) → täisnimi
   ('sam', 'rühm'): 'Õhutõrjeraketirühm', ('recon', 'rood'): 'Luurerood', ('recon', 'pataljon'): 'Luurepataljon',
   ('atp', 'rood'): 'Tankitõrjepatarei', ('sam', 'rood'): 'Õhutõrjeraketipatarei', ('engp', 'rood'): 'Pioneerirood', ('ewc', 'rood'): 'Elektroonilise võitluse rood',
   ('hq', 'brigaad'): 'Brigaadi juhtimispunkt', ('mech', 'rood'): 'Motolaskurrood', ('atp', 'pataljon'): 'Tankitõrjepataljon',
+  ('hq', 'pataljon'): 'Pataljoni juhtimispunkt', ('mortar', 'rood'): 'Miinipildujapatarei',
+  ('ags', 'rühm'): 'Automaatgranaadiheitjate rühm', ('med', 'rühm'): 'Meditsiinirühm', ('sup', 'rühm'): 'Tagalarühm', ('atp', 'rühm'): 'Tankitõrjerühm', ('engp', 'rühm'): 'Pioneerirühm',
   ('sup', None): 'Tagalaüksus', ('f_spa', None): 'Liikursuurtükiüksus', ('f_eng', None): 'Pioneeriüksus', ('f_uas', None): '',
 }
 
@@ -73,6 +79,10 @@ LINKS = {
   'Õhutõrjemeeskond': {'eq': ['otpatarei-ruhm']}, 'Õhutõrjerühm': {'st': 'otpatarei-ruhm'}, 'Õhutõrjepataljon': {'eq': ['otpatarei']},
   'Luurerood': {'st': 'luurerood'}, 'Õhutõrjeraketipatarei': {'eq': ['otpatarei']},
   'Elektroonilise võitluse rood': {'eq': []}, 'Luurepataljon': {'eq': ['luurerood']},
+  # „Motolaskurpataljon kaitses“ (motolaskurpataljoni alluvad Struktuurides)
+  'Miinipildujapatarei': {'st': 'mlpat-miinipatarei'}, 'Automaatgranaadiheitjate rühm': {'st': 'mlpat-ags'},
+  'Tankitõrjerühm': {'st': 'mlpat-tt'}, 'Pioneerirühm': {'st': 'pioneerirood-pioneer'}, 'Luurerühm': {'st': 'luurerood-ruhm'},
+  'Meditsiinirühm': {'st': 'mlpat-med'}, 'Tagalarühm': {'st': 'mlpat-tagala'},
 }
 
 def make_units(U):
@@ -82,12 +92,12 @@ def make_units(U):
         friend = d['t'].startswith('f_')
         ech = (ECH_F if friend else ECH).get(d['e']) if d['e'] else None
         layers = [SYM + l for l in layers] + ([SYM + ech] if ech else [])
-        o = {'id': f"u{i+1}", 'name': NAMES.get((d['t'], d['e']), NAMES.get((d['t'], None))), 'k': 'f' if friend else ('air' if d['t'] == 'uas' else 'h'),
+        o = {'id': f"u{i+1}", 'name': d.get('nm') or NAMES.get((d['t'], d['e']), NAMES.get((d['t'], None))), 'k': 'f' if friend else ('air' if d['t'] == 'uas' else 'h'),
              'layers': layers, 'x': d['x'], 'y': d['y']}
-        for kk in ('ph', 'lbl', 'cat', 'mod', 'grp'):
+        for kk in ('ph', 'lbl', 'cat', 'mod', 'grp', 'txt'):
             if d.get(kk): o[kk] = d[kk]
         o.update(LINKS.get(o['name'], {}))
-        for kk in ('eq', 'cats'):              # skeemi enda seosed (kirjutavad LINKS-i üle)
+        for kk in ('st', 'eq', 'cats'):        # skeemi enda seosed (kirjutavad LINKS-i üle)
             if kk in d: o[kk] = d[kk]
         units.append(o)
     return units
@@ -246,53 +256,82 @@ def scheme_kohtumislahing():
     }
 
 def scheme_brigaadikaitse():
-    """ATP 7-100.1 (2024) 6. peatükk, kasutaja saadetud joonis 18.12: „Motolaskurbrigaad kaitses“. Faase pole,
-    nende asemel kihid (ešelonid, suurtükigrupp, reservid jne). Kasutaja muudatused 18.12: täpp + ^^ rühmad
-    eemaldatud, tankireserv = üks tankipataljon, tankitõrjereserv = üks tankitõrjepataljon, juhtimispunkt NATO
-    staabimärgiga, miiniväljad positsioonide ees, luurepataljon kõige ees (allikas neid ei näita).
-    Kaardiosa 1314×601 = allika pilt miinus raam (3, 3)."""
+    """„Motolaskurpataljon kaitses“ (kasutaja 21.12: brigaadi skeem viidi pataljoni tasemele, sest Venemaa läheb
+    brigaadidelt diviisidele; kaart jäi samaks). Id ja aluskaart jäid „brigaadikaitse“.
+    Allikad: Grau, Bartles. The Russian Way of War (FMSO 2016), lk 35 (pataljoni koosseis) ja 84–91 (pataljon
+    kaitses); ATP 7-100.1 (2024) 6. peatükk (kaevikud, lahingujulgestus). Kaardi mõõtkava on ligikaudne
+    (sügavus ~300 px/km; laius illustratiivne). Kasutaja otsused: luurerühm, lahingujulgestus, soomusgrupp,
+    miinipildujapatarei, automaatgranaadiheitjate rühm, õhutõrje = kinnitatud rühm + brigaadi/diviisi õhutõrje
+    kaetus (SHORADEZ, klõps: Tor, Strela-10, 2S6), EV rood = kõrgema tasandi toetus, Pataljoni juhtimispunkt.
+    Kasutaja 21.12 (2): lahingujulgestus = üks rühm teise ešeloni roodust; AGS-i rühmale silt „AGS“; suurtükivägi =
+    üks liikursuurtükipatarei ja tankid = üks rühm 2. ešeloni juures, mõlemal märge „võib olla allutatud“.
+    Kasutaja 21.12 (3): AGS-i oma märk (icon_ags.svg), õhutõrjerühm = õhutõrjeraketi märk + Igla/Verba, kiht Tagala
+    (meditsiini- ja tagalarühm 2. ešeloni taga), kiht Kaevikud (4 joont, 4. katkendjoonega). Lisaallikad: FM 100-2-1
+    (1984) lk 6-7 (tagala pataljoni alal varjatult), ATP 7-100.1 lisa H (MTO- ja meditsiinirühm liiguvad pataljoniga),
+    FM 71-123 (kolm kaevikujoont), Grau 1990 „Defending Forward“ lk 10 (pataljoni lahingujulgestus = tugevdatud rühm
+    2–3 km ees; pataljoniülem saadab ette lahingujulgestuse ja luure)."""
     U = []; FORT = []
     def u(t, e, x, y, grp, **kw): U.append(dict(t=t, e=e, x=x, y=y, ph=None, grp=grp, **kw))
-    def f(t, e, x, y, grp): u(t, e, x, y, grp); FORT.append((x, y, grp))
-    # 1. ešelon: kaks motolaskurpataljoni (kumbki 2 roodu ees, 1 taga)
-    for x, y in [(358, 97), (358, 200), (524, 162), (358, 390), (359, 515), (522, 426)]: f('mech', 'rood', x, y, ['e1'])
-    # Varustus (kasutaja 18.12): õhutõrjeraketirühmad → Strela-10, õhutõrjeraketipatareid → Tor (mitte MANPADS)
-    STRELA = dict(eq=[], cats=['STRELA-10/SA-13 Gopher']); TOR = dict(eq=[], cats=['Tor'])
-    for x, y in [(436, 112), (436, 305), (436, 498)]: u('sam', 'rühm', x, y, ['ot'], **STRELA)
-    u('sam', 'rood', 567, 72, ['ot'], **TOR); u('sam', 'rood', 576, 483, ['ot'], **TOR); u('sam', 'rood', 1020, 309, ['ot'], **TOR)
-    # Juhtimine, suurtükigrupp, EV, pioneerid
-    u('hq', 'brigaad', 723, 82, ['jp']); u('ewc', 'rood', 872, 212, [])
-    u('spa', 'pataljon', 643, 132, ['sg']); u('spa', 'pataljon', 643, 378, ['sg']); u('mrl', 'pataljon', 791, 245, ['sg'])
-    u('engp', 'rood', 786, 363, ['pi'])
-    u('atp', 'pataljon', 745, 490, ['tt'], cats=['9P149 Shturm-S', '9P157-2 Krizantema-S'])  # + Kornet-T (LINKS); kasutaja 18.12                              # tankitõrjereserv (allikas 3 roodu)
-    # 2. ešelon: motolaskurpataljon ja tankipataljon (allikas 4 roodu)
-    for x, y in [(1106, 96), (1106, 200), (1262, 151)]: f('mech', 'rood', x, y, ['e2'])
-    f('tank', 'pataljon', 1178, 455, ['e2'])
-    # Luurepataljon kaitsepositsioonide ees
-    u('recon', 'pataljon', 205, 205, ['lu'])
-    # Vastane (sinine): kolm polgu ülesandegruppi ründavad läänest
-    for y in (121, 289, 455): u('f_mech', 'polk_tf', 63, y, [])
+    def f(t, e, x, y, grp, **kw): u(t, e, x, y, grp, **kw); FORT.append((x, y, grp))
+    HIGHER = 'Kõrgema tasandi toetus.'
+    MAYBE = 'Võib olla allutatud, aga ei pruugi.'
+    # Lahingujulgestus ja luure kaitse eesliini ees
+    u('mech', 'rühm', 222, 300, ['lj'])
+    u('recon', 'rühm', 190, 210, ['lu'], nm='Luurerühm')
+    # 1. ešelon: kaks motolaskurroodu tugipunktides, vahe keskel
+    for x, y in [(372, 150), (372, 450)]: f('mech', 'rood', x, y, ['e1'])
+    # Tuletoetus: pataljoniülema alluvuses miinipildujapatarei ja automaatgranaadiheitjate rühm; kinnitatud suurtükivägi
+    u('ags', 'rühm', 430, 300, ['tl'], cats=['AGS-17'])
+    u('mortar', 'rood', 585, 130, ['tl'])
+    u('spa', 'rood', 1150, 470, ['tl'], txt=MAYBE)
+    # Tankitõrjereserv, soomusgrupp, õhutõrje, pioneerid
+    u('atp', 'rühm', 600, 420, ['tt'])
+    u('mech', 'rühm', 590, 270, ['sg'], nm='Soomusgrupp', eq=['mlpat-mlrood'])
+    u('sam', 'rühm', 690, 190, ['ot'], txt='Kinnitatud.', eq=[], cats=['Igla (9K38)', 'Verba (9K333)'])   # MANPADS (kasutaja 21.12)
+    u('engp', 'rühm', 730, 500, ['pi'])
+    # 2. ešelon: motolaskurrood (tema rühm on lahingujulgestuses) ja võimalik tankirühm
+    f('mech', 'rood', 820, 300, ['e2'])
+    u('tank', 'rühm', 880, 400, ['e2'], txt=MAYBE)
+    # Juhtimine; kõrgema tasandi EV
+    u('hq', 'pataljon', 965, 150, ['jp'])
+    # Tagala teise ešeloni taga (kaugus allikates puudub; kasutaja 21.12: kaugused pole olulised)
+    u('med', 'rühm', 1010, 270, ['ta']); u('sup', 'rühm', 1030, 390, ['ta'])
+    u('ewc', 'rood', 1160, 130, [], txt=HIGHER)
+    # Vastane (sinine): kolm roodu ründavad läänest
+    for y in (120, 300, 480): u('f_mech', 'rood', 55, y, [])
     units = make_units(U)
     G = [{'t': 'fort', 'side': 'h', 'cx': x + 6, 'cy': y, 'r': 56, 'a0': 122, 'a1': 238, 'tk': 2.2, 'grp': g} for x, y, g in FORT]
-    # Miiniväljad esimese ešeloni positsioonide ees (2525D Minefield, completed; tankitõrjemiinid)
-    for y in (97, 200, 390, 515): G.append({'t': 'minefield', 'x': 268, 'y': y, 'w': 22, 'h': 86, 'grp': ['e1', 'pi']})
-    for y in (121, 289, 455): G.append({'t': 'route', 'side': 'f', 'pts': [[96, y], [170, y], [243, y]], 'grp': []})
-    E1 = 'Esimeses ešelonis on tavaliselt kaks või kolm pataljoni. Pataljoni kaitseala koosneb roodude tugipunktidest ja on kuni 3 km sügav. Esimest kaevikut kaitsevad esimese ešeloni rühmad, selle ees on miinid.'
+    # Miiniväljad: eesliini ees ja tugipunktide vahel (2525D Minefield, completed; tankitõrjemiinid)
+    for y in (150, 300, 450): G.append({'t': 'minefield', 'x': 286, 'y': y, 'w': 22, 'h': 86, 'grp': ['e1', 'pi']})
+    # Kaevikud (Grau lk 85: 3–4; 1. eesliinil, 2. +400–600 m, 3. +600–1000 m, 4. +400–600 m; ~300 px/km).
+    # 4. kaevik katkendjoonega (ei pruugi olla).
+    for i, (x, g) in enumerate([(345, ['kv', 'e1']), (500, ['kv', 'e1']), (765, ['kv', 'e2']), (915, ['kv', 'e2'])]):
+        G.append({'t': 'trench', 'pts': [[x, 70], [x + 8, 300], [x, 530]], 'lbl': f'{i + 1}.', 'planned': i == 3, 'grp': g})
+    for y in (120, 300, 480): G.append({'t': 'route', 'side': 'f', 'pts': [[90, y], [118, y], [146, y]], 'grp': []})
+    # Brigaadi/diviisi õhutõrje kaetus (2525D SHORADEZ)
+    G.append({'t': 'adzone', 'pts': [[262, 18], [1296, 18], [1296, 583], [262, 583]], 'lx': 1222, 'ly': 48,
+              'name': 'Brigaadi või diviisi õhutõrje kaetus',
+              'txt': 'Lühimaa-õhutõrje tegevusala (SHORADEZ). Pataljoni katavad brigaadi või diviisi õhutõrjesüsteemid.',
+              'cats': ['Tor', 'STRELA-10/SA-13 Gopher', '2S6 Tunguska'], 'grp': ['ot']})
     LAYERS = [
-      {'id': 'e1', 'label': '1. ešelon', 'text': E1},
-      {'id': 'e2', 'label': '2. ešelon', 'text': 'Teises ešelonis (või üldväelises reservis) on üks või kaks pataljoni, sageli ka tankipataljon. Vähemalt üks rood eraldatakse reservi.'},
-      {'id': 'sg', 'label': 'Suurtükigrupp', 'text': 'Brigaadi suurtükigrupp: kaks liikursuurtükipataljoni ja mitmikraketiheitjapataljon.'},
-      {'id': 'tt', 'label': 'Tankitõrjereserv', 'text': 'Tankitõrjereserv hävitab tankid ja soomusmasinad, mis murravad kaitse sügavusse.'},
-      {'id': 'ot', 'label': 'Õhutõrje', 'text': 'Brigaadi kaitset toetavad tema enda õhutõrjekahuri- ja raketisüsteemid.'},
-      {'id': 'pi', 'label': 'Pioneerid', 'text': 'Pioneerid rajavad tõkked. Miinid on tavaliselt esimese kaeviku ees.'},
-      {'id': 'lu', 'label': 'Luure', 'text': 'Luurepataljon tegutseb kaitsepositsioonide ees.'},
-      {'id': 'jp', 'label': 'Juhtimispunkt', 'text': 'Brigaadi juhtimispunkt on kaitse eesliinist nii kaugel, et vastase otsesihtimine seda ei ohusta.'},
+      {'id': 'lu', 'label': 'Luure', 'text': 'Pataljoni luurerühm tegutseb kaitsepositsioonide ja lahingujulgestuse ees.'},
+      {'id': 'lj', 'label': 'Lahingujulgestus', 'text': 'Lahingujulgestuseks eraldatakse üks rühm teise ešeloni roodust. See on tavaliselt kuni 2 km kaitse eesliinist ees, kaitseb ootamatu rünnaku eest ja takistab vastase luuret.'},
+      {'id': 'e1', 'label': '1. ešelon', 'text': 'Esimeses ešelonis on kaks või kolm motolaskurroodu. Roodude tugipunktide vahel on kuni 1000 m.'},
+      {'id': 'e2', 'label': '2. ešelon', 'text': 'Teises ešelonis on üks motolaskurrood või reservrühm. See valmistab tugipunktid kolmanda ja neljanda kaeviku juurde. Pataljonile võib olla allutatud tankiüksus, aga ei pruugi.'},
+      {'id': 'kv', 'label': 'Kaevikud', 'text': 'Pataljoni kaitsealal on kolm või neli kaevikut. Esimene on kaitse eesliinil, teine 400–600 m selle taga, kolmas 600–1000 m teise taga ja neljas 400–600 m kolmanda taga. Esimest ja teist kaevikut kaitseb esimene ešelon.'},
+      {'id': 'tl', 'label': 'Tuletoetus', 'text': 'Miinipildujapatarei ja automaatgranaadiheitjate rühm alluvad otse pataljoniülemale. Pataljonile võib olla allutatud suurtükiväeüksus, aga ei pruugi.'},
+      {'id': 'tt', 'label': 'Tankitõrjereserv', 'text': 'Pataljoni tankitõrjereserv on tankitõrjerühm. See hävitab tankid ja soomusmasinad, mis murravad kaitse sügavusse.'},
+      {'id': 'sg', 'label': 'Soomusgrupp', 'text': 'Soomusgrupp moodustatakse lahingumasinatest, kui jalavägi on neist maha tulnud. Seda juhib tavaliselt esimese ešeloni rühmaülem. Soomusgrupp on liikuv reserv.'},
+      {'id': 'ot', 'label': 'Õhutõrje', 'text': 'Pataljonis endas õhutõrjeüksust tavaliselt ei ole. Talle võidakse kinnitada õhutõrjerühm. Pataljoni katab brigaadi või diviisi õhutõrje.'},
+      {'id': 'pi', 'label': 'Pioneerid', 'text': 'Pioneerirühm rajab tõkked: miiniväljad kaitse eesliini ees, tugipunktide vahel ja tiibadel.'},
+      {'id': 'ta', 'label': 'Tagala', 'text': 'Tagalarühm ja meditsiinirühm on teise ešeloni taga varjatud kohas. Need liiguvad pataljoniga kaasa.'},
+      {'id': 'jp', 'label': 'Juhtimispunkt', 'text': 'Pataljoni juhtimispunkt on kaitse eesliinist umbes 2 km kaugusel, esimese ešeloni roodude või teise ešeloni roodu lähedal.'},
     ]
     return {
-      'id': 'brigaadikaitse', 'name': 'Motolaskurbrigaad kaitses',
+      'id': 'brigaadikaitse', 'name': 'Motolaskurpataljon kaitses',
       'map': 'images/tactics/brigaadikaitse.svg', 'w': 1314, 'h': 601, 'sym': 0.173, 'k': 1.6,
-      'source': 'ATP 7-100.1 Russian Tactics (2024), 6. peatükk',
-      'desc': 'Kaks motolaskurpataljoni esimeses ešelonis, üks teises. Pataljonides on kaks roodu ees ja üks taga. Teine kaevik on 400–600 m esimesest, kolmas 600–1000 m teisest ja neljas 600–1000 m kolmandast. Brigaadi kaitsepositsioonide laius on üldiselt 15–20 km. Vali kiht, et näha selgitust.',
+      'source': 'Grau, Bartles. The Russian Way of War (2016); ATP 7-100.1 Russian Tactics (2024); Grau. Defending Forward (1990); FM 100-2-1 (1984); FM 71-123 (1992); ICDS (2025)',
+      'desc': 'Pataljoni kaitseala on kuni 5 km lai ja kuni 3 km sügav. Esimeses ešelonis on kaks või kolm roodu, teises üks. Kaevikuid on kolm või neli. Skeem näitab doktriini. Ukraina sõjas on positsioonid droonide tõttu hajutatumad ja väiksemad.',
       'phases': [], 'layers': LAYERS, 'letters': [], 'units': units, 'graphics': G,
     }
 
