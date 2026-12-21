@@ -2171,6 +2171,81 @@ function normalizeFilename(raw){
   return f.replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
+// PILDI RING (`marks` kategooria kirjes): ring näitab pildil seadet, mis on masina küljes.
+// Kuju: marks: { "Failinimi.jpg": [x, y, r] } – x ja y on ringi keskpunkt (0–1 pildi laiusest
+// ja kõrgusest), r on raadius (0–1 pildi laiusest). Ring joonistatakse pildi peale kõikjal, kus
+// pilt kuvatakse (test, harjutus, galerii, suurendus, Kuldvillak, Memory jm). Pildifail jääb muutmata.
+const FILE_MARKS = new Map();      // normaliseeritud failinimi → [x, y, r]
+const MARK_BY_URL = new Map();     // pildi URL → [x, y, r] (täidab fetchSpecificFile)
+function buildFileMarks(){
+  if(typeof CATEGORIES === 'undefined') return;
+  CATEGORIES.forEach(e => {
+    if(!e || !e.marks) return;
+    Object.keys(e.marks).forEach(f => {
+      const m = e.marks[f];
+      if(Array.isArray(m) && m.length === 3 && m.every(v => typeof v === 'number')) FILE_MARKS.set(normalizeFilename(f), m);
+    });
+  });
+}
+function markForFile(filename){
+  if(!FILE_MARKS.size) return null;
+  const f = String(filename || '');
+  return FILE_MARKS.get(normalizeFilename(f.startsWith('./') ? f.slice(2) : f)) || null;
+}
+const SVG_NS = 'http://www.w3.org/2000/svg';
+function syncImgMark(img){
+  const ov = img._markOv;
+  if(!ov || !ov.isConnected) return;
+  const m = img._mark, nw = img.naturalWidth, nh = img.naturalHeight, bw = img.offsetWidth, bh = img.offsetHeight;
+  if(!m || !nw || !nh || !bw || !bh){ ov.style.display = 'none'; return; }
+  // Pildi sisu asukoht kasti sees (object-fit; object-position eeldatakse keskel).
+  const fit = getComputedStyle(img).objectFit;
+  let cw = bw, ch = bh;
+  if(fit === 'contain' || fit === 'scale-down'){ const k = Math.min(bw / nw, bh / nh, fit === 'scale-down' ? 1 : Infinity); cw = nw * k; ch = nh * k; }
+  else if(fit === 'cover'){ const k = Math.max(bw / nw, bh / nh); cw = nw * k; ch = nh * k; }
+  else if(fit === 'none'){ cw = nw; ch = nh; }
+  const ox = (bw - cw) / 2, oy = (bh - ch) / 2;
+  const st = getComputedStyle(img);
+  Object.assign(ov.style, {
+    display: 'block', left: img.offsetLeft + 'px', top: img.offsetTop + 'px', width: bw + 'px', height: bh + 'px',
+    transform: st.transform === 'none' ? '' : st.transform, transformOrigin: st.transformOrigin
+  });
+  ov.setAttribute('viewBox', '0 0 ' + bw + ' ' + bh);
+  const r = Math.max(4, m[2] * cw), sw = Math.max(2, Math.min(6, bw / 160));
+  const c = ov.firstChild;
+  c.setAttribute('cx', ox + m[0] * cw); c.setAttribute('cy', oy + m[1] * ch); c.setAttribute('r', r);
+  c.setAttribute('stroke-width', sw);
+}
+function applyImgMark(img){
+  const m = MARK_BY_URL.get(img.currentSrc) || MARK_BY_URL.get(img.src) || MARK_BY_URL.get(img.getAttribute('src')) || null;
+  img._mark = m;
+  if(!m){ if(img._markOv) img._markOv.style.display = 'none'; return; }
+  const parent = img.parentNode;
+  if(!parent || !(parent instanceof HTMLElement)) return;
+  if(!img._markOv || img._markOv.parentNode !== parent){
+    if(img._markOv) img._markOv.remove();
+    if(getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+    const ov = document.createElementNS(SVG_NS, 'svg');
+    ov.setAttribute('class', 'img-mark');
+    ov.setAttribute('aria-hidden', 'true');
+    ov.style.cssText = 'position:absolute;pointer-events:none;overflow:visible;z-index:2';
+    const c = document.createElementNS(SVG_NS, 'circle');
+    c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#ff2a2a');
+    ov.appendChild(c);
+    img.insertAdjacentElement('afterend', ov);
+    img._markOv = ov;
+    if(window.ResizeObserver){ img._markRo = new ResizeObserver(() => syncImgMark(img)); img._markRo.observe(img); }
+    // Suurenduses muudab zoom/nihutus pildi transform'i: ring järgib seda.
+    if(window.MutationObserver){ img._markMo = new MutationObserver(() => syncImgMark(img)); img._markMo.observe(img, {attributes: true, attributeFilter: ['style', 'class']}); }
+  }
+  syncImgMark(img);
+}
+document.addEventListener('load', ev => {
+  const t = ev.target;
+  if(t && t.tagName === 'IMG' && (MARK_BY_URL.size || t._markOv)) applyImgMark(t);
+}, true);
+window.addEventListener('resize', () => { document.querySelectorAll('svg.img-mark').forEach(ov => { const im = ov.previousElementSibling; if(im && im.tagName === 'IMG') syncImgMark(im); }); });
+
 // Commonsi piltide laius (Wikimedia standardsuurus: 960 / 1280 / 1920). Kasutusel kuvamisel,
 // offline-allalaadimisel ja varukoopias. Muutmisel laeb "Lae pildid seadmesse" vanad pildid uuesti.
 const COMMONS_WIDTH = 1920;
@@ -2238,6 +2313,13 @@ async function fetchRetry(url){
 }
 
 async function fetchSpecificFile(filename){
+  const info = await fetchSpecificFileRaw(filename);
+  if(!FILE_MARKS.size && typeof CATEGORIES !== 'undefined' && !fetchSpecificFile._marksBuilt){ fetchSpecificFile._marksBuilt = true; buildFileMarks(); }
+  const m = markForFile(filename);
+  if(m && info && info.url){ MARK_BY_URL.set(info.url, m); try{ MARK_BY_URL.set(new URL(info.url, location.href).href, m); }catch(e){} }
+  return info;
+}
+async function fetchSpecificFileRaw(filename){
   // Kohalikud pildid hoidlas (files[] kirjed, mis algavad "images/"); ülejäänud failinimed on Commonsis.
   if(typeof filename === 'string' && (filename.startsWith('images/') || filename.startsWith('./images/'))){
     return {
@@ -7517,7 +7599,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc167'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc168'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');
