@@ -247,6 +247,7 @@ const CATEGORIES = [
   { label: "KRVD", group: "engineer", type: "Ajutiste teede ehitusmasin", cat: "KRVD", files: ["KRVD_Army-2022_2022-08-20_2561.jpg"] },
   { label: "PBU-100", group: "engineer", type: "Puurmasin", cat: "PBU-100", files: ["Army2016-354.jpg"] },
   { label: "TDA-U", group: "engineer", type: "Varjestamismasin", cat: "TDA-U", files: ["282-NBC-training-center-66.jpg"] },
+  { label: "MMK-Pisk", group: "engineer", type: "Sillakompleks", cat: "MMK-Pisk", files: ["ParkPatriot2015part7-33.jpg"] },
 
   // Helikopterid
   { label: "Mi-8", group: "helicopters", type: "Transpordikopter", cat: "Mi-8", nato: "Hip", files: ["Mi-8_AMTSH.jpg", "Moscow%2C_VDNKh%2C_Mi-8_July_2026_01.jpg", "VII_Małopolski_Piknik_Lotniczy_–_Mil_Mi-8_%281%29.jpg", "Russian_helicopter_in_Minsk%2C_Belarus_%2826_February_2022%29_2.jpg", "Aviamix2015-27.jpg"] },
