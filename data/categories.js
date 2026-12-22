@@ -167,7 +167,7 @@ const CATEGORIES = [
   { label: "Eleron-3", group: "drones", type: "Luuredroon", cat: "Eleron-3", files: ["Unmanned_aerial_vehicle_Aileron.jpg"] },
   { label: "Forpost-R", group: "drones", type: "Luuredroon", cat: "Forpost-R", files: ["Forpost_UAV_ARMY-2022.jpg", "UAVMonitoringExercise2018-08.jpg"] },
   { label: "Orion", group: "drones", type: "Ründe-Luuredroon", cat: "Orion", files: ["Kronstadt_Orion_front_right_ARMY-2022.jpg"] },
-  { label: "Geran-3/Geran-4", group: "drones", type: "Kaugmaa-ÕRM", cat: "Geran-3/Geran-4", files: ["Geran_4.png"] },
+  { label: "Geran-3/Geran-4", group: "drones", type: "Kaugmaa-ÕRM", cat: "Geran-3/Geran-4", files: ["Geran_4.png", "images/drones/g1.png"] },
   { label: "Geran-5", group: "drones", type: "Kaugmaa-ÕRM", cat: "Geran-5", files: ["images/drones/geran5_01.webp", "Geran-5_launch_-_9_May_2026.png"] },
   { label: "ZALA Z-54", group: "drones", type: "Ründedroon", cat: "ZALA Z-54", files: ["images/drones/zalaz54.jpg"] },
   { label: "Zernika-2", group: "drones", type: "Ründedroon", cat: "Zernika-2", files: ["images/drones/zernika2.jpg"] },
