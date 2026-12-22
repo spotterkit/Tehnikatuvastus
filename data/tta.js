@@ -1,7 +1,7 @@
 // TTA andmestik. Võti = mudeli `cat` väärtus index.html CATEGORIES-is (nt "BMD-2").
 // Kirje kuju ja töövoog: vt DATA_NOTES.txt. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.TTA_DATA = {
-  "version": 39,
+  "version": 40,
   "models": {
     "BMD-2": {
       "status": "unverified",
@@ -85,7 +85,7 @@ window.TTA_DATA = {
         "mainArmament": "73 mm 2A28 „Grom“ sileraudne kahur (40 lasku), laadimisautomaat",
         "atgm": "9M14 Malyutka (AT-3)",
         "rateOfFire": 10,
-        "secondaryArmament": "7,62 mm PKT koaksiaalne (1500 lasku)",
+        "secondaryArmament": "7,62 mm PKT koaksiaalne (1500 lasku); 2 × 7,62 mm PKT kere esinurkades",
         "atgmRange": {"min": 500, "max": 3000},
         "mgRange": 1500,
         "armor": "Keevitatud alumiiniumkere: esiosa 15 mm, mujal 10 mm. Keevitatud terastorn: esiosa 23 mm, küljed 19 mm, taga 13 mm, katus 6 mm."

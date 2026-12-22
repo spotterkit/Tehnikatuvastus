@@ -5,10 +5,11 @@
 // "kind": "weft" = lennukid ja kopterid: veerud wings / engine / fuselage / tail, äpis nimetus WEFT.
 // "plane": true = lennuk: tiibade veeru pealkiri on "tiivad" (kopteril "rootor ja tiivad"). Rida ilma "n"-ita = tunnus, mida fotol pole näha.
 // "photo": mudeli foto failinimi (sama mis categories.js-is); numbrid joonistab äpp: rea "at": [x, y] = koht pildil 0–1 (vasakult, ülalt).
+// "platform": "<cat>" = alusplatvorm: kaardi all link, mis avab selle mudeli analüüsi (ridu ei korrata). "related" siia ei sobi, sest TTA tuletab sellest šassii.
 // "draft": true = mustand (kuvatakse kollase märkega "kontrollimata").
 // Pilt on lokaalne ja kuulub offline-assets.json-i. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.WHAT_DATA = {
-  "version": 12,
+  "version": 13,
   "models": {
     "T-62": {
       "image": "images/what/T-62_what.webp",
@@ -166,7 +167,7 @@ window.WHAT_DATA = {
       "turret": [
         {"n": 11, "text": "Väike ühekohaline torn."},
         {"text": "BRM-1K mudel kasutab suuremat torni, millel on luure- ja vaatlusseadmed. Torn asub kerel rohkem taga pool. Torni taga on radar."},
-        {"text": "BMP-1AM: BTR-82A ühekohaline torn (madal, kaldus külgedega), tornil suitsugranaadiheitjad 902V „Tutša“."}
+        {"text": "BMP-1AM: BTR-82A ühekohaline torn (kõrge, kaldus külgedega), tornil suitsugranaadiheitjad 902V „Tutša“."}
       ],
       "related": [
         {
@@ -1084,6 +1085,117 @@ window.WHAT_DATA = {
         {"n": 6, "at": [0.357, 0.41], "text": "Üks kiil."}
       ],
       "source": "TC 3-01.80 Visual Aircraft Recognition (U.S. Army, 2017), A-19; Army Recognition: L-39"
+    },
+    "BMP-T": {
+      "platform": "T-72",
+      "photo": "Terminator_(40115444250).jpg",
+      "wheels": [
+        {"n": 1, "at": [0.621, 0.82], "text": "Kuus „valuvelg“ tüüpi roomikuratast nagu T-72-l."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.275, 0.441], "text": "Torni ees mõlemal pool juhti luuk ja vaatlusseadmed (granaadiheitjate laskurid)."},
+        {"n": 3, "at": [0.963, 0.682], "text": "Kere taga ja külgede tagaosas kaitsevõre."},
+        {"n": 4, "at": [0.908, 0.438], "text": "Taga mõlemas nurgas kandiline kast."},
+        {"text": "Küljed kaetud aktiivsoomuse Relikt plokkidega."}
+      ],
+      "armament": [
+        {"n": 5, "at": [0.454, 0.278], "text": "Kaks 30 mm automaatkahurit 2A42 kõrvuti."},
+        {"n": 6, "at": [0.754, 0.355], "text": "Kummalgi pool torni kaks 9M120 Ataka JTTR-i, enamasti soomuskatte sees."},
+        {"n": 7, "at": [0.546, 0.583], "text": "Kere esiosas mõlemal pool 30 mm automaatgranaadiheitja."}
+      ],
+      "turret": [
+        {"n": 8, "at": [0.658, 0.437], "text": "Kitsas mehitamata torn, relvad on torni peal ja külgedel väljas."},
+        {"n": 9, "at": [0.69, 0.238], "text": "Torni peal kõrge ülema panoraamsihik."},
+        {"n": 10, "at": [0.765, 0.487], "text": "Suitsugranaadiheitjad torni külgedel all."}
+      ],
+      "source": "Wikipedia: BMPT Terminator"
+    },
+    "BMP-1AM Basurmanin": {
+      "platform": "BMP-1",
+      "photo": "images/ifv/bmp1am.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.747, 0.717], "text": "BMP-1 veermik: kuus roomikuratast, toestatud roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.194, 0.397], "text": "BMP-1 kere: terav nina, nina peal ribid."},
+        {"text": "Torni taga kere laes 4 luuki nagu BMP-1-l."}
+      ],
+      "armament": [
+        {"n": 3, "at": [0.448, 0.211], "text": "Pikk ja peenike 30 mm automaatkahur 2A72 (BMP-1-l lühike ja jäme 73 mm kahur)."},
+        {"text": "JTTRK kinnitust tornil pole."}
+      ],
+      "turret": [
+        {"n": 4, "at": [0.598, 0.338], "text": "BTR-82A ühekohaline torn, BMP-1 tornist palju kõrgem."},
+        {"n": 5, "at": [0.682, 0.264], "text": "Kahuri külgedel kõrged nurgelised soomuskatted, parempoolses 7,62 mm kuulipilduja."},
+        {"n": 6, "at": [0.598, 0.19], "text": "Suitsugranaadiheitjad kahel pool kahurit."}
+      ],
+      "source": "Tank Encyclopedia: BMP-1AM; GlobalSecurity: BMP-1AM Basurmanin"
+    },
+    "BMP-2M Berežok": {
+      "platform": "BMP-2",
+      "photo": "BMP-2_with_modernized_turret_at_Engineering_Technologies_2012_02.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.208, 0.876], "text": "BMP-2 veermik: kuus roomikuratast, toestatud roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.667, 0.468], "text": "BMP-2 kere: terav nina, nina peal ribid."}
+      ],
+      "armament": [
+        {"n": 3, "at": [0.575, 0.282], "text": "Pikk ja peenike 30 mm automaatkahur 2A42 nagu BMP-2-l."},
+        {"n": 4, "at": [0.15, 0.338], "text": "Kummalgi pool torni kaks 9M133 Kornet JTTR-i."},
+        {"n": 5, "at": [0.283, 0.219], "text": "Torni tagaosas peal 30 mm automaatgranaadiheitja."}
+      ],
+      "turret": [
+        {"n": 6, "at": [0.279, 0.388], "text": "BMP-2 suur kahekohaline torn, millele on lisatud raketid, granaadiheitja ja sihikud."},
+        {"n": 7, "at": [0.179, 0.257], "text": "Paremal üleval ülema sihik."},
+        {"n": 8, "at": [0.457, 0.223], "text": "Vasakul suur kandiline laskuri sihik."},
+        {"n": 9, "at": [0.393, 0.375], "text": "Suitsugranaadiheitjad 3 + 3 torni esiküljel."}
+      ],
+      "source": "WeaponSystems.net: BMP-2M; Army Technology: BMP-2M"
+    },
+    "MT-LBMB": {
+      "platform": "MT-LB",
+      "photo": "MT-LBM_6MB_-_Bronnitsy221.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.275, 0.821], "text": "MT-LB veermik: kuus kinnist roomikuratast, vabalt toetuv roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.667, 0.615], "text": "MT-LB kere: madal, esiosa astmega kitsenev, lainemurdja."},
+        {"n": 3, "at": [0.542, 0.375], "text": "MT-LB väikest kuulipildujatorni ees paremal pole, seal on seenekujuline õhufilter."}
+      ],
+      "armament": [
+        {"n": 4, "at": [0.412, 0.151], "text": "Pikk ja peenike 30 mm automaatkahur 2A72."},
+        {"n": 5, "at": [0.218, 0.221], "text": "Torni paremal küljel nurgelises kastis 7,62 mm kuulipilduja."}
+      ],
+      "turret": [
+        {"n": 6, "at": [0.329, 0.371], "text": "BTR-80A ühekohaline torn kere tagumises pooles."},
+        {"n": 7, "at": [0.321, 0.168], "text": "Kahuri kohal ümmargune prožektor."},
+        {"n": 8, "at": [0.396, 0.283], "text": "Suitsugranaadiheitjad 3 + 3 kahel pool kahurit."}
+      ],
+      "source": "Militarnyi: MT-LB 6MB; Army Recognition: MT-LB"
+    },
+    "BMD-1": {
+      "photo": "Vdvcompetition11.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.375, 0.811], "text": "Viis „väikeste aukudega“ roomikuratast. Toestatud kitsas roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.821, 0.517], "text": "„Paadikujuline“ esiosa, nina peal lainemurdja."},
+        {"n": 3, "at": [0.104, 0.568], "text": "Tagaosa nurgaga, „kastikujuline“ sisselõige keresse."},
+        {"n": 4, "at": [0.679, 0.468], "text": "Kohe torni ees luugid: juht keskel, ülem vasakul, kuulipildur paremal."},
+        {"text": "Madal kereosa, kliirensi kõrgus on muudetav."},
+        {"text": "Mootor taga."}
+      ],
+      "armament": [
+        {"n": 5, "at": [0.725, 0.239], "text": "Lühike ja jäme 73 mm kahur 2A28 „Grom“."},
+        {"text": "Kaks 7,62 mm kuulipildujat, üks kummaski kere esinurgas."},
+        {"text": "BMD-1: 9M14 Malyutka JTTR kahuri peal. BMD-1P: JTTRK laskeseade torni peal."}
+      ],
+      "turret": [
+        {"n": 6, "at": [0.492, 0.411], "text": "Väike ühekohaline torn, sama mis BMP-1-l."},
+        {"text": "Torn on kere esiosas."}
+      ],
+      "source": "Wikipedia: BMD-1"
     }
   }
 };
