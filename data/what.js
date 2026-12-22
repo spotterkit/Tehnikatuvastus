@@ -9,7 +9,7 @@
 // "draft": true = mustand (kuvatakse kollase märkega "kontrollimata").
 // Pilt on lokaalne ja kuulub offline-assets.json-i. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.WHAT_DATA = {
-  "version": 14,
+  "version": 15,
   "models": {
     "T-62": {
       "image": "images/what/T-62_what.webp",
@@ -1231,7 +1231,7 @@ window.WHAT_DATA = {
       ],
       "turret": [
         {"n": 4, "at": [0.44, 0.41], "text": "Suur kõrge torn kere esiosas, BTR-80 tornist palju suurem."},
-        {"n": 5, "at": [0.492, 0.312], "text": "Torni peal vasakul ülema kõrgem ümar tornike."},
+        {"n": 5, "at": [0.492, 0.312], "text": "Torni peal vasakul ülema kõrgem ümar luuk."},
         {"n": 6, "at": [0.354, 0.39], "text": "Suitsugranaadiheitjad 3 + 3 torni esiküljel."}
       ],
       "source": "Army Technology: 2S23 Nona-SVK"
@@ -1345,10 +1345,11 @@ window.WHAT_DATA = {
       ],
       "armament": [
         {"n": 5, "at": [0.417, 0.552], "text": "152 mm haubits 2A64 veoki tagaosas."},
-        {"n": 6, "at": [0.535, 0.477], "text": "Lühike suudmepidur, torust jämedam."}
+        {"n": 6, "at": [0.535, 0.477], "text": "Lühike ja lapik suudmepidur, 3 ava järjest."},
+        {"n": 7, "at": [0.243, 0.608], "text": "Relva peal kandiline kast, eespool kui 2S44-l."}
       ],
       "turret": [
-        {"n": 7, "at": [0.296, 0.69], "text": "Torn puudub, haubits on lahtiselt."}
+        {"n": 8, "at": [0.296, 0.69], "text": "Torn puudub, haubits on lahtiselt."}
       ],
       "source": "Wikipedia: 2S43 Malva; Army Recognition: 2S44 Giatsint-K"
     },
@@ -1363,10 +1364,12 @@ window.WHAT_DATA = {
       ],
       "armament": [
         {"n": 4, "at": [0.562, 0.433], "text": "152 mm kahur 2A36 veoki tagaosas, toru pikem kui 2S43-l."},
-        {"n": 5, "at": [0.388, 0.408], "text": "Pikk suudmepidur, mitu ava järjest."}
+        {"n": 5, "at": [0.388, 0.408], "text": "Pikk ja ümar suudmepidur, 5 ava järjest."},
+        {"n": 6, "at": [0.837, 0.298], "text": "Relva peal kandiline kast, tagapool kui 2S43-l."},
+        {"n": 7, "at": [0.932, 0.612], "text": "Relva taga otsas konksukujuline osa."}
       ],
       "turret": [
-        {"n": 6, "at": [0.802, 0.522], "text": "Torn puudub, kahur on lahtiselt."}
+        {"n": 8, "at": [0.79, 0.53], "text": "Torn puudub, kahur on lahtiselt."}
       ],
       "source": "Army Recognition: 2S44 Giatsint-K"
     },
