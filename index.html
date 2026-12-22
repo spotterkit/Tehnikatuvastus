@@ -647,7 +647,7 @@ if(/^#test(10|25|50)?$/i.test(location.hash || '')){
   }
 
   /* Mudeli aken: vahekaardid */
-  .mg-tabs{display:flex;gap:6px;margin:-4px 0 14px;flex-wrap:wrap;}
+  .mg-tabs{display:flex;gap:6px;flex-wrap:wrap;flex:1;}
   .mg-tabs:empty{display:none;}
   .mg-tab{font-size:11px;padding:7px 14px;}
   .mg-tab[aria-selected="true"]{border-color:var(--amber);color:var(--amber);}
@@ -718,6 +718,8 @@ if(/^#test(10|25|50)?$/i.test(location.hash || '')){
   .what-figure-src{padding:5px 8px;font-size:10px;color:var(--bone-dim);}
   .what-figure-src a{color:var(--bone-dim);}
   .img-dots text{font-family:var(--font-body);}
+  .img-dots .img-dots-title{font-family:Arial,Helvetica,sans-serif;font-weight:700;paint-order:stroke;stroke-linejoin:round;}
+  .what-side{min-width:0;}
   .what-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;}
   .what-col-title{font-family:var(--font-display);font-size:14px;letter-spacing:.05em;color:var(--olive);margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line);}
   .what-col-title b{color:var(--amber);font-size:17px;margin-right:2px;}
@@ -751,6 +753,38 @@ if(/^#test(10|25|50)?$/i.test(location.hash || '')){
   .wcmp-noimg{font-size:11px;color:var(--bone-dim);padding:10px;border:1px dashed var(--line);text-align:center;}
   .wcmp-cell .wcmp-noimg{border:0;text-align:left;padding:6px 0;}
   .wcmp-sec{grid-column:1 / -1;margin-top:14px !important;}
+  /* Aknasse mahutatud kaart (fitWhatPanel): --wh = vaba kõrgus, --wimg = pildi laius (võrdluses kõrgus), --wf = kirja suurus */
+  .what-panel.is-fit .what-layout{display:flex;gap:10px 18px;align-items:flex-start;}
+  .what-panel.is-stack .what-layout{flex-direction:column;}
+  .what-panel.is-stack .what-side{width:100%;}
+  .what-panel.is-wide .what-side{flex:1;max-height:var(--wh);}
+  .what-panel.is-scroll .what-side{overflow-y:auto;}
+  .what-panel.is-fit .what-figure{flex:0 0 auto;width:var(--wimg);max-width:100%;margin:0;}
+  .what-panel.is-stack .what-figure{align-self:center;}
+  .what-panel.is-fit .what-figure-src{height:26px;padding:0 8px;line-height:26px;white-space:nowrap;overflow:hidden;}
+  .what-panel.is-fit .what-cols{grid-template-columns:1fr 1fr;gap:calc(12px*var(--wf)) 18px;}
+  .what-panel.is-fit.is-pack .what-cols{display:block;column-count:2;column-gap:18px;}
+  .what-panel.is-fit.is-pack .what-cols > div{break-inside:avoid;margin-bottom:calc(8px*var(--wf));}
+  .what-panel.is-fit .no-image .what-cols{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+  .what-panel.is-fit .what-list li{font-size:calc(12px*var(--wf));padding:calc(4px*var(--wf)) 0;line-height:1.34;}
+  .what-panel.is-fit .what-num{min-width:calc(19px*var(--wf));height:calc(19px*var(--wf));font-size:calc(11px*var(--wf));border-radius:99px;}
+  .what-panel.is-fit .what-col-title{font-size:calc(14px*var(--wf));margin-bottom:calc(4px*var(--wf));padding-bottom:3px;}
+  .what-panel.is-fit .what-col-title b{font-size:calc(17px*var(--wf));}
+  .what-panel.is-fit .tta-head{margin-bottom:calc(10px*var(--wf));}
+  .what-panel.is-fit .what-note{font-size:calc(12px*var(--wf));padding:6px 10px;margin-bottom:8px;}
+  .what-panel.is-fit .what-related{margin-top:calc(9px*var(--wf));padding-top:calc(7px*var(--wf));}
+  .what-panel.is-fit .what-related-title{font-size:calc(12px*var(--wf));margin-bottom:5px;}
+  .what-panel.is-fit .what-rel-list{gap:5px 6px;}
+  .what-panel.is-fit .what-rel{font-size:calc(11px*var(--wf));padding:calc(4px*var(--wf)) 8px;}
+  .what-panel.is-fit .what-rel-hint{display:none;}
+  .what-panel.is-fit .data-sources{margin-top:8px;padding-top:6px;}
+  .what-panel.what-compare.is-fit .wcmp-img{padding:6px 0 0;}
+  .what-panel.what-compare.is-fit .what-figure{width:fit-content;}
+  .what-panel.what-compare.is-fit .what-figure img{width:auto;max-width:100%;max-height:var(--wimg);}
+  .what-panel.what-compare.is-fit .what-figure-src{position:absolute;right:0;bottom:0;height:auto;padding:1px 6px;line-height:15px;font-size:9px;background:rgba(10,12,7,.65);z-index:3;}
+  .what-panel.what-compare.is-fit .wcmp-sec{margin-top:calc(8px*var(--wf)) !important;}
+  .what-panel.what-compare.is-fit .wcmp-head{padding-bottom:4px;}
+  .what-panel.what-compare.is-fit .wcmp-type{display:inline;margin-left:8px;}
   @media(max-width:900px){.what-layout{grid-template-columns:1fr}}
   @media(max-width:600px){.wcmp{gap:0 10px}.wcmp .what-list li{font-size:11px;gap:5px}.wcmp .what-num{min-width:17px;height:17px;font-size:10px}.wcmp-head b{font-size:15px}}
   @media(max-width:600px){.tta-panel,.what-panel{padding:12px}.what-cols{grid-template-columns:1fr}.tta-list{grid-template-columns:minmax(100px,46%) 1fr}}
@@ -758,9 +792,9 @@ if(/^#test(10|25|50)?$/i.test(location.hash || '')){
   /* Mudeli pildigalerii */
   .model-list-row .m-status.is-clickable{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;}
   .model-list-row .m-status.is-clickable:hover{color:var(--amber);}
-  .model-gallery{display:none;position:fixed;inset:4vh 4vw;z-index:9998;background:var(--bg-0);border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.65);padding:18px;overflow:auto;}
+  .model-gallery{display:none;position:fixed;inset:2vh 2vw;z-index:9998;background:var(--bg-0);border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.65);padding:14px 18px;overflow:auto;}
   .model-gallery.open{display:block;}
-  .model-gallery-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:12px;}
+  .model-gallery-head{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:10px;}
   .model-gallery-title{font-family:var(--font-display);font-size:24px;color:var(--amber);font-weight:600;}
   /* NATO nimi: väike hall märge nime järel (nimekiri, galerii pealkiri) ja eraldi real testi vastuse all */
   .nato-tag{font-family:var(--font-body);font-size:11px;font-weight:400;color:var(--bone-dim);opacity:.8;letter-spacing:.02em;white-space:nowrap;}
@@ -800,7 +834,8 @@ if(/^#test(10|25|50)?$/i.test(location.hash || '')){
   .lightbox-stage img{position:absolute;left:0;top:0;max-width:none;max-height:none;transform-origin:0 0;will-change:transform;-webkit-user-drag:none;visibility:hidden;}
   .lightbox-stage img.ready{visibility:visible;}
   .lightbox-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--bone-dim);font-size:13px;pointer-events:none;}
-  @media(max-width:600px){.model-gallery{inset:2vh 2vw;padding:12px}.model-gallery-grid{grid-template-columns:1fr}.model-gallery-imgwrap{height:240px}}
+  @media(max-width:700px){.model-gallery-head{flex-wrap:wrap}.model-gallery-head > div:first-child{flex:1 1 0;min-width:0}.model-gallery-head .mg-tabs{order:3;flex:1 1 100%}}
+  @media(max-width:600px){.model-gallery{inset:1vh 1vw;padding:10px}.model-gallery-grid{grid-template-columns:1fr}.model-gallery-imgwrap{height:240px}}
   /* Piltide võrdlus (2 mudelit kõrvuti) */
   .mg-photos-head:empty{display:none;}
   .model-gallery-grid[hidden]{display:none;}
@@ -995,6 +1030,7 @@ window.addEventListener('error', function(){ window.__bootErrors++; });
         <div class="home-eyebrow" style="margin-bottom:3px;" id="modelGalleryEyebrow">Mudel</div>
         <div class="model-gallery-title" id="modelGalleryTitle">—</div>
       </div>
+      <div class="mg-tabs" id="modelGalleryTabs" role="tablist" aria-label="Mudeli info"></div>
       <div class="model-gallery-actions">
         <button type="button" id="mgModelUp" class="mg-model-nav" aria-label="Eelmine mudel" title="Eelmine mudel (↑)"><span class="lb-rot-up">‹</span></button>
         <button type="button" id="mgModelDown" class="mg-model-nav" aria-label="Järgmine mudel" title="Järgmine mudel (↓)"><span class="lb-rot-down">‹</span></button>
@@ -1002,7 +1038,6 @@ window.addEventListener('error', function(){ window.__bootErrors++; });
         <button type="button" id="modelGalleryClose">Sulge</button>
       </div>
     </div>
-    <div class="mg-tabs" id="modelGalleryTabs" role="tablist" aria-label="Mudeli info"></div>
     <div class="mg-panel" id="mgPanelPhotos" role="tabpanel">
       <div class="tta-head mg-photos-head" id="mgPhotosHead"></div>
       <div class="model-gallery-grid" id="modelGalleryGrid"></div>
@@ -2214,11 +2249,22 @@ function syncImgDots(img){
     transform: st.transform === 'none' ? '' : st.transform, transformOrigin: st.transformOrigin
   });
   ov.setAttribute('viewBox', '0 0 ' + bw + ' ' + bh);
-  const r = (bw * k < 240 ? 5.5 : bw * k < 480 ? 8 : 11) / k;
+  // Number: must kiri kollasel kumal nagu WHAT-piltidel.
+  const fs = Math.max(11, Math.min(24, bw * k * .036)) / k;
   Array.from(ov.children).forEach((g, i) => {
-    g.setAttribute('transform', 'translate(' + dots[i].at[0] * bw + ' ' + dots[i].at[1] * bh + ')');
-    g.firstChild.setAttribute('r', r); g.firstChild.setAttribute('stroke-width', r * .14);
-    g.lastChild.setAttribute('font-size', r * 1.15);
+    const d = dots[i], t = g.lastChild;
+    if(d.title){
+      const ts = bw * .075;
+      t.setAttribute('font-size', ts); t.setAttribute('stroke-width', ts * .05);
+      t.style.filter = 'drop-shadow(0 0 ' + ts * .06 + 'px #000)';
+      t.setAttribute('x', bw * .018); t.setAttribute('y', d.bottom ? bh - ts * .35 : ts * .98);
+      return;
+    }
+    const w = fs * (.62 * String(d.n).length + .55), h = fs * 1.3, c = g.firstChild;
+    g.setAttribute('transform', 'translate(' + d.at[0] * bw + ' ' + d.at[1] * bh + ')');
+    c.setAttribute('x', -w / 2); c.setAttribute('y', -h / 2); c.setAttribute('width', w); c.setAttribute('height', h); c.setAttribute('rx', fs * .3);
+    c.style.filter = 'drop-shadow(0 0 ' + fs * .16 + 'px #ff0)';
+    t.setAttribute('font-size', fs);
   });
 }
 function setImgDots(img, dots){
@@ -2239,9 +2285,16 @@ function setImgDots(img, dots){
   const ov = img._dotOv;
   ov.textContent = '';
   img._dots.forEach(d => {
-    const g = document.createElementNS(SVG_NS, 'g'), c = document.createElementNS(SVG_NS, 'circle'), t = document.createElementNS(SVG_NS, 'text');
-    c.setAttribute('fill', '#e8d93a'); c.setAttribute('stroke', '#12140c');
-    t.setAttribute('text-anchor', 'middle'); t.setAttribute('dy', '.36em'); t.setAttribute('fill', '#12140c'); t.setAttribute('font-weight', '700');
+    const g = document.createElementNS(SVG_NS, 'g'), t = document.createElementNS(SVG_NS, 'text');
+    if(d.title){
+      t.setAttribute('class', 'img-dots-title'); t.setAttribute('fill', '#fff'); t.setAttribute('stroke', '#333');
+      t.textContent = d.title;
+      g.appendChild(t); ov.appendChild(g);
+      return;
+    }
+    const c = document.createElementNS(SVG_NS, 'rect');
+    c.setAttribute('fill', '#ff0'); c.setAttribute('fill-opacity', '.92');
+    t.setAttribute('text-anchor', 'middle'); t.setAttribute('dy', '.36em'); t.setAttribute('fill', '#000');
     t.textContent = String(d.n);
     g.append(c, t); ov.appendChild(g);
   });
@@ -4023,9 +4076,10 @@ function makeWhatFigure(entry, record){
     if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); openLightbox(img); }
   });
   // Pildi puudumisel jääb ainult tekst (sama paigutus nagu pildita kirjel).
-  const drop = () => { const lay = fig.closest('.what-layout'); if(lay) lay.classList.add('no-image'); fig.remove(); };
+  const drop = () => { const lay = fig.closest('.what-layout'); if(lay) lay.classList.add('no-image'); fig.remove(); queueWhatFit(); };
   img.onerror = drop;
   if(record.image){
+    img.addEventListener('load', queueWhatFit);
     img.src = './' + String(record.image).replace(/^\.\//, '');
     fig.appendChild(img);
     return fig;
@@ -4034,11 +4088,13 @@ function makeWhatFigure(entry, record){
   const state = el('div', 'what-figure-state', 'Laen pilti...');
   fig.appendChild(state);
   const dots = whatColumns(record).flatMap(([k]) => (record[k] || []).filter(it => Array.isArray(it.at)).map(it => ({n: it.n, at: it.at})));
+  // Mudeli nimi pildil nagu WHAT-piltidel; "titleAt": "bottom" = all vasakul, kui üleval jääks see masina peale.
+  if(dots.length) dots.unshift({title: imgLabel, bottom: record.titleAt === 'bottom'});
   fetchSpecificFile(record.photo).then(info => {
     if(!info || !info.url) throw new Error('Pildi URL-i ei saadud');
     img._srcInfo = info;
     img._dotData = dots;   // suurendus ja täisekraanivõrdlus võtavad numbrid siit
-    img.onload = () => { state.remove(); setImgDots(img, dots); };
+    img.onload = () => { state.remove(); setImgDots(img, dots); queueWhatFit(); };
     fig.insertBefore(img, state);
     const cap = el('figcaption', 'what-figure-src');
     cap.appendChild(sourceLinkLine(info));
@@ -4073,16 +4129,17 @@ function whatDraftBadge(record){
 
 function renderWHATPanel(entry, record){
   const panel = el('div', 'what-panel');
+  const side = el('div', 'what-side');   // pildi kõrval: võrdluse valik, tunnused, alusplatvorm, allikas
   const head = el('div', 'tta-head');
   const badge = whatDraftBadge(record);
   head.appendChild(badge || el('span'));
   const picker = makeComparePicker(entry, null, 'what');
   if(picker) head.appendChild(picker);
-  if(badge || picker) panel.appendChild(head);
-  if(I18N.active) panel.appendChild(I18N.mtLine());
+  if(badge || picker) side.appendChild(head);
+  if(I18N.active) side.appendChild(I18N.mtLine());
 
-  if(record.note) panel.appendChild(el('div', 'what-note', record.note));
-  const layout = el('div', 'what-layout' + (record.image ? '' : ' no-image'));
+  if(record.note) side.appendChild(el('div', 'what-note', record.note));
+  const layout = el('div', 'what-layout' + (record.image || record.photo ? '' : ' no-image'));
   const fig = makeWhatFigure(entry, record);
   if(fig) layout.appendChild(fig);
   const cols = el('div', 'what-cols');
@@ -4093,13 +4150,102 @@ function renderWHATPanel(entry, record){
     col.append(whatColTitle(letter, en, et), whatList(items));
     cols.appendChild(col);
   });
-  layout.appendChild(cols);
-  panel.appendChild(layout);
+  side.appendChild(cols);
   const related = renderWhatRelated(entry, record);
-  if(related) panel.appendChild(related);
-  if(record.source) panel.appendChild(el('div', 'data-sources', 'Allikas: ' + record.source));
+  if(related) side.appendChild(related);
+  if(record.source) side.appendChild(el('div', 'data-sources', 'Allikas: ' + record.source));
+  layout.appendChild(side);
+  panel.appendChild(layout);
   return panel;
 }
+
+// KAART MAHUB AKNASSE. Avamisel, akna suuruse muutmisel ja pildi laadimisel valitakse pildi suurus ja kirja
+// suurus (CSS muutuja --wf, 1 = tavaline) nii, et kogu kaart on kerimata näha. Kui ka väikseima loetava kirjaga ei
+// mahu, jääb laias aknas pilt paigale ja keritakse ainult teksti; kitsas aknas keritakse nagu tavaliselt.
+const WHAT_FIT = {min: .84, max: 1.4};
+function whatFitClear(panel){
+  panel.classList.remove('is-fit', 'is-wide', 'is-stack', 'is-scroll', 'is-pack');
+  ['--wf', '--wh', '--wimg'].forEach(v => panel.style.removeProperty(v));
+}
+function fitWhatPanel(){
+  const host = mgPanels.what, panel = host.querySelector('.what-panel');
+  if(!panel || host.hidden || !modelGallery.classList.contains('open')) return;
+  whatFitClear(panel);
+  modelGallery.scrollTop = 0;
+  const gcs = getComputedStyle(modelGallery), pcs = getComputedStyle(panel);
+  const top = panel.getBoundingClientRect().top - modelGallery.getBoundingClientRect().top;
+  const extra = parseFloat(pcs.paddingTop) + parseFloat(pcs.paddingBottom) + 4;
+  const H = Math.floor(modelGallery.clientHeight - top - parseFloat(gcs.paddingBottom) - extra);
+  const W = panel.clientWidth - parseFloat(pcs.paddingLeft) - parseFloat(pcs.paddingRight);
+  if(H < 120 || W < 200) return;
+  const set = (img, f) => { panel.style.setProperty('--wimg', Math.floor(img) + 'px'); panel.style.setProperty('--wf', f.toFixed(3)); };
+  // Suurim kirja suurus, mille juures sisu mahub (0 = ei mahu ka väikseimaga).
+  const best = (img, fits) => {
+    set(img, WHAT_FIT.min);
+    if(!fits()) return 0;
+    let lo = WHAT_FIT.min, hi = WHAT_FIT.max;
+    for(let i = 0; i < 6; i++){ const mid = (lo + hi) / 2; set(img, mid); if(fits()) lo = mid; else hi = mid; }
+    return lo;
+  };
+  // Proovib pildi suurusi suuremast väiksemani; esimene, mille juures kiri on tavalise suurusega, sobib.
+  const choose = (sizes, fits) => {
+    let pick = null;
+    for(const img of sizes){
+      const f = best(img, fits);
+      if(f && (!pick || f > pick.f + .04)) pick = {img, f};
+      if(pick && pick.f >= 1) break;
+    }
+    if(pick) set(pick.img, pick.f);
+    return pick;
+  };
+  // Kui kiri jääks väikeseks, proovitakse ka tihedamat paigutust: tunnuste rühmad täidavad kaht veergu järjest (is-pack).
+  const chooseBest = (sizes, fits) => {
+    const a = choose(sizes, fits);
+    if(a && a.f >= .97) return a;
+    panel.classList.add('is-pack');
+    const b = choose(sizes, fits);
+    if(b && (!a || b.f > a.f + .03)) return b;
+    panel.classList.remove('is-pack');
+    if(a) set(a.img, a.f);
+    return a;
+  };
+  panel.classList.add('is-fit');
+  panel.style.setProperty('--wh', H + 'px');
+  if(panel.classList.contains('what-compare')){
+    const grid = panel.querySelector('.wcmp');
+    const fits = () => panel.scrollHeight - extra + 4 <= H + 1 && grid.scrollWidth <= grid.clientWidth + 1;
+    // Pildid kõrvuti, tunnused nende all kõrvuti. Pilti ega kirja liiga väikeseks ei tehta: kui ei mahu, siis keritakse.
+    if(W < 640){ whatFitClear(panel); return; }
+    const size = [.6, .54, .48, .42].map(k => H * k).find(x => { set(x, 1); return fits(); });
+    if(size) best(size, fits); else set(H * .7, 1.08);
+    return;
+  }
+  const side = panel.querySelector('.what-side'), fig = panel.querySelector('.what-figure');
+  if(!side){ whatFitClear(panel); return; }
+  const im = fig && fig.querySelector('img');
+  const ar = im && im.naturalWidth ? im.naturalWidth / im.naturalHeight : (fig && fig.querySelector('.what-figure-state') ? 1.5 : 1);
+  const cap = fig && (fig.querySelector('figcaption') || fig.querySelector('.what-figure-state')) ? 26 : 0;
+  const wide = W >= 640 && W > H * 1.05;
+  panel.classList.add(wide ? 'is-wide' : 'is-stack');
+  const noX = () => side.scrollWidth <= side.clientWidth + 1;
+  if(!fig){
+    if(!best(0, () => side.scrollHeight <= H + 1 && noX())) whatFitClear(panel);
+  }else if(wide){
+    const full = (H - cap) * ar;
+    const sizes = [.58, .52, .46, .4, .34].map(k => Math.min(full, W * k));
+    if(!chooseBest(sizes, () => side.scrollHeight <= H + 1 && noX())){
+      set(Math.min(full, W * .46), 1);
+      panel.classList.add('is-scroll');
+    }
+  }else{
+    const sizes = [.56, .48, .4, .34].map(k => Math.min(W, (H * k - cap) * ar));
+    if(!chooseBest(sizes, () => fig.offsetHeight + 10 + side.scrollHeight <= H + 1 && noX())) whatFitClear(panel);
+  }
+}
+let whatFitRaf = 0;
+function queueWhatFit(){ cancelAnimationFrame(whatFitRaf); whatFitRaf = requestAnimationFrame(fitWhatPanel); }
+window.addEventListener('resize', queueWhatFit);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(queueWhatFit);
 
 // "X alusplatvormi kasutavad": äpis olemas (cat + pildid) → klikitav, avab selle mudeli pildid; muidu tekst.
 function renderWhatRelated(entry, record){
@@ -4145,6 +4291,7 @@ function showWHATView(entry){
   mgPanels.what.innerHTML = '';
   const r = getWHAT(entry);
   if(r) mgPanels.what.appendChild(renderWHATPanel(entry, r));
+  queueWhatFit();
 }
 
 // WHAT VÕRDLUS: kaks analüüsi kõrvuti, W/H/A/T kaupa samal real – "kumb masin see on?"
@@ -4191,6 +4338,7 @@ function showWHATCompare(a, b){
   mgPanels.what.innerHTML = '';
   mgPanels.what.appendChild(panel);
   mgPanels.what.scrollIntoView({block: 'nearest'});
+  queueWhatFit();
 }
 
 // PILTIDE VÕRDLUS: "Võrdle:" riba Piltide vahekaardil (kõik mudelid, millel on pilte – TTA/WHAT pole vaja).
@@ -4232,6 +4380,7 @@ function showPhotosCompare(a, b){
 
 function setModelTab(tab){
   Object.entries(mgPanels).forEach(([k, p]) => { p.hidden = k !== tab; });
+  if(tab === 'what') queueWhatFit();
   modelGalleryTabs.querySelectorAll('.mg-tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
 }
 
@@ -7698,7 +7847,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc175'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc176'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');
