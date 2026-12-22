@@ -3544,8 +3544,10 @@ const WEFT_COLUMNS = [
   ['fuselage', 'F', 'Fuselage', 'kere'],
   ['tail', 'T', 'Tail', 'saba']
 ];
+// Lennukitel (kirjel "plane": true) rootorit pole.
+const PLANE_COLUMNS = WEFT_COLUMNS.map(c => c[0] === 'wings' ? ['wings', 'W', 'Wings', 'tiivad'] : c);
 function whatKind(r){ return r && r.kind === 'weft' ? 'WEFT' : 'WHAT'; }
-function whatColumns(r){ return whatKind(r) === 'WEFT' ? WEFT_COLUMNS : WHAT_COLUMNS; }
+function whatColumns(r){ return whatKind(r) === 'WEFT' ? (r.plane ? PLANE_COLUMNS : WEFT_COLUMNS) : WHAT_COLUMNS; }
 
 function getTTA(entry){
   const r = TTA_MODELS[entry.cat];
@@ -7847,7 +7849,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc176'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc177'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');
