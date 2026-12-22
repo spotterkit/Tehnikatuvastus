@@ -107,7 +107,7 @@ window.TTA_FIELDS = {
     "maxTakeoffWeightKg": {"label": "Max stardimass", "type": "number", "section": "general", "order": 23, "unit": "kg", "comparable": true},
     "thrust": {"label": "Mootorite tõukejõud kokku", "type": "number", "section": "flight", "order": 5, "unit": "kN", "comparable": true, "better": "higher"},
     "maxSpeed": {"label": "Max kiirus", "type": "number", "section": "flight", "order": 10, "unit": "km/h", "comparable": true, "better": "higher"},
-    "cruiseSpeed": {"label": "Reisikiirus", "type": "number", "section": "flight", "order": 20, "unit": "km/h", "comparable": true, "better": "higher"},
+    "cruiseSpeed": {"label": "Lennukiirus", "type": "number", "section": "flight", "order": 20, "unit": "km/h", "comparable": true, "better": "higher"},
     "serviceCeiling": {"label": "Lennulagi", "type": "number", "section": "flight", "order": 30, "unit": "m", "comparable": true, "better": "higher"},
     "rateOfClimb": {"label": "Tõusukiirus", "type": "number", "section": "flight", "order": 40, "unit": "m/s", "comparable": true, "better": "higher"},
     "combatRadius": {"label": "Lahinguraadius", "type": "number", "section": "flight", "order": 50, "unit": "km", "comparable": true, "better": "higher"},

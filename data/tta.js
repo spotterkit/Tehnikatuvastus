@@ -10222,7 +10222,7 @@ window.TTA_DATA = {
         "specialEquipment": "Tõenäoliselt Starlinki antenn; töötab lainetusega kuni 4 palli"
       },
       "notes": {
-        "maxSpeedKn": "Teistel andmetel reisikiirus 45 km/h."
+        "maxSpeedKn": "Teistel andmetel kiirus 45 km/h."
       },
       "sources": [
         {"name": "EDR Magazine: Murena-300S unveiled", "url": "https://www.edrmagazine.eu/murena-300s-unmanned-surface-vehicle-unveiled", "retrieved": "2026-11-20"},
@@ -13083,7 +13083,7 @@ window.TTA_DATA = {
       },
       "notes": {
         "length": "Veejoakäituriga versioon; päramootoriga versioon 7,9 m, süvis 0,9 m, mass 1200 kg.",
-        "maxSpeedKn": "Reisikiirus 12 sõlme."
+        "maxSpeedKn": "Kiirus 12 sõlme."
       },
       "sources": [
         {"name": "EDR Magazine: FLEET 2026 – ZALA unveils Kama unmanned surface vessels", "url": "https://www.edrmagazine.eu/fleet-2026-zala-unveils-kama-unmanned-surface-vessels", "retrieved": "2026-12-18"},
@@ -13134,7 +13134,7 @@ window.TTA_DATA = {
         "specialEquipment": "Mass 2,7 t"
       },
       "notes": {
-        "maxSpeedKn": "Reisikiirus 18 sõlme.",
+        "maxSpeedKn": "Kiirus 18 sõlme.",
         "range": "Vähemalt 250 km."
       },
       "sources": [
