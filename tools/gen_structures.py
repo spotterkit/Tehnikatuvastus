@@ -46,7 +46,7 @@ def U(id, name, sym, ech, n, **kw):
     d = {'id': id, 'name': name, 'sym': sym}
     if ech: d['ech'] = ech
     if n is not None: d['n'] = n
-    for k in ('k', 'stack', 'nText', 'ru', 'vo', 'lead', 'staff', 'jaod', 'kids', 'eq', 'note'):
+    for k in ('k', 'nText', 'ru', 'vo', 'lead', 'staff', 'jaod', 'kids', 'eq', 'note'):
         if k in kw and kw[k] not in (None, [], ''):
             d[k] = kw[k]
     return d
@@ -125,6 +125,31 @@ SOURCES = {
                  'url': 'https://defence24.pl/sily-zbrojne/rosja-kolejny-batalion-desantu-przezbrojony'},
     'shephard_bmd4': {'name': 'Shephard: Russian airborne troops continue recapitalisation (2018), 76. diviisi pataljon BMD-4M/BTR-MDM',
                       'url': 'https://www.shephardmedia.com/news/landwarfareintl/russian-airborne-troops-continue-recapitalisation/'},
+    # rc172 (22.12.2026): seosed allüksustega
+    'tta': {'name': 'Äpi TTA kirje (data/tta.js): masina otstarve või tüüpiline üksus vastab üksuse ülesandele ja ametikohtadele', 'url': ''},
+    'grau_ad': {'name': 'L. Grau, C. Bartles. The Russian Way of War (FMSO, 2016), lk 268–270 (patareis kuus Strela-10)', 'url': 'https://ia800705.us.archive.org/0/items/The_Russian_Way_of_War_Force_Structure_Tactics_and_Moderniza/The_Russian_Way_of_War__Force_Structure_Tactics_and_Modernization_of_the_Russian_Ground_Forces_Dr._Lester_W._Grau_and_Charles_K._Bartles.pdf'},
+    'grau_fc': {'name': 'L. Grau, C. Bartles. The Russian Way of War (FMSO, 2016), lk 251–252 (1V13 patarei, 1V15 pataljoni juures)', 'url': 'https://ia800705.us.archive.org/0/items/The_Russian_Way_of_War_Force_Structure_Tactics_and_Moderniza/The_Russian_Way_of_War__Force_Structure_Tactics_and_Modernization_of_the_Russian_Ground_Forces_Dr._Lester_W._Grau_and_Charles_K._Bartles.pdf'},
+    'grau_sup': {'name': 'L. Grau, C. Bartles. The Russian Way of War (FMSO, 2016), lk 332–335, 350 (tagalarühmade masinad)', 'url': 'https://ia800705.us.archive.org/0/items/The_Russian_Way_of_War_Force_Structure_Tactics_and_Moderniza/The_Russian_Way_of_War__Force_Structure_Tactics_and_Modernization_of_the_Russian_Ground_Forces_Dr._Lester_W._Grau_and_Charles_K._Bartles.pdf'},
+    'carnegie': {'name': 'Carnegie: Assessing Russian Military Adaptation in 2023 (ründeroodu UAV üksus: Mavic, Matrice, FPV)',
+                 'url': 'https://carnegieendowment.org/research/2024/10/assessing-russian-military-adaptation-in-2023'},
+    'balticsentinel': {'name': 'Baltic Sentinel: What Would Russian Drone Warfare Against a Baltic State Look Like? (FPV rühmad pataljonide juures)',
+                       'url': 'https://balticsentinel.eu/8550803/analysis-what-would-russian-drone-warfare-against-a-baltic-state-look-like'},
+    'fm10023': {'name': 'US Army FM 100-2-3 (1991), lk 4-22 (motolaskurpolgu keemiakaitserühm: RKhM)', 'url': 'https://www.scribd.com/document/45094375/'},
+    'armyrec_mp': {'name': 'Army Recognition: Russian military police will receive 140 Patriot 4x4 patrol vehicles (2017)',
+                   'url': 'https://www.armyrecognition.com/archives/archives-land-defense/land-defense-2017/russian-military-police-will-receive-140-patriot-4x4-patrol-vehicles'},
+    'russiamil_vdv': {'name': 'Russian Military Reform: VDV (diviisi õhutõrjepolk: Strela-10, Igla, ZU-23-2)', 'url': 'https://russiamil.wordpress.com/tag/vdv/'},
+    'wiki_verba': {'name': 'Wikipedia: 9K333 Verba (õhudessantväed)', 'url': 'https://en.wikipedia.org/wiki/9K333_Verba'},
+    'defblog_barnaul': {'name': 'Defence Blog: Russian Airborne Troops received Barnaul-T', 'url': 'https://defence-blog.com/?p=33700'},
+    'jamestown_vdv': {'name': 'Jamestown: An Assessment of the Russian Airborne Troops (2021): Tigr luureüksustes, kantav Kornet',
+                      'url': 'https://jamestown.org/wp-content/uploads/2021/04/Jorgen-Russian-Airborne-Troops.pdf'},
+    'jamestown_tanks': {'name': 'Jamestown: Russia Introduces Tank Units to Airborne Forces (76. diviisi tankipataljon, T-72B3)', 'url': 'https://jamestown.org/?p=79447'},
+    'armyrec_237': {'name': 'Army Recognition: Russian Airborne Forces create airmobile units, part 2 (237. polk: BMD-4M, BTR-MDM)',
+                    'url': 'https://www.armyrecognition.com/focus-analysis-conflicts/army/analysis-defense-and-security-industry/russian-airborne-forces-create-airmobile-units-part-2'},
+    'armyrec_vdvew': {'name': 'Army Recognition (2015): Russian airborne units will receive EW systems (Pihkva jt: Infauna, Lorandit, Leer)',
+                      'url': 'https://armyrecognition.com/focus-analysis-conflicts/army/armies-in-the-world/russian-army-airborne-units-will-receive-advanced-electronic-warfare-systems-end-of-2015-12610154'},
+    'wiki_btrd': {'name': 'Wikipedia: BTR-D (656. pioneeripataljon: BTR-D, BMD-1KSh)', 'url': 'https://en.wikipedia.org/wiki/BTR-D'},
+    'gs_vdv': {'name': 'GlobalSecurity: VDV Equipment (Tigr, Orlan-10)', 'url': 'https://www.globalsecurity.org/military/world/russia/vdv-equipment.htm'},
+    'wiki_vdv': {'name': 'Wikipedia: Russian Airborne Forces (Orlan-10, Bumerang)', 'url': 'https://en.wikipedia.org/wiki/Russian_Airborne_Forces'},
     'grau_vdv': {'name': 'L. Grau, C. Bartles. The Russian Way of War: The History, Force Structure, and Tactics of the Russian Airborne Troops '
                          '(General Tadeusz Kościuszko Military University of Land Forces, 2026), lk 119–121 (76. õhuründediviisi koosseis)',
                  'url': ''},
@@ -190,6 +215,23 @@ ASSAULT_SPG = [E('2S9 Nona-S', '2S9 Nona', None, ['eurasiantimes_assault', 'euro
 MED_CO = [E('BMM-3', 'BMM-3', None, ['armsnet_bmm', 'armyguide_bmm'])]
 MINELAYERS = [E('GMZ-3', 'GMZ-3', '~2–3', ['fm2032', 'ebmil_eng']),
               E('UMZ', 'UMZ', '~3', ['fm2032', 'coldwargamer'])]
+
+# rc172: seosed allüksustega. Allikas 'tta' = masina otstarve vastab üksuse ülesandele (ametikohad skeemil), otsest üksuse allikat ei ole.
+FPV = [E('Upyr', 'Upyr', None, ['carnegie', 'balticsentinel', 'tta'], alt='fpv'),
+       E('VT-40', 'VT-40', None, ['carnegie', 'balticsentinel', 'tta'], alt='fpv'),
+       E('Knyaz Vandal Novgorodsky (KVN)', 'Knyaz Vandal Novgorodsky (KVN)', None, ['balticsentinel', 'tta'], alt='fpv')]
+COPTER = [E('DJI Mavic 3', 'DJI Mavic 3', None, ['carnegie', 'tta'])]
+BN_UAV = COPTER + FPV
+INF_WEAPONS = [E('AK-74', 'AK-74M', None, ['grau']), E('PKM', 'PKM', None, ['grau']), E('RPG-7', 'RPG-7', None, ['grau'])]
+RANGEFINDER = [E('LPR-1 Karalon-M', 'LPR-1', None, ['tta'], alt='lpr'), E('LPR-2 Anod', 'LPR-2', None, ['tta'], alt='lpr')]
+TRUCKS = [E('Ural-4320', 'URAL-4320', None, ['grau_sup']), E('KamAZ-4350', 'KAMAZ-4350', None, ['grau_sup'])]
+TRUCKS_CO = [E('Ural-4320', 'URAL-4320', None, ['grau_sup']), E('KamAZ-5350, 6x6', 'KAMAZ-5350, 6x6', None, ['tta'])]
+TAGALA_SM = [E('MTO-UB1', 'MTO-UB1', None, ['grau_sup'])] + TRUCKS + [E('ATs-7,5-4320', 'ATs-7,5-4320', None, ['grau_sup'])]
+FUEL = [E('ATs-7,5-4320', 'ATs-7,5-4320', None, ['grau_sup']), E('ATZ-7 5557', 'ATZ-7 5557', None, ['tta']),
+        E('ATsG-5-4320', 'ATsG-5-4320', None, ['tta'])]
+AMBUL = [E('UAZ-452', 'UAZ-452', None, ['tta'])]
+AMBUL_TR = [E('MT-LB', 'MT-LB', None, ['tta'])] + AMBUL
+AD_CP = [E('9S932-1 Barnaul-T', '9S932-1 Barnaul-T', None, ['tta'], alt='adcp'), E('9S482 PU-12', 'PU-12 (9S482)', None, ['tta'], alt='adcp')]
 
 # PDF-i sidevahendid (siderühm). Q11: teise allika kast liidetakse põhiversiooniga.
 def bn_signal(tank=False):
@@ -733,9 +775,9 @@ otp4 = U('d76-4ot', '4. õhutõrjepolk', 'adgen', '17', 158, vo='81851',
     eq=vdv_eq([('Strela-10MN', 'STRELA-10/SA-13 Gopher', '12'), ('BTR-ZD', 'BTR-ZD', '6'),
                ('BTR-D', 'BTR-D', '14'), ('BMD-1KSh', 'BMD-1Ksh', '1')]),
     kids=[U('d76-4ot-tj', 'Tulejuhtimisrühm', 'adfc', '14', None),
-          U('d76-4ot-otr', 'Õhutõrjeraketipatarei', 'ad', '15', None, stack=True,
-            note='Allika skeemil on patarei kujutatud mitmekordsena; patareide arvu allikas ei märgi.',
-            eq=sub_eq([('Strela-10MN', 'STRELA-10/SA-13 Gopher')])),
+          # allika skeemil mitmekordne, arvuta; 12 Strela-10MN polgus / 6 patareis (Grau 2016, lk 270) = 2 (kasutaja 22.12: arv peab näha olema)
+          U('d76-4ot-otr', 'Õhutõrjeraketipatarei', 'ad', '15', None, k=2,
+            eq=[E('Strela-10MN', 'STRELA-10/SA-13 Gopher', '~6', ['grau_vdv', 'grau_ad'])]),
           U('d76-4ot-ots', 'Õhutõrjepatarei', 'adgen', '15', None, eq=sub_eq([('BTR-ZD', 'BTR-ZD')])),
           U('d76-4ot-toe', 'Toetusrühm', 'sup', '14', None)])
 
@@ -757,8 +799,116 @@ div76 = U('d76', '76. ründedessantdiviis', 'aa', '21', None, vo='07264',
           U('d76-uav', 'UAV pataljon', 'uav', '16', None),
           ])  # 201. kullerteenistus jäetud välja (kasutaja 18.12)
 
+# ---------------------------------------------------------------------------
+# rc172 (kasutaja 22.12.2026): varustus allüksustele, millel seda ei olnud. Lisatakse üksuse olemasoleva varustuse järele.
+# Tühjaks jäävad teadlikult üksused, mille kohta sobivat kataloogikirjet või allikat ei ole (vt Struktuurid-otsused.md).
+def vdv_add(num):
+    """Ründedessantpolgu allüksused. 237. polgul: allikas (Grau) varustust ei anna; BMD-4M/BTR-MDM = armyrec_237, muu sama liiki
+    üksuse järgi nagu 104. ja 234. polgus, ilma koguseta."""
+    p = f'd76-{num}-'
+    d = {
+        p + 'otsp': VDV_AD, p + 'ttp': VDV_ATGM,
+        p + 'luure': [E('GAZ-233014 Tigr', 'GAZ-233014/TIGR', None, ['jamestown_vdv', 'gs_vdv'])],
+        p + 'side': [E('BMD-1KSh', 'BMD-1Ksh', None, ['grau_vdv' if num != 237 else 'tta', 'tta'])],
+        p + 'log': TRUCKS_CO + FUEL[:1], p + 'rem': VDV_REM, p + 'med': AMBUL,
+    }
+    if num == 237:
+        new = [E('BMD-4M', 'BMD-4M', None, ['armyrec_237']), E('BTR-MDM', 'BTR-MDM', None, ['armyrec_237'])]
+        d.update({p[:-1]: new, p + 'rdp': new, p + 'ldp': new,
+                  p + 'spg': [E('2S9 Nona-S', '2S9 Nona', None, ['tta'])],
+                  p + 'otsp': [E('BTR-ZD', 'BTR-ZD', None, ['tta'])] + VDV_AD,
+                  p + 'ttp': [E('BTR-RD', 'BTR-RD', None, ['tta']), E('2S25 Sprut-SD', '2S25 Sprut-SD', None, ['tta'])] + VDV_ATGM,
+                  p + 'svj': [E('1V119', '1V119', None, ['tta'])]})
+    return d
+
+VDV_AD = [E('BTR-D + ZU-23-2', 'BTR-D-ZU23', None, ['russiamil_vdv', 'tta']),
+          E('9K38 Igla', 'Igla (9K38)', None, ['russiamil_vdv'], alt='manpads'),
+          E('9K333 Verba', 'Verba (9K333)', None, ['wiki_verba'], alt='manpads')]
+VDV_ATGM = [E('Kornet', 'AT-14 Spriggan (Kornet)', None, ['jamestown_vdv'], alt='atgm'),
+            E('9K111-1 Konkurs', 'AT-5 Spandrel (9K111-1 Konkurs)', None, ['tta'], alt='atgm')]
+VDV_REM = [E('BREM-D', 'BREM-D', None, ['tta'])]
+
+EQ_ADD = {
+    # Motolaskurpataljon
+    'mlpat-runderood-runderuhm': INF_WEAPONS,
+    'mlpat-runderood-tuletoetus': [E('2B14 Podnos', '2B14/2B24', None, ['eurasiantimes_assault'])],
+    'mlpat-runderood-uav': BN_UAV,
+    'mlpat-miinipatarei-juht': RANGEFINDER,
+    'mlpat-uav': BN_UAV,
+    'mlpat-med': AMBUL_TR,
+    # Ründe- ja laskurpataljon
+    'rundepat-mlrood-ruhm': [E('BMP-2', 'BMP-2', '~3', ['isw_assault', 'euromaidan_assault'])] + INF_WEAPONS,
+    'laskurpat-rood-ruhm': INF_WEAPONS,
+    # Tankipataljon
+    'tankipat-uav': BN_UAV,
+    'tankipat-tagala': [E('BREM-1', 'BREM-1', None, ['tta'])] + TAGALA_SM,
+    'tankipat-med': AMBUL_TR,
+    # Suurtükivägi. 1V13 = patarei vanemohvitseri masin (1. rühma juhtimisjagu), 1V15 = pataljoniülema masin
+    'suurtukipat-patarei-r1': [E('1V13 (1V12)', '1V13', None, ['grau_fc'])],
+    'suurtukipat-patarei-juht': [E('1V152 (1V126 Kapustnik-B)', '1V152 (1V126 Kapustnik-B)', None, ['tta'])],
+    'suurtukipat-juht': [E('1V15 (1V12)', '1V15', None, ['grau_fc']), E('PRP-4', 'PRP-4', None, ['tta']),
+                         E('1V152 (1V126 Kapustnik-B)', '1V152 (1V126 Kapustnik-B)', None, ['tta'])] + RANGEFINDER,
+    'suurtukipat-tagala': TAGALA_SM,
+    'reaktiiv-juht': [E('1V18 (1V17)', '1V18', None, ['tta'])],
+    'svjuht': [E('PRP-4', 'PRP-4', None, ['tta'])] + RANGEFINDER,
+    # Luure, snaiprid, õhutõrje, UAV
+    'luurerood-ruhm': RECON_VEH + RECON_VEH2 + SNIPER[:1],
+    'luurerood-uav': FPV,
+    'snaiprirood-laskur': SNIPER,
+    'snaiprirood-ml': SNIPER,
+    'otpatarei': AD_CP,
+    'polkuav': BN_UAV,
+    # Pioneerid, TBK
+    'pioneerirood-pioneer': [E('UR-77 Meteorit', 'UR-77', None, ['tta']),
+                             E('EOV-3521', 'EOV-3521', None, ['tta'], alt='eov'), E('EOV-4421', 'EOV-4421', None, ['tta'], alt='eov'),
+                             E('EOV-3523', 'EOV-3523', None, ['tta'], alt='eov')],
+    'pioneerirood-tehnika': [E('MDK-3', 'MDK-3', None, ['tta'], alt='dig'), E('BTM-3', 'BTM-3', None, ['tta'], alt='dig'),
+                             E('KS-4731-M2', 'KS-4731-M2', None, ['tta'])],
+    'tbk': [E('RKhM-4', 'RKhM-4', None, ['tta'], alt='rkhm'), E('RHM', 'RHM', None, ['fm10023'], alt='rkhm')],
+    # Remont, tagala, meditsiin, sõjaväepolitsei
+    'remondirood-soomus': [E('BREM-1', 'BREM-1', None, ['tta']), E('BREM-L', 'BREM-L', None, ['tta']), E('BREM-K', 'BREM-K', None, ['tta']),
+                           E('MTO-BT', 'MTO-BT', None, ['tta'])],
+    'remondirood-auto': [E('REM-KL', 'REM-KL', None, ['tta']), E('MTP-A2.1', 'MTP-A2.1', None, ['tta'])],
+    'remondirood-eri': [E('MTO-UB1', 'MTO-UB1', None, ['tta'])],
+    'tagalarood-moon': TRUCKS_CO,
+    'tagalarood-kytus': FUEL,
+    'tagalarood-toit': TRUCKS_CO,
+    'tagalarood-majandus': [E('ATsPT-5,6', 'ATsPT-5,6', None, ['tta'])] + TRUCKS_CO[:1],
+    'meditsiinirood-triaaz': AMBUL_TR,
+    'meditsiinirood-op': MED_CO,
+    'mp': [E('UAZ Patriot', 'UAZ Patriot', None, ['armyrec_mp'])],
+    # 76. diviis
+    'd76-1140-mp': AMBUL, 'd76-1140-rem': VDV_REM, 'd76-1140-log': TRUCKS_CO + FUEL[:1], 'd76-1140-ttp': VDV_ATGM,
+    'd76-4ot-tj': [E('BMD-1KSh', 'BMD-1Ksh', '1', VDV), E('9S932-1 Barnaul-T', '9S932-1 Barnaul-T', None, ['defblog_barnaul'])],
+    'd76-4ot-ots': VDV_AD,
+    'd76-4ot-toe': TRUCKS_CO,
+    'd76-124tp': [E('T-72', 'T-72', None, ['jamestown_tanks'])],
+    'd76-175lp': [E('GAZ-233014 Tigr', 'GAZ-233014/TIGR', None, ['jamestown_vdv', 'gs_vdv']), E('Orlan-10', 'Orlan-10', None, ['gs_vdv'])],
+    'd76-656pp': [E('BTR-D', 'BTR-D', None, ['wiki_btrd']), E('BMD-1KSh', 'BMD-1Ksh', None, ['wiki_btrd'])],
+    'd76-728sp': [E('R-440 ODB', 'R-440 ODB', None, ['tta'])],
+    'd76-35med': AMBUL,
+    'd76-1682log': TRUCKS_CO + FUEL[:1],
+    'd76-ev': [E('RB-531B Infauna', 'RB-531B Infauna', None, ['armyrec_vdvew']), E('Lejer-2', 'Lejer-2/Leer-2', None, ['armyrec_vdvew', 'tta']),
+               E('RP-377LA Lorandit', 'RP-377LA Lorandit', None, ['armyrec_vdvew', 'tta'])],
+    'd76-uav': [E('Orlan-10', 'Orlan-10', None, ['gs_vdv', 'wiki_vdv']), E('ZALA Lancet', 'ZALA Lancet', None, ['tta']),
+                E('Bumerang', 'Bumerang', None, ['wiki_vdv'])],
+}
+for _n in (104, 234, 237):
+    EQ_ADD.update(vdv_add(_n))
+
+def add_eq(u):
+    new = EQ_ADD.pop(u['id'], None)
+    if new:
+        have = {e.get('cat') for e in u.get('eq', [])}
+        assert not have & {e['cat'] for e in new}, u['id']
+        u['eq'] = u.get('eq', []) + new
+    for k in u.get('kids', []):
+        add_eq(k)
+
 # Juur: struktuuride nimekiri (Struktuurid › Motolaskurpolk / 76. ründedessantdiviis)
 root = {'id': 'root', 'name': 'Struktuurid', 'list': True, 'kids': [polk, div76]}
+add_eq(root)
+assert not EQ_ADD, EQ_ADD.keys()
 
 DATA = {'version': 2, 'asOf': 2024, 'root': root, 'sources': SOURCES}
 
