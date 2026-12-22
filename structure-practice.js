@@ -86,13 +86,16 @@ const BLOCK = {
 };
 
 // Varustus, mida on paljudes üksustes (käsirelvad, raadiojaamad, veokid, universaalsed soomukid) → ei küsita.
-const EQ_SKIP = /^(AK-|GP-25|PKM|PKP|RPG-|RPO-|R-\d|URAL|KAMAZ|ATs-|BTR-80$|T-62|MT-LB|BTR-D$|BTR-MDM|BMD-1K|GAZ-|BRDM|BREM|REM-|MTO-)/i;
+const EQ_SKIP = /^(AK-|GP-25|PKM|PKP|RPG-|RPO-|R-\d|URAL|KAMAZ|ATs-|BTR-80$|T-62|MT-LB|BTR-D$|BTR-MDM|BMD-1K|GAZ-|BRDM|BREM|REM-|MTO-|MTP-|UAZ|ATZ-|ATsG|ATsPT|LPR-|SVD „)/i;
 // Varustus → pered, mida valeks vastuseks ei pakuta (seal võib seda samuti olla).
 const EQ_BLOCK = [
   [/^(BMP|BTR|BMD|BRM)/, ['recon', 'hq', 'ml', 'aa', 'sniper', 'mp']],
   [/^(Orlan|Eleron)/, ['recon', 'art', 'ml', 'hq', 'aa']],
   [/^(SVD|SV-98|ASVK)/, ['ml', 'recon', 'aa', 'mp']],
   [/^1V119/, ['ad']],
+  [/^(1V|PRP-)/, ['hq', 'recon', 'art', 'spg', 'mrl', 'mortar', 'fahq']],           // tulejuhtimismasinad: iga suurtükiväe üksuse juhtimisosas
+  [/^(Igla|Verba|BTR-D-ZU23|9S932|PU-12)/, ['ad', 'adgen', 'adaa', 'aa', 'ml']],     // õhutõrje eri liikides ühised
+  [/^(AT-14|AT-5)/, ['ml', 'aa', 'recon']],
   [/^STRELA/, ['adaa']],                                  // dessantpolgu õhutõrjepatarei
   [/^(2S9|2S25)/, ['aa', 'mortar']],                       // ka tingmärgi liik (mortar)
   [/^(Igla|Verba|AGS|AT-13|2B1|2B2)/, ['ml', 'aa', 'recon', 'ags', 'mp']],
@@ -276,8 +279,12 @@ function makeEngine(D, entryOf){
     if(!q.place) q.place = q.answer;                 // üksus, mille asukoht näidatakse pärast vastust
     return q;
   }
+  // Võimalike küsimuste loetelu sõltub ainult andmetest, seega arvutatakse see iga struktuuri kohta üks kord.
+  const POOLS = new Map();
   function round(root){
-    const pools = {odd: shuffle(allOdd(root)), missing: shuffle(allMissing(root)), where: shuffle(allWhere(root)), which: shuffle(allWhich(root))};
+    if(!POOLS.has(root)) POOLS.set(root, {odd: allOdd(root), missing: allMissing(root), where: allWhere(root), which: allWhich(root)});
+    const all = POOLS.get(root);
+    const pools = {odd: shuffle(all.odd), missing: shuffle(all.missing), where: shuffle(all.where), which: shuffle(all.which)};
     const used = new Set(), perUnit = {}, out = [];
     const take = type => {
       const free = pools[type].filter(c => !used.has(c.key));

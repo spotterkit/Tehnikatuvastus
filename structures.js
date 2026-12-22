@@ -139,6 +139,7 @@ const CSS = `
 .st-staff .rk:before{content:"(";}.st-staff .rk:after{content:")";}
 .st-jnote{font-size:12px;color:var(--bone-dim);padding:0 10px 9px 26px;line-height:1.45;}
 .st-eq{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;}
+.st-sub>.st-eq{padding:4px 10px 10px;}
 .st-eqc{white-space:normal;min-width:0;border:1px solid var(--line);background:var(--panel-2);padding:6px;display:flex;flex-direction:column;gap:5px;text-align:left;cursor:pointer;color:inherit;font:inherit;letter-spacing:0;text-transform:none;font-weight:400;min-height:0;}
 .st-eqc:hover,.st-eqc:focus-visible{border-color:var(--olive);}
 .st-eqc .th{aspect-ratio:4/3;background:var(--bg-0);display:flex;align-items:center;justify-content:center;overflow:hidden;}
@@ -334,7 +335,6 @@ function cardEl(k){
   c.type = 'button';
   c.appendChild(symbolEl(k));
   const nm = el('div', 'nm');
-  if(k.stack && !(k.k > 1)) c.classList.add('multi2');   // allikas näitab mitmekordsena, arvu pole
   if(k.k > 1){
     c.classList.add(k.k >= 3 ? 'multi3' : 'multi2');
     nm.appendChild(el('span', 'st-k', '×' + k.k));
@@ -472,6 +472,28 @@ function eqSection(u){
   if(list.some(e => e.q && e.q.startsWith('~'))) s.appendChild(el('div', 'st-eqnote', '~ = hinnanguline kogus avalike allikate järgi.'));
   return s;
 }
+// Alluvate varustus (kasutaja 22.12.2026): üksuse infos ka see, mis on ainult allüksuste juures. Iga otsene alluv on
+// kokkupandud grupp; kaardid (ja pildid) tehakse alles avamisel. Üksuse enda varustust siin ei korrata.
+function subEqSection(u){
+  const own = new Set((u.eq || []).map(e => e.cat));
+  let s = null;
+  (u.kids || []).forEach(k => {
+    const seen = new Set(own), list = [];
+    walk(k, x => (x.eq || []).forEach(e => { if(!seen.has(e.cat)){ seen.add(e.cat); list.push(e); } }));
+    if(!list.length) return;
+    if(!s) s = section('Allüksuste varustus');
+    const d = el('details', 'st-grp st-sub');
+    const sm = el('summary');
+    if(k.k > 1) sm.appendChild(el('span', 'st-k', '×' + k.k));
+    sm.appendChild(el('span', null, k.name));
+    d.appendChild(sm);
+    const g = el('div', 'st-eq');
+    d.appendChild(g);
+    d.addEventListener('toggle', () => { if(d.open && !g.childNodes.length) list.forEach(e => g.appendChild(eqCard(e, true))); });
+    s.appendChild(d);
+  });
+  return s;
+}
 function openSheet(u){
   if(sheet) removeSheetDom();                       // info vahetub: history kirje jääb samaks
   else if(typeof pushLayer === 'function'){ pushLayer(); sheetLayer = true; }
@@ -502,6 +524,8 @@ function openSheet(u){
 
   // Varustus
   if(u.eq && u.eq.length) sheet.appendChild(eqSection(u));
+  const sub = subEqSection(u);
+  if(sub) sheet.appendChild(sub);
   // Juhtimine
   if((u.lead && u.lead.length) || (u.staff && u.staff.length)){
     const s = section('Juhtimine');
