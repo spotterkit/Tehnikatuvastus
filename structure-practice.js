@@ -72,6 +72,9 @@ const EQ_OBVIOUS = new Set(['armor', 'sniper', 'uav', 'med']);
 const UNIT_OBVIOUS = new Set(['sniper', 'uav', 'med']);
 // Varustuse laad: relva kõrval pakutakse eelistatult relvi, masina kõrval masinaid.
 const kindOf = entry => !entry ? '' : /^(weapons|towed_artillery)$/.test(entry.group) ? 'weapon' : entry.group === 'drones' ? 'drone' : 'vehicle';
+// Kere: roomik- või ratassoomuk („arm“) või veoauto („truck“). Soomuki kõrval pakutakse enne soomukeid (BMP kõrval mitte autokraanat).
+const TRUCK = /^(BM-21|2B17M|UMZ|TMM|EOV|KS-|Lejer)/;
+const bodyOf = e => TRUCK.test(e.cat) ? 'truck' : 'arm';
 // Sama pere eri liigid, mis sobivad varustuse küsimuses üksteise valeks vastuseks (nt haubits: suurtüki- või miinipildujapatarei).
 const SUBTYPE = [new Set(['spg', 'art', 'mrl', 'mortar']), new Set(['ad', 'adgen', 'adaa'])];
 const SUBTYPE_ID = new Set(['pioneerirood-tokestus', 'pioneerirood-tee']);
@@ -96,6 +99,8 @@ const EQ_BLOCK = [
   [/^(1V|PRP-)/, ['hq', 'recon', 'art', 'spg', 'mrl', 'mortar', 'fahq']],           // tulejuhtimismasinad: iga suurtükiväe üksuse juhtimisosas
   [/^(Igla|Verba|BTR-D-ZU23|9S932|PU-12)/, ['ad', 'adgen', 'adaa', 'aa', 'ml']],     // õhutõrje eri liikides ühised
   [/^(AT-14|AT-5)/, ['ml', 'aa', 'recon']],
+  [/^KS-/, ['log']],                                       // autokraana võib olla ka remondi- ja veoüksustes
+  [/^(RB-|Lejer|RP-)/, ['recon']],                         // EV masinad teevad ka raadioluuret
   [/^STRELA/, ['adaa']],                                  // dessantpolgu õhutõrjepatarei
   [/^(2S9|2S25)/, ['aa', 'mortar']],                       // ka tingmärgi liik (mortar)
   [/^(Igla|Verba|AGS|AT-13|2B1|2B2)/, ['ml', 'aa', 'recon', 'ags', 'mp']],
@@ -129,6 +134,9 @@ function makeEngine(D, entryOf){
   // Sama ala, aga suurem üksus, kui siin päriselt on (siderood pataljonis, kus on siderühm).
   const bigger = (t, u) => SIZE_FAM.has(fam(u)) && +u.ech < +t.ech && fam(u) !== fam(t) &&
     (t.kids || []).some(k => k.sym === u.sym && k.ech) && t.kids.every(k => fam(k) !== fam(u) || !k.ech || +k.ech < +u.ech);
+  // Suurtükiväe allüksuse juhtimisrühm on varustuse küsimustes suurtükiväe, mitte üldise juhtimise lähedal (1V15, PRP-4).
+  const gearFam = u => fam(u) === 'hq' && PARENT.get(u.id) && fam(PARENT.get(u.id)) === 'art' ? 'art' : fam(u);
+  const gearTier = (a, u) => fam(a) === fam(u) ? 0 : near(gearFam(a), fam(u)) ? 1 : 2;
   // Vale vastuse lähedus õigele üksusele: 0 = sama ala, 1 = lähedane, 2 = kauge.
   const tier = (a, u) => fam(a) === fam(u) ? 0 : near(fam(a), fam(u)) ? 1 : 2;
   // Üksused, mis sellesse üksusesse kindlasti ei kuulu.
@@ -202,7 +210,7 @@ function makeEngine(D, entryOf){
   function eqDistractors(e, a){
     const root = ROOT.get(a.id), bad = badNames(e), block = blocked(e);
     const list = ALL.filter(u => ROOT.get(u.id) === root && u.ech === a.ech && wrongUnit(e, a, u, bad, block));
-    return uniq(uniq(shuffle(list), plain), fam).sort((x, y) => tier(a, x) - tier(a, y));
+    return uniq(uniq(shuffle(list), plain), fam).sort((x, y) => gearTier(a, x) - gearTier(a, y));
   }
   function allWhere(root){
     const o = [];
@@ -210,7 +218,8 @@ function makeEngine(D, entryOf){
       if(!inRoot(u, root) || !u.ech || +u.ech >= 17 || EQ_OBVIOUS.has(fam(u))) return;
       (u.eq || []).forEach(e => {
         if(!e.cat || EQ_SKIP.test(e.cat) || !hasPhoto(e.cat) || u.id === 'tankipat-side') return;
-        if(eqDistractors(e, u).length >= 3) o.push({type: 'where', key: 'where:' + e.cat, e, a: u});
+        const d = eqDistractors(e, u);                    // vähemalt kaks valet vastust peavad olema lähedased
+        if(d.length >= 3 && d.filter(x => gearTier(u, x) < 2).length >= 2) o.push({type: 'where', key: 'where:' + e.cat, e, a: u});
       });
     });
     return o;
@@ -233,7 +242,10 @@ function makeEngine(D, entryOf){
   // Ainult sama laad (relv relvade, masin masinate seas) ja lähedane ala; sama üksuse varustusest (BMP-2, BMP-3) eelistatult üks.
   function gearDistractors(e, u){
     const kind = kindOf(entryOf(e.cat));
-    const score = g => (kindOf(entryOf(g.e.cat)) === kind ? 0 : 10) + Math.min(...g.owners.map(o => tier(u, o)));
+    const score = g => {
+      const t = Math.min(...g.owners.map(o => gearTier(u, o)));
+      return (kindOf(entryOf(g.e.cat)) === kind ? 0 : 10) + t + (t && bodyOf(g.e) !== bodyOf(e) ? .5 : 0);
+    };
     const list = shuffle(GEAR).filter(g => {
       const bad = badNames(g.e), block = blocked(g.e);
       return g.e.cat !== e.cat && g.owners.every(o => wrongUnit(g.e, o, u, bad, block));

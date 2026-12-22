@@ -61,9 +61,21 @@ const CSS = `
 #tacticsScreen.tk-fs .tk-head,#tacticsScreen.tk-fs .tk-name,#tacticsScreen.tk-fs .tk-note{display:none;}
 #tacticsScreen.tk-fs .tk-tools{gap:4px;margin-bottom:6px;}
 #tacticsScreen.tk-fs .tk-tools button{min-height:34px;padding:4px 9px;font-size:12px;}
-#tacticsScreen.tk-fs .tk-map{flex:1;max-height:none;min-height:0;}
+#tacticsScreen.tk-fs .tk-map{flex:1;max-height:none;min-height:0;min-width:0;display:flex;}
+#tacticsScreen.tk-fs .tk-map svg{margin:auto;flex:none;}
 #tacticsScreen.tk-fs .tk-cap{font-size:14px;margin-top:6px;}
 #tacticsScreen.tk-fs .tk-info{min-height:0;margin-top:2px;}
+/* Telefon rõhtsalt: nupud ja tekst kaardi kõrval, et kaart saaks kogu kõrguse */
+@media (orientation:landscape) and (max-height:520px){
+#tacticsScreen.tk-fs .tk-panel > div:last-child{display:grid;grid-template-columns:minmax(0,1fr) 200px;grid-template-rows:auto minmax(0,1fr);gap:0 8px;}
+#tacticsScreen.tk-fs .tk-map{grid-column:1;grid-row:1 / span 2;}
+#tacticsScreen.tk-fs .tk-tools{grid-column:2;grid-row:1;max-height:62vh;overflow:auto;}
+#tacticsScreen.tk-fs .tk-tools button{min-height:30px;padding:3px 7px;font-size:11px;min-width:34px;}
+#tacticsScreen.tk-fs .tk-tools .tk-z,#tacticsScreen.tk-fs .tk-tools .tk-fsbtn{order:-2;min-width:54px;}
+#tacticsScreen.tk-fs .tk-tools .sep{order:-1;flex:0 0 100%;height:0;}
+#tacticsScreen.tk-fs .tk-txt{grid-column:2;grid-row:2;overflow:auto;min-height:0;}
+#tacticsScreen.tk-fs .tk-cap{font-size:13px;line-height:1.4;margin-top:0;}
+}
 body.tk-fs-on{overflow:hidden;}
 `;
 const style = document.createElement('style');
@@ -461,14 +473,21 @@ function play(){
 function isFs(){ return screen.classList.contains('tk-fs'); }
 function enterFs(){
   screen.classList.add('tk-fs'); document.body.classList.add('tk-fs-on');
-  try{ if(screen.requestFullscreen) screen.requestFullscreen().catch(() => {}); }catch(e){}
+  // Android: püstiasendis telefon keeratakse rõhtsaks (kaardid on laiad). iPhone seda ei luba: seal on kaart püsti väiksem.
+  try{ if(screen.requestFullscreen) screen.requestFullscreen().then(lockLandscape).catch(() => {}); }catch(e){}
   updFsBtn(); refit();
+}
+function lockLandscape(){
+  const o = window.screen && window.screen.orientation;      // `screen` on selles failis mooduli ekraan
+  if(!isFs() || !o || !o.lock || !window.matchMedia('(pointer: coarse)').matches) return;
+  try{ const p = o.lock('landscape'); if(p && p.catch) p.catch(() => {}); }catch(e){}
 }
 function refit(){ if(scene && scene.fit) setTimeout(() => scene.fit(), 120); }
 window.addEventListener('resize', () => { if(isFs()) refit(); });
 function exitFs(){
   if(!isFs()) return;
   screen.classList.remove('tk-fs'); document.body.classList.remove('tk-fs-on');
+  try{ window.screen.orientation.unlock(); }catch(e){}
   try{ if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); }catch(e){}
   updFsBtn(); refit();
 }
@@ -491,8 +510,8 @@ function renderScheme(s){
     mk('▶ Esita', play);
     tools.appendChild(el('span', 'sep'));
   }
-  const minus = mk('−', () => zoomTo(St.zoom / 1.5)); minus.setAttribute('aria-label', 'Vähenda');
-  const plus = mk('+', () => zoomTo(St.zoom * 1.5)); plus.setAttribute('aria-label', 'Suurenda');
+  const minus = mk('−', () => zoomTo(St.zoom / 1.5), 'tk-z'); minus.setAttribute('aria-label', 'Vähenda');
+  const plus = mk('+', () => zoomTo(St.zoom * 1.5), 'tk-z'); plus.setAttribute('aria-label', 'Suurenda');
   const fsb = mk('⛶', () => { isFs() ? exitFs() : enterFs(); }, 'tk-fsbtn'); fsb.setAttribute('aria-label', 'Täisekraan');
   const box = el('div', 'tk-map');
   const {svg, items} = buildSvg(s);
@@ -501,17 +520,23 @@ function renderScheme(s){
   const cap = el('p', 'tk-cap'), info = el('div', 'tk-info');
   scene = {svg, items, cap, info, box, btns};
   const apply = () => { svg.style.width = (St.zoom * 100) + '%'; };
-  scene.fit = () => {   // täisekraanil kaart täidab kõrguse (telefon püstiasendis: kerimine külgsuunas)
-    const zh = box.clientHeight / (box.clientWidth * s.h / s.w);
-    zoomTo(isFs() ? zh : 1);   // püsti: täidab kõrguse; rõhtsalt: kogu kaart nähtav
+  // Täisekraan näitab alati kogu kaarti, ilma nihutamiseta (kasutaja 22.12.2026). Suurendada saab nuppude või näpistusega.
+  let fitted = true;            // kasutaja pole ise suurendanud: kaart mahutatakse uuesti, kui ruum muutub (tekst, pööramine)
+  scene.fit = () => {
+    if(isFs()){ St.zoom = zMin(); apply(); }                  // mõõdetakse ilma kerimisribadeta
+    const zh = (box.clientHeight - 1) / (box.clientWidth * s.h / s.w);
+    zoomTo(isFs() ? Math.min(1, zh) : 1);
+    fitted = true;
   };
-  const zMin = () => isFs() ? 0.3 : 1, zMax = 6;
+  if(window.ResizeObserver) new ResizeObserver(() => { if(isFs() && fitted && box.isConnected) scene.fit(); }).observe(box);
+  const zMin = () => isFs() ? 0.2 : 1, zMax = 6;
   // Suurendus nii, et kaardi punkt ekraanipunktis (fx, fy) jääb paigale (vaikimisi kaardiakna keskel).
   function zoomTo(z, fx, fy){
     const r = box.getBoundingClientRect();
     if(fx == null){ fx = r.left + box.clientWidth / 2; fy = r.top + box.clientHeight / 2; }
     const s0 = svg.getBoundingClientRect();
     const px = (fx - s0.left) / (s0.width || 1), py = (fy - s0.top) / (s0.height || 1);
+    fitted = false;
     St.zoom = Math.max(zMin(), Math.min(zMax, z));
     apply();
     const s1 = svg.getBoundingClientRect();
@@ -542,6 +567,7 @@ function renderScheme(s){
     if(!pin || (e.touches && e.touches.length >= 2)) return;
     const p = pin; pin = null;
     svg.style.transform = ''; svg.style.transformOrigin = '';
+    fitted = false;
     St.zoom = p.z0 * p.ratio;
     apply();
     const s1 = svg.getBoundingClientRect();
@@ -558,7 +584,9 @@ function renderScheme(s){
     zoomTo(St.zoom * Math.exp(-e.deltaY / 200), e.clientX, e.clientY);
   }, {passive: false});
   apply();
-  body.append(tools, box, cap, info, el('p', 'tk-note', 'Maastik on illustratiivne. Allikas: ' + s.source + '.'));
+  const txt = el('div', 'tk-txt');
+  txt.append(cap, info);
+  body.append(tools, box, txt, el('p', 'tk-note', 'Maastik on illustratiivne. Allikas: ' + s.source + '.'));
   setPhase('all');
   updFsBtn();
 }

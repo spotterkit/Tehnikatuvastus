@@ -975,7 +975,7 @@ window.addEventListener('error', function(){ window.__bootErrors++; });
       <div class="model-list-search" style="margin-bottom:14px;">
         <input type="text" id="modelListSearch" placeholder="Otsi mudelit (nt T-72, Su-...)" autocomplete="off" style="width:100%;">
         <select id="modelListCat" class="model-list-cat" aria-label="Filtreeri kategooria järgi"></select>
-        <details id="modelListStatus" class="model-list-status">
+        <details id="modelListStatus" class="model-list-status" hidden>
           <summary>Tootmisseis</summary>
           <div class="mls-opts" id="modelListStatusOpts"></div>
         </details>
@@ -3115,6 +3115,9 @@ function modelInListCat(e, cat){
 // Tootmisseisu filter (valikuruudud). Ühtegi valimata = filter väljas. Mudel sobib, kui tal on mõni valitud seis.
 // „Teadmata“ = masin, mille TTA-s tootmisseisu pole. Auastmed, väeliigid, relvad ja miinid (NON_MACHINE_GROUPS)
 // tootmisseisu ei saa: filtri korral neid ei näidata.
+// Filter on välja lülitatud (kasutaja 22.12.2026): liiga paljudel masinatel on tootmisseis teadmata. Andmed (tta.js) ja
+// TTA rida „Tootmisseis“ jäävad. Tagasi lülitamiseks: true.
+const SHOW_STATUS_FILTER = false;
 const MODEL_LIST_STATUS_UNKNOWN = '__unknown__';
 const modelListStatusSel = new Set();
 function productionStatusOf(e){
@@ -3371,7 +3374,8 @@ function fillModelListStatus(withPhotos){
   const box = document.getElementById('modelListStatusOpts'), det = document.getElementById('modelListStatus');
   if(!box || !det) return;
   const def = (TTA_SCHEMA.fields || {}).productionStatus;
-  if(!def){ det.hidden = true; return; }
+  det.hidden = !SHOW_STATUS_FILTER || !def;
+  if(det.hidden) return;
   const machines = withPhotos.filter(e => !NON_MACHINE_GROUPS.has(e.group));
   const opts = Object.entries(def.options || {}).map(([id, label]) => [id, label, machines.filter(e => productionStatusOf(e).includes(id)).length]);
   opts.push([MODEL_LIST_STATUS_UNKNOWN, 'Teadmata', machines.filter(e => !productionStatusOf(e).length).length]);
@@ -7601,7 +7605,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc172'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc173'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');
