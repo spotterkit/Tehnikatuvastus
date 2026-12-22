@@ -5,6 +5,8 @@
 // Üksuse infos: isikkoosseis, juhtimine, jaod ja ametikohad, vene nimi, varustus (masinad, relvad, seadmed).
 // Masinakaart viib kataloogi kirjeni (openModelGallery); kataloogis puuduv masin on hall.
 //
+// Nimekirja kohal nupp „Harjuta struktuure“: küsimused ja vaade on failis structure-practice.js (laetakse enne seda faili).
+//
 // Andmed: data/structures.js (genereeritud). Tingmärgid: images/symbols (MIL-STD-2525D osad, nagu
 // symbol-practice.js). Kõik tekstid on eesti keeles; inglise keele tõlge tuleb i18n-en.js jaotisest
 // „structures“ (DOM-tõlkija). Allikaid äpp ei näita (kasutaja otsus 02.12.2026).
@@ -228,7 +230,7 @@ function catalogEntry(cat){
 // ---------------------------------------------------------------------------
 // Olek ja joonistamine
 // ---------------------------------------------------------------------------
-const S = {cur: D.root.id};
+const S = {cur: D.root.id, practice: false};          // practice: struktuuride harjutus (structure-practice.js) nimekirja asemel
 const panel = el('div', 'panel st-panel');
 const head = el('div', 'st-head');
 const backBtn = el('button', null, '‹ Tagasi');
@@ -248,6 +250,8 @@ function pathTo(id){
 }
 
 function render(){
+  title.textContent = S.practice ? 'Struktuuride harjutus' : 'Struktuurid';
+  if(S.practice){ crumbs.innerHTML = ''; body.innerHTML = ''; practice.render(body); return; }
   const u = BY_ID.get(S.cur);
   // Rada
   crumbs.innerHTML = '';
@@ -263,6 +267,13 @@ function render(){
   body.innerHTML = '';
   if(u.list){                                       // juur: struktuuride nimekiri, sama stiil nagu Taktika nimekirjas
     crumbs.innerHTML = '';
+    if(practice){
+      const pb = el('button', 'primary sq-go', 'Harjuta struktuure');
+      pb.type = 'button';
+      pb.id = 'stPractice';
+      pb.addEventListener('click', openPractice);
+      body.appendChild(pb);
+    }
     const list = el('div', 'st-list');
     u.kids.forEach(k => {
       const b = el('button', 'st-item');
@@ -517,6 +528,40 @@ function openSheet(u){
   document.body.append(sheetBack, sheet);
   cl.focus();
 }
+// Harjutuse „Vaata skeemi“: üksus ja tema alluvad ühel lehel, `hit` esile tõstetud. Kasutab sama lehte ja tagasi-nuppu mis üksuse info.
+function openScheme(u, hit){
+  if(sheet) removeSheetDom();
+  else if(typeof pushLayer === 'function'){ pushLayer(); sheetLayer = true; }
+  sheetBack = el('div', 'st-back');
+  sheetBack.addEventListener('click', () => closeSheet());
+  sheet = el('div', 'st-sheet');
+  sheet.setAttribute('role', 'dialog');
+  sheet.setAttribute('aria-modal', 'true');
+  sheet.setAttribute('aria-label', u.name);
+  const hd = el('div', 'hd');
+  const t = el('div');
+  t.appendChild(el('div', 'nm', u.name));
+  const cl = el('button', 'close', 'Sulge');
+  cl.type = 'button';
+  cl.addEventListener('click', () => closeSheet());
+  hd.append(symbolEl(u), t, cl);
+  sheet.appendChild(hd);
+  const g = el('div', 'sq-tiles');
+  let hitEl = null;
+  (u.kids || []).forEach(k => {
+    const x = el('div', 'sq-tile' + (k === hit ? ' hit' : ''));
+    const nm = el('div', 'nm');
+    if(k.k > 1) nm.append(el('span', null, '×' + k.k), ' ');
+    nm.appendChild(el('span', null, k.name));
+    x.append(symbolEl(k), nm);
+    if(k === hit) hitEl = x;
+    g.appendChild(x);
+  });
+  sheet.appendChild(g);
+  document.body.append(sheetBack, sheet);
+  cl.focus();
+  if(hitEl) hitEl.scrollIntoView({block: 'nearest'});
+}
 function closeSheet(fromPop){
   if(!sheet) return;
   removeSheetDom();
@@ -531,10 +576,31 @@ function closeSheet(fromPop){
 // Avamisel lisatakse ainult üks history kirje (Taktika kirjed jäävad alles). Kui see kirje ära kasutatakse
 // (tagasi avamise tasemelt või kõrgemalt), naaseb vaade Taktikasse ilma uute history muudatusteta.
 // Tavaline avamine (avalehe nupp) kustutab selle, seega mujalt avatud struktuur töötab nagu varem.
+// Harjutus (nimekirja nupp „Harjuta struktuure“): üks history kirje; tagasi viib struktuuride nimekirja.
+const galleryOpen = () => { const g = document.getElementById('modelGallery'); return !!(g && g.classList.contains('open')); };
+const practice = window.StructurePractice ? window.StructurePractice.create({
+  D, el, symbolEl, catalogEntry, openScheme, isBlocked: () => !isOpen() || !!sheet || galleryOpen(),
+}) : null;
+function openPractice(){
+  if(S.practice) return;
+  S.practice = true;
+  if(typeof pushLayer === 'function'){ pushLayer(); stDepth++; }
+  render();
+  window.scrollTo(0, 0);
+}
+function closePractice(fromPop){
+  S.practice = false;
+  practice.reset();
+  stDepth = Math.max(1, stDepth - 1);
+  if(!fromPop && typeof popLayer === 'function') popLayer();
+  render();
+  window.scrollTo(0, 0);
+}
 let ret = null;                                     // {fn, discard}: tagasipöördumine Taktikasse / Taktika kirjete loovutamine
 let returning = false;
 function open(){
   ret = null;
+  if(S.practice){ S.practice = false; practice.reset(); }
   showAppScreen(null, 'home-active', 'StructureView');   // peidab teised ekraanid ja moodulid (index.html)
   screen.style.display = 'block';
   if(stDepth === 0 && typeof pushLayer === 'function'){ pushLayer(); stDepth = 1; }
@@ -549,6 +615,7 @@ function hide(){
   let n = stDepth + (sheet && sheetLayer ? 1 : 0);
   if(r && !returning && r.discard) n += r.discard();   // mujale (nt avalehele): Taktika kirjed eemaldatakse samas sammus
   removeSheetDom(); sheetLayer = false; stDepth = 0;
+  if(S.practice){ S.practice = false; practice.reset(); }
   if(n > 0 && typeof popLayers === 'function') popLayers(n);
   screen.style.display = 'none';
 }
@@ -560,6 +627,7 @@ function leave(){
 }
 // Tagasi-nupp (index.html popstate): kirje on juba eemaldatud, seega ainult liigutakse.
 function backFromPop(){
+  if(S.practice){ closePractice(true); return; }
   if(ret && stDepth <= 1){ stDepth = 0; leave(); return; }   // Taktikast avatud: viimane kirje on juba eemaldatud
   const p = PARENT.get(S.cur);
   if(p){ go(p.id, {fromPop: true}); return; }
@@ -568,6 +636,7 @@ function backFromPop(){
 }
 const isOpen = () => screen.style.display !== 'none';
 backBtn.addEventListener('click', () => {
+  if(S.practice){ closePractice(); return; }
   if(ret && stDepth <= 1){ leave(); return; }
   const p = PARENT.get(S.cur);
   if(p) go(p.id); else leave();
