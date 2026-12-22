@@ -502,6 +502,7 @@ if(/^#test(10|25|50)?$/i.test(location.hash || '')){
     background:var(--panel-2);
   }
   .stats-line b{color:var(--olive);font-weight:600;}
+  @media(min-width:700px){#statsLine{font-size:12px;}}   /* arvutis mahub kokkuvõte ühele reale (ET ja EN) */
 
   /* kodulehe kahetulbaline paigutus: vasakul valikud, paremal QR-kood */
   .home-layout{display:flex;gap:22px;align-items:flex-start;}
@@ -3086,7 +3087,8 @@ function renderHome(){
     if(n) statParts.push(PARENT_STATS_WORD[p] + ' <b>' + n + '</b>');
   });
   // „Pilte kokku“ on oma real keskel
-  statsLine.innerHTML = statParts.join(' · ') +
+  // Sõna ja arv jäävad alati samale reale (kasutaja 22.12.2026).
+  statsLine.innerHTML = statParts.map(t => '<span style="white-space:nowrap;">' + t + '</span>').join(' · ') +
     '<div style="text-align:center;margin-top:4px;">Pilte kokku <b>' + stats.totalPhotos + '</b></div>';
 
   updatePracticeButton();
@@ -7605,7 +7607,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc173'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc174'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');
