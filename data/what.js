@@ -9,7 +9,7 @@
 // "draft": true = mustand (kuvatakse kollase märkega "kontrollimata").
 // Pilt on lokaalne ja kuulub offline-assets.json-i. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.WHAT_DATA = {
-  "version": 13,
+  "version": 14,
   "models": {
     "T-62": {
       "image": "images/what/T-62_what.webp",
@@ -1196,6 +1196,218 @@ window.WHAT_DATA = {
         {"text": "Torn on kere esiosas."}
       ],
       "source": "Wikipedia: BMD-1"
+    },
+    "2S9 Nona": {
+      "platform": "BTR-D",
+      "photo": "2S9_Nona-S.png",
+      "wheels": [
+        {"n": 1, "at": [0.694, 0.753], "text": "BTR-D veermik: kuus „väikeste aukudega“ roomikuratast, toestatud kitsas roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.163, 0.583], "text": "BTR-D kere: madal, „paadikujuline“ esiosa."},
+        {"text": "BTR-D kere: tagaosas „kastikujuline“ sisselõige."}
+      ],
+      "armament": [
+        {"n": 3, "at": [0.25, 0.347], "text": "Lühike ja jäme 120 mm miinipilduja 2A51, suudmepidurit pole."}
+      ],
+      "turret": [
+        {"n": 4, "at": [0.67, 0.36], "text": "Suur kõrge torn, mis läheb ülespoole kitsamaks."},
+        {"n": 5, "at": [0.545, 0.42], "text": "Torni esiosas küljel ümar kumerus."},
+        {"n": 6, "at": [0.569, 0.29], "text": "Torni peal ees vasakul silindriline sihik."}
+      ],
+      "source": "Army Recognition: 2S9 Nona-S; Wikipedia: 2S9 Nona"
+    },
+    "2S23 NONA-SVK": {
+      "platform": "BTR-80",
+      "photo": "ParkPatriot2015part5-65.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.421, 0.688], "text": "BTR-80 veermik: neli telge."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.817, 0.444], "text": "BTR-80 kere: summutid taga mõlemas nurgas."}
+      ],
+      "armament": [
+        {"n": 3, "at": [0.192, 0.34], "text": "Lühike ja jäme 120 mm miinipilduja 2A60, suudmepidurit pole."}
+      ],
+      "turret": [
+        {"n": 4, "at": [0.44, 0.41], "text": "Suur kõrge torn kere esiosas, BTR-80 tornist palju suurem."},
+        {"n": 5, "at": [0.492, 0.312], "text": "Torni peal vasakul ülema kõrgem ümar tornike."},
+        {"n": 6, "at": [0.354, 0.39], "text": "Suitsugranaadiheitjad 3 + 3 torni esiküljel."}
+      ],
+      "source": "Army Technology: 2S23 Nona-SVK"
+    },
+    "2S34 Hosta": {
+      "platform": "2S1 Gvozdika",
+      "photo": "Army2016demo-056.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.671, 0.721], "text": "2S1 veermik: seitse „lillemustriga“ roomikuratast, vabalt toetuv roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.25, 0.609], "text": "2S1 kere: madal, esiosa lauge."}
+      ],
+      "armament": [
+        {"n": 3, "at": [0.358, 0.427], "text": "120 mm suurtükk 2A80-1, toru pikem kui 2S1-l."},
+        {"n": 4, "at": [0.215, 0.45], "text": "Suur kandiline suudmepidur."},
+        {"n": 5, "at": [0.69, 0.265], "text": "Torni peal 7,62 mm kuulipilduja."}
+      ],
+      "turret": [
+        {"n": 6, "at": [0.8, 0.35], "text": "2S1 torn: madal, kere tagaosas."},
+        {"n": 7, "at": [0.667, 0.397], "text": "Suitsugranaadiheitjad 3 + 3 torni esiosas (2S1-l pole)."}
+      ],
+      "source": "WeaponSystems.net: 2S34 Hosta; Army Recognition: 2S34 Hosta"
+    },
+    "2S4 Tjulpan": {
+      "photo": "2S4_Tyulpan_ARMY-2022.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.522, 0.746], "text": "Kuus „valuvelg“ roomikuratast, eesmiste rataste vahed suuremad. Toestatud roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.096, 0.613], "text": "Nina ees sahk."}
+      ],
+      "armament": [
+        {"n": 3, "at": [0.567, 0.388], "text": "Väga jäme 240 mm miinipilduja 2B8 lamab sõidu ajal kere peal."},
+        {"n": 4, "at": [0.895, 0.375], "text": "Miinipilduja suur alusplaat kere taga."},
+        {"text": "Laskeasendis on alusplaat kere taga maas ja toru suunatud tahapoole."}
+      ],
+      "turret": [
+        {"n": 5, "at": [0.454, 0.475], "text": "Väike torn ees vasakul (ülema positsioonil), peal 7,62 mm kuulipilduja."},
+        {"text": "Pearelval torni pole."}
+      ],
+      "source": "Army Recognition: 2S4 Tyulpan; Wikipedia: 2S4 Tyulpan"
+    },
+    "2S5 Giatsint-S": {
+      "photo": "2S5_Giatsint-S.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.287, 0.609], "text": "Kuus „valuvelg“ roomikuratast. Toestatud roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.683, 0.533], "text": "Nina all sahk."},
+        {"text": "Kere taga suur tugisahk, mis lastakse laskmise ajaks maha."}
+      ],
+      "armament": [
+        {"n": 3, "at": [0.583, 0.211], "text": "Väga pikk 152 mm kahur 2A37, ulatub kere ninast kaugele ette."},
+        {"n": 4, "at": [0.747, 0.163], "text": "Pikk suudmepidur, mitu ava järjest."}
+      ],
+      "turret": [
+        {"n": 5, "at": [0.19, 0.262], "text": "Torn puudub, kahur on lahtiselt kere tagaosas."},
+        {"n": 6, "at": [0.533, 0.317], "text": "Väike torn ees vasakul (ülema positsioonil), peal 7,62 mm kuulipilduja."}
+      ],
+      "source": "FAS: 2S5; Army Recognition: 2S5 Giatsint-S"
+    },
+    "2S7 Pion": {
+      "photo": "Army-2018-29.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.157, 0.828], "text": "Seitse roomikuratast. Toestatud roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.533, 0.7], "text": "Kandiline soomuskabiin kere ees, ulatub roomikutest ettepoole."},
+        {"n": 3, "at": [0.452, 0.608], "text": "Kabiini ees kaks akent, mida saab luugiga katta."},
+        {"n": 4, "at": [0.104, 0.662], "text": "Kere taga suur tugisahk, mis lastakse laskmise ajaks maha."}
+      ],
+      "armament": [
+        {"n": 5, "at": [0.667, 0.35], "text": "Väga pikk 203 mm kahur 2A44, ulatub kere ninast kaugele ette."},
+        {"n": 6, "at": [0.875, 0.25], "text": "Suudmepidurit pole."}
+      ],
+      "turret": [
+        {"n": 7, "at": [0.25, 0.55], "text": "Torn puudub, kahur on lahtiselt kere tagaosas."}
+      ],
+      "source": "FAS: 2S7; Army Recognition: 2S7 Pion / 2S7M Malka"
+    },
+    "2S35": {
+      "photo": "9may2015Moscow-35_(cropped).jpg",
+      "wheels": [
+        {"n": 1, "at": [0.333, 0.86], "text": "Kuus roomikuratast, ülaosa küljepõllega kaetud."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.504, 0.665], "text": "Meeskond istub kere esiosas, luugid on torni ees."},
+        {"n": 3, "at": [0.567, 0.62], "text": "Ees ninal suur rauatugi pearelvale."}
+      ],
+      "armament": [
+        {"n": 4, "at": [0.7, 0.5], "text": "Väga pikk 152 mm kahur 2A88, ulatub kere ninast kaugele ette."},
+        {"n": 5, "at": [0.9, 0.445], "text": "Suudmepidur, mitu ava järjest."},
+        {"n": 6, "at": [0.317, 0.404], "text": "Torni peal kaugjuhitav 12,7 mm Kord kuulipilduja."}
+      ],
+      "turret": [
+        {"n": 7, "at": [0.133, 0.55], "text": "Väga suur ja kõrge mehitamata torn."},
+        {"n": 8, "at": [0.333, 0.59], "text": "Suitsugranaadiheitjad torni külgedel."}
+      ],
+      "source": "Wikipedia: 2S35 Koalitsiya-SV"
+    },
+    "2S43 Malva": {
+      "photo": "2S43_Malva.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.613, 0.828], "text": "Neljateljeline veok BAZ (8×8): kaks telge ees, kaks taga."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.8, 0.76], "text": "Kandiline soomustatud kabiin."},
+        {"n": 3, "at": [0.76, 0.644], "text": "Kabiini katusel suitsugranaadiheitjad."},
+        {"n": 4, "at": [0.275, 0.831], "text": "Taga tugijalad, mis lastakse laskmise ajaks maha."}
+      ],
+      "armament": [
+        {"n": 5, "at": [0.417, 0.552], "text": "152 mm haubits 2A64 veoki tagaosas."},
+        {"n": 6, "at": [0.535, 0.477], "text": "Lühike suudmepidur, torust jämedam."}
+      ],
+      "turret": [
+        {"n": 7, "at": [0.296, 0.69], "text": "Torn puudub, haubits on lahtiselt."}
+      ],
+      "source": "Wikipedia: 2S43 Malva; Army Recognition: 2S44 Giatsint-K"
+    },
+    "2S44 Giatsint-K": {
+      "photo": "images/artillery/2s44_01.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.373, 0.724], "text": "Neljateljeline veok BAZ (8×8): kaks telge ees, kaks taga."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.12, 0.545], "text": "Kandiline soomustatud kabiin."},
+        {"n": 3, "at": [0.132, 0.397], "text": "Kabiini katusel suitsugranaadiheitjad."}
+      ],
+      "armament": [
+        {"n": 4, "at": [0.562, 0.433], "text": "152 mm kahur 2A36 veoki tagaosas, toru pikem kui 2S43-l."},
+        {"n": 5, "at": [0.388, 0.408], "text": "Pikk suudmepidur, mitu ava järjest."}
+      ],
+      "turret": [
+        {"n": 6, "at": [0.802, 0.522], "text": "Torn puudub, kahur on lahtiselt."}
+      ],
+      "source": "Army Recognition: 2S44 Giatsint-K"
+    },
+    "2S40": {
+      "photo": "2S40_Flox.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.575, 0.825], "text": "Kolmeteljeline veok Ural-4320 (6×6)."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.821, 0.49], "text": "Soomustatud kabiin, mootor kabiini ees kapoti all."},
+        {"n": 3, "at": [0.45, 0.5], "text": "Taga kahel pool relva kandilised laskemoonakastid."},
+        {"n": 4, "at": [0.25, 0.752], "text": "Taga platvorm laadijatele."},
+        {"n": 5, "at": [0.342, 0.925], "text": "Taga tugiplaat, mis lastakse laskmise ajaks maha."}
+      ],
+      "armament": [
+        {"n": 6, "at": [0.333, 0.29], "text": "120 mm suurtükk veoki tagaosas."},
+        {"n": 7, "at": [0.696, 0.281], "text": "Kabiini katusel kaugjuhitav kuulipilduja."}
+      ],
+      "turret": [
+        {"text": "Torn puudub, suurtükk on lahtiselt."}
+      ],
+      "source": "Army Recognition: 2S40 Phlox; Wikipedia: 2S40 Floks"
+    },
+    "2S41": {
+      "photo": "2S41_Drok.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.408, 0.787], "text": "Kaheteljeline soomusauto Taifun-VDV (4×4)."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.642, 0.6], "text": "Kapotiga esiosa, iluvõre püstiste piludega."},
+        {"n": 3, "at": [0.505, 0.445], "text": "Suur kaheosaline esiklaas."}
+      ],
+      "armament": [
+        {"n": 4, "at": [0.432, 0.3], "text": "82 mm miinipilduja katusel tornis, toru lühike."},
+        {"n": 5, "at": [0.542, 0.338], "text": "Katusel ees kaugjuhitav 7,62 mm kuulipilduja."}
+      ],
+      "turret": [
+        {"n": 6, "at": [0.388, 0.35], "text": "Miinipilduja torn katusel, kuulipildujast tagapool."},
+        {"n": 7, "at": [0.328, 0.367], "text": "Suitsugranaadiheitjad katusel, kaks komplekti, kummaski kuus."}
+      ],
+      "source": "Wikipedia: 2S41 Drok; Janes: 2S41 Drok; Army Recognition: 2S41 Drok"
     }
   }
 };
