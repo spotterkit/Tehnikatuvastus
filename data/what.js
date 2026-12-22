@@ -8,7 +8,7 @@
 // "draft": true = mustand (kuvatakse kollase märkega "kontrollimata").
 // Pilt on lokaalne ja kuulub offline-assets.json-i. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.WHAT_DATA = {
-  "version": 11,
+  "version": 12,
   "models": {
     "T-62": {
       "image": "images/what/T-62_what.webp",
@@ -830,21 +830,22 @@ window.WHAT_DATA = {
       "plane": true,
       "photo": "Su-27SM3_in_flight%2C_Celebration_of_the_100th_anniversary_of_Russian_Air_Force.jpg",
       "wings": [
-        {"n": 1, "at": [0.575, 0.619], "text": "Tiiva esiserv ulatub piki keret kabiinini. Esitiibu pole."}
+        {"n": 1, "at": [0.575, 0.619], "text": "Tiiva esiserv ulatub piki keret kabiinini. Esitiibu pole."},
+        {"n": 2, "at": [0.321, 0.863], "text": "Tiivaotstes raketikinnitused või konteinerid."}
       ],
       "engine": [
-        {"n": 2, "at": [0.152, 0.678], "text": "Kaks mootorit kere tagaosas, üksteisest eraldi."},
-        {"n": 3, "at": [0.479, 0.74], "text": "Kandilised õhuvõtuavad tiibade all."}
+        {"n": 3, "at": [0.152, 0.678], "text": "Kaks mootorit kere tagaosas, üksteisest eraldi."},
+        {"n": 4, "at": [0.479, 0.74], "text": "Kandilised õhuvõtuavad tiibade all, serva alaosas sakk."}
       ],
       "fuselage": [
-        {"n": 4, "at": [0.658, 0.546], "text": "Üks iste (mõnel kaks üksteise taga)."},
-        {"n": 5, "at": [0.8, 0.594], "text": "Pikk terav nina."},
-        {"text": "Üks ratas nina all."},
-        {"text": "Kabiini taga kere peal suur õhupidur."}
+        {"n": 5, "at": [0.658, 0.546], "text": "Üks iste (mõnel kaks üksteise taga)."},
+        {"n": 6, "at": [0.8, 0.594], "text": "Pikk terav nina."},
+        {"n": 7, "at": [0.471, 0.576], "text": "Kabiini taga kere peal suur õhupidur."},
+        {"text": "Üks ratas nina all."}
       ],
       "tail": [
-        {"n": 6, "at": [0.218, 0.65], "text": "Kaks kiilu mootorite välisküljel, tipud kaldu."},
-        {"n": 7, "at": [0.071, 0.644], "text": "Mootorite vahel pikk sabakoonus."}
+        {"n": 8, "at": [0.218, 0.65], "text": "Kaks kiilu mootorite välisküljel, tipud kaldu."},
+        {"n": 9, "at": [0.071, 0.644], "text": "Mootorite vahel pikk sabakoonus."}
       ],
       "source": "TC 3-01.80 Visual Aircraft Recognition (U.S. Army, 2017), B-14; Aircraft Recognition Guide; Wikipedia: Sukhoi Su-27"
     },
@@ -854,18 +855,20 @@ window.WHAT_DATA = {
       "photo": "SU-30_%283826383261%29.jpg",
       "wings": [
         {"n": 1, "at": [0.329, 0.535], "text": "Tiiva esiserv ulatub piki keret kabiinini."},
-        {"n": 2, "at": [0.427, 0.356], "text": "Väikesed esitiivad tiibade ees (mitte kõigil)."}
+        {"n": 2, "at": [0.427, 0.356], "text": "Väikesed esitiivad tiibade ees (mitte kõigil)."},
+        {"n": 3, "at": [0.579, 0.124], "text": "Tiivaotstes raketikinnitused või konteinerid."}
       ],
       "engine": [
-        {"n": 3, "at": [0.783, 0.435], "text": "Kaks mootorit kere tagaosas, üksteisest eraldi."}
+        {"n": 4, "at": [0.783, 0.435], "text": "Kaks mootorit kere tagaosas, üksteisest eraldi. Väljalasked on liigutatavad (mitte kõigil)."},
+        {"text": "Kandilised õhuvõtuavad tiibade all, serva alaosas sakk."}
       ],
       "fuselage": [
-        {"n": 4, "at": [0.25, 0.456], "text": "Kaks istet üksteise taga."},
-        {"n": 5, "at": [0.117, 0.5], "text": "Pikk terav nina."}
+        {"n": 5, "at": [0.25, 0.456], "text": "Kaks istet üksteise taga."},
+        {"n": 6, "at": [0.117, 0.5], "text": "Pikk terav nina."}
       ],
       "tail": [
-        {"n": 6, "at": [0.667, 0.538], "text": "Kaks kiilu mootorite välisküljel."},
-        {"n": 7, "at": [0.842, 0.497], "text": "Mootorite vahel pikk sabakoonus."}
+        {"n": 7, "at": [0.667, 0.538], "text": "Kaks kiilu mootorite välisküljel."},
+        {"n": 8, "at": [0.842, 0.497], "text": "Mootorite vahel pikk sabakoonus."}
       ],
       "source": "GlobalMilitary.net: Su-30 variants; Migflug: Su-30"
     },
@@ -876,20 +879,21 @@ window.WHAT_DATA = {
       "wings": [
         {"n": 1, "at": [0.7, 0.344], "text": "Tiiva esiserv ulatub piki keret kabiinini."},
         {"n": 2, "at": [0.508, 0.26], "text": "Väikesed esitiivad tiibade ees."},
+        {"n": 3, "at": [0.212, 0.165], "text": "Tiivaotstes raketikinnitused või konteinerid."},
         {"text": "Tiivad käivad kokku (näha maas ja laevatekil)."}
       ],
       "engine": [
-        {"n": 3, "at": [0.25, 0.688], "text": "Kaks mootorit kere tagaosas, üksteisest eraldi."},
-        {"n": 4, "at": [0.463, 0.375], "text": "Kandilised õhuvõtuavad tiibade all."}
+        {"n": 4, "at": [0.25, 0.688], "text": "Kaks mootorit kere tagaosas, üksteisest eraldi."},
+        {"n": 5, "at": [0.463, 0.375], "text": "Kandilised õhuvõtuavad tiibade all, serva alaosas sakk."}
       ],
       "fuselage": [
-        {"n": 5, "at": [0.733, 0.181], "text": "Üks iste."},
-        {"n": 6, "at": [0.875, 0.168], "text": "Pikk terav nina."},
-        {"n": 7, "at": [0.613, 0.494], "text": "Kahekordne ratas nina all."}
+        {"n": 6, "at": [0.733, 0.181], "text": "Üks iste."},
+        {"n": 7, "at": [0.875, 0.168], "text": "Pikk terav nina."},
+        {"n": 8, "at": [0.613, 0.494], "text": "Kahekordne ratas nina all."}
       ],
       "tail": [
-        {"n": 8, "at": [0.196, 0.444], "text": "Kaks kiilu mootorite välisküljel."},
-        {"n": 9, "at": [0.183, 0.665], "text": "Pidurduskonks mootorite vahel."},
+        {"n": 9, "at": [0.196, 0.444], "text": "Kaks kiilu mootorite välisküljel."},
+        {"n": 10, "at": [0.183, 0.665], "text": "Pidurduskonks mootorite vahel."},
         {"text": "Mootorite vahel lühike sabakoonus."}
       ],
       "source": "Wikipedia: Sukhoi Su-33; Migflug: Su-33; Aircraft Recognition Guide"
@@ -899,20 +903,22 @@ window.WHAT_DATA = {
       "plane": true,
       "photo": "MAKS_Airshow_2015_%2820615630784%29.jpg",
       "wings": [
-        {"n": 1, "at": [0.417, 0.519], "text": "Tiiva esiserv ulatub piki keret kabiinini. Esitiibu enamasti pole."}
+        {"n": 1, "at": [0.417, 0.519], "text": "Tiiva esiserv ulatub piki keret kabiinini. Esitiibu enamasti pole."},
+        {"n": 2, "at": [0.582, 0.138], "text": "Tiivaotstes raketikinnitused või konteinerid."}
       ],
       "engine": [
-        {"n": 2, "at": [0.846, 0.613], "text": "Kaks mootorit kere tagaosas, üksteisest eraldi."}
+        {"n": 3, "at": [0.846, 0.613], "text": "Kaks mootorit kere tagaosas, üksteisest eraldi."},
+        {"text": "Kandilised õhuvõtuavad tiibade all, serva alaosas sakk."}
       ],
       "fuselage": [
-        {"n": 3, "at": [0.254, 0.406], "text": "Üks iste."},
-        {"n": 4, "at": [0.062, 0.435], "text": "Pikk terav nina."},
+        {"n": 4, "at": [0.254, 0.406], "text": "Üks iste."},
+        {"n": 5, "at": [0.062, 0.435], "text": "Pikk terav nina."},
         {"text": "Kahekordne ratas nina all."},
         {"text": "Kabiini taga õhupidurit enamasti pole."}
       ],
       "tail": [
-        {"n": 5, "at": [0.75, 0.581], "text": "Kaks kiilu mootorite välisküljel, tipud sirgelt lõigatud."},
-        {"n": 6, "at": [0.917, 0.552], "text": "Mootorite vahel pikk sabakoonus."}
+        {"n": 6, "at": [0.75, 0.581], "text": "Kaks kiilu mootorite välisküljel, tipud sirgelt lõigatud."},
+        {"n": 7, "at": [0.917, 0.552], "text": "Mootorite vahel pikk sabakoonus."}
       ],
       "source": "Checksix: Su-27 Flanker; Migflug: Su-35; Wikipedia: Sukhoi Su-35; Aircraft Recognition Guide"
     },
@@ -922,18 +928,19 @@ window.WHAT_DATA = {
       "photo": "Russian_Air_Force_Sukhoi_Su-34_Beltyukov-1.jpg",
       "wings": [
         {"n": 1, "at": [0.613, 0.469], "text": "Tiiva esiserv ulatub piki keret kabiinini."},
-        {"n": 2, "at": [0.446, 0.475], "text": "Väikesed esitiivad tiibade ees."}
+        {"n": 2, "at": [0.446, 0.475], "text": "Väikesed esitiivad tiibade ees."},
+        {"n": 3, "at": [0.05, 0.59], "text": "Tiivaotstes raketikinnitused või konteinerid."}
       ],
       "engine": [
-        {"n": 3, "at": [0.533, 0.645], "text": "Kaks mootorit, kandilised õhuvõtuavad tiibade all."}
+        {"n": 4, "at": [0.533, 0.645], "text": "Kaks mootorit, kandilised õhuvõtuavad tiibade all, serva alaosas sakk."}
       ],
       "fuselage": [
-        {"n": 4, "at": [0.688, 0.322], "text": "Kaks istet kõrvuti."},
-        {"n": 5, "at": [0.758, 0.412], "text": "Lai ja lame nina."},
-        {"n": 6, "at": [0.408, 0.751], "text": "Kummagi tiiva all kaks ratast üksteise taga."}
+        {"n": 5, "at": [0.688, 0.322], "text": "Kaks istet kõrvuti."},
+        {"n": 6, "at": [0.758, 0.412], "text": "Lai ja lame nina."},
+        {"n": 7, "at": [0.408, 0.751], "text": "Kummagi tiiva all kaks ratast üksteise taga."}
       ],
       "tail": [
-        {"n": 7, "at": [0.333, 0.393], "text": "Kaks kiilu."},
+        {"n": 8, "at": [0.333, 0.393], "text": "Kaks kiilu."},
         {"text": "Mootorite vahel pikk ja jäme sabakoonus."}
       ],
       "source": "Wikipedia: Sukhoi Su-34; GlobalSecurity: Su-34; Army Recognition: Su-34; Aircraft Recognition Guide"
@@ -947,12 +954,13 @@ window.WHAT_DATA = {
       ],
       "engine": [
         {"n": 2, "at": [0.275, 0.469], "text": "Kaks mootorit üksteisest kaugel."},
-        {"n": 3, "at": [0.15, 0.403], "text": "Kandilised õhuvõtuavad kere all."}
+        {"n": 3, "at": [0.15, 0.403], "text": "Kaldus servadega õhuvõtuavad tiibade esiservade all."}
       ],
       "fuselage": [
-        {"n": 4, "at": [0.233, 0.369], "text": "Kere läheb sujuvalt tiibadeks üle."}
+        {"n": 4, "at": [0.233, 0.369], "text": "Lai ja lapik kere, mis läheb sujuvalt tiibadeks üle."}
       ],
       "tail": [
+        {"n": 5, "at": [0.331, 0.431], "text": "Mootorite vahel sabakoonus."},
         {"text": "Kaks väikest väljapoole kaldu kiilu."}
       ],
       "source": "Aircraftpilots.com: Su-57; Migflug: Su-57"
@@ -962,20 +970,21 @@ window.WHAT_DATA = {
       "plane": true,
       "photo": "Russia_-_Air_Force_Mikoyan-Gurevich_MiG-29_%289-13%29_31_red_%283103700391%29.jpg",
       "wings": [
-        {"n": 1, "at": [0.392, 0.435], "text": "Tiiva esiserv ulatub piki keret kabiinini."}
+        {"n": 1, "at": [0.392, 0.435], "text": "Tiiva esiserv ulatub piki keret kabiinini."},
+        {"n": 2, "at": [0.467, 0.372], "text": "Tiibade peal ribidega täiendavad õhuvõtuavad (mitte kõigil)."}
       ],
       "engine": [
-        {"n": 2, "at": [0.446, 0.594], "text": "Kaks mootorit kere all, kaldus servaga õhuvõtuavad."}
+        {"n": 3, "at": [0.446, 0.594], "text": "Kaks mootorit kere all. Õhuvõtuavade serv on kaldu, sakki pole."}
       ],
       "fuselage": [
-        {"n": 3, "at": [0.321, 0.318], "text": "Üks iste (mõnel kaks üksteise taga)."},
-        {"n": 4, "at": [0.125, 0.412], "text": "Terav nina veidi allapoole kaldu."}
+        {"n": 4, "at": [0.321, 0.318], "text": "Üks iste (mõnel kaks üksteise taga)."},
+        {"n": 5, "at": [0.125, 0.412], "text": "Terav nina veidi allapoole kaldu."}
       ],
       "tail": [
-        {"n": 5, "at": [0.887, 0.375], "text": "Kaks väljapoole kaldu kiilu."},
-        {"n": 6, "at": [0.883, 0.575], "text": "Mootorite vahel sabakoonust pole."}
+        {"n": 6, "at": [0.887, 0.375], "text": "Kaks väljapoole kaldu kiilu."},
+        {"n": 7, "at": [0.883, 0.575], "text": "Mootorite vahel sabakoonust pole."}
       ],
-      "source": "TC 3-01.80 Visual Aircraft Recognition (U.S. Army, 2017), A-25"
+      "source": "TC 3-01.80 Visual Aircraft Recognition (U.S. Army, 2017), A-25; Migflug: MiG-29 intake doors; Wikipedia: Mikoyan MiG-29"
     },
     "MiG-31": {
       "kind": "weft",
@@ -1005,7 +1014,7 @@ window.WHAT_DATA = {
         {"n": 1, "at": [0.283, 0.577], "text": "Muudetava nurgaga tiivad kere ülaosas."}
       ],
       "engine": [
-        {"n": 2, "at": [0.579, 0.6], "text": "Kaks mootorit kere sees, kandilised õhuvõtuavad kere külgedel."}
+        {"n": 2, "at": [0.579, 0.6], "text": "Kaks mootorit kere sees. Kandilised õhuvõtuavad kere külgedel, veidi kabiinist tagapool."}
       ],
       "fuselage": [
         {"n": 3, "at": [0.692, 0.463], "text": "Kaks istet kõrvuti."},
@@ -1029,12 +1038,12 @@ window.WHAT_DATA = {
       ],
       "fuselage": [
         {"n": 4, "at": [0.287, 0.363], "text": "Üks iste (mõnel kaks üksteise taga)."},
-        {"n": 5, "at": [0.083, 0.385], "text": "Nina otsas kaks peenikest toru."}
+        {"n": 5, "at": [0.073, 0.451], "text": "Nina otsas kaks peenikest andurit ja laserkaugusmõõtja aken."}
       ],
       "tail": [
         {"n": 6, "at": [0.733, 0.372], "text": "Üks kiil."}
       ],
-      "source": "TC 3-01.80 Visual Aircraft Recognition (U.S. Army, 2017), A-33; Army Recognition: Su-25"
+      "source": "TC 3-01.80 Visual Aircraft Recognition (U.S. Army, 2017), A-33; Army Recognition: Su-25; Wikipedia: Sukhoi Su-25"
     },
     "Yak-130 Mitten": {
       "kind": "weft",
