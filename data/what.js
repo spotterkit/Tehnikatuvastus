@@ -1068,20 +1068,20 @@ window.WHAT_DATA = {
     "L-39 Albatros": {
       "kind": "weft",
       "plane": true,
-      "photo": "Aero_L-39%2C_Прочее_-_Россия_-RP91602.jpg",
+      "photo": "ParkPatriot2015part9-16.jpg",
       "wings": [
-        {"n": 1, "at": [0.583, 0.581], "text": "Sirged tiivad kere allosas."},
-        {"n": 2, "at": [0.248, 0.356], "text": "Kütusepaagid tiivaotstes."}
+        {"n": 1, "at": [0.25, 0.589], "text": "Sirged tiivad kere allosas."},
+        {"n": 2, "at": [0.037, 0.547], "text": "Kütusepaagid tiivaotstes."}
       ],
       "engine": [
-        {"n": 3, "at": [0.446, 0.375], "text": "Üks mootor kere sees, õhuvõtuavad kere külgedel kabiini taga."}
+        {"n": 3, "at": [0.39, 0.487], "text": "Üks mootor kere sees, õhuvõtuavad kere külgedel kabiini taga."}
       ],
       "fuselage": [
-        {"n": 4, "at": [0.546, 0.275], "text": "Kaks istet üksteise taga, tagumine kõrgemal."},
-        {"n": 5, "at": [0.679, 0.135], "text": "Terav nina."}
+        {"n": 4, "at": [0.554, 0.434], "text": "Kaks istet üksteise taga, tagumine kõrgemal."},
+        {"n": 5, "at": [0.871, 0.64], "text": "Terav nina."}
       ],
       "tail": [
-        {"n": 6, "at": [0.354, 0.631], "text": "Üks kiil."}
+        {"n": 6, "at": [0.357, 0.41], "text": "Üks kiil."}
       ],
       "source": "TC 3-01.80 Visual Aircraft Recognition (U.S. Army, 2017), A-19; Army Recognition: L-39"
     }
