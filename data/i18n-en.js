@@ -4559,6 +4559,7 @@ window.I18N_DATA = {
   },
   // WHAT tekstid (read, märkused, alusplatvormi plokkide pealkirjad): "eestikeelne tekst failis what.js": "English".
   "whatText": {
+    "Sabatiibade esiservas kere lähedal väike sisselõige.": "Small notch in the leading edge of the tailplanes, close to the fuselage.",
     "Kaks mootorit kere tagaosas, üksteisest eraldi. Väljalasked on liigutatavad (mitte kõigil).": "Two engines in the rear fuselage, set apart from each other. Movable exhaust nozzles (not on all).",
     "Tiivaotstes raketikinnitused või konteinerid.": "Missile rails or pods on the wing tips.",
     "Tiibade peal ribidega täiendavad õhuvõtuavad (mitte kõigil).": "Louvred auxiliary air intakes on top of the wings (not on all).",

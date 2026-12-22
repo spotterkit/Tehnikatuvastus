@@ -1060,7 +1060,8 @@ window.WHAT_DATA = {
         {"n": 4, "at": [0.333, 0.427], "text": "Kaks istet üksteise taga, tagumine kõrgemal."}
       ],
       "tail": [
-        {"n": 5, "at": [0.792, 0.475], "text": "Üks kiil."}
+        {"n": 5, "at": [0.792, 0.475], "text": "Üks kiil."},
+        {"n": 6, "at": [0.763, 0.715], "text": "Sabatiibade esiservas kere lähedal väike sisselõige."}
       ],
       "source": "Wikipedia: Yakovlev Yak-130; Migflug: Yak-130"
     },
