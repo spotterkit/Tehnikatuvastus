@@ -9,7 +9,7 @@
 // "draft": true = mustand (kuvatakse kollase märkega "kontrollimata").
 // Pilt on lokaalne ja kuulub offline-assets.json-i. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.WHAT_DATA = {
-  "version": 15,
+  "version": 16,
   "models": {
     "T-62": {
       "image": "images/what/T-62_what.webp",
@@ -1039,7 +1039,7 @@ window.WHAT_DATA = {
       ],
       "fuselage": [
         {"n": 4, "at": [0.287, 0.363], "text": "Üks iste (mõnel kaks üksteise taga)."},
-        {"n": 5, "at": [0.073, 0.451], "text": "Nina otsas kaks peenikest andurit ja laserkaugusmõõtja aken."}
+        {"n": 5, "at": [0.073, 0.451], "text": "Nina otsas kaks peenikest andurit ning laserkaugusmõõtja või kaamera aken (sõltub mudelist)."}
       ],
       "tail": [
         {"n": 6, "at": [0.733, 0.372], "text": "Üks kiil."}
@@ -1411,6 +1411,262 @@ window.WHAT_DATA = {
         {"n": 7, "at": [0.328, 0.367], "text": "Suitsugranaadiheitjad katusel, kaks komplekti, kummaski kuus."}
       ],
       "source": "Wikipedia: 2S41 Drok; Janes: 2S41 Drok; Army Recognition: 2S41 Drok"
+    },
+    "PRP-3": {
+      "platform": "BMP-1",
+      "photo": "images/artillery_recon/prp3_01.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.21, 0.719], "text": "BMP-1 veermik: kuus roomikuratast, toestatud roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.66, 0.428], "text": "BMP-1 kere: terav nina, nina peal ribid."}
+      ],
+      "armament": [
+        {"n": 3, "at": [0.422, 0.34], "text": "73 mm kahurit pole, selle asemel 7,62 mm kuulipilduja."},
+        {"n": 4, "at": [0.283, 0.234], "text": "Torni taga valgustusrakettide laskeseade: jäme lühike toru."}
+      ],
+      "turret": [
+        {"n": 5, "at": [0.338, 0.338], "text": "Suur ja madal kahekohaline torn, tagapool kui BMP-1-l."},
+        {"n": 6, "at": [0.2, 0.327], "text": "Torni paremal küljel üks suur ümar kast vaatlusseadmetega (PRP-4-l on kastid mõlemal pool torni)."},
+        {"n": 7, "at": [0.384, 0.266], "text": "Torni peal kaks kandilist vaatlusseadet."},
+        {"text": "Torni tagaosas väike radar."}
+      ],
+      "source": "Wikipedia: BMP-1 variants; Gary's Combat Vehicle Reference Guide: BMP-1"
+    },
+    "PRP-4": {
+      "platform": "BMP-1",
+      "photo": "Army2016-510.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.733, 0.811], "text": "BMP-1 veermik: kuus roomikuratast, toestatud roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.333, 0.463], "text": "BMP-1 kere: terav nina, nina peal ribid."}
+      ],
+      "armament": [
+        {"n": 3, "at": [0.581, 0.373], "text": "73 mm kahurit pole, selle asemel 7,62 mm kuulipilduja."},
+        {"text": "PRP-4M-il on võltskahur, mis jätab mulje BMP-2-st."}
+      ],
+      "turret": [
+        {"n": 4, "at": [0.708, 0.369], "text": "Suur ja madal kahekohaline torn, tagapool kui BMP-1-l."},
+        {"n": 5, "at": [0.821, 0.367], "text": "Kummalgi pool torni suur kandiline kast vaatlusseadmetega, kokku kaks (PRP-3-l on ainult üks, paremal)."},
+        {"n": 6, "at": [0.533, 0.266], "text": "Uuemal PRP-4A-l torni peal periskoopiline laserkaugusmõõtja (fotol katte all)."},
+        {"text": "Torni tagaosas radar."}
+      ],
+      "source": "Wikipedia: BMP-1 variants; Army Recognition: PRP-4A Argus"
+    },
+    "SNAR-10": {
+      "platform": "MT-LB",
+      "photo": "ArtilleryExercise2014-07.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.606, 0.728], "text": "MT-LB veermik: kuus kinnist roomikuratast, vabalt toetuv roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.167, 0.55], "text": "MT-LB kere: madal, esiosa astmega kitsenev, lainemurdja."}
+      ],
+      "armament": [
+        {"n": 3, "at": [0.292, 0.36], "text": "Väike torn ees paremal (ülema positsioonil), 7,62 mm kuulipilduja."}
+      ],
+      "turret": [
+        {"n": 4, "at": [0.689, 0.355], "text": "Suur ümar torn kere tagaosas."},
+        {"n": 5, "at": [0.756, 0.18], "text": "Torni peal lai ja madal radariantenn."},
+        {"text": "Uuemal SNAR-10M1-l on antenn väiksem ja kandiline."}
+      ],
+      "source": "Army Recognition: SNAR-10M1; Wikipedia: MT-LB"
+    },
+    "ZOOPARK-1": {
+      "platform": "MT-LBu",
+      "photo": "ArtilleryExercise2014-06.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.451, 0.813], "text": "MT-LBu veermik: seitse „lillemustriga“ roomikuratast, vabalt toetuv roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.156, 0.658], "text": "MT-LBu kere: kõrge, esiosa lame."},
+        {"n": 3, "at": [0.794, 0.692], "text": "Kere taga suur kandiline kast."}
+      ],
+      "armament": [
+        {"text": "Puudub."}
+      ],
+      "turret": [
+        {"n": 4, "at": [0.456, 0.503], "text": "Kere peal pikk pööratav platvorm radariga."},
+        {"n": 5, "at": [0.617, 0.25], "text": "Suur kandiline ribiline plaatantenn, kere tagaosas püsti."},
+        {"n": 6, "at": [0.653, 0.072], "text": "Antenni ülaservas kaks ümarat seadet kõrvuti."},
+        {"n": 7, "at": [0.322, 0.417], "text": "Platvormi esiotsas väike püstine kast."}
+      ],
+      "source": "U.S. Army ODIN: Zoopark-1; Wikipedia: Zoopark-1"
+    },
+    "1V13": {
+      "platform": "MT-LBu",
+      "photo": "Engineering_Technologies_2010_Part4_0034_copy.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.367, 0.713], "text": "MT-LBu veermik: seitse „lillemustriga“ roomikuratast, vabalt toetuv roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.733, 0.525], "text": "MT-LBu kere: kõrge, esiosa lame."},
+        {"n": 3, "at": [0.268, 0.406], "text": "Paremal küljel torni all kandiline generaatorikast."}
+      ],
+      "armament": [
+        {"text": "Torni peal tavaliselt 12,7 mm raskekuulipilduja (fotol pole)."}
+      ],
+      "turret": [
+        {"n": 4, "at": [0.329, 0.306], "text": "Madal ümar torn kere tagumises pooles."},
+        {"n": 5, "at": [0.385, 0.244], "text": "Torni peal keskel kandiline vaatlusseade."}
+      ],
+      "source": "FAS: ACRV M1974; Wikipedia: MT-LBu"
+    },
+    "1V15": {
+      "platform": "MT-LBu",
+      "photo": "ACRV_M_1974%282%29_IV15_%287527973628%29_%28cropped%29.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.396, 0.713], "text": "MT-LBu veermik: seitse „lillemustriga“ roomikuratast, vabalt toetuv roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.75, 0.549], "text": "MT-LBu kere: kõrge, esiosa lame."},
+        {"n": 3, "at": [0.301, 0.436], "text": "Paremal küljel torni all kandiline kast."},
+        {"text": "Kere peal kokkupandav antennimast."}
+      ],
+      "armament": [
+        {"text": "Raskekuulipildujat torni peal pole."}
+      ],
+      "turret": [
+        {"n": 4, "at": [0.493, 0.36], "text": "Madal ümar torn kere tagumises pooles."},
+        {"n": 5, "at": [0.343, 0.316], "text": "Torni paremal küljel vaatlusseadmete kast (1V13-l pole)."},
+        {"n": 6, "at": [0.455, 0.27], "text": "Torni peal kandilised vaatlusseadmed."}
+      ],
+      "source": "FAS: ACRV M1974; Wikipedia: MT-LBu"
+    },
+    "1V18": {
+      "platform": "BTR-60",
+      "photo": "2014-12-06._Площадка_военной_техники_в_парке_Ленинского_комсомола_07.JPG",
+      "wheels": [
+        {"n": 1, "at": [0.271, 0.727], "text": "BTR-60 veermik: neli telge."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.617, 0.642], "text": "BTR-60 kere: tömp ninaosa, lainemurdja nina all."}
+      ],
+      "armament": [
+        {"n": 3, "at": [0.533, 0.167], "text": "Torn on üldiselt relvastamata, mõnel on peal 7,62 mm kuulipilduja."}
+      ],
+      "turret": [
+        {"n": 4, "at": [0.392, 0.258], "text": "BTR-60 torni asemel lai ja madal vaatlustorn."},
+        {"n": 5, "at": [0.463, 0.205], "text": "Torni peal lai kandiline kast vaatlusseadmetega."}
+      ],
+      "source": "Wikipedia: BTR-60; Tanks Encyclopedia: BTR-60"
+    },
+    "1V119": {
+      "platform": "BTR-D",
+      "photo": "RehearsalTula02052017-05.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.296, 0.756], "text": "BTR-D veermik: kuus „väikeste aukudega“ roomikuratast, toestatud kitsas roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.667, 0.637], "text": "BTR-D kere: madal, „paadikujuline“ esiosa."}
+      ],
+      "armament": [
+        {"text": "Tornil relvastust pole."}
+      ],
+      "turret": [
+        {"n": 3, "at": [0.417, 0.388], "text": "Suur koonusekujuline torn kere keskel (BTR-D-l torni pole)."},
+        {"n": 4, "at": [0.527, 0.312], "text": "Torni peal lai kandiline kast, ees kaks luuki vaatlusseadmete jaoks."},
+        {"n": 5, "at": [0.468, 0.254], "text": "Kasti taga väike ümar kuppel."}
+      ],
+      "source": "Army Recognition: 1V119 Reostat; Wikipedia: BTR-D"
+    },
+    "ARK-1": {
+      "platform": "MT-LBu",
+      "photo": "images/artillery_recon/ark1_01.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.708, 0.787], "text": "MT-LBu veermik: seitse „lillemustriga“ roomikuratast, vabalt toetuv roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.25, 0.667], "text": "MT-LBu kere: kõrge, esiosa lame."},
+        {"n": 3, "at": [0.745, 0.511], "text": "Tagaosas külgedel silindrikujulised seadmed."}
+      ],
+      "armament": [
+        {"text": "Puudub."}
+      ],
+      "turret": [
+        {"n": 4, "at": [0.56, 0.3], "text": "Suur ümar „taldrikantenn“ (Zoopark-1 antenn on kandiline)."},
+        {"n": 5, "at": [0.585, 0.46], "text": "Antenn on pöörataval alusel kere keskel."}
+      ],
+      "source": "Militarnyi: ARK-1; Wikipedia: MT-LBu"
+    },
+    "1V152 (1V126 Kapustnik-B)": {
+      "titleAt": "bottom",
+      "platform": "BTR-80",
+      "photo": "images/artillery_recon/1v152.webp",
+      "wheels": [
+        {"n": 1, "at": [0.295, 0.794], "text": "BTR-80 veermik: neli telge."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.3, 0.387], "text": "Kõrgendatud kere, kõrgem kui BTR-80-l."}
+      ],
+      "armament": [
+        {"text": "Vaatlusmasinal relvastust pole. Tulejuhtimiskeskuse variandil BTR-80 torn 14,5 mm raskekuulipildujaga."}
+      ],
+      "turret": [
+        {"n": 3, "at": [0.55, 0.231], "text": "Väike torn ilma relvata."},
+        {"n": 4, "at": [0.497, 0.206], "text": "Torni peal kaks suurt kandilist vaatlusseadmete kasti."}
+      ],
+      "source": "U.S. Army ODIN: 1V152; Wikipedia: BTR-80"
+    },
+    "1B75 Penicilin": {
+      "titleAt": "bottom",
+      "photo": "images/artillery_recon/1B75Penicillin.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.442, 0.859], "text": "Neljateljeline veok KamAZ-6350 (8×8)."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.56, 0.75], "text": "Kandiline kabiin, mootor kabiini all."},
+        {"n": 3, "at": [0.385, 0.703], "text": "Kabiini taga furgoon."},
+        {"n": 4, "at": [0.344, 0.844], "text": "Külgedel tugijalad."}
+      ],
+      "armament": [
+        {"text": "Puudub."}
+      ],
+      "turret": [
+        {"n": 5, "at": [0.472, 0.375], "text": "Väga kõrge teleskoopmast kohe kabiini taga."},
+        {"n": 6, "at": [0.47, 0.07], "text": "Masti otsas optilised ja infrapunaandurid."},
+        {"text": "Maapinnale pannakse eraldi akustilised ja seismilised andurid (fotol pole näha)."}
+      ],
+      "source": "Wikipedia: Penicillin (counter-artillery system)"
+    },
+    "1K148 Jastreb-AV": {
+      "titleAt": "bottom",
+      "photo": "images/artillery_recon/jastreb.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.51, 0.817], "text": "Neljateljeline veok BAZ-6910 (8×8): kaks telge ees, kaks taga."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.77, 0.66], "text": "Lai ja madal kabiin."},
+        {"n": 3, "at": [0.52, 0.54], "text": "Kabiini taga kandiline seadmekonteiner."}
+      ],
+      "armament": [
+        {"text": "Puudub."}
+      ],
+      "turret": [
+        {"n": 4, "at": [0.345, 0.375], "text": "Veoki tagaosas väga suur kandiline plaatantenn, tööasendis püsti."}
+      ],
+      "source": "Militarnyi: Yastreb-AV; Army Recognition: 1K148 Yastreb-AV"
+    },
+    "1V110": {
+      "titleAt": "bottom",
+      "photo": "1V110_-_4th_Separate_Tank_Brigade.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.487, 0.803], "text": "Kaheteljeline veok GAZ-66 (4×4)."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.275, 0.447], "text": "Lühike ja lame kabiin, mootor kabiini all."},
+        {"n": 3, "at": [0.8, 0.376], "text": "Kabiini taga kandiline furgoon."},
+        {"n": 4, "at": [0.85, 0.308], "text": "Furgooni küljel väike aken."},
+        {"n": 5, "at": [0.365, 0.097], "text": "Kabiini taga „seenekujuline“ toru."}
+      ],
+      "armament": [
+        {"text": "Puudub."}
+      ],
+      "turret": [
+        {"text": "Puudub."}
+      ],
+      "source": "Weapons Systems of the Former USSR (GulfLINK); Valka.cz: 1V110"
     }
   }
 };

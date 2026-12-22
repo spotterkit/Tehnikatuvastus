@@ -1,7 +1,7 @@
 // TTA andmestik. Võti = mudeli `cat` väärtus index.html CATEGORIES-is (nt "BMD-2").
 // Kirje kuju ja töövoog: vt DATA_NOTES.txt. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.TTA_DATA = {
-  "version": 40,
+  "version": 41,
   "models": {
     "BMD-2": {
       "status": "unverified",
@@ -2547,7 +2547,7 @@ window.TTA_DATA = {
         "maxSpeedWater": 10,
         "range": 500,
         "amphibious": true,
-        "mainArmament": "Torn on relvastamata (ainult vaatlusseadmed)",
+        "mainArmament": "Torn on üldiselt relvastamata (ainult vaatlusseadmed), mõnel on peal 7,62 mm kuulipilduja",
         "sensors": "Vaatlusseadmed NNP-21 ja DV, kaugusmõõtja; lisaks laserkaugusmõõtja 1D15, päeva-/öövaatlus 1PN44, stereokaugusmõõtja DS-1, suunaring PAB-2AM, navigatsioon 1T121-M",
         "specialEquipment": "Tulejuhtimine automaatselt 1V520 või käsitsi PUO-7; TBK-kaitse",
         "armor": "Torn eest 12,7 mm, torni katus ja kere 7,62 mm kuulide eest",
