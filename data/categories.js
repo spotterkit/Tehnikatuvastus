@@ -283,7 +283,7 @@ const CATEGORIES = [
   { label: "An-30", group: "planes", type: "Luurelennuk", cat: "An-30 Clank", nato: "Clank", files: ["An-30_-_RA-26226.jpg/960px-An-30_-_RA-26226.jpg", "An30_Clank_-_RIAT_%2836411065185%29.jpg", "Aerolaboratory%28gravity%26magnetometry%29.JPG"] },
   { label: "Il-20M", group: "planes", type: "COMINT/ELINT Luurelennuk", cat: "IL-20M", nato: "Coot", files: ["Ilyushin_Il-20M_%282%29.jpg", "Russian_Air_Force_Ilyushin_Il-20_Naumenko-1.jpg", "Il-20.jpg"] },
   { label: "Yak-130", group: "planes", type: "Õppelennuk", cat: "Yak-130 Mitten", nato: "Mitten", files: ["Yakovlev_Yak-130.jpg", "Yak-130_-_FIA_2012.jpg"] },
-  { label: "L-39 Albatros", group: "planes", type: "Õppelennuk", cat: "L-39 Albatros", files: ["Aero_L-39%2C_Прочее_-_Россия_-RP91602.jpg"] },
+  { label: "L-39 Albatros", group: "planes", type: "Õppelennuk", cat: "L-39 Albatros", files: ["Aero_L-39%2C_Прочее_-_Россия_-RP91602.jpg", "ParkPatriot2015part9-16.jpg"] },
   { label: "An-12", group: "planes", type: "Transpordilennuk", cat: "An-12 Cub", nato: "Cub", files: ["Antonov_An-12BK%2C_Russia_-_Air_Force_AN1879625.jpg", "VVO_1514_%2833612841172%29.jpg", "Antonov_AN-12_%286126385631%29.jpg"] },
   { label: "Il-38", group: "planes", type: "Allveesõja luure- ja patrull-lennuk", cat: "Il-38 May", nato: "May", files: ["День_ВМФ_2020_СПб._Самолёт_Ил-38н.jpg", "RF-75355_IL38%28N%29_Russian_Navy_Air_Force_UUMB_%2832813341433%29.jpg"] },
   { label: "An-72", group: "planes", type: "Transpordilennuk", cat: "An-72 Coaler", nato: "Coaler", files: ["Russian_Air_Force_-_Antonov_An-72.jpg", "An72LANDING.jpg"] },
