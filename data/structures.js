@@ -875,6 +875,29 @@ window.STRUCTURE_DATA = {
              ]
             ]
            }
+          ],
+          "eq": [
+           {
+            "name": "AK-74",
+            "cat": "AK-74M",
+            "src": [
+             "grau"
+            ]
+           },
+           {
+            "name": "PKM",
+            "cat": "PKM",
+            "src": [
+             "grau"
+            ]
+           },
+           {
+            "name": "RPG-7",
+            "cat": "RPG-7",
+            "src": [
+             "grau"
+            ]
+           }
           ]
          },
          {
@@ -1032,6 +1055,13 @@ window.STRUCTURE_DATA = {
              "fmso_restr",
              "isw_assault"
             ]
+           },
+           {
+            "name": "2B14 Podnos",
+            "cat": "2B14/2B24",
+            "src": [
+             "eurasiantimes_assault"
+            ]
            }
           ]
          },
@@ -1082,6 +1112,45 @@ window.STRUCTURE_DATA = {
              [
               "Sõidukijuht"
              ]
+            ]
+           }
+          ],
+          "eq": [
+           {
+            "name": "DJI Mavic 3",
+            "cat": "DJI Mavic 3",
+            "src": [
+             "carnegie",
+             "tta"
+            ]
+           },
+           {
+            "name": "Upyr",
+            "cat": "Upyr",
+            "alt": "fpv",
+            "src": [
+             "carnegie",
+             "balticsentinel",
+             "tta"
+            ]
+           },
+           {
+            "name": "VT-40",
+            "cat": "VT-40",
+            "alt": "fpv",
+            "src": [
+             "carnegie",
+             "balticsentinel",
+             "tta"
+            ]
+           },
+           {
+            "name": "Knyaz Vandal Novgorodsky (KVN)",
+            "cat": "Knyaz Vandal Novgorodsky (KVN)",
+            "alt": "fpv",
+            "src": [
+             "balticsentinel",
+             "tta"
             ]
            }
           ]
@@ -1205,6 +1274,24 @@ window.STRUCTURE_DATA = {
              [
               "Sõidukijuht-granaadiheitur"
              ]
+            ]
+           }
+          ],
+          "eq": [
+           {
+            "name": "LPR-1 Karalon-M",
+            "cat": "LPR-1",
+            "alt": "lpr",
+            "src": [
+             "tta"
+            ]
+           },
+           {
+            "name": "LPR-2 Anod",
+            "cat": "LPR-2",
+            "alt": "lpr",
+            "src": [
+             "tta"
             ]
            }
           ]
@@ -1395,6 +1482,45 @@ window.STRUCTURE_DATA = {
            ]
           ]
          }
+        ],
+        "eq": [
+         {
+          "name": "DJI Mavic 3",
+          "cat": "DJI Mavic 3",
+          "src": [
+           "carnegie",
+           "tta"
+          ]
+         },
+         {
+          "name": "Upyr",
+          "cat": "Upyr",
+          "alt": "fpv",
+          "src": [
+           "carnegie",
+           "balticsentinel",
+           "tta"
+          ]
+         },
+         {
+          "name": "VT-40",
+          "cat": "VT-40",
+          "alt": "fpv",
+          "src": [
+           "carnegie",
+           "balticsentinel",
+           "tta"
+          ]
+         },
+         {
+          "name": "Knyaz Vandal Novgorodsky (KVN)",
+          "cat": "Knyaz Vandal Novgorodsky (KVN)",
+          "alt": "fpv",
+          "src": [
+           "balticsentinel",
+           "tta"
+          ]
+         }
         ]
        },
        {
@@ -1541,6 +1667,22 @@ window.STRUCTURE_DATA = {
            [
             "Sõidukijuht-sanitar"
            ]
+          ]
+         }
+        ],
+        "eq": [
+         {
+          "name": "MT-LB",
+          "cat": "MT-LB",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "UAZ-452",
+          "cat": "UAZ-452",
+          "src": [
+           "tta"
           ]
          }
         ]
@@ -1940,6 +2082,38 @@ window.STRUCTURE_DATA = {
             "k": 3,
             "note": "*1. jao ülem on rühmaülema asetäitja."
            }
+          ],
+          "eq": [
+           {
+            "name": "BMP-2",
+            "cat": "BMP-2",
+            "q": "~3",
+            "src": [
+             "isw_assault",
+             "euromaidan_assault"
+            ]
+           },
+           {
+            "name": "AK-74",
+            "cat": "AK-74M",
+            "src": [
+             "grau"
+            ]
+           },
+           {
+            "name": "PKM",
+            "cat": "PKM",
+            "src": [
+             "grau"
+            ]
+           },
+           {
+            "name": "RPG-7",
+            "cat": "RPG-7",
+            "src": [
+             "grau"
+            ]
+           }
           ]
          }
         ],
@@ -2247,6 +2421,29 @@ window.STRUCTURE_DATA = {
             ],
             "k": 3
            }
+          ],
+          "eq": [
+           {
+            "name": "AK-74",
+            "cat": "AK-74M",
+            "src": [
+             "grau"
+            ]
+           },
+           {
+            "name": "PKM",
+            "cat": "PKM",
+            "src": [
+             "grau"
+            ]
+           },
+           {
+            "name": "RPG-7",
+            "cat": "RPG-7",
+            "src": [
+             "grau"
+            ]
+           }
           ]
          }
         ]
@@ -2541,6 +2738,45 @@ window.STRUCTURE_DATA = {
            ]
           ]
          }
+        ],
+        "eq": [
+         {
+          "name": "DJI Mavic 3",
+          "cat": "DJI Mavic 3",
+          "src": [
+           "carnegie",
+           "tta"
+          ]
+         },
+         {
+          "name": "Upyr",
+          "cat": "Upyr",
+          "alt": "fpv",
+          "src": [
+           "carnegie",
+           "balticsentinel",
+           "tta"
+          ]
+         },
+         {
+          "name": "VT-40",
+          "cat": "VT-40",
+          "alt": "fpv",
+          "src": [
+           "carnegie",
+           "balticsentinel",
+           "tta"
+          ]
+         },
+         {
+          "name": "Knyaz Vandal Novgorodsky (KVN)",
+          "cat": "Knyaz Vandal Novgorodsky (KVN)",
+          "alt": "fpv",
+          "src": [
+           "balticsentinel",
+           "tta"
+          ]
+         }
         ]
        },
        {
@@ -2748,6 +2984,43 @@ window.STRUCTURE_DATA = {
            ]
           ]
          }
+        ],
+        "eq": [
+         {
+          "name": "BREM-1",
+          "cat": "BREM-1",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "MTO-UB1",
+          "cat": "MTO-UB1",
+          "src": [
+           "grau_sup"
+          ]
+         },
+         {
+          "name": "Ural-4320",
+          "cat": "URAL-4320",
+          "src": [
+           "grau_sup"
+          ]
+         },
+         {
+          "name": "KamAZ-4350",
+          "cat": "KAMAZ-4350",
+          "src": [
+           "grau_sup"
+          ]
+         },
+         {
+          "name": "ATs-7,5-4320",
+          "cat": "ATs-7,5-4320",
+          "src": [
+           "grau_sup"
+          ]
+         }
         ]
        },
        {
@@ -2770,6 +3043,22 @@ window.STRUCTURE_DATA = {
          [
           "Sõidukijuht-sanitar"
          ]
+        ],
+        "eq": [
+         {
+          "name": "MT-LB",
+          "cat": "MT-LB",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "UAZ-452",
+          "cat": "UAZ-452",
+          "src": [
+           "tta"
+          ]
+         }
         ]
        }
       ],
@@ -2983,6 +3272,13 @@ window.STRUCTURE_DATA = {
              "twz_art",
              "gs_49"
             ]
+           },
+           {
+            "name": "1V13 (1V12)",
+            "cat": "1V13",
+            "src": [
+             "grau_fc"
+            ]
            }
           ]
          },
@@ -3125,6 +3421,15 @@ window.STRUCTURE_DATA = {
              ]
             ]
            }
+          ],
+          "eq": [
+           {
+            "name": "1V152 (1V126 Kapustnik-B)",
+            "cat": "1V152 (1V126 Kapustnik-B)",
+            "src": [
+             "tta"
+            ]
+           }
           ]
          }
         ],
@@ -3247,6 +3552,45 @@ window.STRUCTURE_DATA = {
            ]
           ]
          }
+        ],
+        "eq": [
+         {
+          "name": "1V15 (1V12)",
+          "cat": "1V15",
+          "src": [
+           "grau_fc"
+          ]
+         },
+         {
+          "name": "PRP-4",
+          "cat": "PRP-4",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "1V152 (1V126 Kapustnik-B)",
+          "cat": "1V152 (1V126 Kapustnik-B)",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "LPR-1 Karalon-M",
+          "cat": "LPR-1",
+          "alt": "lpr",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "LPR-2 Anod",
+          "cat": "LPR-2",
+          "alt": "lpr",
+          "src": [
+           "tta"
+          ]
+         }
         ]
        },
        {
@@ -3312,6 +3656,36 @@ window.STRUCTURE_DATA = {
             2,
             "Pagar"
            ]
+          ]
+         }
+        ],
+        "eq": [
+         {
+          "name": "MTO-UB1",
+          "cat": "MTO-UB1",
+          "src": [
+           "grau_sup"
+          ]
+         },
+         {
+          "name": "Ural-4320",
+          "cat": "URAL-4320",
+          "src": [
+           "grau_sup"
+          ]
+         },
+         {
+          "name": "KamAZ-4350",
+          "cat": "KAMAZ-4350",
+          "src": [
+           "grau_sup"
+          ]
+         },
+         {
+          "name": "ATs-7,5-4320",
+          "cat": "ATs-7,5-4320",
+          "src": [
+           "grau_sup"
           ]
          }
         ]
@@ -3597,6 +3971,15 @@ window.STRUCTURE_DATA = {
            ]
           ]
          }
+        ],
+        "eq": [
+         {
+          "name": "1V18 (1V17)",
+          "cat": "1V18",
+          "src": [
+           "tta"
+          ]
+         }
         ]
        }
       ],
@@ -3725,6 +4108,39 @@ window.STRUCTURE_DATA = {
           ],
           "k": 2
          }
+        ],
+        "eq": [
+         {
+          "name": "BRM-1K",
+          "cat": "BRM-1K",
+          "src": [
+           "armyrec_brm",
+           "gs_brm"
+          ]
+         },
+         {
+          "name": "GAZ-233014 Tigr",
+          "cat": "GAZ-233014/TIGR",
+          "src": [
+           "defence24_recon",
+           "gs_recon2015"
+          ]
+         },
+         {
+          "name": "BRDM-2",
+          "cat": "BRDM-2 / BRDM-2M",
+          "src": [
+           "grau_recon"
+          ]
+         },
+         {
+          "name": "SVD Dragunov",
+          "cat": "SVD „Dragunov“",
+          "src": [
+           "jamestown_sniper",
+           "cmbs"
+          ]
+         }
         ]
        },
        {
@@ -3806,6 +4222,35 @@ window.STRUCTURE_DATA = {
           "src": [
            "jamestown_uav",
            "gs_recon2015"
+          ]
+         },
+         {
+          "name": "Upyr",
+          "cat": "Upyr",
+          "alt": "fpv",
+          "src": [
+           "carnegie",
+           "balticsentinel",
+           "tta"
+          ]
+         },
+         {
+          "name": "VT-40",
+          "cat": "VT-40",
+          "alt": "fpv",
+          "src": [
+           "carnegie",
+           "balticsentinel",
+           "tta"
+          ]
+         },
+         {
+          "name": "Knyaz Vandal Novgorodsky (KVN)",
+          "cat": "Knyaz Vandal Novgorodsky (KVN)",
+          "alt": "fpv",
+          "src": [
+           "balticsentinel",
+           "tta"
           ]
          }
         ]
@@ -3896,6 +4341,40 @@ window.STRUCTURE_DATA = {
           "k": 2,
           "note": "*1. jao ülem on rühmaülema asetäitja."
          }
+        ],
+        "eq": [
+         {
+          "name": "SVD Dragunov",
+          "cat": "SVD „Dragunov“",
+          "src": [
+           "jamestown_sniper",
+           "cmbs"
+          ]
+         },
+         {
+          "name": "SVDM",
+          "cat": "SVDM",
+          "src": [
+           "ie_sniper",
+           "armyrec_svdm"
+          ]
+         },
+         {
+          "name": "SV-98",
+          "cat": "SV-98",
+          "src": [
+           "defenceblog_sv98",
+           "athlon_sniper"
+          ]
+         },
+         {
+          "name": "ASVK KORD",
+          "cat": "ASVK KORD",
+          "src": [
+           "ie_sniper",
+           "armyrec_svdm"
+          ]
+         }
         ]
        },
        {
@@ -3933,6 +4412,40 @@ window.STRUCTURE_DATA = {
           ],
           "k": 2,
           "note": "*1. jao ülem on rühmaülema asetäitja."
+         }
+        ],
+        "eq": [
+         {
+          "name": "SVD Dragunov",
+          "cat": "SVD „Dragunov“",
+          "src": [
+           "jamestown_sniper",
+           "cmbs"
+          ]
+         },
+         {
+          "name": "SVDM",
+          "cat": "SVDM",
+          "src": [
+           "ie_sniper",
+           "armyrec_svdm"
+          ]
+         },
+         {
+          "name": "SV-98",
+          "cat": "SV-98",
+          "src": [
+           "defenceblog_sv98",
+           "athlon_sniper"
+          ]
+         },
+         {
+          "name": "ASVK KORD",
+          "cat": "ASVK KORD",
+          "src": [
+           "ie_sniper",
+           "armyrec_svdm"
+          ]
          }
         ]
        }
@@ -4435,6 +4948,31 @@ window.STRUCTURE_DATA = {
          ]
         ]
        }
+      ],
+      "eq": [
+       {
+        "name": "PRP-4",
+        "cat": "PRP-4",
+        "src": [
+         "tta"
+        ]
+       },
+       {
+        "name": "LPR-1 Karalon-M",
+        "cat": "LPR-1",
+        "alt": "lpr",
+        "src": [
+         "tta"
+        ]
+       },
+       {
+        "name": "LPR-2 Anod",
+        "cat": "LPR-2",
+        "alt": "lpr",
+        "src": [
+         "tta"
+        ]
+       }
       ]
      },
      {
@@ -4643,6 +5181,22 @@ window.STRUCTURE_DATA = {
          "shephard_verba",
          "armyrec_ad"
         ]
+       },
+       {
+        "name": "9S932-1 Barnaul-T",
+        "cat": "9S932-1 Barnaul-T",
+        "alt": "adcp",
+        "src": [
+         "tta"
+        ]
+       },
+       {
+        "name": "9S482 PU-12",
+        "cat": "PU-12 (9S482)",
+        "alt": "adcp",
+        "src": [
+         "tta"
+        ]
        }
       ]
      },
@@ -4769,6 +5323,39 @@ window.STRUCTURE_DATA = {
            [
             "Sõidukijuht"
            ]
+          ]
+         }
+        ],
+        "eq": [
+         {
+          "name": "UR-77 Meteorit",
+          "cat": "UR-77",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "EOV-3521",
+          "cat": "EOV-3521",
+          "alt": "eov",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "EOV-4421",
+          "cat": "EOV-4421",
+          "alt": "eov",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "EOV-3523",
+          "cat": "EOV-3523",
+          "alt": "eov",
+          "src": [
+           "tta"
           ]
          }
         ]
@@ -4969,6 +5556,31 @@ window.STRUCTURE_DATA = {
            ]
           ]
          }
+        ],
+        "eq": [
+         {
+          "name": "MDK-3",
+          "cat": "MDK-3",
+          "alt": "dig",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "BTM-3",
+          "cat": "BTM-3",
+          "alt": "dig",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "KS-4731-M2",
+          "cat": "KS-4731-M2",
+          "src": [
+           "tta"
+          ]
+         }
         ]
        }
       ]
@@ -5022,6 +5634,24 @@ window.STRUCTURE_DATA = {
           2,
           "Sõidukijuht-keemik"
          ]
+        ]
+       }
+      ],
+      "eq": [
+       {
+        "name": "RKhM-4",
+        "cat": "RKhM-4",
+        "alt": "rkhm",
+        "src": [
+         "tta"
+        ]
+       },
+       {
+        "name": "RHM",
+        "cat": "RHM",
+        "alt": "rkhm",
+        "src": [
+         "fm10023"
         ]
        }
       ]
@@ -5126,6 +5756,36 @@ window.STRUCTURE_DATA = {
            ]
           ]
          }
+        ],
+        "eq": [
+         {
+          "name": "BREM-1",
+          "cat": "BREM-1",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "BREM-L",
+          "cat": "BREM-L",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "BREM-K",
+          "cat": "BREM-K",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "MTO-BT",
+          "cat": "MTO-BT",
+          "src": [
+           "tta"
+          ]
+         }
         ]
        },
        {
@@ -5189,6 +5849,22 @@ window.STRUCTURE_DATA = {
            [
             "Sõidukijuht-rehviparandaja"
            ]
+          ]
+         }
+        ],
+        "eq": [
+         {
+          "name": "REM-KL",
+          "cat": "REM-KL",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "MTP-A2.1",
+          "cat": "MTP-A2.1",
+          "src": [
+           "tta"
           ]
          }
         ]
@@ -5256,6 +5932,15 @@ window.STRUCTURE_DATA = {
            [
             "Sõidukijuht-elektrik"
            ]
+          ]
+         }
+        ],
+        "eq": [
+         {
+          "name": "MTO-UB1",
+          "cat": "MTO-UB1",
+          "src": [
+           "tta"
           ]
          }
         ]
@@ -5426,6 +6111,22 @@ window.STRUCTURE_DATA = {
            ]
           ]
          }
+        ],
+        "eq": [
+         {
+          "name": "Ural-4320",
+          "cat": "URAL-4320",
+          "src": [
+           "grau_sup"
+          ]
+         },
+         {
+          "name": "KamAZ-5350, 6x6",
+          "cat": "KAMAZ-5350, 6x6",
+          "src": [
+           "tta"
+          ]
+         }
         ]
        },
        {
@@ -5488,6 +6189,29 @@ window.STRUCTURE_DATA = {
            ]
           ]
          }
+        ],
+        "eq": [
+         {
+          "name": "ATs-7,5-4320",
+          "cat": "ATs-7,5-4320",
+          "src": [
+           "grau_sup"
+          ]
+         },
+         {
+          "name": "ATZ-7 5557",
+          "cat": "ATZ-7 5557",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "ATsG-5-4320",
+          "cat": "ATsG-5-4320",
+          "src": [
+           "tta"
+          ]
+         }
         ]
        },
        {
@@ -5544,6 +6268,22 @@ window.STRUCTURE_DATA = {
             2,
             "Sõidukijuht"
            ]
+          ]
+         }
+        ],
+        "eq": [
+         {
+          "name": "Ural-4320",
+          "cat": "URAL-4320",
+          "src": [
+           "grau_sup"
+          ]
+         },
+         {
+          "name": "KamAZ-5350, 6x6",
+          "cat": "KAMAZ-5350, 6x6",
+          "src": [
+           "tta"
           ]
          }
         ]
@@ -5664,6 +6404,22 @@ window.STRUCTURE_DATA = {
            ]
           ]
          }
+        ],
+        "eq": [
+         {
+          "name": "ATsPT-5,6",
+          "cat": "ATsPT-5,6",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "Ural-4320",
+          "cat": "URAL-4320",
+          "src": [
+           "grau_sup"
+          ]
+         }
         ]
        },
        {
@@ -5782,6 +6538,22 @@ window.STRUCTURE_DATA = {
            ]
           ]
          }
+        ],
+        "eq": [
+         {
+          "name": "MT-LB",
+          "cat": "MT-LB",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "UAZ-452",
+          "cat": "UAZ-452",
+          "src": [
+           "tta"
+          ]
+         }
         ]
        },
        {
@@ -5842,6 +6614,16 @@ window.STRUCTURE_DATA = {
             "Meditsiiniõde-anestesioloog",
             "spetsialist"
            ]
+          ]
+         }
+        ],
+        "eq": [
+         {
+          "name": "BMM-3",
+          "cat": "BMM-3",
+          "src": [
+           "armsnet_bmm",
+           "armyguide_bmm"
           ]
          }
         ]
@@ -6064,6 +6846,15 @@ window.STRUCTURE_DATA = {
          ]
         ]
        }
+      ],
+      "eq": [
+       {
+        "name": "UAZ Patriot",
+        "cat": "UAZ Patriot",
+        "src": [
+         "armyrec_mp"
+        ]
+       }
       ]
      },
      {
@@ -6161,6 +6952,43 @@ window.STRUCTURE_DATA = {
         "src": [
          "natint_uav",
          "jamestown_uav"
+        ]
+       },
+       {
+        "name": "DJI Mavic 3",
+        "cat": "DJI Mavic 3",
+        "src": [
+         "carnegie",
+         "tta"
+        ]
+       },
+       {
+        "name": "Upyr",
+        "cat": "Upyr",
+        "alt": "fpv",
+        "src": [
+         "carnegie",
+         "balticsentinel",
+         "tta"
+        ]
+       },
+       {
+        "name": "VT-40",
+        "cat": "VT-40",
+        "alt": "fpv",
+        "src": [
+         "carnegie",
+         "balticsentinel",
+         "tta"
+        ]
+       },
+       {
+        "name": "Knyaz Vandal Novgorodsky (KVN)",
+        "cat": "Knyaz Vandal Novgorodsky (KVN)",
+        "alt": "fpv",
+        "src": [
+         "balticsentinel",
+         "tta"
         ]
        }
       ]
@@ -6304,6 +7132,30 @@ window.STRUCTURE_DATA = {
           "src": [
            "grau_vdv"
           ]
+         },
+         {
+          "name": "BTR-D + ZU-23-2",
+          "cat": "BTR-D-ZU23",
+          "src": [
+           "russiamil_vdv",
+           "tta"
+          ]
+         },
+         {
+          "name": "9K38 Igla",
+          "cat": "Igla (9K38)",
+          "alt": "manpads",
+          "src": [
+           "russiamil_vdv"
+          ]
+         },
+         {
+          "name": "9K333 Verba",
+          "cat": "Verba (9K333)",
+          "alt": "manpads",
+          "src": [
+           "wiki_verba"
+          ]
          }
         ]
        },
@@ -6326,6 +7178,22 @@ window.STRUCTURE_DATA = {
           "src": [
            "grau_vdv"
           ]
+         },
+         {
+          "name": "Kornet",
+          "cat": "AT-14 Spriggan (Kornet)",
+          "alt": "atgm",
+          "src": [
+           "jamestown_vdv"
+          ]
+         },
+         {
+          "name": "9K111-1 Konkurs",
+          "cat": "AT-5 Spandrel (9K111-1 Konkurs)",
+          "alt": "atgm",
+          "src": [
+           "tta"
+          ]
          }
         ]
        },
@@ -6333,7 +7201,17 @@ window.STRUCTURE_DATA = {
         "id": "d76-104-luure",
         "name": "Luurerood",
         "sym": "recon",
-        "ech": "15"
+        "ech": "15",
+        "eq": [
+         {
+          "name": "GAZ-233014 Tigr",
+          "cat": "GAZ-233014/TIGR",
+          "src": [
+           "jamestown_vdv",
+           "gs_vdv"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-104-pion",
@@ -6345,13 +7223,46 @@ window.STRUCTURE_DATA = {
         "id": "d76-104-side",
         "name": "Siderood",
         "sym": "sig",
-        "ech": "15"
+        "ech": "15",
+        "eq": [
+         {
+          "name": "BMD-1KSh",
+          "cat": "BMD-1Ksh",
+          "src": [
+           "grau_vdv",
+           "tta"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-104-log",
         "name": "Logistikarood",
         "sym": "sup",
-        "ech": "15"
+        "ech": "15",
+        "eq": [
+         {
+          "name": "Ural-4320",
+          "cat": "URAL-4320",
+          "src": [
+           "grau_sup"
+          ]
+         },
+         {
+          "name": "KamAZ-5350, 6x6",
+          "cat": "KAMAZ-5350, 6x6",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "ATs-7,5-4320",
+          "cat": "ATs-7,5-4320",
+          "src": [
+           "grau_sup"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-104-dtr",
@@ -6363,7 +7274,16 @@ window.STRUCTURE_DATA = {
         "id": "d76-104-rem",
         "name": "Remondirood",
         "sym": "maint",
-        "ech": "15"
+        "ech": "15",
+        "eq": [
+         {
+          "name": "BREM-D",
+          "cat": "BREM-D",
+          "src": [
+           "tta"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-104-kom",
@@ -6381,7 +7301,16 @@ window.STRUCTURE_DATA = {
         "id": "d76-104-med",
         "name": "Meditsiinirood",
         "sym": "med",
-        "ech": "15"
+        "ech": "15",
+        "eq": [
+         {
+          "name": "UAZ-452",
+          "cat": "UAZ-452",
+          "src": [
+           "tta"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-104-svj",
@@ -6614,6 +7543,30 @@ window.STRUCTURE_DATA = {
           "src": [
            "grau_vdv"
           ]
+         },
+         {
+          "name": "BTR-D + ZU-23-2",
+          "cat": "BTR-D-ZU23",
+          "src": [
+           "russiamil_vdv",
+           "tta"
+          ]
+         },
+         {
+          "name": "9K38 Igla",
+          "cat": "Igla (9K38)",
+          "alt": "manpads",
+          "src": [
+           "russiamil_vdv"
+          ]
+         },
+         {
+          "name": "9K333 Verba",
+          "cat": "Verba (9K333)",
+          "alt": "manpads",
+          "src": [
+           "wiki_verba"
+          ]
          }
         ]
        },
@@ -6636,6 +7589,22 @@ window.STRUCTURE_DATA = {
           "src": [
            "grau_vdv"
           ]
+         },
+         {
+          "name": "Kornet",
+          "cat": "AT-14 Spriggan (Kornet)",
+          "alt": "atgm",
+          "src": [
+           "jamestown_vdv"
+          ]
+         },
+         {
+          "name": "9K111-1 Konkurs",
+          "cat": "AT-5 Spandrel (9K111-1 Konkurs)",
+          "alt": "atgm",
+          "src": [
+           "tta"
+          ]
          }
         ]
        },
@@ -6643,7 +7612,17 @@ window.STRUCTURE_DATA = {
         "id": "d76-234-luure",
         "name": "Luurerood",
         "sym": "recon",
-        "ech": "15"
+        "ech": "15",
+        "eq": [
+         {
+          "name": "GAZ-233014 Tigr",
+          "cat": "GAZ-233014/TIGR",
+          "src": [
+           "jamestown_vdv",
+           "gs_vdv"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-234-pion",
@@ -6655,13 +7634,46 @@ window.STRUCTURE_DATA = {
         "id": "d76-234-side",
         "name": "Siderood",
         "sym": "sig",
-        "ech": "15"
+        "ech": "15",
+        "eq": [
+         {
+          "name": "BMD-1KSh",
+          "cat": "BMD-1Ksh",
+          "src": [
+           "grau_vdv",
+           "tta"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-234-log",
         "name": "Logistikarood",
         "sym": "sup",
-        "ech": "15"
+        "ech": "15",
+        "eq": [
+         {
+          "name": "Ural-4320",
+          "cat": "URAL-4320",
+          "src": [
+           "grau_sup"
+          ]
+         },
+         {
+          "name": "KamAZ-5350, 6x6",
+          "cat": "KAMAZ-5350, 6x6",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "ATs-7,5-4320",
+          "cat": "ATs-7,5-4320",
+          "src": [
+           "grau_sup"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-234-dtr",
@@ -6673,7 +7685,16 @@ window.STRUCTURE_DATA = {
         "id": "d76-234-rem",
         "name": "Remondirood",
         "sym": "maint",
-        "ech": "15"
+        "ech": "15",
+        "eq": [
+         {
+          "name": "BREM-D",
+          "cat": "BREM-D",
+          "src": [
+           "tta"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-234-kom",
@@ -6691,7 +7712,16 @@ window.STRUCTURE_DATA = {
         "id": "d76-234-med",
         "name": "Meditsiinirood",
         "sym": "med",
-        "ech": "15"
+        "ech": "15",
+        "eq": [
+         {
+          "name": "UAZ-452",
+          "cat": "UAZ-452",
+          "src": [
+           "tta"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-234-svj",
@@ -6808,37 +7838,153 @@ window.STRUCTURE_DATA = {
         "name": "Ründedessantpataljon",
         "sym": "aa",
         "ech": "16",
-        "k": 2
+        "k": 2,
+        "eq": [
+         {
+          "name": "BMD-4M",
+          "cat": "BMD-4M",
+          "src": [
+           "armyrec_237"
+          ]
+         },
+         {
+          "name": "BTR-MDM",
+          "cat": "BTR-MDM",
+          "src": [
+           "armyrec_237"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-237-ldp",
         "name": "Õhudessantpataljon",
         "sym": "para",
-        "ech": "16"
+        "ech": "16",
+        "eq": [
+         {
+          "name": "BMD-4M",
+          "cat": "BMD-4M",
+          "src": [
+           "armyrec_237"
+          ]
+         },
+         {
+          "name": "BTR-MDM",
+          "cat": "BTR-MDM",
+          "src": [
+           "armyrec_237"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-237-spg",
         "name": "Liikursuurtükipataljon",
         "sym": "spg",
-        "ech": "16"
+        "ech": "16",
+        "eq": [
+         {
+          "name": "2S9 Nona-S",
+          "cat": "2S9 Nona",
+          "src": [
+           "tta"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-237-otsp",
         "name": "Õhutõrjepatarei",
         "sym": "adaa",
-        "ech": "15"
+        "ech": "15",
+        "eq": [
+         {
+          "name": "BTR-ZD",
+          "cat": "BTR-ZD",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "BTR-D + ZU-23-2",
+          "cat": "BTR-D-ZU23",
+          "src": [
+           "russiamil_vdv",
+           "tta"
+          ]
+         },
+         {
+          "name": "9K38 Igla",
+          "cat": "Igla (9K38)",
+          "alt": "manpads",
+          "src": [
+           "russiamil_vdv"
+          ]
+         },
+         {
+          "name": "9K333 Verba",
+          "cat": "Verba (9K333)",
+          "alt": "manpads",
+          "src": [
+           "wiki_verba"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-237-ttp",
         "name": "Tankitõrjepatarei",
         "sym": "atv",
-        "ech": "15"
+        "ech": "15",
+        "eq": [
+         {
+          "name": "BTR-RD",
+          "cat": "BTR-RD",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "2S25 Sprut-SD",
+          "cat": "2S25 Sprut-SD",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "Kornet",
+          "cat": "AT-14 Spriggan (Kornet)",
+          "alt": "atgm",
+          "src": [
+           "jamestown_vdv"
+          ]
+         },
+         {
+          "name": "9K111-1 Konkurs",
+          "cat": "AT-5 Spandrel (9K111-1 Konkurs)",
+          "alt": "atgm",
+          "src": [
+           "tta"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-237-luure",
         "name": "Luurerood",
         "sym": "recon",
-        "ech": "15"
+        "ech": "15",
+        "eq": [
+         {
+          "name": "GAZ-233014 Tigr",
+          "cat": "GAZ-233014/TIGR",
+          "src": [
+           "jamestown_vdv",
+           "gs_vdv"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-237-pion",
@@ -6850,13 +7996,46 @@ window.STRUCTURE_DATA = {
         "id": "d76-237-side",
         "name": "Siderood",
         "sym": "sig",
-        "ech": "15"
+        "ech": "15",
+        "eq": [
+         {
+          "name": "BMD-1KSh",
+          "cat": "BMD-1Ksh",
+          "src": [
+           "tta",
+           "tta"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-237-log",
         "name": "Logistikarood",
         "sym": "sup",
-        "ech": "15"
+        "ech": "15",
+        "eq": [
+         {
+          "name": "Ural-4320",
+          "cat": "URAL-4320",
+          "src": [
+           "grau_sup"
+          ]
+         },
+         {
+          "name": "KamAZ-5350, 6x6",
+          "cat": "KAMAZ-5350, 6x6",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "ATs-7,5-4320",
+          "cat": "ATs-7,5-4320",
+          "src": [
+           "grau_sup"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-237-dtr",
@@ -6868,7 +8047,16 @@ window.STRUCTURE_DATA = {
         "id": "d76-237-rem",
         "name": "Remondirood",
         "sym": "maint",
-        "ech": "15"
+        "ech": "15",
+        "eq": [
+         {
+          "name": "BREM-D",
+          "cat": "BREM-D",
+          "src": [
+           "tta"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-237-kom",
@@ -6886,13 +8074,47 @@ window.STRUCTURE_DATA = {
         "id": "d76-237-med",
         "name": "Meditsiinirood",
         "sym": "med",
-        "ech": "15"
+        "ech": "15",
+        "eq": [
+         {
+          "name": "UAZ-452",
+          "cat": "UAZ-452",
+          "src": [
+           "tta"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-237-svj",
         "name": "Suurtükiväe tulejuhtimisrühm",
         "sym": "fafc",
-        "ech": "14"
+        "ech": "14",
+        "eq": [
+         {
+          "name": "1V119",
+          "cat": "1V119",
+          "src": [
+           "tta"
+          ]
+         }
+        ]
+       }
+      ],
+      "eq": [
+       {
+        "name": "BMD-4M",
+        "cat": "BMD-4M",
+        "src": [
+         "armyrec_237"
+        ]
+       },
+       {
+        "name": "BTR-MDM",
+        "cat": "BTR-MDM",
+        "src": [
+         "armyrec_237"
+        ]
        }
       ]
      },
@@ -6907,19 +8129,60 @@ window.STRUCTURE_DATA = {
        {
         "id": "d76-1140-mp",
         "name": "Meditsiinipunkt",
-        "sym": "med"
+        "sym": "med",
+        "eq": [
+         {
+          "name": "UAZ-452",
+          "cat": "UAZ-452",
+          "src": [
+           "tta"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-1140-rem",
         "name": "Remondirühm",
         "sym": "maint",
-        "ech": "14"
+        "ech": "14",
+        "eq": [
+         {
+          "name": "BREM-D",
+          "cat": "BREM-D",
+          "src": [
+           "tta"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-1140-log",
         "name": "Logistikarood",
         "sym": "sup",
-        "ech": "15"
+        "ech": "15",
+        "eq": [
+         {
+          "name": "Ural-4320",
+          "cat": "URAL-4320",
+          "src": [
+           "grau_sup"
+          ]
+         },
+         {
+          "name": "KamAZ-5350, 6x6",
+          "cat": "KAMAZ-5350, 6x6",
+          "src": [
+           "tta"
+          ]
+         },
+         {
+          "name": "ATs-7,5-4320",
+          "cat": "ATs-7,5-4320",
+          "src": [
+           "grau_sup"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-1140-dtr",
@@ -6983,6 +8246,22 @@ window.STRUCTURE_DATA = {
           "cat": "BTR-RD",
           "src": [
            "grau_vdv"
+          ]
+         },
+         {
+          "name": "Kornet",
+          "cat": "AT-14 Spriggan (Kornet)",
+          "alt": "atgm",
+          "src": [
+           "jamestown_vdv"
+          ]
+         },
+         {
+          "name": "9K111-1 Konkurs",
+          "cat": "AT-5 Spandrel (9K111-1 Konkurs)",
+          "alt": "atgm",
+          "src": [
+           "tta"
           ]
          }
         ]
@@ -7058,24 +8337,42 @@ window.STRUCTURE_DATA = {
         "id": "d76-4ot-tj",
         "name": "Tulejuhtimisrühm",
         "sym": "adfc",
-        "ech": "14"
+        "ech": "14",
+        "eq": [
+         {
+          "name": "BMD-1KSh",
+          "cat": "BMD-1Ksh",
+          "q": "1",
+          "src": [
+           "grau_vdv"
+          ]
+         },
+         {
+          "name": "9S932-1 Barnaul-T",
+          "cat": "9S932-1 Barnaul-T",
+          "src": [
+           "defblog_barnaul"
+          ]
+         }
+        ]
        },
        {
         "id": "d76-4ot-otr",
         "name": "Õhutõrjeraketipatarei",
         "sym": "ad",
         "ech": "15",
-        "stack": true,
+        "k": 2,
         "eq": [
          {
           "name": "Strela-10MN",
           "cat": "STRELA-10/SA-13 Gopher",
+          "q": "~6",
           "src": [
-           "grau_vdv"
+           "grau_vdv",
+           "grau_ad"
           ]
          }
-        ],
-        "note": "Allika skeemil on patarei kujutatud mitmekordsena; patareide arvu allikas ei märgi."
+        ]
        },
        {
         "id": "d76-4ot-ots",
@@ -7089,6 +8386,30 @@ window.STRUCTURE_DATA = {
           "src": [
            "grau_vdv"
           ]
+         },
+         {
+          "name": "BTR-D + ZU-23-2",
+          "cat": "BTR-D-ZU23",
+          "src": [
+           "russiamil_vdv",
+           "tta"
+          ]
+         },
+         {
+          "name": "9K38 Igla",
+          "cat": "Igla (9K38)",
+          "alt": "manpads",
+          "src": [
+           "russiamil_vdv"
+          ]
+         },
+         {
+          "name": "9K333 Verba",
+          "cat": "Verba (9K333)",
+          "alt": "manpads",
+          "src": [
+           "wiki_verba"
+          ]
          }
         ]
        },
@@ -7096,7 +8417,23 @@ window.STRUCTURE_DATA = {
         "id": "d76-4ot-toe",
         "name": "Toetusrühm",
         "sym": "sup",
-        "ech": "14"
+        "ech": "14",
+        "eq": [
+         {
+          "name": "Ural-4320",
+          "cat": "URAL-4320",
+          "src": [
+           "grau_sup"
+          ]
+         },
+         {
+          "name": "KamAZ-5350, 6x6",
+          "cat": "KAMAZ-5350, 6x6",
+          "src": [
+           "tta"
+          ]
+         }
+        ]
        }
       ],
       "eq": [
@@ -7138,41 +8475,124 @@ window.STRUCTURE_DATA = {
       "id": "d76-124tp",
       "name": "124. tankipataljon",
       "sym": "armor",
-      "ech": "16"
+      "ech": "16",
+      "eq": [
+       {
+        "name": "T-72",
+        "cat": "T-72",
+        "src": [
+         "jamestown_tanks"
+        ]
+       }
+      ]
      },
      {
       "id": "d76-175lp",
       "name": "175. luurepataljon",
       "sym": "recon",
       "ech": "16",
-      "vo": "54399"
+      "vo": "54399",
+      "eq": [
+       {
+        "name": "GAZ-233014 Tigr",
+        "cat": "GAZ-233014/TIGR",
+        "src": [
+         "jamestown_vdv",
+         "gs_vdv"
+        ]
+       },
+       {
+        "name": "Orlan-10",
+        "cat": "Orlan-10",
+        "src": [
+         "gs_vdv"
+        ]
+       }
+      ]
      },
      {
       "id": "d76-656pp",
       "name": "656. pioneeripataljon",
       "sym": "eng",
       "ech": "16",
-      "vo": "45293"
+      "vo": "45293",
+      "eq": [
+       {
+        "name": "BTR-D",
+        "cat": "BTR-D",
+        "src": [
+         "wiki_btrd"
+        ]
+       },
+       {
+        "name": "BMD-1KSh",
+        "cat": "BMD-1Ksh",
+        "src": [
+         "wiki_btrd"
+        ]
+       }
+      ]
      },
      {
       "id": "d76-728sp",
       "name": "728. sidepataljon",
       "sym": "sig",
       "ech": "16",
-      "vo": "24538"
+      "vo": "24538",
+      "eq": [
+       {
+        "name": "R-440 ODB",
+        "cat": "R-440 ODB",
+        "src": [
+         "tta"
+        ]
+       }
+      ]
      },
      {
       "id": "d76-35med",
       "name": "35. meditsiinisalk",
       "sym": "medair",
-      "vo": "64833"
+      "vo": "64833",
+      "eq": [
+       {
+        "name": "UAZ-452",
+        "cat": "UAZ-452",
+        "src": [
+         "tta"
+        ]
+       }
+      ]
      },
      {
       "id": "d76-1682log",
       "name": "1682. logistikapataljon",
       "sym": "sup",
       "ech": "16",
-      "vo": "42689"
+      "vo": "42689",
+      "eq": [
+       {
+        "name": "Ural-4320",
+        "cat": "URAL-4320",
+        "src": [
+         "grau_sup"
+        ]
+       },
+       {
+        "name": "KamAZ-5350, 6x6",
+        "cat": "KAMAZ-5350, 6x6",
+        "src": [
+         "tta"
+        ]
+       },
+       {
+        "name": "ATs-7,5-4320",
+        "cat": "ATs-7,5-4320",
+        "src": [
+         "grau_sup"
+        ]
+       }
+      ]
      },
      {
       "id": "d76-968dtr",
@@ -7185,13 +8605,62 @@ window.STRUCTURE_DATA = {
       "id": "d76-ev",
       "name": "Elektroonilise võitluse rood",
       "sym": "ew",
-      "ech": "15"
+      "ech": "15",
+      "eq": [
+       {
+        "name": "RB-531B Infauna",
+        "cat": "RB-531B Infauna",
+        "src": [
+         "armyrec_vdvew"
+        ]
+       },
+       {
+        "name": "Lejer-2",
+        "cat": "Lejer-2/Leer-2",
+        "src": [
+         "armyrec_vdvew",
+         "tta"
+        ]
+       },
+       {
+        "name": "RP-377LA Lorandit",
+        "cat": "RP-377LA Lorandit",
+        "src": [
+         "armyrec_vdvew",
+         "tta"
+        ]
+       }
+      ]
      },
      {
       "id": "d76-uav",
       "name": "UAV pataljon",
       "sym": "uav",
-      "ech": "16"
+      "ech": "16",
+      "eq": [
+       {
+        "name": "Orlan-10",
+        "cat": "Orlan-10",
+        "src": [
+         "gs_vdv",
+         "wiki_vdv"
+        ]
+       },
+       {
+        "name": "ZALA Lancet",
+        "cat": "ZALA Lancet",
+        "src": [
+         "tta"
+        ]
+       },
+       {
+        "name": "Bumerang",
+        "cat": "Bumerang",
+        "src": [
+         "wiki_vdv"
+        ]
+       }
+      ]
      }
     ],
     "note": "Paiknemine: Pihkva (Leningradi sõjaväeringkond)."
@@ -7394,6 +8863,78 @@ window.STRUCTURE_DATA = {
   "shephard_bmd4": {
    "name": "Shephard: Russian airborne troops continue recapitalisation (2018), 76. diviisi pataljon BMD-4M/BTR-MDM",
    "url": "https://www.shephardmedia.com/news/landwarfareintl/russian-airborne-troops-continue-recapitalisation/"
+  },
+  "tta": {
+   "name": "Äpi TTA kirje (data/tta.js): masina otstarve või tüüpiline üksus vastab üksuse ülesandele ja ametikohtadele",
+   "url": ""
+  },
+  "grau_ad": {
+   "name": "L. Grau, C. Bartles. The Russian Way of War (FMSO, 2016), lk 268–270 (patareis kuus Strela-10)",
+   "url": "https://ia800705.us.archive.org/0/items/The_Russian_Way_of_War_Force_Structure_Tactics_and_Moderniza/The_Russian_Way_of_War__Force_Structure_Tactics_and_Modernization_of_the_Russian_Ground_Forces_Dr._Lester_W._Grau_and_Charles_K._Bartles.pdf"
+  },
+  "grau_fc": {
+   "name": "L. Grau, C. Bartles. The Russian Way of War (FMSO, 2016), lk 251–252 (1V13 patarei, 1V15 pataljoni juures)",
+   "url": "https://ia800705.us.archive.org/0/items/The_Russian_Way_of_War_Force_Structure_Tactics_and_Moderniza/The_Russian_Way_of_War__Force_Structure_Tactics_and_Modernization_of_the_Russian_Ground_Forces_Dr._Lester_W._Grau_and_Charles_K._Bartles.pdf"
+  },
+  "grau_sup": {
+   "name": "L. Grau, C. Bartles. The Russian Way of War (FMSO, 2016), lk 332–335, 350 (tagalarühmade masinad)",
+   "url": "https://ia800705.us.archive.org/0/items/The_Russian_Way_of_War_Force_Structure_Tactics_and_Moderniza/The_Russian_Way_of_War__Force_Structure_Tactics_and_Modernization_of_the_Russian_Ground_Forces_Dr._Lester_W._Grau_and_Charles_K._Bartles.pdf"
+  },
+  "carnegie": {
+   "name": "Carnegie: Assessing Russian Military Adaptation in 2023 (ründeroodu UAV üksus: Mavic, Matrice, FPV)",
+   "url": "https://carnegieendowment.org/research/2024/10/assessing-russian-military-adaptation-in-2023"
+  },
+  "balticsentinel": {
+   "name": "Baltic Sentinel: What Would Russian Drone Warfare Against a Baltic State Look Like? (FPV rühmad pataljonide juures)",
+   "url": "https://balticsentinel.eu/8550803/analysis-what-would-russian-drone-warfare-against-a-baltic-state-look-like"
+  },
+  "fm10023": {
+   "name": "US Army FM 100-2-3 (1991), lk 4-22 (motolaskurpolgu keemiakaitserühm: RKhM)",
+   "url": "https://www.scribd.com/document/45094375/"
+  },
+  "armyrec_mp": {
+   "name": "Army Recognition: Russian military police will receive 140 Patriot 4x4 patrol vehicles (2017)",
+   "url": "https://www.armyrecognition.com/archives/archives-land-defense/land-defense-2017/russian-military-police-will-receive-140-patriot-4x4-patrol-vehicles"
+  },
+  "russiamil_vdv": {
+   "name": "Russian Military Reform: VDV (diviisi õhutõrjepolk: Strela-10, Igla, ZU-23-2)",
+   "url": "https://russiamil.wordpress.com/tag/vdv/"
+  },
+  "wiki_verba": {
+   "name": "Wikipedia: 9K333 Verba (õhudessantväed)",
+   "url": "https://en.wikipedia.org/wiki/9K333_Verba"
+  },
+  "defblog_barnaul": {
+   "name": "Defence Blog: Russian Airborne Troops received Barnaul-T",
+   "url": "https://defence-blog.com/?p=33700"
+  },
+  "jamestown_vdv": {
+   "name": "Jamestown: An Assessment of the Russian Airborne Troops (2021): Tigr luureüksustes, kantav Kornet",
+   "url": "https://jamestown.org/wp-content/uploads/2021/04/Jorgen-Russian-Airborne-Troops.pdf"
+  },
+  "jamestown_tanks": {
+   "name": "Jamestown: Russia Introduces Tank Units to Airborne Forces (76. diviisi tankipataljon, T-72B3)",
+   "url": "https://jamestown.org/?p=79447"
+  },
+  "armyrec_237": {
+   "name": "Army Recognition: Russian Airborne Forces create airmobile units, part 2 (237. polk: BMD-4M, BTR-MDM)",
+   "url": "https://www.armyrecognition.com/focus-analysis-conflicts/army/analysis-defense-and-security-industry/russian-airborne-forces-create-airmobile-units-part-2"
+  },
+  "armyrec_vdvew": {
+   "name": "Army Recognition (2015): Russian airborne units will receive EW systems (Pihkva jt: Infauna, Lorandit, Leer)",
+   "url": "https://armyrecognition.com/focus-analysis-conflicts/army/armies-in-the-world/russian-army-airborne-units-will-receive-advanced-electronic-warfare-systems-end-of-2015-12610154"
+  },
+  "wiki_btrd": {
+   "name": "Wikipedia: BTR-D (656. pioneeripataljon: BTR-D, BMD-1KSh)",
+   "url": "https://en.wikipedia.org/wiki/BTR-D"
+  },
+  "gs_vdv": {
+   "name": "GlobalSecurity: VDV Equipment (Tigr, Orlan-10)",
+   "url": "https://www.globalsecurity.org/military/world/russia/vdv-equipment.htm"
+  },
+  "wiki_vdv": {
+   "name": "Wikipedia: Russian Airborne Forces (Orlan-10, Bumerang)",
+   "url": "https://en.wikipedia.org/wiki/Russian_Airborne_Forces"
   },
   "grau_vdv": {
    "name": "L. Grau, C. Bartles. The Russian Way of War: The History, Force Structure, and Tactics of the Russian Airborne Troops (General Tadeusz Kościuszko Military University of Land Forces, 2026), lk 119–121 (76. õhuründediviisi koosseis)",
