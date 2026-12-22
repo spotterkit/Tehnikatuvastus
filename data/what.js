@@ -2,10 +2,12 @@
 // `n` = number annoteeritud pildil (images/what/...). Mitu numbrit: "3/4". Ilma numbrita tunnusel jäta `n` ära.
 // "note" = üldmärkus masina kohta. "related" = alusplatvormi kasutavad mudelid; "cat" olemas → klikitav.
 // "base": "<cat>" = variant kasutab alusmudeli WHAT-analüüsi (pilt + W/H/A/T); oma read lisanduvad lõppu.
+// "kind": "weft" = lennukid ja kopterid: veerud wings / engine / fuselage / tail, äpis nimetus WEFT.
+// "photo": mudeli foto failinimi (sama mis categories.js-is); numbrid joonistab äpp: rea "at": [x, y] = koht pildil 0–1 (vasakult, ülalt).
 // "draft": true = mustand (kuvatakse kollase märkega "kontrollimata").
 // Pilt on lokaalne ja kuulub offline-assets.json-i. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.WHAT_DATA = {
-  "version": 9,
+  "version": 10,
   "models": {
     "T-62": {
       "image": "images/what/T-62_what.webp",
@@ -646,6 +648,180 @@ window.WHAT_DATA = {
         {"n": 9, "text": "Meeskonna luugid mõlemal küljel."},
         {"n": 10, "text": "Torni eesosas suitsugranaadiheitjad 3× mõlemal pool pearelva."},
         {"n": 11, "text": "Torni tagaosas laskemoona laadimismehhanism."}
+      ]
+    },
+    "Mi-8": {
+      "kind": "weft",
+      "photo": "Mi-8_AMTSH.jpg",
+      "wings": [
+        {"n": 1, "at": [0.79, 0.235], "text": "Viie labaga rootor."},
+        {"n": 2, "at": [0.433, 0.628], "text": "Relvakinnitused kere külgedel (mitte kõigil)."}
+      ],
+      "engine": [
+        {"n": 3, "at": [0.735, 0.375], "text": "Kaks mootorit kere peal, ümmargused õhuvõtuavad kabiini kohal."}
+      ],
+      "fuselage": [
+        {"n": 4, "at": [0.81, 0.447], "text": "Pikk bussikujuline kere, ees klaasitud kabiin."},
+        {"n": 5, "at": [0.534, 0.535], "text": "Kere küljel ümmargused aknad."},
+        {"n": 6, "at": [0.548, 0.68], "text": "Kütusepaagid all kere külgedel."},
+        {"n": 7, "at": [0.755, 0.729], "text": "Üks ratas nina all, kaks kere tagaosas."}
+      ],
+      "tail": [
+        {"n": 8, "at": [0.145, 0.34], "text": "Kolme labaga rootor saba tipus."}
+      ],
+      "source": "TC 3-01.80 Visual Aircraft Recognition (U.S. Army, 2017), G-21"
+    },
+    "Mi-24/Mi-35": {
+      "kind": "weft",
+      "photo": "Mil_Mi-24...%2C_Russia_-_Air_Force_AN1773358.jpg",
+      "wings": [
+        {"n": 1, "at": [0.56, 0.24], "text": "Viie labaga rootor."},
+        {"n": 2, "at": [0.44, 0.56], "text": "Lühikesed allapoole kaldu tiivad, kummagi all kuni kolm relvakinnitust."}
+      ],
+      "engine": [
+        {"n": 3, "at": [0.39, 0.435], "text": "Kaks mootorit kere peal, ümmargused õhuvõtuavad kabiini kohal."}
+      ],
+      "fuselage": [
+        {"n": 4, "at": [0.155, 0.5], "text": "Suur kere. Kumera klaasiga kabiinid üksteise taga."},
+        {"n": 5, "at": [0.335, 0.605], "text": "Kere küljel aknad."},
+        {"n": 6, "at": [0.265, 0.69], "text": "Üks ratas nina all, kaks kere all."}
+      ],
+      "tail": [
+        {"n": 7, "at": [0.845, 0.385], "text": "Kolme labaga sabarootor."}
+      ],
+      "source": "TC 3-01.80 Visual Aircraft Recognition (U.S. Army, 2017), G-22"
+    },
+    "Mi-28": {
+      "kind": "weft",
+      "photo": "Russian_Air_Force%2C_RF-13489%2C_Mil_Mi-28NM_%2849581609382%29.jpg",
+      "wings": [
+        {"n": 1, "at": [0.6, 0.235], "text": "Viie labaga rootor."},
+        {"n": 2, "at": [0.409, 0.262], "text": "Kerajas radar rootori kohal (mitte kõigil)."},
+        {"n": 3, "at": [0.452, 0.512], "text": "Lühikesed tiivad, kummagi all kaks relvakinnitust."}
+      ],
+      "engine": [
+        {"n": 4, "at": [0.535, 0.43], "text": "Kaks mootorit eraldi kere ülaosa külgedel, väljalase alla suunatud."}
+      ],
+      "fuselage": [
+        {"n": 5, "at": [0.3, 0.4], "text": "Kitsas kere. Kabiinid astmeliselt üksteise taga."},
+        {"n": 6, "at": [0.225, 0.64], "text": "Kahur nina all."},
+        {"n": 7, "at": [0.877, 0.59], "text": "Kaks ratast ees, väike ratas saba all."}
+      ],
+      "tail": [
+        {"n": 8, "at": [0.885, 0.4], "text": "X-kujuline rootor saba paremal küljel."}
+      ],
+      "source": "TC 3-01.80 Visual Aircraft Recognition (U.S. Army, 2017), G-24"
+    },
+    "Ka-52": {
+      "kind": "weft",
+      "photo": "Kamov_Ka-52.jpg",
+      "wings": [
+        {"n": 1, "at": [0.47, 0.25], "text": "Kaks kolme labaga rootorit üksteise kohal."},
+        {"n": 2, "at": [0.72, 0.445], "text": "Lühikesed tiivad, kummagi all kolm relvakinnitust. Tiibade otstes konteinerid."}
+      ],
+      "engine": [
+        {"n": 3, "at": [0.605, 0.365], "text": "Kaks mootorit kõrgel kere külgedel, tiibade kohal."}
+      ],
+      "fuselage": [
+        {"n": 4, "at": [0.452, 0.36], "text": "Meeskond istub kõrvuti."},
+        {"n": 5, "at": [0.36, 0.45], "text": "Suur ümar nina."},
+        {"n": 6, "at": [0.385, 0.6], "text": "Kerajas sihik nina all."}
+      ],
+      "tail": [
+        {"n": 7, "at": [0.69, 0.36], "text": "Kõrge kandilise tipuga saba. Sabarootorit pole."}
+      ],
+      "source": "TC 3-01.80 Visual Aircraft Recognition (U.S. Army, 2017), G-17"
+    },
+    "Ka-29": {
+      "kind": "weft",
+      "photo": "NavalFlyingAce2018-18.jpg",
+      "wings": [
+        {"n": 1, "at": [0.44, 0.335], "text": "Kaks kolme labaga rootorit üksteise kohal."},
+        {"n": 2, "at": [0.405, 0.685], "text": "Kere kummalgi küljel kaks relvakinnitust (pole alati küljes)."}
+      ],
+      "engine": [
+        {"n": 3, "at": [0.645, 0.42], "text": "Kaks mootorit kere peal, ümmargused õhuvõtuavad kabiini kohal."}
+      ],
+      "fuselage": [
+        {"n": 4, "at": [0.725, 0.51], "text": "Lai kabiin, esiaknad tasased."},
+        {"n": 5, "at": [0.72, 0.665], "text": "Ninal must ümar kate."},
+        {"n": 6, "at": [0.598, 0.81], "text": "Neli ratast."}
+      ],
+      "tail": [
+        {"n": 7, "at": [0.055, 0.5], "text": "Lühike saba kahe kiiluga. Sabarootorit pole."}
+      ]
+    },
+    "Ka-27": {
+      "kind": "weft",
+      "photo": "A_Russian_Helix_KA-27_%28cropped%29.jpg",
+      "wings": [
+        {"n": 1, "at": [0.45, 0.37], "text": "Kaks kolme labaga rootorit üksteise kohal."}
+      ],
+      "engine": [
+        {"n": 2, "at": [0.71, 0.525], "text": "Kaks mootorit kere peal, ümmargused õhuvõtuavad kabiini kohal."}
+      ],
+      "fuselage": [
+        {"n": 3, "at": [0.82, 0.6], "text": "Kandiline kere, kumerate akendega kabiin. Lendurid istuvad kõrvuti."},
+        {"n": 4, "at": [0.735, 0.845], "text": "Suur ümar radarikate nina all."},
+        {"n": 5, "at": [0.5, 0.885], "text": "Neli ratast."}
+      ],
+      "tail": [
+        {"n": 6, "at": [0.04, 0.56], "text": "Lühike saba kahe kiiluga. Sabarootorit pole."}
+      ],
+      "source": "TC 3-01.80 Visual Aircraft Recognition (U.S. Army, 2017), G-16"
+    },
+    "Ka-31": {
+      "kind": "weft",
+      "photo": "Russian_Navy_Kamov_Ka-31.jpg",
+      "wings": [
+        {"n": 1, "at": [0.45, 0.28], "text": "Kaks kolme labaga rootorit üksteise kohal."}
+      ],
+      "engine": [
+        {"n": 2, "at": [0.69, 0.35], "text": "Kaks mootorit kere peal, ümmargused õhuvõtuavad kabiini kohal."}
+      ],
+      "fuselage": [
+        {"n": 3, "at": [0.725, 0.68], "text": "Suur lame radariantenn kere all, töö ajal alla pööratud."},
+        {"n": 4, "at": [0.775, 0.43], "text": "Lai kabiin, esiaknad tasased. Ninal must ümar kate."}
+      ],
+      "tail": [
+        {"n": 5, "at": [0.095, 0.53], "text": "Lühike saba kahe kiiluga. Sabarootorit pole."}
+      ]
+    },
+    "Mi-26": {
+      "kind": "weft",
+      "photo": "Mil_Mi-26_Halo_88_blue_%288594011266%29.jpg",
+      "wings": [
+        {"n": 1, "at": [0.84, 0.37], "text": "Kaheksa labaga rootor, kõrgendil kere kohal."}
+      ],
+      "engine": [
+        {"n": 2, "at": [0.72, 0.42], "text": "Kaks mootorit kere peal, ümmargused õhuvõtuavad kabiini kohal."}
+      ],
+      "fuselage": [
+        {"n": 3, "at": [0.567, 0.55], "text": "Väga suur ja pikk bussikujuline kere."},
+        {"n": 4, "at": [0.43, 0.61], "text": "Kere tagaosa tõuseb saba poole."},
+        {"n": 5, "at": [0.61, 0.68], "text": "Kahekordsed rattad: üks paar nina all, kaks paari kere all."}
+      ],
+      "tail": [
+        {"n": 6, "at": [0.185, 0.3], "text": "Suur viie labaga rootor saba paremal küljel."}
+      ],
+      "source": "TC 3-01.80 Visual Aircraft Recognition (U.S. Army, 2017), G-23"
+    },
+    "Ansat": {
+      "kind": "weft",
+      "photo": "Helicopter_-_MAKS_2009.jpg",
+      "wings": [
+        {"n": 1, "at": [0.77, 0.11], "text": "Nelja labaga rootor."}
+      ],
+      "engine": [
+        {"n": 2, "at": [0.325, 0.26], "text": "Kaks mootorit kere peal, väljalasketorud taga."}
+      ],
+      "fuselage": [
+        {"n": 3, "at": [0.8, 0.37], "text": "Väike ümar kere, suured esiaknad."},
+        {"n": 4, "at": [0.488, 0.476], "text": "Kere küljel suured nelinurksed aknad."},
+        {"n": 5, "at": [0.83, 0.83], "text": "Üks ratas nina all, kaks kere tagaosas."}
+      ],
+      "tail": [
+        {"n": 6, "at": [0.072, 0.64], "text": "Saba külgedel kaks kiilu."}
       ]
     }
   }
