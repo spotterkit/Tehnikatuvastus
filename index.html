@@ -4252,8 +4252,22 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(queueWhatFi
 // "X alusplatvormi kasutavad": äpis olemas (cat + pildid) → klikitav, avab selle mudeli pildid; muidu tekst.
 function renderWhatRelated(entry, record){
   const groups = Array.isArray(record.related) ? record.related.filter(g => g && Array.isArray(g.models) && g.models.length) : [];
-  if(!groups.length) return null;
+  // "platform": moderniseeritud versiooni alusplatvorm – link avab kohe selle analüüsi.
+  const platform = record.platform ? entryByCat(record.platform) : null;
+  if(!groups.length && !platform) return null;
   const wrap = document.createDocumentFragment();
+  if(platform){
+    const box = el('div', 'what-related'), list = el('div', 'what-rel-list'), b = el('span', 'what-rel is-link', platform.label);
+    b.setAttribute('role', 'button');
+    b.setAttribute('tabindex', '0');
+    b.title = 'Ava ' + platform.label + ' WHAT-analüüs';
+    const go = () => openModelGallery(platform, getWHAT(platform) ? 'what' : 'photos', {from: entry, fromTab: 'what'});
+    b.addEventListener('click', go);
+    b.addEventListener('keydown', ev => { if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); go(); } });
+    list.appendChild(b);
+    box.append(el('div', 'what-related-title', 'Alusplatvorm (avab WHAT-analüüsi):'), list);
+    wrap.appendChild(box);
+  }
   let anyText = false, anyLink = false;
   groups.forEach(g => {
     const box = el('div', 'what-related');
@@ -7849,7 +7863,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc180'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc181'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');
