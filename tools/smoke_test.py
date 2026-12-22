@@ -392,21 +392,24 @@ def main():
             # kataloogi filter
             p.click("#showModelListBtn"); p.wait_for_selector("#modelListContent .model-list-row")
             n_all = p.locator("#modelListContent .model-list-row").count()
-            want = ev("""() => CATEGORIES.filter(e => e.files && e.files.length && !NON_MACHINE_GROUPS.has(e.group) && productionStatusOf(e).includes('stocks')).length""")
-            p.locator("#modelListStatus > summary").click()
-            p.locator("#modelListStatusOpts input[value='stocks']").check()
-            got = p.locator("#modelListContent .model-list-row").count()
-            check("filter: ainult valitud seisuga mudelid", got == want and (want > 0 or got == 0), f"{got} / {want}")
-            check("filter on märgitud", ev("() => document.getElementById('modelListStatus').classList.contains('is-on')"))
-            boxes = p.locator("#modelListStatusOpts input")
-            for i in range(boxes.count()):
-                boxes.nth(i).check()
-            n_mix = p.locator("#modelListContent .model-list-row").count()
-            n_nonmachine = ev("() => CATEGORIES.filter(e => e.files && e.files.length && NON_MACHINE_GROUPS.has(e.group)).length")
-            check("filter: kõik seisud + Teadmata = kõik masinad (auastmed, väeliigid, relvad, miinid välja)", n_mix == n_all - n_nonmachine, f"{n_mix} / {n_all} − {n_nonmachine}")
-            for i in range(boxes.count()):
-                boxes.nth(i).uncheck()
-            check("filter maha: kõik mudelid", p.locator("#modelListContent .model-list-row").count() == n_all)
+            if not ev("() => SHOW_STATUS_FILTER"):
+                check("tootmisseisu filter on peidus", not p.is_visible("#modelListStatus"))
+            else:
+                want = ev("""() => CATEGORIES.filter(e => e.files && e.files.length && !NON_MACHINE_GROUPS.has(e.group) && productionStatusOf(e).includes('stocks')).length""")
+                p.locator("#modelListStatus > summary").click()
+                p.locator("#modelListStatusOpts input[value='stocks']").check()
+                got = p.locator("#modelListContent .model-list-row").count()
+                check("filter: ainult valitud seisuga mudelid", got == want and (want > 0 or got == 0), f"{got} / {want}")
+                check("filter on märgitud", ev("() => document.getElementById('modelListStatus').classList.contains('is-on')"))
+                boxes = p.locator("#modelListStatusOpts input")
+                for i in range(boxes.count()):
+                    boxes.nth(i).check()
+                n_mix = p.locator("#modelListContent .model-list-row").count()
+                n_nonmachine = ev("() => CATEGORIES.filter(e => e.files && e.files.length && NON_MACHINE_GROUPS.has(e.group)).length")
+                check("filter: kõik seisud + Teadmata = kõik masinad (auastmed, väeliigid, relvad, miinid välja)", n_mix == n_all - n_nonmachine, f"{n_mix} / {n_all} − {n_nonmachine}")
+                for i in range(boxes.count()):
+                    boxes.nth(i).uncheck()
+                check("filter maha: kõik mudelid", p.locator("#modelListContent .model-list-row").count() == n_all)
             p.click("#listBackBtn")
             # sama nimi ja liik → üks kord (Pontoonsillapark)
             a = ev("""() => { const e = CATEGORIES.find(x => x.cat === 'Pontoonsillapark'); if(!e) return null;
