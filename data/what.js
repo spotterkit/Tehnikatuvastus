@@ -1126,8 +1126,8 @@ window.WHAT_DATA = {
       ],
       "turret": [
         {"n": 4, "at": [0.598, 0.338], "text": "BTR-82A ühekohaline torn, BMP-1 tornist palju kõrgem."},
-        {"n": 5, "at": [0.682, 0.264], "text": "Kahuri külgedel kõrged nurgelised soomuskatted, parempoolses 7,62 mm kuulipilduja."},
-        {"n": 6, "at": [0.598, 0.19], "text": "Suitsugranaadiheitjad kahel pool kahurit."}
+        {"n": 5, "at": [0.652, 0.308], "text": "Kahuri külgedel kõrged nurgelised soomuskatted, parempoolses 7,62 mm kuulipilduja."},
+        {"n": 6, "at": [0.592, 0.207], "text": "Suitsugranaadiheitjad kahel pool kahurit."}
       ],
       "source": "Tank Encyclopedia: BMP-1AM; GlobalSecurity: BMP-1AM Basurmanin"
     },
