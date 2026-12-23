@@ -3,6 +3,7 @@
 // "note" = üldmärkus masina kohta. "related" = alusplatvormi kasutavad mudelid; "cat" olemas → klikitav.
 // "base": "<cat>" = variant kasutab alusmudeli WHAT-analüüsi (pilt + W/H/A/T); oma read lisanduvad lõppu.
 // "kind": "weft" = lennukid ja kopterid: veerud wings / engine / fuselage / tail, äpis nimetus WEFT.
+// "kind": "ship" = laevad: veerud hull / deck / masts / armament, äpis nimetus „Tunnused“ (tähelühendit pole).
 // "plane": true = lennuk: tiibade veeru pealkiri on "tiivad" (kopteril "rootor ja tiivad"). Rida ilma "n"-ita = tunnus, mida fotol pole näha.
 // "photo": mudeli foto failinimi (sama mis categories.js-is); numbrid joonistab äpp: rea "at": [x, y] = koht pildil 0–1 (vasakult, ülalt).
 // "photo2": teine foto (tavaliselt tagantvaade), näidatakse esimese all; numbrid "at2". Mitu kohta: "at": [[x, y], [x, y]].
@@ -12,7 +13,7 @@
 // "draft": true = mustand (kuvatakse kollase märkega "kontrollimata").
 // Pilt on lokaalne ja kuulub offline-assets.json-i. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.WHAT_DATA = {
-  "version": 21,
+  "version": 22,
   "models": {
     "T-62": {
       "photo": "ParkPatriot2015part1-64-X3.jpg", "crop": [0.02, 0, 1, 0.95],
@@ -2455,6 +2456,469 @@ window.WHAT_DATA = {
         {"n": 6, "at": [0.792, 0.438], "text": "Üks kiil, sabatiivad kere küljes."}
       ],
       "source": "GlobalSecurity: Tu-214R; Aircraft Recognition Guide: Tu-204/Tu-214; Eurasian Times: Tu-214R"
+    },
+    "Steregushchiy klass": {
+      "kind": "ship",
+      "photo": "10-YearAnniversary2018-02.jpg",
+      "hull": [
+        {
+          "n": 1,
+          "at": [
+            0.82,
+            0.437
+          ],
+          "text": "Ahtris lahtine kopteriplatvorm."
+        }
+      ],
+      "deck": [
+        {
+          "n": 2,
+          "at": [
+            0.583,
+            0.525
+          ],
+          "text": "Pikk ühes tükis tekiehitis ulatub pardast pardani, küljed on siledad ja kaldu."
+        },
+        {
+          "n": 3,
+          "at": [
+            0.72,
+            0.4
+          ],
+          "text": "Kopteriplatvormi ees kopteriangaar."
+        }
+      ],
+      "masts": [
+        {
+          "n": 4,
+          "at": [
+            0.53,
+            0.345
+          ],
+          "text": "Kaptenisilla taga kõrge kandiline mast, mille tipus on ümar radarikate."
+        },
+        {
+          "n": 5,
+          "at": [
+            0.646,
+            0.35
+          ],
+          "text": "Ahtri pool teine, väiksem mast (uuematel laevadel puudub)."
+        }
+      ],
+      "armament": [
+        {
+          "n": 6,
+          "at": [
+            0.325,
+            0.575
+          ],
+          "text": "Vööris 100 mm kahur A-190 nurgelises tornis."
+        },
+        {
+          "n": 7,
+          "at": [
+            0.41,
+            0.54
+          ],
+          "text": "Kahuri ja kaptenisilla vahel klassi esimesel laeval lähitõrjekompleks Kashtan, teistel õhutõrjerakettide Redut vertikaalstardiseade."
+        }
+      ],
+      "source": "Wikipedia: Steregushchiy-class corvette, Gremyashchiy-class corvette; Military Factory: Steregushchiy (530); VVS Modelling: Pr.20380"
+    },
+    "Tarantul klass": {
+      "kind": "ship",
+      "photo": "Zarechny_%28parade%29.jpg",
+      "hull": [
+        {
+          "n": 1,
+          "at": [
+            0.4,
+            0.765
+          ],
+          "text": "Ülatekk on vöörist ahtrini ilma astmeteta."
+        }
+      ],
+      "deck": [
+        {
+          "n": 2,
+          "at": [
+            0.46,
+            0.69
+          ],
+          "text": "Kitsas ja kõrge tekiehitis, kaptenisild kohe kahuri taga."
+        },
+        {
+          "n": 3,
+          "at": [
+            0.725,
+            0.81
+          ],
+          "text": "Ahtri pool eraldi madalam tekiehitis."
+        }
+      ],
+      "masts": [
+        {
+          "n": 4,
+          "at": [
+            0.44,
+            0.545
+          ],
+          "text": "Kaptenisilla peal suur kuplikujuline radarikate (mitte kõigil)."
+        },
+        {
+          "n": 5,
+          "at": [
+            0.545,
+            0.41
+          ],
+          "text": "Kaptenisilla taga kõrge kitsas sõrestikmast."
+        }
+      ],
+      "armament": [
+        {
+          "n": 6,
+          "at": [
+            0.65,
+            0.72
+          ],
+          "text": "Kummalgi pardal kaks suurt laevatõrjeraketi konteinerit üksteise peal (rakettidega Kh-35 laevadel väiksemad konteinerid)."
+        },
+        {
+          "n": 7,
+          "at": [
+            0.3,
+            0.68
+          ],
+          "text": "Vööris 76 mm kahur AK-176."
+        },
+        {
+          "n": 8,
+          "at": [
+            0.742,
+            0.725
+          ],
+          "text": "Tagumise tekiehitise peal kaks kuuetorulist 30 mm kahurit AK-630 (mõnel lähitõrjekompleks Kashtan)."
+        }
+      ],
+      "source": "Wikipedia: Tarantul-class corvette; Naval Encyclopedia: Tarantul class; TRISA WEG 2011, Vol. 3"
+    },
+    "Uragan/Karakurt klass": {
+      "kind": "ship",
+      "photo": "images/ships/karakurt_01.png",
+      "hull": [
+        {
+          "n": 1,
+          "at": [
+            0.115,
+            0.305
+          ],
+          "text": "Ahtris lühike lahtine tekk."
+        }
+      ],
+      "deck": [
+        {
+          "n": 2,
+          "at": [
+            0.4,
+            0.47
+          ],
+          "text": "Ühes tükis tekiehitis ulatub pardast pardani, küljed on kaldu."
+        },
+        {
+          "n": 3,
+          "at": [
+            0.575,
+            0.545
+          ],
+          "text": "Tekiehitise esisein on tugevalt kaldu."
+        }
+      ],
+      "masts": [
+        {
+          "n": 4,
+          "at": [
+            0.495,
+            0.355
+          ],
+          "text": "Kaptenisilla taga üks mast, selle ees suur ümar radarikate."
+        },
+        {
+          "n": 5,
+          "at": [
+            0.55,
+            0.41
+          ],
+          "text": "Kaptenisilla peal väiksem ümar radarikate."
+        }
+      ],
+      "armament": [
+        {
+          "n": 6,
+          "at": [
+            0.655,
+            0.63
+          ],
+          "text": "Vööris 76 mm kahur AK-176MA nurgelises tornis."
+        },
+        {
+          "n": 7,
+          "at": [
+            0.385,
+            0.385
+          ],
+          "text": "Kaptenisilla taga tekiehitise sees rakettide Kalibr vertikaalstardiseade."
+        },
+        {
+          "n": 8,
+          "at": [
+            0.245,
+            0.345
+          ],
+          "text": "Ahtri pool klassi kahel esimesel laeval kaks kuuetorulist 30 mm kahurit AK-630, teistel üks õhutõrjekompleks Pantsir-M."
+        }
+      ],
+      "source": "Wikipedia: Karakurt-class corvette; Army Recognition: Project 22800"
+    },
+    "Nanuchka klass": {
+      "kind": "ship",
+      "photo": "Пассат_570.jpg",
+      "hull": [
+        {
+          "n": 1,
+          "at": [
+            0.617,
+            0.815
+          ],
+          "text": "Kere on pikkuse suhtes lai (59 × 12,6 m)."
+        }
+      ],
+      "deck": [
+        {
+          "n": 2,
+          "at": [
+            0.572,
+            0.605
+          ],
+          "text": "Kaptenisild laeva keskosas, raketikonteineritest kõrgemal."
+        },
+        {
+          "n": 3,
+          "at": [
+            0.39,
+            0.745
+          ],
+          "text": "Tekiehitise ahtripoolne osa on pikk ja madal."
+        }
+      ],
+      "masts": [
+        {
+          "n": 4,
+          "at": [
+            0.58,
+            0.51
+          ],
+          "text": "Kaptenisilla peal suur kuplikujuline radarikate."
+        },
+        {
+          "n": 5,
+          "at": [
+            0.458,
+            0.53
+          ],
+          "text": "Kaptenisilla taga lai sõrestikmast."
+        }
+      ],
+      "armament": [
+        {
+          "n": 6,
+          "at": [
+            0.59,
+            0.7
+          ],
+          "text": "Kummalgi pardal kolm suurt laevatõrjeraketi konteinerit (rakettidega Kh-35 laevadel väiksemad konteinerid)."
+        },
+        {
+          "n": 7,
+          "at": [
+            0.135,
+            0.795
+          ],
+          "text": "Kahur on ahtris, mitte vööris: 76 mm AK-176, vanematel laevadel 57 mm kaksikkahur AK-257."
+        },
+        {
+          "n": 8,
+          "at": [
+            0.225,
+            0.75
+          ],
+          "text": "Kahuri ees kuuetoruline 30 mm kahur AK-630 (vanematel laevadel puudub)."
+        },
+        {
+          "n": 9,
+          "at": [
+            0.7,
+            0.74
+          ],
+          "text": "Vööris õhutõrjerakettide Osa-M laskeseade, mis tõuseb teki alt välja."
+        }
+      ],
+      "source": "Wikipedia: Nanuchka-class corvette; Naval Encyclopedia: Nanuchka class; TRISA WEG 2011, Vol. 3"
+    },
+    "Buyan-M klass": {
+      "kind": "ship",
+      "photo": "«Великий_Устюг».jpg",
+      "hull": [
+        {
+          "n": 1,
+          "at": [
+            0.872,
+            0.535
+          ],
+          "text": "Ahter on madal, tekk laskub ahtri suunas astmeliselt."
+        }
+      ],
+      "deck": [
+        {
+          "n": 2,
+          "at": [
+            0.56,
+            0.49
+          ],
+          "text": "Pikk ühes tükis tekiehitis ulatub pardast pardani, küljed on siledad ja kaldu."
+        },
+        {
+          "n": 3,
+          "at": [
+            0.395,
+            0.43
+          ],
+          "text": "Kaptenisild kohe kahuri taga."
+        }
+      ],
+      "masts": [
+        {
+          "n": 4,
+          "at": [
+            0.497,
+            0.34
+          ],
+          "text": "Kaptenisilla peal üks kaldus mast, mille tipus on suur ümar radarikate."
+        },
+        {
+          "n": 5,
+          "at": [
+            0.453,
+            0.405
+          ],
+          "text": "Masti ees väiksem ümar radarikate."
+        }
+      ],
+      "armament": [
+        {
+          "n": 6,
+          "at": [
+            0.3,
+            0.505
+          ],
+          "text": "Vööris 100 mm kahur A-190 nurgelises tornis."
+        },
+        {
+          "n": 7,
+          "at": [
+            0.8,
+            0.51
+          ],
+          "text": "Ahtri pool 30 mm kahur AK-630M2: kaks kuuetorulist kahurit üksteise kohal."
+        },
+        {
+          "text": "Rakettide Kalibr vertikaalstardiseade on tekiehitise sees, küljelt pole seda näha."
+        }
+      ],
+      "source": "Wikipedia: Buyan-M-class corvette"
+    },
+    "Neustrashimyy klass": {
+      "kind": "ship",
+      "photo": "RFS_Neustrashimy_%28FF_712%29.jpg",
+      "hull": [
+        {
+          "n": 1,
+          "at": [
+            0.085,
+            0.745
+          ],
+          "text": "Ahter on madal, ahtris kopteriplatvorm."
+        },
+        {
+          "n": 2,
+          "at": [
+            0.9,
+            0.76
+          ],
+          "text": "Pikk kere, kõrge vöör ulatub kaugele ette."
+        }
+      ],
+      "deck": [
+        {
+          "n": 3,
+          "at": [
+            0.41,
+            0.725
+          ],
+          "text": "Kaks eraldi tekiehitist, nende vahel selge vahe."
+        },
+        {
+          "n": 4,
+          "at": [
+            0.235,
+            0.725
+          ],
+          "text": "Tagumises tekiehitises kopteriangaar."
+        }
+      ],
+      "masts": [
+        {
+          "n": 5,
+          "at": [
+            0.357,
+            0.6
+          ],
+          "text": "Tagumine mast on kõrgem: sõrestikmast, mille tipus on suur kandiline radariantenn."
+        },
+        {
+          "n": 6,
+          "at": [
+            0.505,
+            0.625
+          ],
+          "text": "Eesmine mast kaptenisilla taga on madalam."
+        }
+      ],
+      "armament": [
+        {
+          "n": 7,
+          "at": [
+            0.755,
+            0.755
+          ],
+          "text": "Vööris 100 mm kahur ümaras tornis."
+        },
+        {
+          "n": 8,
+          "at": [
+            0.655,
+            0.75
+          ],
+          "text": "Kaptenisilla ees 12-toruline allveelaevatõrje raketiheitja RBU-6000."
+        },
+        {
+          "text": "Kahuri taga teki sees õhutõrjerakettide SA-N-9 vertikaalstardiseade (ümarad kaaned)."
+        },
+        {
+          "text": "Laeval Yaroslav Mudry on ka laevatõrjerakettide Kh-35 konteinerid."
+        }
+      ],
+      "source": "Wikipedia: Neustrashimy-class frigate; Military Factory: Neustrashimyy; Naval Encyclopedia: Project 11540"
     }
   }
 };
