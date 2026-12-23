@@ -783,7 +783,7 @@ def main():
                 const WEN = new Set(Object.values(T.whatText || {}).map(x => x.replace(/\\s+/g, ' ').trim()));
                 const what = [];
                 for(const cat in WHAT_DATA.models){ const m = WHAT_DATA.models[cat];
-                  const rows = [m.note, ...['wheels', 'hull', 'armament', 'turret', 'wings', 'engine', 'fuselage', 'tail'].flatMap(p => (m[p] || []).map(r => r && r.text)), ...(m.related || []).map(g => g && g.label)];
+                  const rows = [m.note, ...['wheels', 'hull', 'armament', 'turret', 'wings', 'engine', 'fuselage', 'tail', 'deck', 'masts'].flatMap(p => (m[p] || []).map(r => r && r.text)), ...(m.related || []).map(g => g && g.label)];
                   rows.forEach(v => { if(typeof v === 'string' && v.trim() && !WEN.has(v.replace(/\\s+/g, ' ').trim())) what.push(cat + ': ' + v.slice(0, 60)); }); }
                 out['WHAT'] = what;
                 const SEN = new Set(Object.values(T.symbols || {}));
