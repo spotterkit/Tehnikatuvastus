@@ -9,7 +9,7 @@
 // "draft": true = mustand (kuvatakse kollase märkega "kontrollimata").
 // Pilt on lokaalne ja kuulub offline-assets.json-i. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.WHAT_DATA = {
-  "version": 16,
+  "version": 17,
   "models": {
     "T-62": {
       "image": "images/what/T-62_what.webp",
@@ -1481,7 +1481,7 @@ window.WHAT_DATA = {
       ],
       "hull": [
         {"n": 2, "at": [0.156, 0.658], "text": "MT-LBu kere: kõrge, esiosa lame."},
-        {"n": 3, "at": [0.794, 0.692], "text": "Kere taga suur kandiline kast."}
+        {"n": 3, "at": [0.794, 0.692], "text": "Kere taga suur luuk (fotol avatud)."}
       ],
       "armament": [
         {"text": "Puudub."}
@@ -1489,8 +1489,7 @@ window.WHAT_DATA = {
       "turret": [
         {"n": 4, "at": [0.456, 0.503], "text": "Kere peal pikk pööratav platvorm radariga."},
         {"n": 5, "at": [0.617, 0.25], "text": "Suur kandiline ribiline plaatantenn, kere tagaosas püsti."},
-        {"n": 6, "at": [0.653, 0.072], "text": "Antenni ülaservas kaks ümarat seadet kõrvuti."},
-        {"n": 7, "at": [0.322, 0.417], "text": "Platvormi esiotsas väike püstine kast."}
+        {"n": 6, "at": [0.653, 0.072], "text": "Antenni ülaservas kaks ümarat seadet kõrvuti."}
       ],
       "source": "U.S. Army ODIN: Zoopark-1; Wikipedia: Zoopark-1"
     },
@@ -1658,7 +1657,7 @@ window.WHAT_DATA = {
         {"n": 2, "at": [0.275, 0.447], "text": "Lühike ja lame kabiin, mootor kabiini all."},
         {"n": 3, "at": [0.8, 0.376], "text": "Kabiini taga kandiline furgoon."},
         {"n": 4, "at": [0.85, 0.308], "text": "Furgooni küljel väike aken."},
-        {"n": 5, "at": [0.365, 0.097], "text": "Kabiini taga „seenekujuline“ toru."}
+        {"n": 5, "at": [0.365, 0.148], "text": "Furgooni katusel ees „seenekujuline“ õhuvõtt."}
       ],
       "armament": [
         {"text": "Puudub."}
