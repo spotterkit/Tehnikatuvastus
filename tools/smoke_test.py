@@ -299,6 +299,24 @@ def main():
             p.keyboard.press("Escape")
             check("suurendusest väljudes on galeriis uus mudel", p.text_content("#modelGalleryTitle") == order[2]
                   and not ev("() => lbOpen"))
+            # TTA / WHAT vaates jäetakse vahele mudelid, millel seda vahekaarti pole (kogu ring, mõlemas suunas)
+            for tab, fn in (("tta", "getTTA"), ("what", "getWHAT")):
+                for key, d in (("mgModelDown", 1), ("mgModelUp", -1)):
+                    bad = ev("""([tab, fn, btn, d]) => {
+                        const want = modelListOrder('').filter(fn === 'getTTA' ? getTTA : getWHAT);
+                        const back = galleryCurrent;
+                        openModelGallery(want[0], tab);
+                        let bad = 0;
+                        for(let i = 1; i <= want.length; i++){
+                            document.getElementById(btn).click();
+                            const w = want[(((d * i) % want.length) + want.length) % want.length];
+                            if(galleryCurrent !== w || currentGalleryTab() !== tab) bad++;
+                        }
+                        openModelGallery(back, 'photos');
+                        return want.length > 1 ? bad : -1;
+                    }""", [tab, fn, key, d])
+                    check(f"{tab} vaates {'↓' if d > 0 else '↑'} jääb samale vahekaardile", bad == 0, str(bad))
+            p.wait_for_function("() => [...document.querySelectorAll('#modelGalleryGrid img')].some(i => i.complete && i.naturalWidth)")
             # võrdlus otse suurendusest („Võrdle:“ otsing ribal)
             p.click("#modelGalleryGrid img >> nth=0")
             p.wait_for_selector("#lbImg.ready")
