@@ -714,6 +714,9 @@ if(/^#test(10|25|50)?$/i.test(location.hash || '')){
   .what-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start;}
   .what-figure{margin:0;background:#0a0c07;border:1px solid var(--line);}
   .what-figure img{display:block;width:100%;height:auto;cursor:zoom-in;}
+  .what-shot{position:relative;overflow:hidden;}
+  .what-shot + .what-shot{border-top:2px solid var(--line);}
+  .what-figure .what-shot img{position:absolute;max-width:none;}
   .what-figure-state{padding:40px 12px;text-align:center;font-size:12px;color:var(--bone-dim);}
   .what-figure-src{padding:5px 8px;font-size:10px;color:var(--bone-dim);}
   .what-figure-src a{color:var(--bone-dim);}
@@ -779,9 +782,12 @@ if(/^#test(10|25|50)?$/i.test(location.hash || '')){
   .what-panel.is-fit .what-rel-hint{display:none;}
   .what-panel.is-fit .data-sources{margin-top:8px;padding-top:6px;}
   .what-panel.what-compare.is-fit .wcmp-img{padding:6px 0 0;}
-  .what-panel.what-compare.is-fit .what-figure{width:fit-content;}
+  .what-panel.what-compare.is-fit .what-figure{width:fit-content;position:relative;}
   .what-panel.what-compare.is-fit .what-figure img{width:auto;max-width:100%;max-height:var(--wimg);}
+  .what-panel.what-compare.is-fit .what-figure:has(.what-shot){width:min(100%,calc(var(--wimg)*var(--ar,1.5)));}
+  .what-panel.what-compare.is-fit .what-figure .what-shot img{max-width:none;max-height:none;}
   .what-panel.what-compare.is-fit .what-figure-src{position:absolute;right:0;bottom:0;height:auto;padding:1px 6px;line-height:15px;font-size:9px;background:rgba(10,12,7,.65);z-index:3;}
+  .what-panel.what-compare.is-fit .what-figure .what-shot + .what-shot ~ .what-figure-src{position:static;}
   .what-panel.what-compare.is-fit .wcmp-sec{margin-top:calc(8px*var(--wf)) !important;}
   .what-panel.what-compare.is-fit .wcmp-head{padding-bottom:4px;}
   .what-panel.what-compare.is-fit .wcmp-type{display:inline;margin-left:8px;}
@@ -2250,14 +2256,26 @@ function syncImgDots(img){
   });
   ov.setAttribute('viewBox', '0 0 ' + bw + ' ' + bh);
   // Number: must kiri kollasel kumal nagu WHAT-piltidel.
-  const fs = Math.max(11, Math.min(24, bw * k * .036)) / k;
+  // Kärbitud fotol (WHAT-kaart, _crop) arvestatakse ainult nähtavat osa.
+  const cr = img._crop || [0, 0, 1, 1], vw = bw * (cr[2] - cr[0]);
+  const fs = Math.max(11, Math.min(24, vw * k * .036)) / k;
   Array.from(ov.children).forEach((g, i) => {
     const d = dots[i], t = g.lastChild;
+    if(d.inset){
+      const w = d.inset.w * bw, h = w / (g._ar || .6), x = d.inset.at[0] * bw - w / 2, y = d.inset.at[1] * bh - h / 2;
+      const ln = g.childNodes[0], fr = g.childNodes[1], im = g.childNodes[2], b = Math.max(1, vw * .003);
+      if(d.inset.to){
+        ln.setAttribute('x1', x + w / 2); ln.setAttribute('y1', y + h / 2);
+        ln.setAttribute('x2', d.inset.to[0] * bw); ln.setAttribute('y2', d.inset.to[1] * bh); ln.setAttribute('stroke-width', b);
+      }
+      [[fr, b], [im, 0]].forEach(([e, m]) => { e.setAttribute('x', x - m); e.setAttribute('y', y - m); e.setAttribute('width', w + 2 * m); e.setAttribute('height', h + 2 * m); });
+      return;
+    }
     if(d.title){
-      const ts = bw * .075;
+      const ts = vw * .075;
       t.setAttribute('font-size', ts); t.setAttribute('stroke-width', ts * .05);
       t.style.filter = 'drop-shadow(0 0 ' + ts * .06 + 'px #000)';
-      t.setAttribute('x', bw * .018); t.setAttribute('y', d.bottom ? bh - ts * .35 : ts * .98);
+      t.setAttribute('x', bw * cr[0] + vw * .018); t.setAttribute('y', d.bottom ? bh * cr[3] - ts * .35 : bh * cr[1] + ts * .98);
       return;
     }
     const w = fs * (.62 * String(d.n).length + .55), h = fs * 1.3, c = g.firstChild;
@@ -2286,6 +2304,18 @@ function setImgDots(img, dots){
   ov.textContent = '';
   img._dots.forEach(d => {
     const g = document.createElementNS(SVG_NS, 'g'), t = document.createElementNS(SVG_NS, 'text');
+    if(d.inset){   // väike suurendatud lisapilt valges raamis, joon viib õige kohani fotol
+      const ln = document.createElementNS(SVG_NS, 'line'), fr = document.createElementNS(SVG_NS, 'rect'), im = document.createElementNS(SVG_NS, 'image');
+      ln.setAttribute('stroke', '#e02020'); fr.setAttribute('fill', '#fff');
+      const src = './' + String(d.inset.image).replace(/^\.\//, '');
+      im.setAttribute('href', src);
+      const probe = new Image();
+      probe.onload = () => { g._ar = probe.naturalWidth / probe.naturalHeight; syncImgDots(img); };
+      probe.onerror = () => { g.style.display = 'none'; };
+      probe.src = src;
+      g.append(ln, fr, im); ov.appendChild(g);
+      return;
+    }
     if(d.title){
       t.setAttribute('class', 'img-dots-title'); t.setAttribute('fill', '#fff'); t.setAttribute('stroke', '#333');
       t.textContent = d.title;
@@ -4087,22 +4117,56 @@ function makeWhatFigure(entry, record){
     return fig;
   }
   // "photo": mudeli enda foto (Commonsi failinimi või images/...), mille peale joonistab äpp numbrid (read, millel on "at").
-  const state = el('div', 'what-figure-state', 'Laen pilti...');
-  fig.appendChild(state);
-  const dots = whatColumns(record).flatMap(([k]) => (record[k] || []).filter(it => Array.isArray(it.at)).map(it => ({n: it.n, at: it.at})));
-  // Mudeli nimi pildil nagu WHAT-piltidel; "titleAt": "bottom" = all vasakul, kui üleval jääks see masina peale.
-  if(dots.length) dots.unshift({title: imgLabel, bottom: record.titleAt === 'bottom'});
-  fetchSpecificFile(record.photo).then(info => {
-    if(!info || !info.url) throw new Error('Pildi URL-i ei saadud');
-    img._srcInfo = info;
-    img._dotData = dots;   // suurendus ja täisekraanivõrdlus võtavad numbrid siit
-    img.onload = () => { state.remove(); setImgDots(img, dots); queueWhatFit(); };
-    fig.insertBefore(img, state);
-    const cap = el('figcaption', 'what-figure-src');
-    cap.appendChild(sourceLinkLine(info));
-    fig.appendChild(cap);
-    img.src = info.url;
-  }).catch(drop);
+  // "photo2": teine foto (nt tagantvaade) esimese all, numbrid "at2". "crop"/"crop2" = kaardil nähtav osa fotost.
+  const shots = [['photo', 'at', 'crop'], ['photo2', 'at2', 'crop2']].filter(([f]) => record[f]);
+  const cap = el('figcaption', 'what-figure-src');
+  const setAr = () => {   // kogu joonise laiuse ja kõrguse suhe (fotod üksteise all)
+    const h = Array.from(fig.querySelectorAll('.what-shot')).reduce((sum, x) => sum + 1 / (x._ar || 1.5), 0);
+    if(h){ fig._ar = 1 / h; fig.style.setProperty('--ar', fig._ar.toFixed(4)); }
+  };
+  shots.forEach(([fKey, atKey, cropKey], i) => {
+    const im = i ? img.cloneNode(false) : img;
+    if(i){
+      im.addEventListener('click', () => openLightbox(im));
+      im.addEventListener('keydown', ev => { if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); openLightbox(im); } });
+    }
+    const shot = el('div', 'what-shot'), state = el('div', 'what-figure-state', 'Laen pilti...');
+    shot.appendChild(state);
+    fig.appendChild(shot);
+    const crop = Array.isArray(record[cropKey]) ? record[cropKey] : [0, 0, 1, 1];
+    const cw = crop[2] - crop[0], ch = crop[3] - crop[1];
+    // "at": [x, y] või mitu kohta [[x, y], [x, y]].
+    const dots = whatColumns(record).flatMap(([k]) => (record[k] || []).filter(it => Array.isArray(it[atKey]))
+      .flatMap(it => (Array.isArray(it[atKey][0]) ? it[atKey] : [it[atKey]]).map(at => ({n: it.n, at}))));
+    if(!i && record.inset) dots.unshift({inset: record.inset});
+    // Mudeli nimi pildil nagu WHAT-piltidel; "titleAt": "bottom" = all vasakul, kui üleval jääks see masina peale.
+    if(!i && dots.length) dots.unshift({title: imgLabel, bottom: record.titleAt === 'bottom'});
+    const dropShot = () => { shot.remove(); if(!fig.querySelector('.what-shot')) drop(); else { setAr(); queueWhatFit(); } };
+    im.onerror = dropShot;
+    fetchSpecificFile(record[fKey]).then(info => {
+      if(!info || !info.url) throw new Error('Pildi URL-i ei saadud');
+      im._srcInfo = info;
+      im._dotData = dots;   // suurendus ja täisekraanivõrdlus võtavad numbrid siit
+      im._crop = crop;
+      im.onload = () => {
+        state.remove();
+        shot._ar = im.naturalWidth * cw / (im.naturalHeight * ch);
+        shot.style.aspectRatio = String(shot._ar);
+        im.style.width = 100 / cw + '%'; im.style.left = -100 * crop[0] / cw + '%'; im.style.top = -100 * crop[1] / ch + '%';
+        setAr(); setImgDots(im, dots); queueWhatFit();
+      };
+      shot.insertBefore(im, state);
+      const line = sourceLinkLine(info);
+      if(cap.childNodes.length && line.firstChild){   // teine foto: sõna „Allikas“ ei korrata
+        const w = line.firstChild;
+        if(w.nodeType === 3) w.data = w.data.replace(/^Allikas:\s*/, '');
+        cap.append(' · ');
+      }
+      cap.appendChild(line);
+      if(!cap.parentNode) fig.appendChild(cap);
+      im.src = info.url;
+    }).catch(dropShot);
+  });
   return fig;
 }
 
@@ -4225,7 +4289,7 @@ function fitWhatPanel(){
   const side = panel.querySelector('.what-side'), fig = panel.querySelector('.what-figure');
   if(!side){ whatFitClear(panel); return; }
   const im = fig && fig.querySelector('img');
-  const ar = im && im.naturalWidth ? im.naturalWidth / im.naturalHeight : (fig && fig.querySelector('.what-figure-state') ? 1.5 : 1);
+  const ar = fig && fig._ar ? fig._ar : im && im.naturalWidth ? im.naturalWidth / im.naturalHeight : (fig && fig.querySelector('.what-figure-state') ? 1.5 : 1);
   const cap = fig && (fig.querySelector('figcaption') || fig.querySelector('.what-figure-state')) ? 26 : 0;
   const wide = W >= 640 && W > H * 1.05;
   panel.classList.add(wide ? 'is-wide' : 'is-stack');
@@ -7594,6 +7658,7 @@ window.addEventListener('hashchange', startFromHash);
       if(!all && e.group !== select.value) continue;
       const w = (typeof WHAT_MODELS !== 'undefined') && WHAT_MODELS[e.cat];
       if(w && w.image) addLocal(w.image, e.label + ' (WHAT)');
+      if(w && w.inset) addLocal(w.inset.image, e.label + ' (WHAT)');
       for(const f of (e.files || [])){
         if(typeof f !== 'string') continue;
         const t = f.trim();
@@ -7864,7 +7929,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc189'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc190'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');
