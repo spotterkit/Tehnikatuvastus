@@ -9,7 +9,7 @@
 // "draft": true = mustand (kuvatakse kollase märkega "kontrollimata").
 // Pilt on lokaalne ja kuulub offline-assets.json-i. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.WHAT_DATA = {
-  "version": 17,
+  "version": 18,
   "models": {
     "T-62": {
       "image": "images/what/T-62_what.webp",
@@ -1666,6 +1666,219 @@ window.WHAT_DATA = {
         {"text": "Puudub."}
       ],
       "source": "Weapons Systems of the Former USSR (GulfLINK); Valka.cz: 1V110"
+    },
+    "BAT-2": {
+      "photo": "OpenWater2017qualifying-44.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.65, 0.765], "text": "Seitse roomikuratast. Toestatud roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.317, 0.231], "text": "Ees väga suur kokkuklapitav sahk (fotol üles tõstetud)."},
+        {"n": 3, "at": [0.475, 0.525], "text": "Ees kinnine kabiin suurte akendega."},
+        {"n": 4, "at": [0.79, 0.4], "text": "Kabiini taga pikk kraana."}
+      ],
+      "armament": [
+        {"text": "Puudub."}
+      ],
+      "turret": [
+        {"text": "Torn puudub."}
+      ],
+      "source": "ODIN WEG: BAT-2; weaponsystems.net: MT-T"
+    },
+    "GMZ-3": {
+      "photo": "Engineering_Technologies_-_2012_%285-43%29.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.733, 0.726], "text": "Seitse roomikuratast. Toestatud roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.17, 0.31], "text": "Taga konveier, mis paneb miinid maapinnale või maasse (fotol üles tõstetud)."},
+        {"n": 3, "at": [0.72, 0.41], "text": "Kõrge ja kandiline kere, sirged küljed."},
+        {"n": 4, "at": [0.62, 0.375], "text": "Tagaosas külgedel suitsugranaadiheitjad, kolm kummalgi pool."},
+        {"text": "Nina ees sahk."}
+      ],
+      "armament": [
+        {"text": "Ülema kabiini peal 7,62 mm kuulipilduja (fotol pole)."}
+      ],
+      "turret": [
+        {"n": 5, "at": [0.455, 0.307], "text": "Taga paremal operaatori kõrgem kabiin, mis meenutab torni."},
+        {"text": "Ees vasakul ülema kõrgem kabiin."}
+      ],
+      "source": "Army Recognition: GMZ-3; ODIN WEG: GMZ-3"
+    },
+    "IMR-3": {
+      "platform": "T-90A",
+      "photo": "Army2016demo-100.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.667, 0.819], "text": "T-72/T-90 veermik: kuus „valuvelg“ roomikuratast, toestatud roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.342, 0.438], "text": "Ees suur kokkuklapitav sahk (fotol üles tõstetud)."},
+        {"n": 3, "at": [0.475, 0.637], "text": "Ees kummalgi pool miinitraali pikad hambad."}
+      ],
+      "armament": [
+        {"n": 4, "at": [0.417, 0.352], "text": "Kabiini peal kaugjuhitav 12,7 mm kuulipilduja."}
+      ],
+      "turret": [
+        {"n": 5, "at": [0.575, 0.525], "text": "Tankitorni asemel kõrge pööratav kabiin."},
+        {"n": 6, "at": [0.692, 0.375], "text": "Kabiini küljes pikk ja jäme teleskoopkraana."},
+        {"n": 7, "at": [0.817, 0.569], "text": "Kraana otsas kopp."}
+      ],
+      "source": "ODIN WEG: IMR-3; Wikipedia: IMR-2; Army Recognition: IMR-3M"
+    },
+    "IRM": {
+      "platform": "BMP-1",
+      "photo": "Army2016demo-103.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.617, 0.704], "text": "BMP-1 veermik, aga pikem: seitse roomikuratast. Toestatud roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.242, 0.584], "text": "Kere mõlemal küljel miiniotsija pikk vars, mis lastakse töö ajaks masina ette."},
+        {"n": 3, "at": [0.117, 0.546], "text": "Nina peal suur lainemurdja."},
+        {"n": 4, "at": [0.91, 0.507], "text": "Taga mõlemas nurgas rõngakujulise kattega sõukruvi."},
+        {"text": "Taga sõukruvide vahel raketid, mis aitavad kinnijäänud masina välja."}
+      ],
+      "armament": [
+        {"text": "7,62 mm kuulipilduja eesmises tornis."}
+      ],
+      "turret": [
+        {"n": 5, "at": [0.271, 0.443], "text": "Ees väike koonusekujuline torn."},
+        {"n": 6, "at": [0.392, 0.43], "text": "Selle taga teine, sama kõrge tornikujuline osa luugiga."}
+      ],
+      "source": "ODIN WEG: IRM"
+    },
+    "PTS-2": {
+      "photo": "PTS-2_-_RaceofHeroes-part2-35.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.613, 0.69], "text": "Seitse roomikuratast. Toestatud roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.175, 0.449], "text": "Paadikujuline kere, ees suur lainemurdja."},
+        {"n": 3, "at": [0.329, 0.43], "text": "Kinnine kabiin täiesti ees."},
+        {"n": 4, "at": [0.575, 0.462], "text": "Kabiini taga pikk lahtine veoruum, mida saab katta presendiga."},
+        {"n": 5, "at": [0.667, 0.565], "text": "Külgedel pikad rõhtsad ribid."},
+        {"n": 6, "at": [0.817, 0.706], "text": "Taga allalastav pealesõiduramp."}
+      ],
+      "armament": [
+        {"text": "Pearelv puudub."}
+      ],
+      "turret": [
+        {"text": "Torn puudub."}
+      ],
+      "source": "Wikipedia: PTS; weaponsystems.net: MT-T"
+    },
+    "UR-77": {
+      "platform": "MT-LBu",
+      "photo": "EngineerExercise2020-19.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.646, 0.877], "text": "MT-LBu veermik: seitse „lillemustriga“ roomikuratast, vabalt toetuv roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.79, 0.66], "text": "Madal kere, lauge esiosa (nagu 2S1-l)."}
+      ],
+      "armament": [
+        {"text": "Tulistab raketiga üle miinivälja kaks lõhkeainega täidetud voolikut, mille plahvatus teeb miinid kahjutuks."}
+      ],
+      "turret": [
+        {"n": 3, "at": [0.417, 0.225], "text": "Lai ja lapik kate, mis meenutab torni."},
+        {"n": 4, "at": [0.28, 0.206], "text": "Katte peal rest."},
+        {"n": 5, "at": [0.167, 0.487], "text": "Demineerimiseks tõuseb kate jämeda varre peal üles."}
+      ],
+      "source": "ODIN WEG: UR-77; Wikipedia: UR-77; Tanks Encyclopedia: UR-77"
+    },
+    "2S6 Tunguska": {
+      "photo": "2S6M1_Tunguska_M1_at_ARMY-2016.JPG",
+      "wheels": [
+        {"n": 1, "at": [0.656, 0.806], "text": "Kuus roomikuratast. Toestatud roomik."}
+      ],
+      "hull": [
+        {"text": "Madal ja lai kere, juht ees vasakul."}
+      ],
+      "armament": [
+        {"n": 2, "at": [0.344, 0.363], "text": "Kummalgi pool torni kahe toruga 30 mm automaatkahur."},
+        {"n": 3, "at": [0.28, 0.506], "text": "Kahurite all raketid torukujulistes konteinerites, neli kummalgi pool (vanimal versioonil kaks)."}
+      ],
+      "turret": [
+        {"n": 4, "at": [0.637, 0.493], "text": "Suur ja kõrge torn kere keskel."},
+        {"n": 5, "at": [0.31, 0.435], "text": "Torni ees ümmargune tulejuhtimisradar."},
+        {"n": 6, "at": [0.656, 0.285], "text": "Torni taga peal suur avastusradar, mida saab alla lasta."}
+      ],
+      "source": "ODIN WEG: 2S6M; Wikipedia: 2K22 Tunguska"
+    },
+    "SA-8B Gecko": {
+      "photo": "9K33M3_Osa-AKM_in_VDNKh.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.588, 0.793], "text": "Kolmeteljeline ratasmasin (6×6), suured rattad."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.708, 0.647], "text": "Pikk paadikujuline kere, külgedel rõhtsad ribid. Masin on ujuv."},
+        {"n": 3, "at": [0.2, 0.616], "text": "Madal kabiin täiesti ees, kaldus esiklaasid."}
+      ],
+      "armament": [
+        {"n": 4, "at": [0.667, 0.414], "text": "Kuus raketti ribilistes konteinerites, kolm kummalgi pool."},
+        {"text": "Vanimal Osal on neli lahtist raketti."}
+      ],
+      "turret": [
+        {"n": 5, "at": [0.367, 0.427], "text": "Ees keskel suur tulejuhtimisradar."},
+        {"n": 6, "at": [0.44, 0.375], "text": "Selle kummalgi pool väike ümmargune antenn."},
+        {"n": 7, "at": [0.62, 0.213], "text": "Kõige kõrgemal pöörlev avastusradar."}
+      ],
+      "source": "Wikipedia: 9K33 Osa"
+    },
+    "Tor": {
+      "photo": "Anti-AircraftExercise2019-11.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.588, 0.838], "text": "Seitse roomikuratast (kõige vanemal Toril kuus). Toestatud roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.141, 0.7], "text": "Kere esiosa kõrge, tagaosa madalam."}
+      ],
+      "armament": [
+        {"text": "Rakette pole väljast näha: need on püstiasendis torni sees, 8 tk (Tor-M2-l kuni 16)."}
+      ],
+      "turret": [
+        {"n": 3, "at": [0.533, 0.494], "text": "Väga suur ja kõrge kandiline torn."},
+        {"n": 4, "at": [0.283, 0.388], "text": "Torni ees suur lapik tulejuhtimisradar."},
+        {"n": 5, "at": [0.442, 0.206], "text": "Torni taga peal avastusradar, mis lastakse sõidu ajaks alla."}
+      ],
+      "source": "Army Recognition: Tor-M1, Tor-M2; weaponsystems.net: 9K330 Tor; Wikipedia: Tor"
+    },
+    "Buk-M1/SA-11 Gadfly": {
+      "photo": "Buk-M1-2_9A310M1-2.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.705, 0.794], "text": "Kuus roomikuratast. Toestatud roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.34, 0.711], "text": "Madal ja lai kere."}
+      ],
+      "armament": [
+        {"n": 3, "at": [0.426, 0.239], "text": "Neli suurt lahtist raketti kõrvuti."}
+      ],
+      "turret": [
+        {"n": 4, "at": [0.834, 0.5], "text": "Torni ees väga suur ümarate nurkadega radarikate."},
+        {"n": 5, "at": [0.63, 0.361], "text": "Radari kohal väike optiline sihik."},
+        {"n": 6, "at": [0.389, 0.533], "text": "Raketid ja radar on samal pööratava torni peal."}
+      ],
+      "source": "ODIN WEG: 9K37M1; Wikipedia: Buk"
+    },
+    "STRELA-10/SA-13 Gopher": {
+      "platform": "MT-LB",
+      "photo": "9A35_combat_vehicle_9K35_Strela-10_-_TankBiathlon14part2-37.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.733, 0.777], "text": "MT-LB veermik: kuus kinnist roomikuratast, vabalt toetuv roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.233, 0.655], "text": "MT-LB kere: madal, esiosa astmega kitsenev, lainemurdja."}
+      ],
+      "armament": [
+        {"n": 3, "at": [0.75, 0.172], "text": "Neli raketti kandilistes konteinerites, kaks kummalgi pool."},
+        {"text": "Mõnel ees kere peal 7,62 mm kuulipilduja."}
+      ],
+      "turret": [
+        {"n": 4, "at": [0.658, 0.346], "text": "Väike akendega torn kere tagaosas."},
+        {"n": 5, "at": [0.625, 0.16], "text": "Rakettide vahel ümmargune radar."},
+        {"text": "Sõidu ajal on raketid kere peale alla lastud."}
+      ],
+      "source": "Wikipedia: 9K35 Strela-10; ODIN WEG: 9K35"
     }
   }
 };

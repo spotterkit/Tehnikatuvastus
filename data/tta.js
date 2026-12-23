@@ -1,7 +1,7 @@
 // TTA andmestik. Võti = mudeli `cat` väärtus index.html CATEGORIES-is (nt "BMD-2").
 // Kirje kuju ja töövoog: vt DATA_NOTES.txt. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.TTA_DATA = {
-  "version": 41,
+  "version": 42,
   "models": {
     "BMD-2": {
       "status": "unverified",
@@ -2004,7 +2004,7 @@ window.TTA_DATA = {
         "fording": 1,
         "caliber": 7.62,
         "mainArmament": "7,62 mm PKT kuulipilduja (2500 lasku)",
-        "mineLaying": "Adratüüpi, kaherenniline automaatne; maapinnale 8 miini/min, maasse 4 miini/min; miinide vahe 5 või 10 m",
+        "mineLaying": "Kaherenniline automaatne paigaldusseade; maapinnale 8 miini/min, maasse 4 miini/min; miinide vahe 5 või 10 m",
         "mineCapacity": "208 tankitõrjemiini",
         "armor": "Kergsoomustatud kere; suitsugranaadiheitjad"
       },
@@ -2051,7 +2051,7 @@ window.TTA_DATA = {
       "status": "unverified",
       "values": {
         "typicalUnit": "Pioneerirood",
-        "purpose": "Demineerimissoomuk, mis rajab reaktiivsete miinitõrjelaengutega koridori läbi miinivälja.",
+        "purpose": "Demineerimissoomuk, mis rajab reaktiivsete demineerimislaengutega koridori läbi miinivälja.",
         "crew": "2",
         "chassis": "Modifitseeritud MT-LBu",
         "combatWeight": 15.5,
@@ -2065,7 +2065,7 @@ window.TTA_DATA = {
         "maxSpeedWater": 5,
         "range": 500,
         "amphibious": true,
-        "mineClearing": "Kaks reaktiivset miinitõrjelaengut (UZP-77 või UZ-67); laengu pikkus 93 m; lastakse 200–500 m kaugusele; puhastab kuni 6 m laiuse ja 80–90 m pikkuse koridori",
+        "mineClearing": "Kaks reaktiivset demineerimislaengut (UZP-77 või UZ-67); laengu pikkus 93 m; lastakse 200–500 m kaugusele; puhastab kuni 6 m laiuse ja 80–90 m pikkuse koridori",
         "armor": "Keevitatud teras: kere kuni 15 mm, heitjakate 20 mm"
       },
       "notes": {
@@ -2137,7 +2137,7 @@ window.TTA_DATA = {
         "mainArmament": "2 × 30 mm 2A38M kaksiktoruga automaatkahur (kokku 4 toru, 1904 lasku)",
         "samMissiles": "8 × 9M311 (raadiokäsujuhtimine, 9 kg varraslõhkepea, laserlähedussüütur)",
         "rateOfFire": 5000,
-        "sensors": "Avastamisradar 1RL144 (C-sagedusala, umbes 18 km); jälgimisradar (X-sagedusala, umbes 16 km); optiline sihtimissüsteem 1A29; IFF 1RL138",
+        "sensors": "Avastusradar 1RL144 (C-sagedusala, umbes 18 km); tulejuhtimisradar (X-sagedusala, umbes 16 km); optiline sihtimissüsteem 1A29; IFF 1RL138",
         "samRange": {"min": 2500, "max": 10000},
         "samAltitude": {"min": 10, "max": 3500},
         "cannonRangeAir": 4000,
@@ -2746,7 +2746,7 @@ window.TTA_DATA = {
         "maxSpeedOffroad": 35,
         "range": 500,
         "mainArmament": "Relvastust pole",
-        "specialEquipment": "Eesmine buldooserisae (laius 4,5 m buldooserina, 4,2 m teepuhastajana; teede puhastamine 350–450 m³/h, kraavi kaevamine 200–250 m³/h; kallutatav 10°); hüdrokraana (ulatus 7,3 m, tõstevõime 2 t); hüdrovints (25 t, 100 m trossi); tagumine kobesti (sügavus 0,5 m). TBK-kaitse ülerõhuga",
+        "specialEquipment": "Eesmine buldooserisae (laius 4,5 m buldooserina, 4,2 m teepuhastajana; teede puhastamine 350–450 m³/h, kraavi kaevamine 200–250 m³/h; kallutatav 10°); hüdrokraana (ulatus 7,3 m, tõstevõime 2 t); hüdrovints (25 t, 100 m trossi); seade kõva pinnase purustamiseks (sügavus 0,5 m). TBK-kaitse ülerõhuga",
         "armor": "Keevitatud teras 14 mm"
       },
       "notes": {
@@ -2812,7 +2812,7 @@ window.TTA_DATA = {
         "specialEquipment": "Kandevõime 12 t; tagumine pealelaadimisramp."
       },
       "notes": {
-        "specialEquipment": "PTS-2 ja PTS-M on ühtlasi kasutusel UR-83P miinitõrjelaengu veopaatidena."
+        "specialEquipment": "PTS-2 ja PTS-M on ühtlasi kasutusel UR-83P demineerimislaengu veopaatidena."
       },
       "sources": [
         {"name": "Wikipedia: PTS (vehicle)", "url": "https://en.wikipedia.org/wiki/PTS_(vehicle)", "retrieved": "2026-10-23"},
@@ -2946,7 +2946,7 @@ window.TTA_DATA = {
         "purpose": "Kantav reaktiivne miinitõrjeseade koridori rajamiseks läbi miinivälja.",
         "crew": "2",
         "weightKg": 1810,
-        "mineClearing": "Reaktiivne miinitõrjelaeng UZP-83 (UZP-77 modifikatsioon): laengu pikkus 120 m, umbes 1380 kg lõhkeainet PVV-4 (11,5 kg/m); kaks raketimootorit DM-70; lastakse 100–440 m kaugusele; puhastab vähemalt 6 m (tankitõrjemiiniväljas) või 12 m (jalaväemiiniväljas) laiuse koridori",
+        "mineClearing": "Reaktiivne demineerimislaeng UZP-83 (UZP-77 modifikatsioon): laengu pikkus 120 m, umbes 1380 kg lõhkeainet PVV-4 (11,5 kg/m); kaks raketimootorit DM-70; lastakse 100–440 m kaugusele; puhastab vähemalt 6 m (tankitõrjemiiniväljas) või 12 m (jalaväemiiniväljas) laiuse koridori",
         "specialEquipment": "Laskerakis, ankur, pidurdustross ja mehaaniline süütur VR-04 (plahvatus 60–120 s pärast pidurdamist). Tulepositsioon maapinnal, kaevikus, auto-/haagisekastis, ujuval PTS-M/PTS-2 kandjal või laevatekil. Komplekti mõõtmed lahinguasendis 1,5×1,5×2,6 m",
         "emplacementTime": "90 min (kokkupanek)"
       },
@@ -2960,7 +2960,7 @@ window.TTA_DATA = {
     "ZRP-2": {
       "status": "unverified",
       "values": {
-        "purpose": "Seljakotis kantav miinitõrjelaeng jalaväele läbipääsu rajamiseks miiniväljas.",
+        "purpose": "Seljakotis kantav demineerimislaeng jalaväele läbipääsu rajamiseks miiniväljas.",
         "crew": "1–2",
         "combatWeight": 0.034,
         "weightKg": 34,
@@ -3329,7 +3329,7 @@ window.TTA_DATA = {
         "samMissiles": "8 × 9M330 (165–167 kg, lõhkepea 15 kg, kiirus kuni Mach 2,8–3, raadiokäsujuhtimine; hoitakse vertikaalselt kahes neljases grupis)",
         "samRange": {"min": 1500, "max": 12000},
         "samAltitude": {"min": 10, "max": 6000},
-        "sensors": "Avastusradar „Scrum Half“ (3D, G/H-sagedusala): õhusõidukid 25–27 km, helikopterid 12 km, droonid 9–15 km, jälgib kuni 48 sihtmärki; sihtmärgi jälgimisradar (J/K-sagedusala, kuni 20 km); reaktsiooniaeg 5–12 s; 2 sihtmärki ja 4 raketti korraga",
+        "sensors": "Avastusradar „Scrum Half“ (3D, G/H-sagedusala): õhusõidukid 25–27 km, helikopterid 12 km, droonid 9–15 km, jälgib kuni 48 sihtmärki; tulejuhtimisradar (J/K-sagedusala, kuni 20 km); reaktsiooniaeg 5–12 s; 2 sihtmärki ja 4 raketti korraga",
         "specialEquipment": "Täielik ümberlaadimine 18 min; kuni 4 raketti korraga; TBK-kaitse",
         "armor": "Täielikult keevitatud teras"
       },
@@ -11801,7 +11801,7 @@ window.TTA_DATA = {
         "samMissiles": "16 raketti",
         "samRange": {"min": 1500, "max": 12000},
         "samAltitude": {"max": 10000},
-        "sensors": "Avastusradar (360°, 25 km) ja jälgimisradar (60°, 15 km); avastab üle 40 sihtmärgi, korraga kuni 4 sihtmärki",
+        "sensors": "Avastusradar (360°, 25 km) ja tulejuhtimisradar (60°, 15 km); avastab üle 40 sihtmärgi, korraga kuni 4 sihtmärki",
         "specialEquipment": "Töötab temperatuuril kuni −50 °C"
       },
       "notes": {
