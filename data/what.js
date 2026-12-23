@@ -5,53 +5,60 @@
 // "kind": "weft" = lennukid ja kopterid: veerud wings / engine / fuselage / tail, äpis nimetus WEFT.
 // "plane": true = lennuk: tiibade veeru pealkiri on "tiivad" (kopteril "rootor ja tiivad"). Rida ilma "n"-ita = tunnus, mida fotol pole näha.
 // "photo": mudeli foto failinimi (sama mis categories.js-is); numbrid joonistab äpp: rea "at": [x, y] = koht pildil 0–1 (vasakult, ülalt).
+// "photo2": teine foto (tavaliselt tagantvaade), näidatakse esimese all; numbrid "at2". Mitu kohta: "at": [[x, y], [x, y]].
+// "crop" / "crop2": [x0, y0, x1, y1] (0–1) = kaardil nähtav osa fotost; suurenduses on kogu foto. "at" on alati kogu foto järgi.
+// "inset": {"image", "at": [x, y] = keskkoht, "w" = laius 0–1, "to": [x, y]} = väike suurendatud lisapilt esimesel fotol, joon viib kohani "to".
 // "platform": "<cat>" = alusplatvorm: kaardi all link, mis avab selle mudeli analüüsi (ridu ei korrata). "related" siia ei sobi, sest TTA tuletab sellest šassii.
 // "draft": true = mustand (kuvatakse kollase märkega "kontrollimata").
 // Pilt on lokaalne ja kuulub offline-assets.json-i. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.WHAT_DATA = {
-  "version": 20,
+  "version": 21,
   "models": {
     "T-62": {
-      "image": "images/what/T-62_what.webp",
+      "photo": "ParkPatriot2015part1-64-X3.jpg", "crop": [0.02, 0, 1, 0.95],
+      "photo2": "VNPA_T-62_-_092025.jpg", "crop2": [0.04, 0.1, 1, 1],
+      "titleAt": "bottom",
       "wheels": [
-        {"n": 1, "text": "Viis suurt „valuvelg“ ratast, rattavalem 3+1+1. Vabalt toetuv roomik üle roomikurataste."}
+        {"n": 1, "at": [0.805, 0.8], "at2": [0.3, 0.8], "text": "Viis suurt „valuvelg“ ratast, rattavalem 3+1+1. Vabalt toetuv roomik üle roomikurataste."}
       ],
       "hull": [
-        {"n": 2, "text": "Juht ees vasakul."},
-        {"n": 3, "text": "Mootori väljalaskeava taga vasakul."},
-        {"n": 4, "text": "Suurema nurgaga esiosa kui uuematel tankidel."},
-        {"text": "Aktiivsoomus Kontakt-1"}
+        {"n": 2, "at": [0.625, 0.52], "text": "Juht ees vasakul."},
+        {"n": 3, "at": [0.945, 0.555], "text": "Mootori väljalaskeava taga vasakul."},
+        {"n": 4, "at2": [0.72, 0.66], "text": "Suurema nurgaga esiosa kui uuematel tankidel."},
+        {"n": 5, "at": [0.45, 0.62], "text": "Aktiivsoomus Kontakt-1"}
       ],
       "armament": [
-        {"n": 5, "text": "12,7mm kuulipilduja torni peal paremal ülema luugil."},
-        {"n": 6, "text": "Pearelv 115mm. Pearelva kõrval paremal ava 7,62mm kuulipildujale. Pearelva peal laserkaugusmõõtja."}
+        {"text": "12,7mm kuulipilduja torni peal paremal ülema luugil."},
+        {"n": 6, "at": [0.27, 0.215], "at2": [0.74, 0.285], "text": "Pearelv 115mm. Pearelva kõrval paremal ava 7,62mm kuulipildujale. Pearelva peal laserkaugusmõõtja."}
       ],
       "turret": [
-        {"n": 7, "text": "Ovaalne valatud torn."},
-        {"n": 8, "text": "Prožektor pearelvast kõrgemal paremal."},
-        {"n": 9, "text": "T-62M torni esiosas lisasoomus."},
-        {"text": "Aktiivsoomus Kontakt-1. Torni tagumisel küljel üleval keskel luuk."}
+        {"n": 7, "at2": [0.265, 0.4], "text": "Ovaalne valatud torn."},
+        {"n": 8, "at": [0.435, 0.27], "at2": [0.5, 0.325], "text": "Prožektor pearelvast kõrgemal paremal."},
+        {"text": "T-62M torni esiosas lisasoomus."},
+        {"n": 9, "at": [0.75, 0.44], "text": "Aktiivsoomus Kontakt-1. Torni tagumisel küljel üleval keskel luuk."}
       ]
     },
     "T-72": {
-      "image": "images/what/T-72_what.webp",
+      "photo": "T-72_Ruske_vojske_-_Odbrana_slobode_2019_Niš_1.jpg", "crop": [0, 0.1, 0.83, 1],
+      "photo2": "Рятувальники_витягли_російський_танк%2C_який_місяць_тому_потонув_у_річці_Псел_01.jpg", "crop2": [0, 0.16, 0.95, 0.72],
+      "inset": {"image": "images/what/veermik_T-72_T-90.webp", "at": [0.755, 0.73], "w": 0.115, "to": [0.4, 0.83]},
       "wheels": [
-        {"n": 1, "text": "Kuus ratast, „valuvelg“ tüüpi veermik."}
+        {"n": 1, "at": [0.275, 0.82], "text": "Kuus ratast, „valuvelg“ tüüpi veermik."}
       ],
       "hull": [
-        {"n": 2, "text": "Juht ees keskel, 1× vaatlusava."},
-        {"n": 3, "text": "Mootori väljalaskeava taga vasakul."},
-        {"n": 4, "text": "Kere tagumises osas kaks kõrvuti paiknevat mootorikatte võre."},
-        {"text": "Aktiivsoomus Kontakt-1/Kontakt-5/Relikt."}
+        {"n": 2, "at": [0.475, 0.535], "text": "Juht ees keskel, 1× vaatlusava."},
+        {"n": 3, "at2": [0.765, 0.66], "text": "Mootori väljalaskeava taga vasakul."},
+        {"n": 4, "at2": [0.815, 0.5], "text": "Kere tagumises osas kaks kõrvuti paiknevat mootorikatte võre."},
+        {"n": 5, "at": [0.585, 0.625], "text": "Aktiivsoomus Kontakt-1/Kontakt-5/Relikt."}
       ],
       "armament": [
-        {"n": 5, "text": "12,7mm kuulipilduja."},
-        {"n": 6, "text": "Pearelv 125mm. Pearelva kõrval paremal ava 7,62mm kuulipildujale."}
+        {"n": 6, "at": [0.415, 0.285], "text": "12,7mm kuulipilduja."},
+        {"n": 7, "at": [0.62, 0.29], "at2": [0.2, 0.375], "text": "Pearelv 125mm. Pearelva kõrval paremal ava 7,62mm kuulipildujale."}
       ],
       "turret": [
-        {"n": 7, "text": "Aktiivsoomuse all ovaalne valatud torn."},
-        {"n": 8, "text": "Torni tagaosas paiknev silindriline snorklitoru"},
-        {"text": "Aktiivsoomus Kontakt-1/Kontakt-5/Relikt."}
+        {"n": 8, "at2": [0.415, 0.375], "text": "Aktiivsoomuse all ovaalne valatud torn."},
+        {"n": 9, "at2": [0.765, 0.345], "text": "Torni tagaosas paiknev silindriline snorklitoru"},
+        {"n": 10, "at": [0.31, 0.46], "at2": [0.43, 0.485], "text": "Aktiivsoomus Kontakt-1/Kontakt-5/Relikt."}
       ],
       "related": [
         {
@@ -71,45 +78,49 @@ window.WHAT_DATA = {
       ]
     },
     "T-80": {
-      "image": "images/what/T-80_what.webp",
+      "photo": "T-80U_%286%29.jpg/1920px-T-80U_%286%29.jpg", "crop": [0.12, 0.11, 0.97, 0.88],
+      "photo2": "Army2016demo-159.jpg", "crop2": [0.2, 0.13, 1, 0.85],
+      "inset": {"image": "images/what/veermik_T-80.webp", "at": [0.215, 0.765], "w": 0.15, "to": [0.54, 0.74]},
       "wheels": [
-        {"n": 1, "text": "Kuus süvendatud profiiliga ratast, grupeeritud 2+2+2."}
+        {"n": 1, "at": [0.605, 0.735], "at2": [0.33, 0.67], "text": "Kuus süvendatud profiiliga ratast, grupeeritud 2+2+2."}
       ],
       "hull": [
-        {"n": 2, "text": "Juht ees keskel, 3× vaatlusava."},
-        {"n": 3, "text": "Mootori väljalase taga keskel."},
+        {"n": 2, "at": [0.375, 0.555], "text": "Juht ees keskel, 3× vaatlusava."},
+        {"n": 3, "at2": [0.71, 0.57], "text": "Mootori väljalase taga keskel."},
         {"text": "Aktiivsoomus Kontakt-1/Kontakt-5/Relikt."}
       ],
       "armament": [
-        {"n": 4, "text": "12,7mm kuulipilduja."},
-        {"n": 5, "text": "Pearelv 125mm. Pearelva kõrval paremal ava 7,62mm kuulipildujale."}
+        {"n": 4, "at": [0.6, 0.365], "at2": [0.705, 0.32], "text": "12,7mm kuulipilduja."},
+        {"n": 5, "at": [0.33, 0.375], "text": "Pearelv 125mm. Pearelva kõrval paremal ava 7,62mm kuulipildujale."}
       ],
       "turret": [
-        {"n": 6, "text": "Aktiivsoomuse all ovaalne valatud torn."},
-        {"n": 7, "text": "Torni tagaosas paiknev silindriline snorklitoru – suurem kui T-72."},
+        {"n": 6, "at": [0.595, 0.47], "text": "Aktiivsoomuse all ovaalne valatud torn."},
+        {"n": 7, "at": [0.735, 0.455], "at2": [0.66, 0.355], "text": "Torni tagaosas paiknev silindriline snorklitoru – suurem kui T-72."},
         {"text": "Aktiivsoomus Kontakt-1/Kontakt-5/Relikt."}
       ]
     },
     "T-90A": {
-      "image": "images/what/T-90A_what.webp",
+      "photo": "2011_Moscow_Victory_Day_Parade_%28360-09%29.jpg", "crop": [0.03, 0.18, 0.95, 0.9],
+      "photo2": "T-90A_MBT_photo011.jpg", "crop2": [0.17, 0.2, 0.82, 0.88],
+      "inset": {"image": "images/what/veermik_T-72_T-90.webp", "at": [0.86, 0.7], "w": 0.125, "to": [0.475, 0.745]},
       "wheels": [
-        {"n": 1, "text": "Kuus ratast, „valuvelg“ tüüpi veermik."}
+        {"n": 1, "at": [0.3, 0.7], "at2": [0.275, 0.77], "text": "Kuus ratast, „valuvelg“ tüüpi veermik."}
       ],
       "hull": [
-        {"n": 2, "text": "Juht ees keskel, 1× vaatlusava."},
-        {"n": 3, "text": "Juhi vaateväljas soomuse sisselõige/„vuntsid“."},
-        {"n": 4, "text": "Mootori väljalaskeava taga vasakul."},
-        {"n": 5, "text": "Kere tagumises osas kaks kõrvuti paiknevat mootorikatte võre."},
+        {"n": 2, "at": [0.53, 0.545], "at2": [0.505, 0.59], "text": "Juht ees keskel, 1× vaatlusava."},
+        {"n": 3, "at2": [[0.42, 0.6], [0.61, 0.6]], "text": "Juhi vaateväljas soomuse sisselõige/„vuntsid“."},
+        {"n": 4, "at2": [0.77, 0.578], "text": "Mootori väljalaskeava taga vasakul."},
+        {"n": 5, "at": [0.225, 0.465], "text": "Kere tagumises osas kaks kõrvuti paiknevat mootorikatte võre."},
         {"text": "T-90 põhineb T-72 tanki šassiil."},
         {"text": "Aktiivsoomus Kontakt-1/Kontakt-5/Relikt."}
       ],
       "armament": [
-        {"n": 6, "text": "12,7mm kuulipilduja."},
-        {"n": 7, "text": "Pearelv 125mm. Pearelva kõrval paremal ava 7,62mm kuulipildujale."}
+        {"n": 6, "at": [0.375, 0.33], "at2": [0.345, 0.305], "text": "12,7mm kuulipilduja."},
+        {"n": 7, "at": [0.67, 0.455], "at2": [0.545, 0.445], "text": "Pearelv 125mm. Pearelva kõrval paremal ava 7,62mm kuulipildujale."}
       ],
       "turret": [
-        {"n": 8, "text": "Keevitatud, nurgeline torn, „teemanti“ kujuga. T-90A torn väiksem kui T-90M."},
-        {"n": 9, "text": "Štora tuled mõlemal pool pearelva (mitte kõigil)."},
+        {"n": 8, "at": [0.36, 0.455], "at2": [0.345, 0.465], "text": "Keevitatud, nurgeline torn, „teemanti“ kujuga. T-90A torn väiksem kui T-90M."},
+        {"n": 9, "at": [0.41, 0.53], "at2": [[0.358, 0.53], [0.662, 0.525]], "text": "Štora tuled mõlemal pool pearelva (mitte kõigil)."},
         {"text": "Aktiivsoomus Kontakt-1/Kontakt-5/Relikt."}
       ],
       "related": [
@@ -124,48 +135,51 @@ window.WHAT_DATA = {
       ]
     },
     "T-90M": {
-      "image": "images/what/T-90M_what.webp",
+      "photo": "T-90M_MBT_Army-2022_2022-08-20_2397.jpg", "crop": [0, 0.1, 1, 0.93],
+      "photo2": "Army-2023_vehicle_showcase_02.jpg", "crop2": [0.17, 0.24, 0.99, 0.82],
+      "inset": {"image": "images/what/veermik_T-72_T-90.webp", "at": [0.915, 0.745], "w": 0.105, "to": [0.585, 0.79]},
       "wheels": [
-        {"n": 1, "text": "Kuus ratast, „valuvelg“ tüüpi veermik."}
+        {"n": 1, "at": [0.265, 0.77], "text": "Kuus ratast, „valuvelg“ tüüpi veermik."}
       ],
       "hull": [
-        {"n": 2, "text": "Juht ees keskel, 1× vaatlusava."},
-        {"n": 3, "text": "Mootori väljalaskeava taga vasakul."},
-        {"n": 4, "text": "Kere tagumises osas kaks kõrvuti paiknevat mootorikatte võre."},
+        {"n": 2, "at2": [0.705, 0.55], "text": "Juht ees keskel, 1× vaatlusava."},
+        {"n": 3, "at": [0.57, 0.625], "text": "Mootori väljalaskeava taga vasakul."},
+        {"text": "Kere tagumises osas kaks kõrvuti paiknevat mootorikatte võre."},
         {"text": "T-90 põhineb T-72 tanki šassiil."},
         {"text": "Aktiivsoomus Kontakt-1/Kontakt-5/Relikt."}
       ],
       "armament": [
-        {"n": 5, "text": "12,7mm distantsjuhitav kuulipilduja."},
-        {"n": 6, "text": "Pearelv 125mm."}
+        {"n": 4, "at": [0.635, 0.32], "at2": [0.415, 0.41], "text": "12,7mm distantsjuhitav kuulipilduja."},
+        {"n": 5, "at": [0.19, 0.445], "at2": [0.8, 0.435], "text": "Pearelv 125mm."}
       ],
       "turret": [
-        {"n": 7, "text": "Suur, pikendatud tagaosaga, keevitatud, nurgeline torn, „teemanti“ kujuga."},
+        {"n": 6, "at": [0.47, 0.455], "at2": [0.565, 0.46], "text": "Suur, pikendatud tagaosaga, keevitatud, nurgeline torn, „teemanti“ kujuga."},
         {"text": "Aktiivsoomus Kontakt-1/Kontakt-5/Relikt."}
       ]
     },
     "BMP-1": {
-      "image": "images/what/BMP-1_what.webp",
+      "photo": "БМП-1_с_учебного_полигона_Алматинского_Института_Сухопутных_Войск.JPG", "crop": [0, 0.17, 1, 0.82],
+      "photo2": "Kazan_BMP-1_2024-07-18_2453.jpg", "crop2": [0.1, 0.27, 0.95, 0.84],
       "wheels": [
-        {"n": 1, "text": "Kuuerattaline, „lillemustrilised“ roomikurattad."},
+        {"n": 1, "at": [0.255, 0.64], "at2": [0.555, 0.68], "text": "Kuuerattaline, „lillemustrilised“ roomikurattad."},
         {"text": "Esimese roomikuratta juures 1× amort. Toestatud roomik."}
       ],
       "hull": [
-        {"n": 2, "text": "Kolm + üks laskeava mõlemal küljel"},
-        {"n": "3/4", "text": "Madal kereosa, terav nina, nina peal ribid ja lainemurdja. Tuled ees nurkades."},
-        {"n": 5, "text": "Kaks ust masina tagaosas, uste sees kütusepaagid."},
-        {"n": 6, "text": "Mootori väljalaskeava ees paremal küljel."},
-        {"n": 7, "text": "Komandöri luuk ees vasakul, juhi taga"},
-        {"n": 8, "text": "Taga keskel kere laes 4× luuki."},
-        {"n": 9, "text": "Tuled ees nurkades."}
+        {"n": 2, "at": [0.145, 0.41], "at2": [0.49, 0.465], "text": "Kolm + üks laskeava mõlemal küljel"},
+        {"n": 3, "at": [[0.7, 0.41], [0.8, 0.52]], "text": "Madal kereosa, terav nina, nina peal ribid ja lainemurdja. Tuled ees nurkades."},
+        {"n": 4, "at2": [0.205, 0.47], "text": "Kaks ust masina tagaosas, uste sees kütusepaagid."},
+        {"n": 5, "at2": [0.72, 0.45], "text": "Mootori väljalaskeava ees paremal küljel."},
+        {"n": 6, "at": [0.56, 0.31], "text": "Komandöri luuk ees vasakul, juhi taga"},
+        {"text": "Taga keskel kere laes 4× luuki."},
+        {"n": 7, "at": [[0.615, 0.52], [0.97, 0.41]], "text": "Tuled ees nurkades."}
       ],
       "armament": [
-        {"n": 10, "text": "73mm kahur 2A28 „GROM“"},
-        {"n": "10a", "text": "Uuematel versioonidel AT-4 JTTRK kinnitus tornil."},
+        {"n": 8, "at": [0.5, 0.265], "at2": [0.63, 0.375], "text": "73mm kahur 2A28 „GROM“"},
+        {"text": "Uuematel versioonidel AT-4 JTTRK kinnitus tornil."},
         {"text": "BMP-1AM: 73mm kahuri asemel pikk ja peenike 30mm 2A72 automaatkahur, koaksiaalne 7,62mm PKTM. JTTRK kinnitust tornil pole."}
       ],
       "turret": [
-        {"n": 11, "text": "Väike ühekohaline torn."},
+        {"n": 9, "at": [0.3, 0.345], "at2": [0.49, 0.395], "text": "Väike ühekohaline torn."},
         {"text": "BRM-1K mudel kasutab suuremat torni, millel on luure- ja vaatlusseadmed. Torn asub kerel rohkem taga pool. Torni taga on radar."},
         {"text": "BMP-1AM: BTR-82A ühekohaline torn (kõrge, kaldus külgedega), tornil suitsugranaadiheitjad 902V „Tutša“."}
       ],
@@ -189,27 +203,28 @@ window.WHAT_DATA = {
       ]
     },
     "BMP-2": {
-      "image": "images/what/BMP-2_what.webp",
+      "photo": "BMP-2_-_TankBiathlon14part1-11.jpg", "crop": [0.05, 0.19, 0.97, 0.87],
+      "photo2": "BMP-2_%281%29.jpg", "crop2": [0.1, 0.27, 0.88, 0.83],
       "wheels": [
-        {"n": 1, "text": "Kuuerattaline, „lillemustrilised“ roomikurattad."},
+        {"n": 1, "at": [0.585, 0.72], "at2": [0.555, 0.75], "text": "Kuuerattaline, „lillemustrilised“ roomikurattad."},
         {"text": "Toestatud roomik. Esimese roomikuratta juures 2× amorti."}
       ],
       "hull": [
-        {"n": 2, "text": "Laskeavad 2+1 mõlemal pool ja 1 laskeava juhi selja taga."},
-        {"n": "3/4", "text": "Madal kereosa, terav nina, nina peal ribid ja lainemurdja."},
-        {"n": 5, "text": "Kaks ust masina tagaosas, uste sees kütusepaagid"},
-        {"n": 6, "text": "Mootor ja väljalaskeava ees paremal."},
-        {"n": 7, "text": "Tuled ees nurkades."},
-        {"n": 8, "text": "Taga keskel kere laes 2× pealmist luuki."}
+        {"n": 2, "at": [[0.465, 0.545], [0.705, 0.46]], "text": "Laskeavad 2+1 mõlemal pool ja 1 laskeava juhi selja taga."},
+        {"n": 3, "at": [[0.29, 0.545], [0.17, 0.7]], "text": "Madal kereosa, terav nina, nina peal ribid ja lainemurdja."},
+        {"n": 4, "at2": [0.195, 0.6], "text": "Kaks ust masina tagaosas, uste sees kütusepaagid"},
+        {"n": 5, "at2": [0.655, 0.535], "text": "Mootor ja väljalaskeava ees paremal."},
+        {"n": 6, "at": [[0.075, 0.645], [0.255, 0.65]], "text": "Tuled ees nurkades."},
+        {"text": "Taga keskel kere laes 2× pealmist luuki."}
       ],
       "armament": [
-        {"n": 10, "text": "Pearelv pikk ja peenike – 30mm kiirlaskekahur."},
+        {"n": 7, "at": [0.35, 0.385], "at2": [0.645, 0.355], "text": "Pearelv pikk ja peenike – 30mm kiirlaskekahur."},
         {"text": "BMP-2M: Lahingumoodul B05YA01 „Berežok“, 30mm automaatkahur, 30mm automaatgranaadiheitja, 7,62mm kuulipilduja, 4 × JTTR 9M120 „Ataka“, AT-9 „SPIRAL-2“ või 4 × JTTR 9M133 „Kornet“, „AT-14 SPRIGGAN“."}
       ],
       "turret": [
-        {"n": 11, "text": "Torn suur ja 2-kohaline (sihtur vasakul, ülem paremal)."},
+        {"n": 8, "at": [0.555, 0.425], "at2": [0.365, 0.475], "text": "Torn suur ja 2-kohaline (sihtur vasakul, ülem paremal)."},
         {"text": "Torni peal JTTRK laskealus."},
-        {"text": "Suitsugranaadiheitjad üldjuhul tornil."}
+        {"n": 9, "at": [0.655, 0.4], "at2": [0.485, 0.49], "text": "Suitsugranaadiheitjad üldjuhul tornil."}
       ],
       "related": [
         {
@@ -221,25 +236,26 @@ window.WHAT_DATA = {
       ]
     },
     "BMP-3": {
-      "image": "images/what/BMP-3_what.webp",
+      "photo": "BMP-3_%2841204909204%29.jpg", "crop": [0.03, 0.2, 0.97, 0.89],
+      "photo2": "BMP-3_infantry_fighting_vehicle_at_Engineering_Technologies_2012_02.jpg", "crop2": [0, 0.18, 1, 0.99],
       "wheels": [
-        {"n": 1, "text": "6-rattaline, süvendatud profiiliga roomikurattad, mis on vahedega 2+3+1."},
+        {"n": 1, "at": [0.62, 0.76], "at2": [0.33, 0.84], "text": "6-rattaline, süvendatud profiiliga roomikurattad, mis on vahedega 2+3+1."},
         {"text": "Toestatud roomik."}
       ],
       "hull": [
-        {"n": 2, "text": "Kõrge kereosa, terav nina – lühem ja tömbim võrreldes BMP-1 ja BMP-2ga, lainemurdja nina all."},
-        {"n": 3, "text": "Mootor taga ja väljalaskeava taga paremal."},
-        {"n": 4, "text": "Nina peal ees keskel 2× tuld („konnasilmad“)."},
-        {"n": "5/6", "text": "Kere tagaosa sirge ja pealt kinnine. Meeskond jalastub torni tagant, selleks avab 2-osalised luugid kere pealt ja taga."}
+        {"n": 2, "at": [0.16, 0.62], "text": "Kõrge kereosa, terav nina – lühem ja tömbim võrreldes BMP-1 ja BMP-2ga, lainemurdja nina all."},
+        {"text": "Mootor taga ja väljalaskeava taga paremal."},
+        {"n": 3, "at": [[0.135, 0.465], [0.22, 0.5]], "text": "Nina peal ees keskel 2× tuld („konnasilmad“)."},
+        {"n": 4, "at2": [[0.8, 0.5], [0.72, 0.405]], "text": "Kere tagaosa sirge ja pealt kinnine. Meeskond jalastub torni tagant, selleks avab 2-osalised luugid kere pealt ja taga."}
       ],
       "armament": [
-        {"n": 7, "text": "Pearelv pikk (100mm, JTTR läbi pearelva), pearelva paremal küljel 30mm kiirlaskekahur ja vasakul 7,62mm kuulipilduja."},
-        {"n": 8, "text": "Ees kere mõlemas nurgas 7,62mm kuulipildujad"},
+        {"n": 5, "at": [0.21, 0.36], "text": "Pearelv pikk (100mm, JTTR läbi pearelva), pearelva paremal küljel 30mm kiirlaskekahur ja vasakul 7,62mm kuulipilduja."},
+        {"n": 6, "at": [0.255, 0.57], "text": "Ees kere mõlemas nurgas 7,62mm kuulipildujad"},
         {"text": "Pearelva peal võib olla laserkaugusmõõtja (uuematel versioonidel, millel on termovõimekus, seda enam ei ole)."}
       ],
       "turret": [
-        {"n": 9, "text": "Torn suur ja 2-kohaline (sihtur vasakul, ülem paremal)."},
-        {"text": "Torni eesosas mõlemal pool suitsugranaadiheitjad (3+3)."},
+        {"n": 7, "at": [0.56, 0.4], "at2": [0.42, 0.345], "text": "Torn suur ja 2-kohaline (sihtur vasakul, ülem paremal)."},
+        {"n": 8, "at": [0.415, 0.45], "text": "Torni eesosas mõlemal pool suitsugranaadiheitjad (3+3)."},
         {"text": "Torni peal 1× suurem sihik sihturile."}
       ],
       "related": [
@@ -254,27 +270,28 @@ window.WHAT_DATA = {
       ]
     },
     "BTR-80": {
-      "image": "images/what/BTR-80_what.webp",
+      "photo": "Engineering_Technologies_-_2012_%283-14%29.jpg", "crop": [0.04, 0.1, 0.99, 0.76],
+      "photo2": "BTR-80_of_TsSN_Vityaz.jpg", "crop2": [0.01, 0.07, 0.49, 0.49],
       "wheels": [
-        {"n": 1, "text": "Neljateljeline ratasmasin."}
+        {"n": 1, "at": [0.555, 0.635], "at2": [0.335, 0.37], "text": "Neljateljeline ratasmasin."}
       ],
       "hull": [
-        {"n": 2, "text": "Laskeavad suunaga diagonaalis ette (3× vasakul ja 4× paremal). Paremal ees 1× laskeava."},
-        {"n": 3, "text": "Summutid taga mõlemas nurgas, horisontaalasendis."},
-        {"n": "4/5", "text": "Keskmise kõrgusega kereosa, esiosa astmega, tagumine osa sirge."},
-        {"n": 6, "text": "Teise ja kolmanda telje vahel 2-osaline jalastumisluuk."},
-        {"n": 7, "text": "Lainemurdja nina peal."},
-        {"n": 8, "text": "Ees ninas vintsiluuk."},
-        {"n": 9, "text": "Antenn parema ukse juures (BTR-80K 2× antenni + mast)."},
-        {"n": 10, "text": "Tilgakujuline üheosaline sõukruvikate."}
+        {"n": 2, "at": [0.54, 0.415], "text": "Laskeavad suunaga diagonaalis ette (3× vasakul ja 4× paremal). Paremal ees 1× laskeava."},
+        {"n": 3, "at": [0.83, 0.36], "at2": [0.255, 0.25], "text": "Summutid taga mõlemas nurgas, horisontaalasendis."},
+        {"n": 4, "at": [0.275, 0.52], "at2": [0.19, 0.34], "text": "Keskmise kõrgusega kereosa, esiosa astmega, tagumine osa sirge."},
+        {"n": 5, "at": [0.645, 0.445], "at2": [0.345, 0.245], "text": "Teise ja kolmanda telje vahel 2-osaline jalastumisluuk."},
+        {"n": 6, "at": [0.17, 0.435], "text": "Lainemurdja nina peal."},
+        {"n": 7, "at": [0.125, 0.55], "text": "Ees ninas vintsiluuk."},
+        {"n": 8, "at2": [0.262, 0.115], "text": "Antenn parema ukse juures (BTR-80K 2× antenni + mast)."},
+        {"n": 9, "at2": [0.12, 0.395], "text": "Tilgakujuline üheosaline sõukruvikate."}
       ],
       "armament": [
-        {"n": 11, "text": "Pearelv on raskekuulipilduja (14,5mm)."},
-        {"n": 12, "text": "Pearelva peal ümmargune prožektor."}
+        {"n": 10, "at": [0.29, 0.3], "text": "Pearelv on raskekuulipilduja (14,5mm)."},
+        {"n": 11, "at": [0.41, 0.258], "text": "Pearelva peal ümmargune prožektor."}
       ],
       "turret": [
-        {"n": 13, "text": "Ühekohaline väike torn."},
-        {"n": 14, "text": "Torni taga suitsugranaadiheitjad."}
+        {"n": 12, "at": [0.45, 0.335], "text": "Ühekohaline väike torn."},
+        {"n": 13, "at": [0.52, 0.29], "at2": [0.31, 0.145], "text": "Torni taga suitsugranaadiheitjad."}
       ],
       "related": [
         {
@@ -303,49 +320,51 @@ window.WHAT_DATA = {
       ]
     },
     "BTR-82A": {
-      "image": "images/what/BTR-82A_what.webp",
+      "photo": "Interpolitex2016part2-52.jpg", "crop": [0.06, 0.13, 1, 0.82],
+      "photo2": "Army-2023_vehicle_showcase_20.jpg", "crop2": [0.16, 0.2, 0.96, 0.95],
       "wheels": [
-        {"text": "Neljateljeline ratasmasin."}
+        {"n": 1, "at": [0.47, 0.69], "at2": [0.485, 0.76], "text": "Neljateljeline ratasmasin."}
       ],
       "hull": [
         {"text": "BTR-82 põhineb BTR-80 šassiil."},
-        {"n": 1, "text": "Taga nurkades snorklid, kui snorkleid ei ole küljes, siis on näha snorkli kinnitusklambreid."},
-        {"n": 2, "text": "Parempoolsel küljel on eemaldatud üks laskeava (juhist paremal)."}
+        {"n": 2, "at": [0.8, 0.42], "at2": [0.275, 0.435], "text": "Taga nurkades snorklid, kui snorkleid ei ole küljes, siis on näha snorkli kinnitusklambreid."},
+        {"n": 3, "at2": [0.505, 0.49], "text": "Parempoolsel küljel on eemaldatud üks laskeava (juhist paremal)."}
       ],
       "armament": [
-        {"n": 3, "text": "Pearelv on 30mm automaatkahur 2A72 + 7,62mm PKTM."},
-        {"n": 4, "text": "Pearelva peal kandilise kujuga laserprožektor."},
+        {"n": 4, "at": [0.26, 0.3], "at2": [0.705, 0.275], "text": "Pearelv on 30mm automaatkahur 2A72 + 7,62mm PKTM."},
+        {"n": 5, "at": [0.48, 0.265], "text": "Pearelva peal kandilise kujuga laserprožektor."},
         {"text": "Öövaatlusvõimekus komandöril, sihturil ja juhil. Laserkaugusmõõdik, positsioneerimissüsteem „TRONA.1“"}
       ],
       "turret": [
-        {"n": 5, "text": "Kõrge torn."},
-        {"n": 6, "text": "Torni esiosale on lisatud täiendav soomuskilp."},
-        {"text": "Nii BTR-80 kui ka BTR-82 3× + 3× suitsugranaadiheitjad pearelva külgedel."}
+        {"n": 6, "at": [0.375, 0.4], "at2": [0.54, 0.405], "text": "Kõrge torn."},
+        {"n": 7, "at2": [0.67, 0.4], "text": "Torni esiosale on lisatud täiendav soomuskilp."},
+        {"n": 8, "at2": [0.56, 0.345], "text": "Nii BTR-80 kui ka BTR-82 3× + 3× suitsugranaadiheitjad pearelva külgedel."}
       ]
     },
     "MT-LB": {
-      "image": "images/what/MT-LB_what.webp",
+      "photo": "Soviet_MT-LB.JPEG/960px-Soviet_MT-LB.JPEG", "crop": [0.04, 0.19, 0.92, 0.86],
+      "photo2": "TacticalArcticExercise2018-19.jpg", "crop2": [0.18, 0.43, 0.7, 0.83],
       "wheels": [
-        {"n": 1, "text": "Roomikmasin, 6 kinnist „lillemustriga“ roomikuratast. Vabalt toetuv roomik üle roomikurataste."},
+        {"n": 1, "at": [0.685, 0.68], "at2": [0.3, 0.745], "text": "Roomikmasin, 6 kinnist „lillemustriga“ roomikuratast. Vabalt toetuv roomik üle roomikurataste."},
         {"text": "MT-LBV on laiendatud roomikutega versioon."}
       ],
       "hull": [
         {"text": "Madala kõrgusega kere osa."},
-        {"n": 2, "text": "Astmega kitsenev esiosa, lainemurdja nina all."},
-        {"n": 3, "text": "Tagumine osa sirge, uksed taga."},
-        {"n": 4, "text": "Peal 2× luuki ja suur mootorikatte luuk."},
-        {"n": 5, "text": "Mootori õhuvõtuava vasakul kere peal, juhi taga."},
-        {"n": 6, "text": "1× antenn paremal torni taga."},
-        {"n": 7, "text": "Ees poritiibade peal tuled, lisaks kahe vaatlusakna vahel keskel kolmas tuli."}
+        {"n": 2, "at": [0.25, 0.55], "at2": [0.5, 0.7], "text": "Astmega kitsenev esiosa, lainemurdja nina all."},
+        {"text": "Tagumine osa sirge, uksed taga."},
+        {"n": 3, "at": [[0.645, 0.375], [0.825, 0.36]], "text": "Peal 2× luuki ja suur mootorikatte luuk."},
+        {"text": "Mootori õhuvõtuava vasakul kere peal, juhi taga."},
+        {"n": 4, "at2": [0.363, 0.47], "text": "1× antenn paremal torni taga."},
+        {"n": 5, "at": [[0.125, 0.49], [0.5, 0.57], [0.36, 0.46]], "text": "Ees poritiibade peal tuled, lisaks kahe vaatlusakna vahel keskel kolmas tuli."}
       ],
       "armament": [
-        {"n": 8, "text": "7,62mm kuulipilduja."},
+        {"n": 6, "at2": [0.445, 0.545], "text": "7,62mm kuulipilduja."},
         {"text": "MT-LBVM = 12,7mm raskekuulipilduja."},
         {"text": "MT-LBVMK = 12,7mm raskekuulipilduja."},
         {"text": "MT-LBMB = 30mm automaatkahur."}
       ],
       "turret": [
-        {"n": 9, "text": "Väike torn ees paremal (ülema positsioonil)."},
+        {"n": 7, "at": [0.31, 0.35], "at2": [0.415, 0.525], "text": "Väike torn ees paremal (ülema positsioonil)."},
         {"text": "MT-LBMA kasutab BTR-80 torni."},
         {"text": "MT-LBMB kasutab BTR-80A torni."}
       ],
@@ -369,19 +388,20 @@ window.WHAT_DATA = {
       ]
     },
     "BMO-T": {
-      "image": "images/what/BMO-T_what.webp",
+      "photo": "Army2016demo-030.jpg", "crop": [0.04, 0.17, 0.98, 0.86],
+      "photo2": "Army2016demo-031.jpg", "crop2": [0.02, 0.2, 0.98, 0.88],
       "wheels": [
-        {"n": 1, "text": "Tanki alusplatvorm (T-72). 6 ratast, „valuvelg“ tüüpi veermik. Toestatud roomik."}
+        {"n": 1, "at": [0.55, 0.75], "at2": [0.275, 0.72], "text": "Tanki alusplatvorm (T-72). 6 ratast, „valuvelg“ tüüpi veermik. Toestatud roomik."}
       ],
       "hull": [
-        {"n": 2, "text": "Kõrge kereosa, taga „kastkujuline“ sisselõige keresse. Mootor taga keskel, meeskond jalastub üle mootori."},
-        {"n": 3, "text": "Mootori väljalaskeava taga vasakul."},
-        {"n": 4, "text": "Juht ees keskel."},
-        {"n": 5, "text": "12× suitsugranaadiheitjat."},
+        {"n": 2, "at": [0.84, 0.48], "at2": [0.71, 0.56], "text": "Kõrge kereosa, taga „kastkujuline“ sisselõige keresse. Mootor taga keskel, meeskond jalastub üle mootori."},
+        {"n": 3, "at": [0.805, 0.605], "at2": [0.415, 0.57], "text": "Mootori väljalaskeava taga vasakul."},
+        {"n": 4, "at": [0.355, 0.515], "text": "Juht ees keskel."},
+        {"n": 5, "at": [[0.2, 0.455], [0.37, 0.6]], "at2": [0.1, 0.44], "text": "12× suitsugranaadiheitjat."},
         {"text": "Komposiitsoomus + aktiivsoomus Kontakt-5."}
       ],
       "armament": [
-        {"n": 6, "text": "12,7mm Kord raskekuulipilduja."},
+        {"n": 6, "at": [0.425, 0.335], "at2": [0.46, 0.335], "text": "12,7mm Kord raskekuulipilduja."},
         {"text": "Mahutab 32× RPO-A „Shmel“ leegiheitjat."},
         {"text": "Öövaatlusvõimekus."}
       ],
@@ -390,15 +410,16 @@ window.WHAT_DATA = {
       ]
     },
     "MT-LBu": {
-      "image": "images/what/MT-LBu_what.webp",
+      "photo": "ParkPatriot2015part4-65.jpg", "crop": [0.05, 0.22, 0.98, 0.87],
+      "photo2": "ParkPatriot2015part4-67.jpg", "crop2": [0.08, 0.21, 0.98, 0.85],
       "wheels": [
-        {"n": 1, "text": "Roomikmasin, 7 kinnist „lillemustriga“ roomikuratast."}
+        {"n": 1, "at": [0.75, 0.65], "at2": [0.535, 0.68], "text": "Roomikmasin, 7 kinnist „lillemustriga“ roomikuratast."}
       ],
       "hull": [
         {"text": "Kõrge kereosa. Taga paremal paljudel versioonidel väline generaator eriseadmetele energia tootmiseks."},
-        {"n": 2, "text": "Suhteliselt lame masina esiosa. Lainemurdja esiosa all."},
-        {"n": 3, "text": "Tagumine osa sirge, uks võib paikneda keskel või pisut vasakul."},
-        {"n": 4, "text": "Mootor juhi selja taga kere keskel ja vasakul."}
+        {"n": 2, "at": [0.24, 0.46], "text": "Suhteliselt lame masina esiosa. Lainemurdja esiosa all."},
+        {"n": 3, "at2": [0.145, 0.43], "text": "Tagumine osa sirge, uks võib paikneda keskel või pisut vasakul."},
+        {"n": 4, "at": [0.66, 0.31], "text": "Mootor juhi selja taga kere keskel ja vasakul."}
       ],
       "armament": [
         {"text": "Puudub."}
@@ -432,24 +453,25 @@ window.WHAT_DATA = {
       ]
     },
     "BTR-60": {
-      "image": "images/what/BTR-60_what.webp",
+      "photo": "Бронетраспортер_БТР-60.jpg", "crop": [0.07, 0.07, 0.97, 0.95],
+      "photo2": "Memorial_complex_on_Victory_Square_in_Vitebsk_-_058.jpg", "crop2": [0.03, 0.33, 0.98, 0.87],
       "note": "Baasversioon üldiselt enam kasutuses ei ole. BTR-60 on aga alusplatvormiks mitmetele kasutuses olevatele erisoomukitele.",
       "wheels": [
-        {"n": 1, "text": "Neljateljeline ratasmasin."}
+        {"n": 1, "at": [0.67, 0.71], "at2": [0.55, 0.73], "text": "Neljateljeline ratasmasin."}
       ],
       "hull": [
-        {"n": 2, "text": "Tömp ninaosa, lainemurdja nina all."},
-        {"n": 3, "text": "Kõrge kereosa, tagumine kereosa langeva nurga all. Mootorid kere tagumises osas."},
-        {"n": 4, "text": "Jalastumisluugid kere mõlemal küljel. Vasakul küljel paikneb keskel, paremal kere eespool."},
-        {"n": 5, "text": "Kaks summutit taga mõlemal küljel suunatud 45-kraadise nurgaga alla."},
-        {"n": 6, "text": "Mõlemal küljel 3× U-kujulist jalatuge rataste vahel."},
-        {"n": 7, "text": "Kaheosaline sõukruvi kate."}
+        {"n": 2, "at": [0.21, 0.63], "text": "Tömp ninaosa, lainemurdja nina all."},
+        {"n": 3, "at2": [0.2, 0.49], "text": "Kõrge kereosa, tagumine kereosa langeva nurga all. Mootorid kere tagumises osas."},
+        {"n": 4, "at": [0.7, 0.4], "at2": [0.585, 0.52], "text": "Jalastumisluugid kere mõlemal küljel. Vasakul küljel paikneb keskel, paremal kere eespool."},
+        {"n": 5, "at": [0.885, 0.375], "at2": [0.125, 0.525], "text": "Kaks summutit taga mõlemal küljel suunatud 45-kraadise nurgaga alla."},
+        {"n": 6, "at": [0.62, 0.585], "at2": [[0.25, 0.655], [0.44, 0.65], [0.635, 0.655]], "text": "Mõlemal küljel 3× U-kujulist jalatuge rataste vahel."},
+        {"text": "Kaheosaline sõukruvi kate."}
       ],
       "armament": [
-        {"n": 8, "text": "7,62mm või 14,5mm kuulipilduja."}
+        {"n": 7, "at": [0.385, 0.15], "at2": [0.665, 0.385], "text": "7,62mm või 14,5mm kuulipilduja."}
       ],
       "turret": [
-        {"n": 9, "text": "Ühekohaline väike torn."}
+        {"n": 8, "at": [0.51, 0.255], "at2": [0.55, 0.42], "text": "Ühekohaline väike torn."}
       ],
       "related": [
         {
@@ -464,23 +486,24 @@ window.WHAT_DATA = {
       ]
     },
     "BTR-70": {
-      "image": "images/what/BTR-70_what.webp",
+      "photo": "2015-05-05._Репетиция_парада_Победы_086.jpg", "crop": [0.04, 0.15, 0.9, 0.93],
+      "photo2": "Verkhnyaya_Pyshma_Tank_Museum_2012_0202.jpg", "crop2": [0, 0.13, 0.97, 0.95],
       "note": "Baasversioon üldiselt enam kasutuses ei ole. BTR-70 on aga alusplatvormiks mitmetele kasutuses olevatele erisoomukitele.",
       "wheels": [
-        {"n": 1, "text": "Neljateljeline ratasmasin."}
+        {"n": 1, "at": [0.26, 0.76], "at2": [0.665, 0.77], "text": "Neljateljeline ratasmasin."}
       ],
       "hull": [
-        {"n": 2, "text": "Nina teravam kui BTR-60, lainemurdja nina peal."},
-        {"n": 3, "text": "Jalastumisluugid kere keskel all rataste vahel."},
-        {"n": 4, "text": "Kaks summutit taga mõlemal küljel suunatud 60-kraadise nurgaga alla."},
-        {"n": 5, "text": "Mõlemal küljel 2× U-kujulist jalatuge rataste vahel."},
+        {"n": 2, "at": [0.68, 0.5], "at2": [0.11, 0.49], "text": "Nina teravam kui BTR-60, lainemurdja nina peal."},
+        {"n": 3, "at": [0.23, 0.575], "at2": [0.725, 0.56], "text": "Jalastumisluugid kere keskel all rataste vahel."},
+        {"n": 4, "at": [0.1, 0.46], "at2": [0.865, 0.47], "text": "Kaks summutit taga mõlemal küljel suunatud 60-kraadise nurgaga alla."},
+        {"n": 5, "at": [[0.14, 0.595], [0.305, 0.6]], "at2": [[0.585, 0.575], [0.815, 0.56]], "text": "Mõlemal küljel 2× U-kujulist jalatuge rataste vahel."},
         {"text": "Tilgakujuline üheosaline sõukruvikate."}
       ],
       "armament": [
-        {"n": 7, "text": "7,62mm või 14,5mm kuulipilduja."}
+        {"n": 6, "at": [0.555, 0.21], "at2": [0.385, 0.255], "text": "7,62mm või 14,5mm kuulipilduja."}
       ],
       "turret": [
-        {"n": 6, "text": "Ühekohaline väike torn."}
+        {"n": 7, "at": [0.41, 0.34], "at2": [0.51, 0.345], "text": "Ühekohaline väike torn."}
       ],
       "related": [
         {
@@ -492,62 +515,65 @@ window.WHAT_DATA = {
       ]
     },
     "BMD-2": {
-      "image": "images/what/BMD-2_what.webp",
+      "photo": "BMD-2_-_137AirborneRegiment29.jpg", "crop": [0.06, 0.1, 0.98, 0.95],
+      "photo2": "106th_Guards_Airborne_Division_%28394-27%29.jpg", "crop2": [0.08, 0.08, 0.9, 0.95],
       "wheels": [
-        {"n": 1, "text": "Viis „väikeste aukudega“ roomikuratast. Toestatud kitsas roomik."}
+        {"n": 1, "at": [0.32, 0.815], "text": "Viis „väikeste aukudega“ roomikuratast. Toestatud kitsas roomik."}
       ],
       "hull": [
         {"text": "Madal kereosa, kliirensi kõrgus on muudetav."},
-        {"n": 2, "text": "„Paadikujuline“ esiosa, nina peal lainemurdja."},
-        {"n": 3, "text": "Tagaosa nurgaga, „kastikujuline“ sisselõige keresse."},
-        {"n": 4, "text": "Tuled külgedel ees."},
-        {"n": 5, "text": "Mootor taga ja väljalaskeavad taga mõlemas nurgas."}
+        {"n": 2, "at2": [0.55, 0.58], "text": "„Paadikujuline“ esiosa, nina peal lainemurdja."},
+        {"n": 3, "at": [0.72, 0.61], "text": "Tagaosa nurgaga, „kastikujuline“ sisselõige keresse."},
+        {"n": 4, "at2": [[0.125, 0.55], [0.825, 0.595]], "text": "Tuled külgedel ees."},
+        {"n": 5, "at": [[0.575, 0.735], [0.88, 0.735]], "text": "Mootor taga ja väljalaskeavad taga mõlemas nurgas."}
       ],
       "armament": [
-        {"n": 6, "text": "30mm pikk ja peenike automaatkahur."},
-        {"n": 7, "text": "Ees paremal nurgas 7,62mm kuulipilduja."},
+        {"n": 6, "at": [0.22, 0.335], "at2": [0.71, 0.275], "text": "30mm pikk ja peenike automaatkahur."},
+        {"n": 7, "at2": [0.285, 0.605], "text": "Ees paremal nurgas 7,62mm kuulipilduja."},
         {"text": "AT-4 Fagot või AT-5 Spandrel/Konkurs laskeseadmega ja JTTRK kinnituskoht asub torni peal."}
       ],
       "turret": [
-        {"n": 8, "text": "Väike ühekohaline torn."}
+        {"n": 8, "at": [0.45, 0.43], "at2": [0.42, 0.365], "text": "Väike ühekohaline torn."}
       ]
     },
     "BMD-4M": {
-      "image": "images/what/BMD-4M_what.webp",
+      "photo": "9may2015Moscow-25.jpg", "crop": [0.08, 0.1, 0.98, 0.97],
+      "photo2": "BMD-4M_on_Engineering_Technologies_Forum_-_2010_show.jpg", "crop2": [0.04, 0.08, 0.96, 1],
       "wheels": [
-        {"n": 1, "text": "Viis süvendatud profiiliga roomikuratast. Toestatud kitsas roomik."}
+        {"n": 1, "at": [0.77, 0.855], "at2": [0.76, 0.9], "text": "Viis süvendatud profiiliga roomikuratast. Toestatud kitsas roomik."}
       ],
       "hull": [
         {"text": "Keskmise kõrgusega kereosa, kliirensi kõrgus on muudetav."},
-        {"n": 2, "text": "Sirge esiosa, nina peal väike lainemurdja."},
-        {"n": 3, "text": "Tagaosa sirge, „kastikujuline“ sisselõige keresse."},
-        {"n": 4, "text": "Mootor taga ja väljalaskeava taga paremal küljel."},
-        {"n": 5, "text": "Tuled külgedel ees."}
+        {"n": 2, "at": [0.3, 0.59], "text": "Sirge esiosa, nina peal väike lainemurdja."},
+        {"n": 3, "at2": [0.27, 0.66], "text": "Tagaosa sirge, „kastikujuline“ sisselõige keresse."},
+        {"n": 4, "at2": [0.6, 0.67], "text": "Mootor taga ja väljalaskeava taga paremal küljel."},
+        {"n": 5, "at": [[0.15, 0.53], [0.62, 0.51]], "text": "Tuled külgedel ees."}
       ],
       "armament": [
-        {"n": 6, "text": "Pearelv pikk 100mm kahur. Pearelva paremal küljel 30mm automaatkahur ja vasakul küljel 7,62mm kuulipilduja."}
+        {"n": 6, "at": [0.27, 0.37], "at2": [0.21, 0.235], "text": "Pearelv pikk 100mm kahur. Pearelva paremal küljel 30mm automaatkahur ja vasakul küljel 7,62mm kuulipilduja."}
       ],
       "turret": [
-        {"n": 7, "text": "Suur ja kandiline kahekohaline torn (ülem paremal, sihtur vasakul)."},
-        {"n": 8, "text": "Torni peal 2× sihikute kompleksi."}
+        {"n": 7, "at": [0.65, 0.42], "at2": [0.5, 0.45], "text": "Suur ja kandiline kahekohaline torn (ülem paremal, sihtur vasakul)."},
+        {"n": 8, "at": [[0.425, 0.34], [0.605, 0.33]], "at2": [[0.42, 0.35], [0.625, 0.345]], "text": "Torni peal 2× sihikute kompleksi."}
       ]
     },
     "BTR-D": {
-      "image": "images/what/BTR-D_what.webp",
+      "photo": "Vdvcompetition10.jpg", "crop": [0.04, 0.17, 0.97, 0.88],
+      "photo2": "SlavicBrotherhood2020-25.jpg", "crop2": [0.29, 0.31, 0.97, 0.87],
       "wheels": [
-        {"n": 1, "text": "Kuus „väikeste aukudega“ roomikuratast. Toestatud kitsas roomik."}
+        {"n": 1, "at": [0.7, 0.75], "at2": [0.53, 0.75], "text": "Kuus „väikeste aukudega“ roomikuratast. Toestatud kitsas roomik."}
       ],
       "hull": [
         {"text": "Madal kereosa, kliirensi kõrgus on muudetav."},
-        {"n": 2, "text": "Paadi kujuline esiosa, nina peal lainemurdja."},
-        {"n": 3, "text": "Tagaosa nurgaga, „kastikujuline“ sisselõige keresse."},
-        {"n": 4, "text": "Mootor taga ja väljalaskeavad taga mõlemas nurgas."},
-        {"n": 5, "text": "Kere peal keskel ees prožektor."},
-        {"n": 6, "text": "Tuled ees külgedel."},
-        {"n": 7, "text": "Baasversioonil 1× antenn kereosa taga vasakul."}
+        {"n": 2, "at": [0.29, 0.46], "at2": [0.925, 0.57], "text": "Paadi kujuline esiosa, nina peal lainemurdja."},
+        {"n": 3, "at2": [0.34, 0.56], "text": "Tagaosa nurgaga, „kastikujuline“ sisselõige keresse."},
+        {"text": "Mootor taga ja väljalaskeavad taga mõlemas nurgas."},
+        {"n": 4, "at": [0.53, 0.27], "text": "Kere peal keskel ees prožektor."},
+        {"n": 5, "at": [[0.075, 0.41], [0.57, 0.44]], "text": "Tuled ees külgedel."},
+        {"n": 6, "at": [0.865, 0.35], "text": "Baasversioonil 1× antenn kereosa taga vasakul."}
       ],
       "armament": [
-        {"n": 8, "text": "Mõlemas eesmises nurgas 7,62mm kuulipildujad."}
+        {"n": 7, "at": [0.39, 0.51], "text": "Mõlemas eesmises nurgas 7,62mm kuulipildujad."}
       ],
       "turret": [
         {"text": "Torn puudub, aga BTR-D on alusplatvormiks mitmetele erisoomukitele, millest osad on tornimooduliga."}
@@ -569,87 +595,92 @@ window.WHAT_DATA = {
       ]
     },
     "BTR-MDM": {
-      "image": "images/what/BTR-MDM_what.webp",
+      "photo": "Army2016demo-018.jpg", "crop": [0.06, 0.12, 0.98, 0.9],
+      "photo2": "БТР-МДМ.jpg", "crop2": [0.16, 0.33, 0.76, 0.79],
       "wheels": [
-        {"n": 1, "text": "Viis süvendatud profiiliga roomikuratast. Toestatud kitsas roomik."}
+        {"n": 1, "at": [0.725, 0.73], "at2": [0.39, 0.72], "text": "Viis süvendatud profiiliga roomikuratast. Toestatud kitsas roomik."}
       ],
       "hull": [
         {"text": "Kõrge kereosa, kliirens on muudetav."},
-        {"n": 2, "text": "Sirge ja lame esiosa, nina peal väike lainemurdja."},
-        {"n": 3, "text": "Tagaosa sirge, „kastikujuline“ sisselõige keresse. Taga jalastumisluuk."},
-        {"n": 4, "text": "Katusel 2× luuki."},
-        {"n": 5, "text": "Mootor taga, väljalaskeava taga paremal küljel."},
-        {"n": 6, "text": "Ees 2×2 suitsugranaadiheitjat."},
-        {"n": 7, "text": "Tuled ees nurkades."}
+        {"n": 2, "at": [0.28, 0.48], "at2": [0.71, 0.63], "text": "Sirge ja lame esiosa, nina peal väike lainemurdja."},
+        {"n": 3, "at": [0.87, 0.36], "at2": [0.24, 0.525], "text": "Tagaosa sirge, „kastikujuline“ sisselõige keresse. Taga jalastumisluuk."},
+        {"text": "Katusel 2× luuki."},
+        {"n": 4, "at2": [0.235, 0.595], "text": "Mootor taga, väljalaskeava taga paremal küljel."},
+        {"n": 5, "at": [[0.1, 0.455], [0.38, 0.47]], "at2": [[0.635, 0.535], [0.72, 0.525]], "text": "Ees 2×2 suitsugranaadiheitjat."},
+        {"n": 6, "at": [0.495, 0.455], "text": "Tuled ees nurkades."}
       ],
       "armament": [
-        {"n": 8, "text": "Ülema positsiooni juures, vasakul ees 7,62mm kuulipilduja ja prožektor."},
-        {"n": 9, "text": "Paremal ees nurgas 7,62mm kuulipilduja."}
+        {"n": 7, "at": [[0.61, 0.235], [0.45, 0.245]], "at2": [0.665, 0.435], "text": "Ülema positsiooni juures, vasakul ees 7,62mm kuulipilduja ja prožektor."},
+        {"n": 8, "at": [0.175, 0.33], "text": "Paremal ees nurgas 7,62mm kuulipilduja."}
       ],
       "turret": [
         {"text": "Torn puudub."}
       ]
     },
     "2S1 Gvozdika": {
-      "image": "images/what/2S1_Gvozdika_what.webp",
+      "photo": "2S1_Gvozdika_2017-12-24.jpg", "crop": [0.1, 0.3, 0.9, 0.97],
+      "photo2": "AmphibiousAssault2015-03.jpg", "crop2": [0.02, 0.15, 0.78, 0.93],
       "wheels": [
-        {"n": 1, "text": "Roomikmasin, 7 kinnist „lillemustriga“ roomikuratast. Vabalt toetuv roomik üle roomikurataste."}
+        {"n": 1, "at": [0.73, 0.86], "at2": [0.6, 0.745], "text": "Roomikmasin, 7 kinnist „lillemustriga“ roomikuratast. Vabalt toetuv roomik üle roomikurataste."}
       ],
       "hull": [
-        {"n": 2, "text": "Madala kõrgusega kereosa ja lauge esiosa."},
-        {"n": 3, "text": "Ees ninal rauatugi pearelvale"},
-        {"n": 4, "text": "Taga 1× suur uks."},
+        {"n": 2, "at": [0.28, 0.63], "text": "Madala kõrgusega kereosa ja lauge esiosa."},
+        {"n": 3, "at": [0.43, 0.6], "text": "Ees ninal rauatugi pearelvale"},
+        {"n": 4, "at2": [0.21, 0.555], "text": "Taga 1× suur uks."},
         {"text": "Mootor ja väljalaskeava ees paremal."}
       ],
       "armament": [
-        {"n": 5, "text": "Pearelv 122mm. Pearelv suhteliselt lühike ning raua ots ei ulatu kere esiosast kaugemale."},
-        {"n": 6, "text": "Pearelva peal 2× kaetud amortisaatorit."}
+        {"n": 5, "at": [0.455, 0.525], "at2": [0.535, 0.265], "text": "Pearelv 122mm. Pearelv suhteliselt lühike ning raua ots ei ulatu kere esiosast kaugemale."},
+        {"n": 6, "at": [0.555, 0.42], "text": "Pearelva peal 2× kaetud amortisaatorit."}
       ],
       "turret": [
-        {"n": 7, "text": "Torn madal, kereosa keskosast pisut taga pool."}
+        {"n": 7, "at": [0.66, 0.5], "at2": [0.42, 0.4], "text": "Torn madal, kereosa keskosast pisut taga pool."}
       ]
     },
     "2S3 Akatsiya": {
-      "image": "images/what/2S3_Akatsiya_what.webp",
+      "photo": "2S3_Akatsiya_3261.jpg", "crop": [0, 0.07, 1, 0.95],
+      "photo2": "CampCollection2018-06.jpg", "crop2": [0.33, 0.4, 1, 0.97],
       "wheels": [
-        {"n": 1, "text": "Roomikmasin, 6 kinnist „valuvelg“ roomikuratast, veermiku valem 1+1+4. Toestatud roomik."}
+        {"n": 1, "at": [0.27, 0.74], "text": "Roomikmasin, 6 kinnist „valuvelg“ roomikuratast, veermiku valem 1+1+4. Toestatud roomik."}
       ],
       "hull": [
-        {"n": 2, "text": "Madala kõrgusega kereosa ja lauge esiosa."},
-        {"n": 3, "text": "Kere tagaosa sisselõikega ja kitsenev"},
-        {"n": 4, "text": "Taga uksi ei ole, ainult luugid laskemoona sisse andmiseks."},
-        {"n": 5, "text": "Mootor ja väljalaskeava ees paremal."},
-        {"n": 6, "text": "Ees ninal rauatugi pearelvale."}
+        {"n": 2, "at": [0.705, 0.555], "text": "Madala kõrgusega kereosa ja lauge esiosa."},
+        {"n": 3, "at2": [0.88, 0.7], "text": "Kere tagaosa sisselõikega ja kitsenev"},
+        {"n": 4, "at2": [0.85, 0.84], "text": "Taga uksi ei ole, ainult luugid laskemoona sisse andmiseks."},
+        {"n": 5, "at": [0.445, 0.625], "text": "Mootor ja väljalaskeava ees paremal."},
+        {"n": 6, "at": [0.655, 0.455], "text": "Ees ninal rauatugi pearelvale."}
       ],
       "armament": [
-        {"n": 7, "text": "Pearelv 152mm. Raua ots ulatub kere esiosast kaugemale."},
-        {"n": 8, "text": "Pearelva peal 2× amortisaatorit."}
+        {"n": 7, "at": [0.56, 0.365], "at2": [0.44, 0.6], "text": "Pearelv 152mm. Raua ots ulatub kere esiosast kaugemale."},
+        {"n": 8, "at": [0.475, 0.285], "text": "Pearelva peal 2× amortisaatorit."}
       ],
       "turret": [
-        {"n": 9, "text": "Torn keskmise kõrgusega, kereosa tagaosas, tagumise kereosaga joonel."},
-        {"n": 10, "text": "Torni paremal küljel meeskonnaluuk."}
+        {"n": 9, "at": [0.28, 0.35], "at2": [0.78, 0.59], "text": "Torn keskmise kõrgusega, kereosa tagaosas, tagumise kereosaga joonel."},
+        {"n": 10, "at": [0.17, 0.41], "text": "Torni paremal küljel meeskonnaluuk."}
       ]
     },
     "2S19 Msta": {
-      "image": "images/what/2S19_Msta_what.webp",
+      "photo": "ParkPatriot2015part6-02.jpg", "crop": [0.04, 0, 0.96, 0.95],
+      "photo2": "Army-2023_vehicle_showcase_09.jpg", "crop2": [0.08, 0.48, 0.93, 0.97],
+      "titleAt": "bottom",
       "wheels": [
-        {"n": 1, "text": "Roomikmasin, 6 kinnist roomikuratast. Toestatud roomik. T-80 veermik."}
+        {"n": 1, "at": [0.765, 0.82], "at2": [0.44, 0.895], "text": "Roomikmasin, 6 kinnist roomikuratast. Toestatud roomik. T-80 veermik."}
       ],
       "hull": [
-        {"n": 2, "text": "T-72 alusplatvorm."},
-        {"n": 3, "text": "Ees ninal suur rauatugi pearelvale."},
-        {"n": 4, "text": "Mootor taga ja väljalase taga vasakul."}
+        {"n": 2, "at": [0.68, 0.7], "at2": [0.55, 0.81], "text": "T-72 alusplatvorm."},
+        {"n": 3, "at": [0.49, 0.545], "text": "Ees ninal suur rauatugi pearelvale."},
+        {"text": "Mootor taga ja väljalase taga vasakul."}
       ],
       "armament": [
-        {"n": 5, "text": "Pearelv väga pikk 152mm."},
-        {"n": 6, "text": "Pearelva peal 2× amortisaatorit."},
-        {"n": 7, "text": "12,7mm raskekuulipilduja ees paremal luugil."}
+        {"n": 4, "at": [0.3, 0.245], "at2": [0.7, 0.625], "text": "Pearelv väga pikk 152mm."},
+        {"n": 5, "at": [0.535, 0.35], "at2": [0.53, 0.635], "text": "Pearelva peal 2× amortisaatorit."},
+        {"n": 6, "at": [0.585, 0.27], "at2": [0.475, 0.58], "text": "12,7mm raskekuulipilduja ees paremal luugil."}
       ],
       "turret": [
-        {"n": 8, "text": "Torn väga kõrge ja suur"},
-        {"n": 9, "text": "Meeskonna luugid mõlemal küljel."},
-        {"n": 10, "text": "Torni eesosas suitsugranaadiheitjad 3× mõlemal pool pearelva."},
-        {"n": 11, "text": "Torni tagaosas laskemoona laadimismehhanism."}
+        {"n": 7, "at": [0.72, 0.355], "at2": [0.31, 0.7], "text": "Torn väga kõrge ja suur"},
+        {"n": 8, "at": [0.8, 0.475], "at2": [0.425, 0.705], "text": "Meeskonna luugid mõlemal küljel."},
+        {"n": 9, "at": [[0.385, 0.415], [0.625, 0.44]], "text": "Torni eesosas suitsugranaadiheitjad 3× mõlemal pool pearelva."},
+        {"n": 10, "at2": [0.205, 0.65], "text": "Torni tagaosas laskemoona laadimismehhanism."}
       ]
     },
     "Mi-8": {
