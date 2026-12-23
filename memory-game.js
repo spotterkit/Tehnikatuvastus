@@ -500,9 +500,15 @@ function hide(){
 function inProgress(){ return S.view === 'board' && (S.moves > 0 || S.open.length > 0) && S.found < S.pairs.length; }
 function confirmLeave(){ return !inProgress() || confirm('Lõpetada Memory? Praegune laud kaob.'); }
 function leave(){
-  if(!confirmLeave()) return;
+  if(!confirmLeave()) return false;
   hide();
   if(typeof goHome === 'function') goHome();
+  return true;
+}
+// Telefoni tagasi-nupp (index.html screenBackFromPop): paari aken sulgub enne, muidu avalehele.
+function back(){
+  if(!pop.hidden){ closeMatch(pop._last); return false; }
+  return leave();
 }
 screen.querySelector('#mmBack').addEventListener('click', leave);
 screen.querySelector('#mmRestart').addEventListener('click', () => {
@@ -596,5 +602,5 @@ document.addEventListener('keydown', e => {
   if(e.key === 'f' || e.key === 'F'){ e.preventDefault(); setFs(!fsOn); }
 });
 
-window.MemoryGame = {hide, _state: S};
+window.MemoryGame = {hide, back, isOpen: () => screen.style.display !== 'none', _state: S};
 })();

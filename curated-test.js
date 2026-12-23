@@ -1564,7 +1564,7 @@ function wireHome(){
   });
 }
 
-window.CuratedTest = {pickImage: pickImageFor, thumb, open: openNew, hide, openFile: openFromFile, _state: S, _parse: parseTestText, _load: loadTest};
+window.CuratedTest = {pickImage: pickImageFor, closePicker, thumb, open: openNew, hide, openFile: openFromFile, _state: S, _parse: parseTestText, _load: loadTest};
 wireHome();
 checkHash();
 window.addEventListener('hashchange', checkHash);

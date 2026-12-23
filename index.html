@@ -247,6 +247,7 @@ if(/^#test(10|25|50)?$/i.test(location.hash || '')){
   .type-toggle{display:none;width:100%;margin-top:8px;background:none;border:none;padding:6px;color:var(--bone-dim);font-size:13px;text-decoration:underline;text-underline-offset:3px;text-transform:none;letter-spacing:0;cursor:pointer;}
   body.touch-answer .type-toggle{display:block;}
   body.touch-answer:not(.typing-open) #guessInput{display:none;}
+  #runScreen.answered #skipRow{display:none;}   /* vastus on nähtud: vahele jätta enam ei saa, tuleb hinnata */
   body.touch-answer #runScreen.answered #guessRow, body.touch-answer #runScreen.answered .type-toggle{display:none;}
   /* Telefonis mahub pilt + vastuse nupud ühele ekraanile (svh: aadressiriba peitmine ei muuda suurust). */
   @media(max-width:600px){
@@ -879,6 +880,7 @@ if(/^#test(10|25|50)?$/i.test(location.hash || '')){
     border:1px solid var(--line);background:var(--panel-2);color:var(--bone);cursor:pointer;}
   .end-mistake-chip:hover{border-color:var(--amber);color:var(--amber);}
   .cmp-mistake-btn{margin-top:8px;padding:8px 12px;font-size:12px;}
+  .answer-info-btn{margin:0 8px 12px 0;padding:8px 12px;font-size:12px;}
   @media(max-width:560px){.end-score-stats{grid-template-columns:1fr;}.end-score-main b{font-size:28px;}}
 </style>
 </head>
@@ -1227,6 +1229,8 @@ window.addEventListener('error', function(){ window.__bootErrors++; });
           <button class="primary" id="practiceNextBtn" style="flex:1;">Järgmine pilt (Enter) →</button>
         </div>
         <div class="verdict-badge" id="verdictBadge" style="display:none;"></div>
+
+        <button type="button" class="answer-info-btn" id="answerInfoBtn" title="Ava selle mudeli info kataloogis"></button>
 
         <div class="credit" id="credit"></div>
       </div>
@@ -2776,6 +2780,19 @@ function fillAnswerBlock(cur, guessText){
   if(cur.artist) creditText += 'Autor: ' + cur.artist + '. ';
   if(cur.license) creditText += 'Litsents: ' + cur.license + '.';
   credit.textContent = creditText || '';
+  updateAnswerInfoBtn(cur);
+}
+// „Vaata TTA / WHAT“ vastuse juures: avab õige mudeli info (tunnused, nende puudumisel TTA, muidu pildid).
+function updateAnswerInfoBtn(cur){
+  const btn = document.getElementById('answerInfoBtn');
+  const entry = CATEGORIES.find(e => e.cat === cur.cat);
+  btn.style.display = entry ? '' : 'none';
+  if(!entry) return;
+  const what = getWHAT(entry), parts = [];
+  if(getTTA(entry)) parts.push('TTA');
+  if(what) parts.push(whatKind(what) === 'Tunnused' ? 'tunnuseid' : whatKind(what));
+  btn.textContent = 'Vaata ' + (parts.join(' / ') || 'pilte');
+  btn.onclick = () => openModelGallery(entry, what ? 'what' : parts.length ? 'tta' : 'photos');
 }
 
 function updateNavControls(){
@@ -3161,6 +3178,8 @@ function practiceAdvance(){
 // kaudu, mis sulgeb ka mooduli hüpikaknad ja katkestab pooleli töö. Uus moodul: lisa ta MODULE_SCREENS-i
 // ja kutsu oma ekraani avades showAppScreen(null, 'home-active', '<moodul>').
 // ============================================================================
+let screenLayer = false;   // kas avatud ekraanil on oma history kirje
+const BACK_MODULES = ['MemoryGame', 'SymbolPractice'];   // moodulid, millel on back(): true = lahkuti avalehele, false = jäädi moodulisse
 const APP_SCREENS = ['homeScreen', 'listScreen', 'runScreen', 'kuldScreen'];
 const MODULE_SCREENS = ['CuratedTest', 'SymbolPractice', 'MemoryGame', 'StructureView', 'TacticsView'];
 function showAppScreen(id, bodyClass, keepModule){
@@ -3168,6 +3187,11 @@ function showAppScreen(id, bodyClass, keepModule){
   APP_SCREENS.forEach(s => { const e = document.getElementById(s); if(e) e.style.display = s === id ? 'block' : 'none'; });
   document.body.classList.remove('home-active', 'run-active');
   if(bodyClass) document.body.classList.add(bodyClass);
+  // Iga selline ekraan = üks history kirje: telefoni tagasi-nupp viib avalehele, mitte äpist välja (vt screenBackFromPop).
+  // Struktuuridel, Taktikal ja kureeritud testil on oma history loogika.
+  const wantLayer = ['runScreen', 'listScreen', 'kuldScreen'].includes(id) || BACK_MODULES.includes(keepModule);
+  if(wantLayer && !screenLayer){ pushLayer(); screenLayer = true; }
+  else if(!wantLayer && screenLayer){ screenLayer = false; popLayer(); }
 }
 function showRunScreen(){ showAppScreen('runScreen', 'run-active'); }
 function showHomeScreen(){ showAppScreen('homeScreen', 'home-active'); }
@@ -4724,6 +4748,7 @@ window.addEventListener('popstate', () => {
   else if(window.StructureView && window.StructureView.sheetOpen()) window.StructureView.closeSheet(true);   // struktuuri üksuse info
   else if(window.StructureView && window.StructureView.isOpen()) window.StructureView.backFromPop();    // struktuuris taseme võrra üles / avalehele
   else if(window.TacticsView && window.TacticsView.isOpen()) window.TacticsView.backFromPop();          // taktikas skeemilt nimekirja / avalehele
+  else if(screenLayer) screenBackFromPop();   // testist, kataloogist, Kuldvillakust, Memoryst, Tingmärkidest
 });
 
 const lightbox = document.getElementById('lightbox');
@@ -6119,6 +6144,44 @@ function goHome(){
   showHomeScreen();
 }
 
+// Pooleli testist (vähemalt üks vastus hinnatud) lahkumine küsib kinnitust. Harjutus ja lõppenud test ei küsi.
+function runConfirmLeave(){
+  if(runScreen.style.display === 'none' || appMode !== 'test' || score.total === 0
+     || liveState.phase === 'end' || liveState.phase === 'error') return true;
+  const wasFs = document.body.classList.contains('run-fs');
+  if(confirm('Lõpetada test? Senine tulemus kaob.')) return true;
+  // Kinnitusaken võib brauseri täisekraani sulgeda: loobumisel jääb testi täisekraanivaade alles.
+  if(wasFs && window.__runAutoFs) setTimeout(window.__runAutoFs, 300);
+  return false;
+}
+function leaveRunToHome(){ if(runConfirmLeave()) goHome(); }
+// Kuldvillak: pildivalija → sulge; küsimus → mängulauale; laua muutmine → mängulauale; muidu avalehele (küsib nagu „‹ Avalehele“).
+function kuldBack(){
+  if(document.querySelector('.ct-modal')){ window.CuratedTest.closePicker(); return false; }
+  if(kuldQuestion.classList.contains('open')){ backToKuldBoard(); return false; }
+  if(kuldEditor.style.display !== 'none' && kuldEditorFromGame && kuldGame){
+    if(confirm('Loobuda laua muudatustest?')) cancelKuldEditor();
+    return false;
+  }
+  if(!kuldConfirmLeave()) return false;
+  screenLayer = false;
+  exitKuldToHome();
+  return true;
+}
+// Telefoni/brauseri tagasi-nupp (history kirje on selleks hetkeks juba eemaldatud, seega screenLayer = false enne avalehele minekut).
+function screenBackFromPop(){
+  const mod = BACK_MODULES.map(m => window[m]).find(m => m && m.isOpen());
+  if(mod){
+    screenLayer = false;
+    if(mod.back()) return;
+    screenLayer = true;
+  }else if(kuldScreen.style.display !== 'none'){
+    if(kuldBack()) return;
+  }else if(runConfirmLeave()){ screenLayer = false; goHome(); return; }
+  layerDepth++; ignorePops++;   // jäädi samale ekraanile: tagasi samale (edasi-)kirjele, uut ei lisata
+  window.history.forward();
+}
+
 // --- Ajaloo navigeerimine (‹ / ›) ---
 // Vasakule minnes ei puudutata live vooru olekut üldse — see jääb täpselt
 // samasse faasi, kus see oli (ootab vastust / on tuvastatud), ja taastub
@@ -6179,6 +6242,7 @@ if(finePointerMq){
 document.addEventListener('keydown', e => {
   if(runScreen.style.display === 'none') return; // klahvid ei tee midagi kodumenüüs
   if(viewIndex !== null) return; // ajaloos vaadates klahvid ei tee midagi
+  if(document.querySelector('.model-gallery.open, .lightbox.open, .cmpv.open')) return;   // mudeli info on testi peal lahti
 
   if(e.key === 'Enter'){
     // Harjutusrežiimis: kui vastus on juba näidatud, viib teine Enter otse
@@ -6203,8 +6267,8 @@ skipBtn.addEventListener('click', () => {
   loadNext();
 });
 
-menuBtn.addEventListener('click', goHome);
-titleHome.addEventListener('click', () => { if(kuldScreen.style.display !== 'none') leaveKuldToHome(); else goHome(); });
+menuBtn.addEventListener('click', leaveRunToHome);
+titleHome.addEventListener('click', () => { if(kuldScreen.style.display !== 'none') leaveKuldToHome(); else leaveRunToHome(); });
 startPracticeBtn.addEventListener('click', startPractice);
 (function(){
   // Harjutuskategooriate nimekiri on vaikimisi suletud; nupp avab/sulgeb selle. Valik säilib sulgemisel.
@@ -6389,7 +6453,9 @@ function kuldConfirmLeave(){
   return !msg || confirm(msg);
 }
 function leaveKuldToHome(){
-  if(!kuldConfirmLeave()) return;
+  if(kuldConfirmLeave()) exitKuldToHome();
+}
+function exitKuldToHome(){
   kuldLoadToken++; if(kuldGame) kuldGame.active = null; hideKuldQuestion(); goHome();
 }
 kuldMenuBtn.addEventListener('click', leaveKuldToHome);
@@ -6832,6 +6898,7 @@ window.addEventListener('hashchange', startFromHash);
     if(!fsOn && runScreen.style.display !== 'none') setFs(true);
     document.documentElement.classList.remove('boot-test');   // #test-link: leht nähtavaks alles täisekraanivaates
   }
+  window.__runAutoFs = autoFs;
   const _showRunScreen = showRunScreen;
   showRunScreen = function(){ _showRunScreen.apply(this, arguments); autoFs(); };
   if(runScreen.style.display !== 'none' && runScreen.offsetParent !== null) autoFs();   // #test-link käivitus enne seda skripti
@@ -7948,7 +8015,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc192'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc193'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');

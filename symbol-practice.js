@@ -36,8 +36,8 @@ const CSS = `
 .sy-sym{position:relative;width:min(320px,70vw);aspect-ratio:${CROP.w}/${CROP.h};overflow:hidden;}
 .sy-sym img{${IMG_CSS}pointer-events:none;user-select:none;}
 .sy-prompt{font-size:14px;color:var(--bone-soft);margin-bottom:8px;}
-.sy-menu{display:grid;gap:10px;}
-.sy-menu button{padding:16px;font-size:15px;text-align:left;}
+.sy-menu{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;}
+.sy-menu button{padding:16px;font-size:15px;text-align:left;white-space:normal;}
 .sy-menu button small{display:block;font-size:12px;letter-spacing:.02em;text-transform:none;color:var(--bone-dim);margin-top:4px;font-weight:400;}
 .sy-credit{margin-top:16px;font-size:11px;color:var(--bone-dim);line-height:1.5;}
 .sy-credit a{color:var(--bone-dim);}
@@ -331,7 +331,12 @@ function leave(){
   if(typeof goHome === 'function') goHome();
 }
 
-backBtn.addEventListener('click', () => { if(S.view === 'menu') leave(); else toMenu(); });
+// Tagasi (nupp ja telefoni tagasi-nupp, index.html screenBackFromPop): harjutusest/otsingust mooduli menüüsse, sealt avalehele.
+function back(){
+  if(S.view === 'menu'){ leave(); return true; }
+  toMenu(); return false;
+}
+backBtn.addEventListener('click', back);
 restartBtn.addEventListener('click', () => startQuiz());
 document.addEventListener('keydown', e => {
   if(screen.style.display === 'none' || S.view !== 'quiz') return;
@@ -345,5 +350,5 @@ document.addEventListener('keydown', e => {
 const btn = document.getElementById('startSymbolsBtn');
 if(btn) btn.addEventListener('click', open);
 
-window.SymbolPractice = {open, hide, _all: ALL};
+window.SymbolPractice = {open, hide, back, isOpen: () => screen.style.display !== 'none', _all: ALL};
 })();
