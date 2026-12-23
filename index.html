@@ -4260,12 +4260,13 @@ function renderWhatRelated(entry, record){
     const box = el('div', 'what-related'), list = el('div', 'what-rel-list'), b = el('span', 'what-rel is-link', platform.label);
     b.setAttribute('role', 'button');
     b.setAttribute('tabindex', '0');
-    b.title = 'Ava ' + platform.label + ' WHAT-analüüs';
+    const weft = record.kind === 'weft';
+    b.title = 'Ava ' + platform.label + (weft ? ' WEFT-analüüs' : ' WHAT-analüüs');
     const go = () => openModelGallery(platform, getWHAT(platform) ? 'what' : 'photos', {from: entry, fromTab: 'what'});
     b.addEventListener('click', go);
     b.addEventListener('keydown', ev => { if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); go(); } });
     list.appendChild(b);
-    box.append(el('div', 'what-related-title', 'Alusplatvorm (avab WHAT-analüüsi):'), list);
+    box.append(el('div', 'what-related-title', weft ? 'Aluslennuk (avab WEFT-analüüsi):' : 'Alusplatvorm (avab WHAT-analüüsi):'), list);
     wrap.appendChild(box);
   }
   let anyText = false, anyLink = false;
@@ -7863,7 +7864,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc188'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc189'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');
