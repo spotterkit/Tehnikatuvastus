@@ -4847,20 +4847,29 @@ function lbCompareTo(target){
   })();
 }
 // Naabermudel nimekirja järjekorras (otsingu korral otsingu tulemuste sees); ringiratast.
-function neighbourModel(entry, d){
+// has (valikuline): mudelid, mille kohta see on väär, jäetakse vahele; kui teist sobivat pole, siis null.
+function neighbourModel(entry, d, has){
   if(!entry) return null;
   const search = document.getElementById('modelListSearch');
   let order = modelListOrder(search ? search.value : '');
   if(!order.includes(entry)) order = modelListOrder('', '');
   if(order.length < 2) return null;
   const k = order.indexOf(entry);
-  return order[((k < 0 ? 0 : k) + d + order.length) % order.length];
+  const n = order.length, start = k < 0 ? 0 : k;
+  for(let i = 1; i < n; i++){
+    const e = order[(((start + d * i) % n) + n) % n];
+    if(!has || has(e)) return e;
+  }
+  return null;
 }
-// Galerii vaates ↑/↓ (nupud päises ja nooleklahvid): sama vahekaart (Pildid/TTA/WHAT) järgmisel mudelil.
+// Galerii vaates ↑/↓ (nupud päises ja nooleklahvid): sama vahekaart järgmisel mudelil, millel see olemas on
+// (TTA → järgmine TTA-ga mudel; WHAT/WEFT/Tunnused = üks vahekaart); piltide vaates ei jäeta kedagi vahele.
+const GALLERY_TAB_HAS = {tta: getTTA, what: getWHAT};
 function galleryModelStep(d){
   if(!modelGallery.classList.contains('open') || lbOpen) return;
-  const target = neighbourModel(galleryCurrent, d);
-  if(target) openModelGallery(target, currentGalleryTab());
+  const tab = currentGalleryTab();
+  const target = neighbourModel(galleryCurrent, d, GALLERY_TAB_HAS[tab]);
+  if(target) openModelGallery(target, tab);
 }
 function lbModelStep(d){
   if(!lbOpen || !lbModelNav || !galleryCurrent) return;
@@ -7939,7 +7948,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc191'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc192'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');
