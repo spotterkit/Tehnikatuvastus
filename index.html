@@ -1497,7 +1497,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       const W = {}; for(const k in (D.whatText || {})) W[norm(k)] = D.whatText[k];
       for(const cat in (window.WHAT_DATA.models || {})){
         const m = window.WHAT_DATA.models[cat];
-        for(const part of ['wheels', 'hull', 'armament', 'turret', 'wings', 'engine', 'fuselage', 'tail']) (m[part] || []).forEach(row => { if(row) row.text = tx(W, row.text); });
+        for(const part of ['wheels', 'hull', 'armament', 'turret', 'wings', 'engine', 'fuselage', 'tail', 'deck', 'masts']) (m[part] || []).forEach(row => { if(row) row.text = tx(W, row.text); });
         if(m.note) m.note = tx(W, m.note);
         (m.related || []).forEach(g => { if(g) g.label = tx(W, g.label); });
       }
@@ -3388,7 +3388,8 @@ function renderModelList(filterText = ''){
   const withPhotos = CATEGORIES.filter(e => e.files && e.files.length);
   const ttaCount = withPhotos.filter(getTTA).length;
   const weftCount = withPhotos.filter(e => whatKind(getWHAT(e)) === 'WEFT').length;
-  const whatCount = withPhotos.filter(getWHAT).length - weftCount;
+  const shipCount = withPhotos.filter(e => whatKind(getWHAT(e)) === 'Tunnused').length;
+  const whatCount = withPhotos.filter(getWHAT).length - weftCount - shipCount;
   const listParts = ['<b>' + withPhotos.filter(e => !NON_MACHINE_GROUPS.has(e.group)).length + '</b> erinevat masinat'];
   // Alamgrupid (parent) liidetakse ülemise kategooria alla: „10 seadet“, mitte „3 seadet, 7 seadet“.
   const countKey = id => { const g = GROUPS.find(x => x.id === id); return (g && g.parent) ? 'parent:' + g.parent : id; };
@@ -3401,7 +3402,7 @@ function renderModelList(filterText = ''){
   });
   countByKey.forEach((k, key) => { if(k > 0) listParts.push('<b>' + k + '</b> ' + countWord(key)); });
   modelListSummary.innerHTML = 'Kokku ' + listParts.join(', ') + ', <b>'
-    + stats.totalPhotos + '</b> pilti. TTA: <b>' + ttaCount + '</b> · WHAT: <b>' + whatCount + '</b> · WEFT: <b>' + weftCount + '</b> mudelil.';
+    + stats.totalPhotos + '</b> pilti. TTA: <b>' + ttaCount + '</b> · WHAT: <b>' + whatCount + '</b> · WEFT: <b>' + weftCount + '</b> · Tunnused: <b>' + shipCount + '</b> mudelil.';
 
   modelListContent.innerHTML = '';
   fillModelListCat(withPhotos);
@@ -3439,7 +3440,7 @@ function renderModelList(filterText = ''){
       // Kindlad veerud: WHAT · TTA · pildid (pildid alati paremal). Puuduv info = tühi lahter, joondus säilib.
       const tta = getTTA(e), what = getWHAT(e);
       actions.append(
-        what ? makeModelChip(e, 'what', whatKind(what), e.label + ' ' + whatKind(what) + '-analüüs') : el('span', 'm-slot'),
+        what ? makeModelChip(e, 'what', whatKind(what), e.label + ' ' + whatKindFull(what)) : el('span', 'm-slot'),
         tta ? makeModelChip(e, 'tta', 'TTA', e.label + ' taktikalis-tehnilised andmed', true) : el('span', 'm-slot')   // kõik TTA andmed on avalikest allikatest → alati sama (kollane) toon
       );
       const s = makeModelChip(e, 'photos', e.files.length + (e.files.length === 1 ? ' pilt' : ' pilti'), 'Ava ' + e.label + ' pildid');
@@ -3576,8 +3577,16 @@ const WEFT_COLUMNS = [
 ];
 // Lennukitel (kirjel "plane": true) rootorit pole.
 const PLANE_COLUMNS = WEFT_COLUMNS.map(c => c[0] === 'wings' ? ['wings', 'W', 'Wings', 'tiivad'] : c);
-function whatKind(r){ return r && r.kind === 'weft' ? 'WEFT' : 'WHAT'; }
-function whatColumns(r){ return whatKind(r) === 'WEFT' ? (r.plane ? PLANE_COLUMNS : WEFT_COLUMNS) : WHAT_COLUMNS; }
+// Laevad: kirjel "kind": "ship" → nimetus „Tunnused“, veerud ilma tähelühendita.
+const SHIP_COLUMNS = [
+  ['hull', '', 'Hull', 'Kere'],
+  ['deck', '', 'Superstructure', 'Tekk'],
+  ['masts', '', 'Masts and radars', 'Mastid ja radarid'],
+  ['armament', '', 'Armament', 'Relvastus']
+];
+function whatKind(r){ return !r ? 'WHAT' : r.kind === 'weft' ? 'WEFT' : r.kind === 'ship' ? 'Tunnused' : 'WHAT'; }
+function whatKindFull(r){ return whatKind(r) + (whatKind(r) === 'Tunnused' ? '' : '-analüüs'); }
+function whatColumns(r){ return whatKind(r) === 'Tunnused' ? SHIP_COLUMNS : whatKind(r) === 'WEFT' ? (r.plane ? PLANE_COLUMNS : WEFT_COLUMNS) : WHAT_COLUMNS; }
 
 function getTTA(entry){
   const r = TTA_MODELS[entry.cat];
@@ -4096,7 +4105,7 @@ function makeWhatFigure(entry, record){
   const img = document.createElement('img');
   const baseEntry = record._baseCat ? entryByCat(record._baseCat) : null;
   const imgLabel = baseEntry ? baseEntry.label : (record._baseCat || entry.label);
-  const kindText = whatKind(record) + '-analüüs';
+  const kindText = whatKindFull(record);
   img.alt = imgLabel + ' ' + kindText;
   img.dataset.caption = imgLabel + ' · ' + kindText + (record._baseCat ? ' (' + entry.label + ' alusmudel)' : '');
   img.dataset.label = imgLabel; img.dataset.type = kindText;
@@ -4173,6 +4182,7 @@ function makeWhatFigure(entry, record){
 function whatColTitle(letter, en, et){
   const title = el('div', 'what-col-title');
   title.setAttribute('data-i18n-skip', '');   // W/H/A/T pealkirjad on juba ingliskeelsed
+  if(!letter){ title.append(I18N.active ? en : et); return title; }   // laevad
   title.append(el('b', '', letter), en.slice(1));
   if(!I18N.active) title.append(el('span', '', '(' + et + ')'));   // inglise keeles sulgudes eestikeelset sõna ei näidata
   return title;
@@ -7929,7 +7939,7 @@ window.addEventListener('hashchange', startFromHash);
   const hadController = !!navigator.serviceWorker.controller;
   let controllerReloaded = false;
   let swRegistration = null;
-  const APP_BUILD = 'rc190'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
+  const APP_BUILD = 'rc191'; // tõsta iga release'iga: python tools/bump_version.py --apply (muudab ka SW_VERSION-i); kuvatakse oleku real
   window.__appBuild = APP_BUILD; // kureeritud testi faili jaoks (äpi versioon)
   // Jaluse versioonirida: näitab, millist lehte brauser PRAEGU käitab (ka enne offline-paketi laadimist).
   const buildLabel = document.getElementById('appBuildLabel');
