@@ -9,7 +9,7 @@
 // "draft": true = mustand (kuvatakse kollase märkega "kontrollimata").
 // Pilt on lokaalne ja kuulub offline-assets.json-i. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.WHAT_DATA = {
-  "version": 18,
+  "version": 19,
   "models": {
     "T-62": {
       "image": "images/what/T-62_what.webp",
@@ -1879,6 +1879,231 @@ window.WHAT_DATA = {
         {"text": "Sõidu ajal on raketid kere peale alla lastud."}
       ],
       "source": "Wikipedia: 9K35 Strela-10; ODIN WEG: 9K35"
+    },
+    "9P149 Shturm-S": {
+      "platform": "MT-LB",
+      "photo": "9P149.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.37, 0.747], "text": "MT-LB veermik: kuus kinnist roomikuratast, vabalt toetuv roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.115, 0.56], "text": "MT-LB kere: madal, esiosa astmega kitsenev, lainemurdja."}
+      ],
+      "armament": [
+        {"n": 3, "at": [0.78, 0.455], "text": "Kere tagaosas paremal tõstetav laskeseade ühe raketiga."},
+        {"text": "Sõidu ajal on laskeseade kere sees, siis on masin MT-LB-ga väga sarnane."},
+        {"text": "Kuulipildujat pole."}
+      ],
+      "turret": [
+        {"n": 4, "at": [0.297, 0.495], "text": "Ees paremal MT-LB kuulipildujatorni asemel suur ümara esiosaga sihik."}
+      ],
+      "source": "Tanks Encyclopedia: 9P149; Army Guide: Shturm-S; ODIN WEG: 9P149"
+    },
+    "9P157-2 Krizantema-S": {
+      "platform": "BMP-3",
+      "photo": "Oboronexpo2014part3-35.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.379, 0.769], "text": "BMP-3 veermik: kuus süvendatud profiiliga roomikuratast, toestatud roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.833, 0.64], "text": "BMP-3 kere: kõrge, tagaosa sirge."}
+      ],
+      "armament": [
+        {"n": 3, "at": [0.463, 0.35], "text": "Paremal üks tõstetav laskeseade, kaks raketti kõrvuti (Kornet-T-l kaks eraldi laskeseadet, kummalgi üks rakett)."},
+        {"text": "Kahurit pole."}
+      ],
+      "turret": [
+        {"text": "BMP-3 torni pole."},
+        {"n": 4, "at": [0.367, 0.33], "text": "Vasakul tõstetav ümmargune radar (Kornet-T-l radarit pole)."},
+        {"text": "Sõidu ajal on laskeseade ja radar kere sees."}
+      ],
+      "source": "ODIN WEG: 9P157-2; Wikipedia: 9M123 Khrizantema"
+    },
+    "9P162 Kornet-T": {
+      "platform": "BMP-3",
+      "photo": "Kornet-T_in_1000th_Training_Center_of_Rocket_and_Artillery_Troops_01.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.789, 0.783], "text": "BMP-3 veermik: kuus süvendatud profiiliga roomikuratast, toestatud roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.233, 0.633], "text": "BMP-3 kere: lühike tömp nina, lainemurdja nina all."}
+      ],
+      "armament": [
+        {"n": 3, "at": [0.556, 0.287], "text": "Kaks eraldi tõstetavat laskeseadet, kummalgi üks rakett (Krizantema-S-l üks laskeseade, kaks raketti kõrvuti)."},
+        {"text": "Kahurit ega kuulipildujaid pole."}
+      ],
+      "turret": [
+        {"text": "BMP-3 torni pole."},
+        {"n": 4, "at": [0.43, 0.42], "text": "Laskeseadmete ees all sihik."},
+        {"text": "Sõidu ajal on laskeseadmed kere sees."}
+      ],
+      "source": "ODIN WEG: 9P162; Wikipedia: 9M133 Kornet"
+    },
+    "Kornet-D": {
+      "photo": "Kornet-D1_-_Alabino05042017-21.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.529, 0.8], "text": "Kaheteljeline ratasmasin Tigr-M."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.8, 0.438], "text": "Kere tagaosa kõrge ja küljeakendeta."},
+        {"text": "Tagaosa katusel luugid, mille alt laskeseadmed üles tõusevad."}
+      ],
+      "armament": [
+        {"n": 3, "at": [0.575, 0.125], "text": "Kaks tõstetavat laskeseadet kõrvuti, kummalgi neli raketti."},
+        {"text": "Sõidu ajal on laskeseadmed kere sees."}
+      ],
+      "turret": [
+        {"text": "Torni pole."},
+        {"n": 4, "at": [0.537, 0.237], "text": "Kummagi laskeseadme all kandiline sihik."},
+        {"n": 5, "at": [0.646, 0.3], "text": "Suitsugranaadiheitjad 2 + 2 katuse esinurkades."}
+      ],
+      "source": "Wikipedia: Kornet-D, 9M133 Kornet"
+    },
+    "2S25 Sprut-SD": {
+      "photo": "2S25_Sprut-SD_at_Army_2016.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.531, 0.822], "text": "Seitse roomikuratast (BMD-del viis). Toestatud kitsas roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.207, 0.682], "text": "Madal ja pikk kere, terav nina."},
+        {"text": "Mootor taga."},
+        {"text": "Kliirensi kõrgus on muudetav."}
+      ],
+      "armament": [
+        {"n": 3, "at": [0.192, 0.496], "text": "Pikk 125 mm kahur 2A75, suudmepidurit pole."},
+        {"text": "Kahuri kõrval 7,62 mm kuulipilduja."}
+      ],
+      "turret": [
+        {"n": 4, "at": [0.402, 0.585], "text": "Suur kandiline kahekohaline torn, esiosa kaldu."},
+        {"n": 5, "at": [0.562, 0.61], "text": "Suitsugranaadiheitjad torni külgedel tagaosas."},
+        {"text": "Uuemal Sprut-SDM1-l torni peal kaugjuhitav relvajaam 7,62 mm kuulipildujaga."}
+      ],
+      "source": "Wikipedia: 2S25 Sprut-SD; ODIN WEG: 2S25"
+    },
+    "BRM-1K": {
+      "platform": "BMP-1",
+      "photo": "BRM-1K_%283%29.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.772, 0.776], "text": "BMP-1 veermik: kuus roomikuratast, toestatud roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.188, 0.578], "text": "BMP-1 kere: terav nina, taga kaks ust."},
+        {"n": 3, "at": [0.212, 0.36], "text": "Uste kohal risti üle kere kokkupandud antennimast."},
+        {"n": 4, "at": [0.565, 0.489], "text": "Kummalgi küljel ainult üks laskeava (BMP-1-l neli)."},
+        {"text": "Torni taga kere laes 2 luuki (BMP-1-l neli)."}
+      ],
+      "armament": [
+        {"n": 5, "at": [0.77, 0.31], "text": "73 mm kahur 2A28 „Grom“ nagu BMP-1-l."}
+      ],
+      "turret": [
+        {"n": 6, "at": [0.613, 0.3], "text": "Kahekohaline torn, suurem kui BMP-1-l (BMP-2 torn BMP-1 kerel). Asub tagapool kui BMP-1-l."},
+        {"text": "Torni tagaosas luureradar, mis tõstetakse luugist välja."},
+        {"text": "Hilisematel torni külgedel suitsugranaadiheitjad 3 + 3."}
+      ],
+      "source": "Wikipedia: BMP-1 variants; ODIN WEG: BRM-1K"
+    },
+    "RKhM-4": {
+      "platform": "BTR-80",
+      "photo": "282-NBC-training-center-09.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.533, 0.723], "text": "BTR-80 veermik: neli telge."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.467, 0.406], "text": "BTR-80 kere: summutid taga mõlemas nurgas."},
+        {"n": 3, "at": [0.287, 0.406], "text": "Taga paremal kollased lipud saasteala tähistamiseks ja seade nende mahapanekuks."},
+        {"n": 4, "at": [0.237, 0.25], "text": "Taga kaks antenni."}
+      ],
+      "armament": [
+        {"n": 5, "at": [0.727, 0.24], "text": "BTR-80 relvastus: 14,5 mm raskekuulipilduja ja 7,62 mm kuulipilduja."}
+      ],
+      "turret": [
+        {"n": 6, "at": [0.683, 0.338], "text": "BTR-80 torn, taga suitsugranaadiheitjad."},
+        {"text": "Torni taga pole kõrget kandilist kasti (RKhM-6-l on)."}
+      ],
+      "source": "Wikipedia: BTR-80; Army Guide: RKhM-4-01; ODIN WEG: RKhM-4"
+    },
+    "RKhM-6": {
+      "platform": "BTR-80",
+      "photo": "Army2016-495.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.642, 0.7], "text": "BTR-80 veermik: neli telge."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.883, 0.438], "text": "BTR-80 kere: summutid taga mõlemas nurgas."},
+        {"text": "Taga paremal kollased lipud saasteala tähistamiseks nagu RKhM-4-l."}
+      ],
+      "armament": [
+        {"n": 3, "at": [0.385, 0.412], "text": "BTR-80 relvastus: 14,5 mm raskekuulipilduja ja 7,62 mm kuulipilduja."}
+      ],
+      "turret": [
+        {"n": 4, "at": [0.492, 0.35], "text": "BTR-80 torn, taga suitsugranaadiheitjad."},
+        {"n": 5, "at": [0.6, 0.287], "text": "Torni taga kõrge kandiline kast, milles on kemotoimeaineid kaugelt avastav seade (RKhM-4-l pole)."},
+        {"text": "Töö ajal on kast avatud."}
+      ],
+      "source": "Army Technology: RKhM-6; Strategy Page 06.12.2018; ODIN WEG: RKhM-6"
+    },
+    "BMP-1Ksh": {
+      "platform": "BMP-1",
+      "photo": "ParkPatriot2015part11-131.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.302, 0.681], "text": "BMP-1 veermik: kuus roomikuratast, toestatud roomik."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.667, 0.513], "text": "BMP-1 kere: terav nina, nina peal ribid."},
+        {"n": 3, "at": [0.267, 0.283], "text": "Kere peal taga paremal pikk torukujuline antenniosade hoiukast."},
+        {"text": "Kere peal taga keskel kandiline generaator."},
+        {"text": "Taga neli antenni, kaks kummalgi pool."}
+      ],
+      "armament": [
+        {"text": "73 mm kahurit pole, ainult 7,62 mm kuulipilduja."}
+      ],
+      "turret": [
+        {"n": 4, "at": [0.367, 0.27], "text": "BMP-1 torn, aga see ei pöörle."},
+        {"n": 5, "at": [0.55, 0.34], "text": "Kahuri asemel kokkupandud teleskoopmast: jäme toru, mille otsas on palju klambreid."},
+        {"text": "Töö ajal tõstetakse mast püsti, kõrgus 10 m."}
+      ],
+      "source": "Wikipedia: BMP-1 variants; inetres.com: BMP-1; ODIN WEG: BMP-1KSh"
+    },
+    "R-149MA1": {
+      "platform": "BTR-80",
+      "photo": "R-149MA1_-_Engineering_technologies_2012_%282%29.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.588, 0.811], "text": "BTR-80 veermik: neli telge."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.5, 0.37], "text": "Kere keskosa laiem ja kõrgem kui BTR-80-l."},
+        {"n": 3, "at": [0.559, 0.299], "text": "Kere peal mitu antenni."},
+        {"n": 4, "at": [0.79, 0.37], "text": "Taga kere peal kaablirullid."}
+      ],
+      "armament": [
+        {"text": "Relvastus puudub."}
+      ],
+      "turret": [
+        {"text": "BTR-80 torni pole."},
+        {"n": 5, "at": [0.617, 0.241], "text": "Katusel suur kandiline kast, esiosa kaldu, taga õhuvõre."},
+        {"text": "Suuri raamantenne kere peal pole (R-166-0,5-l on)."}
+      ],
+      "source": "Army Recognition: R-149MA1, K1Sh1; weaponsystems.net: BTR-80"
+    },
+    "R-166-0,5": {
+      "platform": "BTR-80",
+      "photo": "R-166-0%2C5_radiostation_-_27th_Independent_Sevastopol_Guards_Motor_Rifle_Brigade_%282%29.jpg",
+      "wheels": [
+        {"n": 1, "at": [0.642, 0.8], "text": "BTR-80 veermik: neli telge."}
+      ],
+      "hull": [
+        {"n": 2, "at": [0.62, 0.44], "text": "Kere keskosa laiem ja kõrgem kui BTR-80-l."},
+        {"n": 3, "at": [0.733, 0.369], "text": "Kere küljel pikk kokkupandud antennimast."},
+        {"n": 4, "at": [0.725, 0.244], "text": "Kere peal kaablirullid (fotol katte all)."}
+      ],
+      "armament": [
+        {"text": "Relvastus puudub."}
+      ],
+      "turret": [
+        {"text": "BTR-80 torni pole."},
+        {"n": 5, "at": [0.367, 0.206], "text": "Kere peal kaks suurt raamantenni, üks juhi kohal ja teine keskel (R-149MA1-l pole)."}
+      ],
+      "source": "Militarnyi: R-166-0.5; weaponsystems.net: BTR-80"
     }
   }
 };
