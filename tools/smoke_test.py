@@ -274,6 +274,93 @@ def main():
             p.fill("#modelListSearch", "")
         step("Kataloogi otsing", t_search)
 
+        # 3a) tagasi-nupp testis ja kataloogis, testi katkestamise kinnitus, vastuse järel info
+        def t_back():
+            home()
+            p.click("#showModelListBtn"); p.wait_for_timeout(200)
+            p.click("#modelListContent .m-photos >> nth=1"); p.wait_for_timeout(200)
+            p.go_back(); p.wait_for_timeout(300)
+            check("tagasi: galeriist kataloogi", p.is_visible("#listScreen") and not ev("() => modelGallery.classList.contains('open')"))
+            p.go_back(); p.wait_for_timeout(300)
+            check("tagasi: kataloogist avalehele", p.is_visible("#homeScreen") and ev("() => layerDepth") == 0)
+            p.click("#showModelListBtn"); p.click("#listBackBtn"); p.wait_for_timeout(300)
+            check("‹ Avalehele eemaldab history kirje", ev("() => layerDepth === 0 && ignorePops === 0"))
+            ev("() => { window.__realConfirm = window.confirm; window.__asked = 0; window.confirm = () => { window.__asked++; return false; }; }")
+            ready = "() => liveState.phase === 'ready'"
+            p.click("#startTest10Btn"); p.wait_for_function(ready)
+            check("enne vastust on „Jäta vahele“ näha", p.is_visible("#skipBtn"))
+            p.click("#revealBtn")
+            check("vastuse järel „Jäta vahele“ peidus", not p.is_visible("#skipBtn"))
+            check("vastuse juures infonupp", p.text_content("#answerInfoBtn").startswith("Vaata "))
+            p.click("#answerInfoBtn"); p.wait_for_timeout(200)
+            check("infonupp avab õige mudeli", ev("() => modelGallery.classList.contains('open') && galleryCurrent.cat === liveState.current.cat"))
+            p.keyboard.press("1")
+            check("klahv 1 ei hinda, kui info on lahti", ev("() => score.total") == 0)
+            p.go_back(); p.wait_for_timeout(300)
+            check("tagasi: infost testi samasse kohta", p.is_visible("#runScreen") and ev("() => liveState.phase") == "revealed")
+            p.click("#markGood"); p.wait_for_function(ready)
+            for i in (1, 2):
+                p.go_back(); p.wait_for_timeout(500)
+                check(f"tagasi testis küsib, loobumisel test jätkub ({i}.)", ev("() => window.__asked") == i and p.is_visible("#runScreen")
+                      and ev("() => score.total === 1 && layerDepth === 1 && ignorePops === 0 && document.body.classList.contains('run-fs')"))
+            p.click("#menuBtn")
+            check("☰ küsib, loobumisel test jätkub", ev("() => window.__asked") == 3 and p.is_visible("#runScreen"))
+            ev("() => { window.confirm = () => { window.__asked++; return true; }; }")
+            p.go_back(); p.wait_for_timeout(300)
+            check("kinnitamisel avalehele", p.is_visible("#homeScreen") and ev("() => layerDepth") == 0)
+            p.click("#startTest10Btn"); p.wait_for_function(ready); p.click("#menuBtn"); p.wait_for_timeout(300)
+            check("vastamata testist küsimata avalehele", ev("() => window.__asked") == 4 and p.is_visible("#homeScreen"))
+            ev("() => { window.confirm = window.__realConfirm; }")
+            p.set_viewport_size({"width": 360, "height": 740}); p.click("#startSymbolsBtn"); p.wait_for_timeout(200)
+            check("telefonis Tingmärkide nupud mahuvad", ev("() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.sy-menu button')].every(b => b.getBoundingClientRect().right <= innerWidth && b.scrollWidth <= b.clientWidth + 1)"))
+            p.set_viewport_size({"width": 1366, "height": 800})
+        step("Tagasi-nupp ja testi katkestamine", t_back)
+
+        # 3a2) tagasi-nupp Kuldvillakus, Memorys, Tingmärkides ja kureeritud testis
+        def t_back2():
+            home()
+            def back():
+                p.go_back(); p.wait_for_timeout(400)
+            okd = lambda d: ev("() => layerDepth") == d and ev("() => ignorePops") == 0
+            def answer(v):
+                ev("v => { window.__asked = 0; window.confirm = () => { window.__asked++; return v; }; }", v)
+            home_ok = lambda: p.is_visible("#homeScreen") and okd(0)
+            answer(False)
+            # Tingmärgid
+            p.click("#startSymbolsBtn"); p.click("#syGoQuiz"); back()
+            check("Tingmärgid: harjutusest menüüsse", p.is_visible("#syGoQuiz") and okd(1))
+            p.click("#syGoSearch"); p.click("#syBack"); back()
+            check("Tingmärgid: menüüst avalehele", home_ok())
+            # Kuldvillak
+            ev("() => startKuldvillak(GROUPS.filter(g => countEligible(g.id) >= 5).slice(0, 5).map(g => g.id))")
+            cell = "#kuldBoard .kuld-cell:not(.answered)"
+            p.click(cell + " >> nth=0"); p.wait_for_timeout(300); back()
+            check("Kuldvillak: küsimusest mängulauale", p.is_visible("#kuldBoard") and not ev("() => kuldQuestion.classList.contains('open')") and okd(1))
+            p.click(cell + " >> nth=0"); p.wait_for_function("() => document.getElementById('kuldPhoto').style.display !== 'none'")
+            p.click("#kuldRevealBtn"); p.click("#kuldVerdictRow button >> nth=0"); back()
+            check("Kuldvillak: pooleli mäng küsib, loobumisel jääb", ev("() => window.__asked") == 1 and p.is_visible("#kuldBoard") and okd(1))
+            p.click("#kuldEditBtn"); back()
+            check("Kuldvillak: laua muutmine küsib, loobumisel jääb", ev("() => window.__asked") == 2 and p.is_visible("#kuldEditor") and okd(1))
+            ev("() => { window.CuratedTest.pickImage({onPick(){}}); }"); p.wait_for_timeout(200)
+            had = p.locator(".ct-modal").count(); back()
+            check("Kuldvillak: pildivalija sulgub", had == 1 and p.locator(".ct-modal").count() == 0 and p.is_visible("#kuldEditor") and okd(1))
+            answer(True); back()
+            check("Kuldvillak: redaktorist mängulauale", p.is_visible("#kuldBoard") and okd(1))
+            back()
+            check("Kuldvillak: kinnitamisel avalehele", home_ok())
+            # Memory
+            answer(False)
+            p.click("#startMemoryBtn"); p.wait_for_timeout(200)
+            ev("() => { const s = window.MemoryGame._state; showAppScreen(null, 'home-active', 'MemoryGame'); document.getElementById('memoryScreen').style.display = 'block'; s.view = 'board'; s.pairs = [1, 2]; s.moves = 1; s.found = 0; }")
+            back()
+            check("Memory: pooleli laud küsib, loobumisel jääb", ev("() => window.__asked") == 1 and p.is_visible("#memoryScreen") and okd(1))
+            answer(True); back()
+            check("Memory: kinnitamisel avalehele", home_ok())
+            # Kureeritud test (oma history loogika)
+            p.click("#startCuratedBtn"); p.wait_for_timeout(300); back()
+            check("Kureeritud test: avalehele", home_ok())
+        step("Tagasi-nupp moodulites", t_back2)
+
         # 3b) mudelite vahetamine ↑/↓ (galerii ja suurendus), nimekirja järjekorras
         def t_model_nav():
             home()
