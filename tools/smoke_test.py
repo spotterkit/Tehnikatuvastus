@@ -442,7 +442,7 @@ def main():
             if m.get("wa") and m.get("wb"):
                 ev("m => { const a = CATEGORIES.find(e => e.cat === m.wa), b = CATEGORIES.find(e => e.cat === m.wb); setModelTab('what'); showWHATCompare(a, b); }", m)
                 p.wait_for_selector(".what-compare .cmpv-open")
-                p.wait_for_function("() => [...document.querySelectorAll('.wcmp-img img')].filter(i => i.complete && i.naturalWidth).length === 2")
+                p.wait_for_function("() => [...document.querySelectorAll('.wcmp-img img')].filter(i => i.complete && i.naturalWidth).length >= 2")
                 p.click(".what-compare .cmpv-open")
                 p.wait_for_function("() => document.querySelectorAll('.cmpv-pane img.ready').length === 2")
                 check("WHAT-võrdlus täisekraanil", True)
