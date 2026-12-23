@@ -9,7 +9,7 @@
 // "draft": true = mustand (kuvatakse kollase märkega "kontrollimata").
 // Pilt on lokaalne ja kuulub offline-assets.json-i. Sisu hoia puhta JSON-ina – check_release.js kontrollib.
 window.WHAT_DATA = {
-  "version": 19,
+  "version": 20,
   "models": {
     "T-62": {
       "image": "images/what/T-62_what.webp",
@@ -2104,6 +2104,326 @@ window.WHAT_DATA = {
         {"n": 5, "at": [0.367, 0.206], "text": "Kere peal kaks suurt raamantenni, üks juhi kohal ja teine keskel (R-149MA1-l pole)."}
       ],
       "source": "Militarnyi: R-166-0.5; weaponsystems.net: BTR-80"
+    },
+    "Tu-95": {
+      "kind": "weft",
+      "plane": true,
+      "photo": "Russian_Bear_%27H%27_Aircraft_MOD_45158140.jpg",
+      "wings": [
+        {"n": 1, "at": [0.554, 0.682], "text": "Pikad kitsad tiivad, otstega tugevalt tahapoole suunatud."}
+      ],
+      "engine": [
+        {"n": 2, "at": [0.379, 0.632], "text": "Neli propellermootorit, mis ulatuvad tiiva esiservast kaugele ette."},
+        {"n": 3, "at": [0.237, 0.576], "text": "Igal mootoril kaks propellerit üksteise taga, pöörlevad vastassuundades."}
+      ],
+      "fuselage": [
+        {"n": 4, "at": [0.583, 0.53], "text": "Pikk ja peenike toru kujuga kere."},
+        {"n": 5, "at": [0.102, 0.574], "text": "Suur ümar radarikate nina all."},
+        {"n": 6, "at": [0.063, 0.446], "text": "Kabiini ees pikk tankimistoru."}
+      ],
+      "tail": [
+        {"n": 7, "at": [0.863, 0.349], "text": "Üks suur kiil. Tipus pole pikka toru (Tu-142-l on)."},
+        {"n": 8, "at": [0.893, 0.545], "text": "Saba otsas kahuritorn."}
+      ],
+      "source": "TC 3-01.80 Visual Aircraft Recognition (U.S. Army, 2017), C-7; Aviation Week: Russian naval aviation; Wikipedia: Tupolev Tu-95"
+    },
+    "Tu-142": {
+      "kind": "weft",
+      "plane": true,
+      "platform": "Tu-95",
+      "photo": "День_ВМФ_2020_СПб._Самолёт_Ту-142м.jpg",
+      "wings": [
+        {"n": 1, "at": [0.467, 0.3], "text": "Pikad kitsad tiivad, otstega tugevalt tahapoole suunatud."}
+      ],
+      "engine": [
+        {"n": 2, "at": [0.583, 0.378], "text": "Neli propellermootorit, mis ulatuvad tiiva esiservast kaugele ette."},
+        {"n": 3, "at": [0.676, 0.453], "text": "Igal mootoril kaks propellerit üksteise taga, pöörlevad vastassuundades."}
+      ],
+      "fuselage": [
+        {"n": 4, "at": [0.623, 0.546], "text": "Kere all tiibade juures suur piklik radarikate (Tu-95-l pole)."},
+        {"n": 5, "at": [0.787, 0.525], "text": "Kabiini ees pikk tankimistoru."}
+      ],
+      "tail": [
+        {"n": 6, "at": [0.171, 0.389], "text": "Üks suur kiil, tipus pikk taha suunatud toru (magnetanomaalia detektor; mitte kõigil)."},
+        {"n": 7, "at": [0.218, 0.517], "text": "Saba otsas kahuritorn."}
+      ],
+      "source": "Aviation Week: How Russia is modernizing its naval aviation fleet; Wikipedia: Tupolev Tu-142"
+    },
+    "Tu-22M": {
+      "kind": "weft",
+      "plane": true,
+      "photo": "RF-94154_24RED_T22M%28Tu-22M3%29_Russian_Air_Force_UUMB_1_%2834415698090%29.jpg",
+      "wings": [
+        {"n": 1, "at": [0.775, 0.496], "text": "Muudetava nurgaga tiivad kere keskosas."}
+      ],
+      "engine": [
+        {"n": 2, "at": [0.382, 0.408], "text": "Kaks mootorit kõrvuti kere sees, suured kandilised õhuvõtuavad kere külgedel."},
+        {"text": "Kaks väljalaset kõrvuti kere lõpus."}
+      ],
+      "fuselage": [
+        {"n": 3, "at": [0.125, 0.376], "text": "Pikk terav nina."},
+        {"n": 4, "at": [0.479, 0.429], "text": "Kere on õhuvõtuavadest tagapool kandiline."}
+      ],
+      "tail": [
+        {"n": 5, "at": [0.508, 0.381], "text": "Üks suur kiil, mille esiserv ulatub pikalt kere peale."},
+        {"n": 6, "at": [0.613, 0.438], "text": "Kiilu all kahuritorn."}
+      ],
+      "source": "TC 3-01.80 Visual Aircraft Recognition (U.S. Army, 2017), C-6; Wikipedia: Tupolev Tu-22M"
+    },
+    "Tu-160": {
+      "kind": "weft",
+      "plane": true,
+      "photo": "Tu-160_Russian_Air_Force_at_Kubinka_airbase.jpg",
+      "wings": [
+        {"n": 1, "at": [0.917, 0.569], "text": "Muudetava nurgaga tiivad."},
+        {"n": 2, "at": [0.717, 0.537], "text": "Tiibade liikumatu sisemine osa on suur ja läheb sujuvalt kereks üle."}
+      ],
+      "engine": [
+        {"n": 3, "at": [0.652, 0.627], "text": "Neli mootorit paarikaupa tiibade all, kandilised õhuvõtuavad."},
+        {"text": "Väljalasked ulatuvad tiibade tagaservast tahapoole."}
+      ],
+      "fuselage": [
+        {"n": 4, "at": [0.208, 0.435], "text": "Pikk terav nina."}
+      ],
+      "tail": [
+        {"n": 5, "at": [0.631, 0.416], "text": "Üks kiil, sabatiivad kiilu küljes, mitte kere küljes."},
+        {"text": "Saba lõpeb terava koonusega, kahurit pole (Tu-22M-il on)."}
+      ],
+      "source": "TC 3-01.80 Visual Aircraft Recognition (U.S. Army, 2017), C-8; Wikipedia: Tupolev Tu-160"
+    },
+    "IL-76": {
+      "kind": "weft",
+      "plane": true,
+      "photo": "Il-76MD-90A_maneuvering.jpg",
+      "wings": [
+        {"n": 1, "at": [0.8, 0.569], "text": "Tiivad kere ülaosas, veidi allapoole kaldu."}
+      ],
+      "engine": [
+        {"n": 2, "at": [0.458, 0.525], "text": "Neli reaktiivmootorit eraldi tiibade all."}
+      ],
+      "fuselage": [
+        {"n": 3, "at": [0.203, 0.41], "text": "Nina alumises osas aknad."},
+        {"n": 4, "at": [0.179, 0.477], "text": "Suur ümar radarikate nina all."},
+        {"text": "Kere tagaosa tõuseb üles, all laadimisluuk."}
+      ],
+      "tail": [
+        {"n": 5, "at": [0.696, 0.335], "text": "T-kujuline saba: sabatiivad kiilu tipus."},
+        {"text": "Saba otsas kahuritorn (mitte kõigil)."}
+      ],
+      "source": "TC 3-01.80 Visual Aircraft Recognition (U.S. Army, 2017), D-15; Wikipedia: Ilyushin Il-76"
+    },
+    "IL-78M Midas": {
+      "kind": "weft",
+      "plane": true,
+      "platform": "IL-76",
+      "photo": "Russian_Air_Force%2C_RF-94276%2C_Ilyushin_IL-78M_Midas_%2851264552441%29.jpg",
+      "wings": [
+        {"n": 1, "at": [0.125, 0.179], "text": "Tiivad kere ülaosas, veidi allapoole kaldu."},
+        {"n": 2, "at": [0.293, 0.25], "text": "Kummagi tiiva all väljaspool mootoreid tankimisseade voolikuga."}
+      ],
+      "engine": [
+        {"n": 3, "at": [0.475, 0.294], "text": "Neli reaktiivmootorit eraldi tiibade all."}
+      ],
+      "fuselage": [
+        {"n": 4, "at": [0.852, 0.265], "text": "Nina alumises osas aknad."},
+        {"n": 5, "at": [0.858, 0.344], "text": "Suur ümar radarikate nina all."},
+        {"n": 6, "at": [0.423, 0.695], "text": "Kere tagaosas vasakul kolmas tankimisseade."}
+      ],
+      "tail": [
+        {"n": 7, "at": [0.321, 0.375], "text": "T-kujuline saba: sabatiivad kiilu tipus."},
+        {"n": 8, "at": [0.273, 0.666], "text": "Saba otsas on tankimise operaatori koht, kahureid pole."}
+      ],
+      "source": "Wikipedia: Ilyushin Il-78; Migflug: Il-78; TC 3-01.80 Visual Aircraft Recognition (U.S. Army, 2017), D-15 (Il-76)"
+    },
+    "A-50": {
+      "kind": "weft",
+      "plane": true,
+      "platform": "IL-76",
+      "photo": "Beriev_A-50%2C_Russia_-_Air_Force_AN2229988.jpg",
+      "wings": [
+        {"n": 1, "at": [0.8, 0.444], "text": "Tiivad kere ülaosas, veidi allapoole kaldu."}
+      ],
+      "engine": [
+        {"n": 2, "at": [0.306, 0.553], "text": "Neli reaktiivmootorit eraldi tiibade all."}
+      ],
+      "fuselage": [
+        {"n": 3, "at": [0.4, 0.272], "text": "Kere peal kahel toel suur kettakujuline radarikuppel."},
+        {"n": 4, "at": [0.583, 0.528], "text": "Ninas aknaid pole (Il-76-l on)."},
+        {"n": 5, "at": [0.618, 0.427], "text": "Kabiini ees pikk tankimistoru."},
+        {"n": 6, "at": [0.342, 0.706], "text": "Kere külgedel rataste taga väikesed lisatiivad."}
+      ],
+      "tail": [
+        {"n": 7, "at": [0.567, 0.201], "text": "T-kujuline saba: sabatiivad kiilu tipus."}
+      ],
+      "source": "GlobalSecurity: A-50 variants; Aerospaceweb: A-50; Migflug: A-50; Wikipedia: Beriev A-50"
+    },
+    "Antonov An-124": {
+      "kind": "weft",
+      "plane": true,
+      "photo": "Antonov_An-124_Ruslan%2C_Russia_-_Air_Force_AN1653308.jpg",
+      "wings": [
+        {"n": 1, "at": [0.192, 0.488], "text": "Tiivad kere ülaosas, veidi allapoole kaldu."}
+      ],
+      "engine": [
+        {"n": 2, "at": [0.477, 0.507], "text": "Neli suurt reaktiivmootorit eraldi tiibade all."}
+      ],
+      "fuselage": [
+        {"n": 3, "at": [0.662, 0.419], "text": "Väga suur ja jäme kere, kabiin kõrgel nina kohal."},
+        {"n": 4, "at": [0.506, 0.6], "text": "Kummalgi pool kere all viis rattapaari üksteise taga."},
+        {"n": 5, "at": [0.677, 0.535], "text": "Nina all kaks kahekordset ratast kõrvuti."},
+        {"text": "Nina tõuseb laadimiseks üles."}
+      ],
+      "tail": [
+        {"n": 6, "at": [0.283, 0.566], "text": "Sabatiivad on kere küljes, saba pole T-kujuline (Il-76-l on)."}
+      ],
+      "source": "TC 3-01.80 Visual Aircraft Recognition (U.S. Army, 2017), D-7; Wikipedia: Antonov An-124"
+    },
+    "An-12 Cub": {
+      "kind": "weft",
+      "plane": true,
+      "photo": "Antonov_An-12BK%2C_Russia_-_Air_Force_AN1879625.jpg",
+      "wings": [
+        {"n": 1, "at": [0.783, 0.216], "text": "Sirged tiivad kere ülaosas, otsad allapoole kaldu."}
+      ],
+      "engine": [
+        {"n": 2, "at": [0.554, 0.323], "text": "Neli propellermootorit, igal neli laba."}
+      ],
+      "fuselage": [
+        {"n": 3, "at": [0.09, 0.435], "text": "Ninas aknad."},
+        {"n": 4, "at": [0.079, 0.52], "text": "Suur ümar radarikate nina all."},
+        {"n": 5, "at": [0.7, 0.622], "text": "Kere tagaosa tõuseb üles, all laadimisluuk."}
+      ],
+      "tail": [
+        {"n": 6, "at": [0.742, 0.44], "text": "Üks kiil, esiserva alaosas aste."},
+        {"n": 7, "at": [0.863, 0.552], "text": "Saba otsas kahuritorn (mitte kõigil)."}
+      ],
+      "source": "TC 3-01.80 Visual Aircraft Recognition (U.S. Army, 2017), D-3; Wikipedia: Antonov An-12"
+    },
+    "IL-20M": {
+      "kind": "weft",
+      "plane": true,
+      "photo": "Ilyushin_Il-20M_%282%29.jpg",
+      "wings": [
+        {"n": 1, "at": [0.458, 0.444], "text": "Sirged tiivad kere allosas, umbes kere keskel."}
+      ],
+      "engine": [
+        {"n": 2, "at": [0.367, 0.45], "text": "Neli propellermootorit, igal neli laba."}
+      ],
+      "fuselage": [
+        {"n": 3, "at": [0.308, 0.598], "text": "Kere esiosa all pikk sigarikujuline radarikate."},
+        {"n": 4, "at": [0.198, 0.509], "text": "Kere esiosa külgedel piklikud katted."},
+        {"n": 5, "at": [0.573, 0.454], "text": "Kere külgedel ümmarguste akende read (Il-38-l pole)."},
+        {"text": "Kere peal kaks satelliitside antenni (mitte kõigil)."}
+      ],
+      "tail": [
+        {"n": 6, "at": [0.892, 0.369], "text": "Üks kiil."},
+        {"n": 7, "at": [0.958, 0.447], "text": "Saba otsas pole pikka toru (Il-38-l on)."}
+      ],
+      "source": "Wikipedia: Ilyushin Il-20M; Migflug: Il-38"
+    },
+    "Il-38 May": {
+      "kind": "weft",
+      "plane": true,
+      "photo": "RF-75355_IL38%28N%29_Russian_Navy_Air_Force_UUMB_%2832813341433%29.jpg",
+      "wings": [
+        {"n": 1, "at": [0.279, 0.507], "text": "Sirged tiivad kere allosas, nina poole nihutatud."}
+      ],
+      "engine": [
+        {"n": 2, "at": [0.333, 0.457], "text": "Neli propellermootorit, igal neli laba."}
+      ],
+      "fuselage": [
+        {"n": 3, "at": [0.656, 0.555], "text": "Kere esiosa all suur ümar radarikate."},
+        {"n": 4, "at": [0.648, 0.323], "text": "Kabiini kohal tugedel lapik kast (Il-38N)."},
+        {"text": "Kere külgedel peaaegu pole aknaid (Il-20M-il on)."}
+      ],
+      "tail": [
+        {"n": 5, "at": [0.182, 0.387], "text": "Üks kiil."},
+        {"n": 6, "at": [0.148, 0.633], "text": "Saba otsas pikk toru (magnetanomaalia detektor)."}
+      ],
+      "source": "Migflug: Il-38; StrategyPage: Il-38N; Naval Technology: Il-38; Wikipedia: Ilyushin Il-38"
+    },
+    "Antonov An-26": {
+      "kind": "weft",
+      "plane": true,
+      "photo": "Russian_Navy_Antonov_An-26_Dvurekov-3.jpg",
+      "wings": [
+        {"n": 1, "at": [0.479, 0.174], "text": "Sirged tiivad kere ülaosas."}
+      ],
+      "engine": [
+        {"n": 2, "at": [0.338, 0.412], "text": "Kaks propellermootorit tiibade all, igal neli laba."}
+      ],
+      "fuselage": [
+        {"n": 3, "at": [0.092, 0.585], "text": "Ümar nina, ninas aknaid pole (An-30-l on)."},
+        {"n": 4, "at": [0.242, 0.548], "text": "Vasakul küljel kabiini taga kumer vaatlusaken."},
+        {"n": 5, "at": [0.725, 0.578], "text": "Kere tagaosa tõuseb üles, all laadimisluuk."}
+      ],
+      "tail": [
+        {"n": 6, "at": [0.75, 0.44], "text": "Üks kiil, esiserva alaosas nurk."},
+        {"n": 7, "at": [0.9, 0.381], "text": "Sabatiivad on veidi ülespoole kaldu."}
+      ],
+      "source": "TC 3-01.80 Visual Aircraft Recognition (U.S. Army, 2017), D-4; Wikipedia: Antonov An-26"
+    },
+    "An-30 Clank": {
+      "kind": "weft",
+      "plane": true,
+      "photo": "An-30_-_RA-26226.jpg/960px-An-30_-_RA-26226.jpg",
+      "wings": [
+        {"n": 1, "at": [0.695, 0.439], "text": "Sirged tiivad kere ülaosas."}
+      ],
+      "engine": [
+        {"n": 2, "at": [0.524, 0.485], "text": "Kaks propellermootorit tiibade all, igal neli laba."}
+      ],
+      "fuselage": [
+        {"n": 3, "at": [0.244, 0.543], "text": "Nina on suures osas klaasist."},
+        {"n": 4, "at": [0.28, 0.451], "text": "Kabiin on kere pealispinnast kõrgemal."},
+        {"text": "Kere all kaamerate luugid."}
+      ],
+      "tail": [
+        {"n": 5, "at": [0.798, 0.3], "text": "Üks kiil."},
+        {"n": 6, "at": [0.9, 0.503], "text": "Sabatiivad on veidi ülespoole kaldu."}
+      ],
+      "source": "Wikipedia: Antonov An-30; TC 3-01.80 Visual Aircraft Recognition (U.S. Army, 2017), D-4 (An-24/An-26)"
+    },
+    "An-72 Coaler": {
+      "kind": "weft",
+      "plane": true,
+      "photo": "Russian_Air_Force_-_Antonov_An-72.jpg",
+      "wings": [
+        {"n": 1, "at": [0.553, 0.421], "text": "Tiivad kere ülaosas, veidi allapoole kaldu."}
+      ],
+      "engine": [
+        {"n": 2, "at": [0.324, 0.404], "text": "Kaks suurt mootorit tiibade peal kere lähedal, õhuvõtuavad tiiva esiservast eespool."}
+      ],
+      "fuselage": [
+        {"n": 3, "at": [0.06, 0.585], "text": "Ümar nina, ninas aknaid pole."},
+        {"n": 4, "at": [0.452, 0.621], "text": "Kummalgi pool kere all kaks ratast üksteise taga."},
+        {"n": 5, "at": [0.702, 0.562], "text": "Kere tagaosa tõuseb üles, all laadimisluuk."}
+      ],
+      "tail": [
+        {"n": 6, "at": [0.83, 0.222], "text": "T-kujuline saba: sabatiivad kiilu tipus."}
+      ],
+      "source": "TC 3-01.80 Visual Aircraft Recognition (U.S. Army, 2017), D-6; Wikipedia: Antonov An-72"
+    },
+    "Tu-214R": {
+      "kind": "weft",
+      "plane": true,
+      "photo": "Tupolev_Tu-214R_inflight.jpg",
+      "wings": [
+        {"n": 1, "at": [0.796, 0.144], "text": "Tiivad kere allosas, otsad üles pööratud."}
+      ],
+      "engine": [
+        {"n": 2, "at": [0.45, 0.419], "text": "Kaks suurt reaktiivmootorit tiibade all."}
+      ],
+      "fuselage": [
+        {"n": 3, "at": [0.208, 0.407], "text": "Kere esiosa külgedel suured lapikud katted."},
+        {"n": 4, "at": [0.204, 0.49], "text": "Kere esi- ja tagaosa all väljaulatuvad katted."},
+        {"n": 5, "at": [0.732, 0.565], "text": "Kere tagaosa küljel ristikujuline antenn."},
+        {"text": "Reisilennuki kujuga kere, osa aknaid puudub."}
+      ],
+      "tail": [
+        {"n": 6, "at": [0.792, 0.438], "text": "Üks kiil, sabatiivad kere küljes."}
+      ],
+      "source": "GlobalSecurity: Tu-214R; Aircraft Recognition Guide: Tu-204/Tu-214; Eurasian Times: Tu-214R"
     }
   }
 };
